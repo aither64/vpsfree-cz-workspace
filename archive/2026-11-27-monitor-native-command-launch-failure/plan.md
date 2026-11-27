@@ -45,7 +45,8 @@ Deliverables:
 3. Add focused regressions, update the owning documentation, run quick checks,
    commit and obtain mandatory independent final review.
 4. Run applicable longer checks, publish the feature branch and prepare explicit
-   repository/target integration approval. No live package switch is implied.
+   repository/target integration approval. The subsequent user instruction authorizes
+   aitherdev deployment through vpsfree-cz-configuration and ensuing integration.
 
 ## Decisions
 
@@ -76,3 +77,12 @@ accepted utility that never launches, cancellation before launch and during
 launch uncertainty, terminal event delivery, source/effect reconciliation and
 unchanged-ID retries without duplicate execution. Use repository Nix tooling.
 Select full packaged checks after diagnosis and independent review.
+
+## Authorized rollout
+
+The user requested aitherdev deployment through vpsfree-cz-configuration, then
+merge. Update only its dev-workspace channel and the workspace nested runtime
+pin, preserving other locked inputs. Build and inspect before activation; verify
+the deployed system/profile and native monitor behavior, then merge all three
+affected repositories to master and release the exact machine claim. No session
+lifecycle action is authorized. See [rollout](rollout.md).
