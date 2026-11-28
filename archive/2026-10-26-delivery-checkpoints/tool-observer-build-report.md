@@ -1,0 +1,6 @@
+- Result: passed, exit status `0`.
+- Tested revision: `c00fa4b3b36b41666d4c9210b6ae730bc83e27a4` (runtime `7e6d7c9cdb3388ab7abc720c034c15c21afbd686`).
+- Elapsed time: 612 seconds. No operation remains active.
+- Package out-link resolves to `/nix/store/vq113xqpwhz09sc7myd9zciyqvn1lsvv-dev-workspace-0.2.0`.
+- Full log: [tool-observer-build.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-26-delivery-checkpoints/tool-observer-build.log). Exit code: [tool-observer-build.exit](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-26-delivery-checkpoints/tool-observer-build.exit).
+- The log lists all three requested outputs: the package and both check derivations.

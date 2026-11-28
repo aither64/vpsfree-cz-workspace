@@ -37,3 +37,23 @@ Keep all feature branches unmerged pending explicit integration direction.
 User then directed “ok, merge and release”. All three final feature heads are
 now integrated into remote master, with independently reviewed equivalent
 workspace lineage. Deployment and ownership release are complete.
+
+## Accepted follow-up: tool-driven observer
+
+Replace 20–23 KB evidence prompts with session/worktree/conversation locations,
+brief working-time totals and open concern. The observer uses ordinary tools for
+targeted scope/time/diffstat inspection; no edits, builds, tests or delegation.
+Keep scheduling, JSON result, interval, Check now and deadline behavior. Remove
+initial-packet completeness as a gate on new results. Existing pending requests
+settle with their original identity. Refresh only known stock instruction strings
+on the same idle native thread, preserving history/settings and custom policy.
+Deploy the composed workspace package with matching configuration channel pin.
+No new evidence service, generic policy migration or native daemon restart.
+After deployment, run one authorized Check now on the existing session-UI
+observer to prove tool use and retained history. Do not edit its records or roster.
+
+The session-UI/retry baseline was integrated and retained in the final package.
+Native acceptance, final review, composed build, deployment and the existing
+observer check passed. The user then explicitly approved “ok, merge and release”.
+All three exact deployed feature heads are now integrated into remote master;
+aitherdev ownership is released. Only automatic master CI observation remains.

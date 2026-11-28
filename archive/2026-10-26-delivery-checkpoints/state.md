@@ -1,25 +1,47 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 
 # Delivery checkpoints
 
-Phase: merged, deployed and released; master CI observation remains.
-All three final feature heads are integrated into remote master. The reviewed
-package is live and verified. All repository and machine claims are released.
+Phase: merged, deployed and reservation released; automatic master CI observation remains.
 
-- [x] Runtime diffstat, working-time and same-session source evidence.
-- [x] Persistent concerns, explicit resolution and stock observer compatibility.
-- [x] Delivery checkpoints and scope-first lead/reviewer guidance.
-- [x] Focused checks and independent final review; narrow findings resolved.
-- [x] Publish branches and capture their exact comparisons.
-- [x] Complete composed package verification.
-- [x] Deploy the reviewed application package and verify continuity.
-- [x] Integrate all three final heads into remote master.
-- [x] Release aitherdev and temporary repository claims.
-- [ ] Finish master CI observation and final tracking checkpoint.
+- [x] Compact observer prompts and ordinary targeted tools; idle scheduling unchanged.
+- [x] Existing stock observers receive a native developer-policy update on the same idle thread.
+- [x] Focused checks, independent review, native tool-use proof and composed package build.
+- [x] Final runtime CI passed: fast, archive and creation; host intentionally skipped.
+- [x] Aitherdev application deployed; health, naming socket and conversation continuity verified.
+- [x] Existing session-UI observer Check now completed with tools and useful on-track evidence.
+- [x] All three exact final feature heads integrated into remote master; aitherdev released.
+- [ ] Observe automatic master CI 40384417839; no new build, review or deployment required.
 
-## Final branches
+Final published heads: runtime `7e6d7c9cdb3388ab7abc720c034c15c21afbd686` on `d08c8f9c62f7afce5f21ef4c43ff1a7e0c2d7a48`; workspace `c00fa4b3b36b41666d4c9210b6ae730bc83e27a4` on `116671cb38abc463c85af7478efd6718c3054c65`; configuration `880a6253f8d6cc1368e633f936b174792e86bff7` on `45334601b2da0a5aec7f2310fe112f54d29a4059`. Clean, published, final comparisons captured. One runtime behavior/test/doc commit, workspace policy plus one final pin, configuration one generated pin. No migrations, obsolete unmerged iterations or redundant pin streams. Both consumers select the same runtime and hash; configuration hooks passed. Newly merged UI/capacity-retry behavior is preserved.
+
+## Follow-up verification and deployment
+
+Focused TestProgress suites passed after the final change (tool-observer-injection-quick.log). [Original review](tool-observer-review.md) found one pending-v2 request-identity defect; [direct fix disposition](tool-observer-review-disposition.md) records its regression and correction. Actual native testing exposed the 30-minute unsubscribe grace period, so the ineffective unload approach was replaced with native developer-item injection. [Affected-path review](tool-observer-injection-review.md) found no findings on the final ranges. Reviewer 01a17980-0d61-70e3-b6cc-350ce7a5c351 used verified Sol/xhigh settings; the fallback was required because the retained multi-agent-v2 reviewer could not be resumed through the available interface. Prior unaffected review was reused.
+
+[Build report](tool-observer-build-report.md): package plus team-policy and instruction checks passed in 612 seconds. Fresh watcher 01a17984-6b8f-7821-b87f-acced8e88c9c used verified Luna/low/full-access/approval-never policy. [CI 40378571631](https://github.com/aither64/dev-workspace/actions/runs/40378571631) succeeded on the exact runtime head. Superseded runs were canceled after their heads changed, never blindly rerun. All owned review, build, fixture and deployment processes have ended.
+
+Selected package: `/nix/store/vq113xqpwhz09sc7myd9zciyqvn1lsvv-dev-workspace-0.2.0`, retained by tool-observer-package out-link. Ordinary workspace-host switch exited 0. Direct portal and configured router health passed; the current portal-owned naming socket accepts connections; the session-UI lead conversation is accessible with its original thread identity. Native PID 3387667, executable/argv digest, Codex selection and live/system-profile generations match the baseline. No system, provider or native upgrade. Raw deployment evidence: tool-observer-deployment.log, deployment-before/after JSON files.
+
+Live acceptance: the existing session-UI observer `01a177cc-089b-72c2-82da-594dc65f9b83` retained its history path and Sol/xhigh settings. One Check now used a 3353-byte v3 prompt (previous observed prompts 19784–23498 bytes), made four exec tool calls, inspected user scope/records/worktrees, and returned on_track with concrete delivery evidence. Progress status now has running=false, unavailable="", concern=null. Evidence: tool-observer-live-before.json and tool-observer-live-result.json. No other session was manually checked or reconfigured.
+
+Initial isolated native attempts failed 401 because the disposable home lacked subscription login; the corrected private fixture copied login without editing live credentials, and removed it with the fixture. The authenticated unsubscribe prototype demonstrated native grace-period behavior. The developer-item prototype proved actual file reading on the same thread/history. These failures and corrections are retained as bounded evidence, not additional product mechanisms. A lost injection response or roster-save failure may append the identical policy message again; this accepted behavior needs no migration journal.
+
+## Follow-up authorization and next action
+
+User now directed “ok, merge and release”, authorizing dev-workspace, workspace and vpsfree-cz-configuration feature integration into master, followed by aitherdev release. Fresh fetches confirm all targets and clean feature heads exactly match the final independent review above. The complete commit series and final diff therefore remain unchanged: one runtime commit, workspace policy plus one pin, configuration one generated pin; no obsolete iterations, repeated pins or migrations. Existing build, CI, review and live acceptance evidence applies without repetition. All three exact heads were fast-forwarded and SSH-pushed to remote master with fresh exact-ref proof, each under a separate repository claim. Runtime claim `09642ef7-8b96-44c7-8674-bc7496f1eb84`, workspace claim `5638876e-a196-46c8-bcb4-8f84d77ee5fd`, configuration claim `54e30698-503a-4aed-bd77-167b865669d2` are released. The configuration request briefly waited for another owner; it was rechecked as held before mutation and its baseline was unchanged. Its ordinary Overcommit hooks ran within the repository Nix environment. Initial target checkout hook lacked ambient gems; Nix shell setup and a repeated ordinary checkout resolved it before acquisition. Shared master integration held the tracking lock and preserved unrelated status/index changes. Clean temporary merge checkouts were removed; all feature branches/worktrees remain.
+
+Aitherdev claim `8283021a-6095-4602-ac1f-f212adc272d4` was released at 2026-10-26T19:13:48Z after complete deployed lineage proof. Its authoritative resulting state is `released`. No unfinished/uncertain command effects or owned machine/repository claims remain. Selected package stays `/nix/store/vq113xqpwhz09sc7myd9zciyqvn1lsvv-dev-workspace-0.2.0`; no repeated deployment or acceptance check. Automatic runtime master CI [40384417839](https://github.com/aither64/dev-workspace/actions/runs/40384417839) is observed by fresh Luna/low utility `/root/tool_observer_master_ci`, using the dev-session-monitor skill. Feature CI already passed on this exact head. Session stays open and active until CI observation completes; no archival requested.
+
+Tracking-only initiative has no managed lead/roster; lead owns implementation. Runtime docs/dev-sessions.md and site docs/agent-teams.md describe final behavior. [Design](design.md), [plan](plan.md). Current records follow normal tracking cadence; no additional same-day tracking-only commit was made.
+
+Session: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-10-26-delivery-checkpoints/
+
+## Previous release (merged and deployed)
+
+### Final branches
 
 Both branches: `2026-10-26-delivery-checkpoints`.
 Worktree prefix: `/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-10-26-delivery-checkpoints`.
