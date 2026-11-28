@@ -4,8 +4,8 @@
   inputs = {
     nixpkgs.follows = "vpsfree-dev-workspace/nixpkgs";
     vpsfree-dev-workspace = {
-      url = "github:vpsfreecz/dev-workspace/39470c642bace7a09d25194aea30100575c5efe2";
-      inputs.dev-workspace.url = "github:aither64/dev-workspace/e5b83540e8de9f9f787308675fb212e497afc233";
+      url = "github:vpsfreecz/dev-workspace/f7b74459891748a7e39a73966e7eba4cabacb643";
+      inputs.dev-workspace.url = "github:aither64/dev-workspace/857b16b75e7958f7595a661a0c8779120cdf2e7e";
     };
   };
 
@@ -381,6 +381,11 @@
                 test -x "$command"
                 test -x ${package}/libexec/workspace-portal/"$provider"-devcluster
               done
+              vpsadminCommand=$(${pkgs.jq}/bin/jq -er \
+                '.clusterProviders[] | select(.id == "vpsadmin") | .command' "$catalog")
+              defaults="''${vpsadminCommand%/bin/vpsadmin-devcluster}/share/vpsfree-dev-workspace/dev-clusters/vpsadmin/default-config.json"
+              ${pkgs.diffutils}/bin/cmp ${siteConfig.clusterDefaults.vpsadmin} "$defaults"
+              ${pkgs.jq}/bin/jq -e '.newWebui.enable == true' "$defaults" >/dev/null
               touch "$out"
             '';
       };
