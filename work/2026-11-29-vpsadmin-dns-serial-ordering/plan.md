@@ -82,28 +82,29 @@ application checks. Validate proposal coverage, links and source revision.
 
 ## Proposal result and clarified requirements
 
-The user requires many queued chains changing one shared zone (especially
-reverse zones), so chain-lifetime zone admission locks are rejected. The user
-also requires multiple generated primaries with synchronized serials. Preserve
-both; the initial conditional single-writer route is superseded.
+The user requires many queued chains for shared zones and multiple generated
+primaries with synchronized serial/content. Chain-lifetime resource admission
+locking and independent local serial bumps are rejected. The user also asked
+for exact implementation specifics, not only conceptual publication groups.
 
-[Design](design.md) D3 is the current recommendation: construction-ordered
-per-zone publication groups with a separate AND eligibility gate, one assigned
-common effective serial, receipt-bound retries, all-target mutation/reload
-acknowledgment, blocked partial fan-out and fresh ordered inverse publications.
-No usual resource lock is held for a chain lifetime. Later DNS can wait for an
-older group's slow prerequisites; readiness-time claiming is the costlier
-alternative if that latency is unacceptable. This choice remains for the user.
+[Design](design.md) D4 is the authoritative concrete blueprint: three new shared
+tables plus transaction group/member/typed ACK fields; one signed Publish command
+per primary using the existing signer; contiguous API group helper; separate
+pre-LIMIT head gate and short common-serial claim; batch disk receipt and served
+confirmation; atomic ACK/head advancement; up-front inverse reservation, canceled
+head rules and durable group-aware resume. No separate manifest/runtime signer.
+Construction order is the selected first implementation proposal; head-of-line
+DNS latency is explicit, and no usual lock spans parent backups. Both parent
+chains can remain queued while their DNS tails serialize across all primaries.
 
 [API/history](api-investigation.md), [node](node-investigation.md),
-[B2 scheduler/auth feasibility](multi-primary-feasibility.md) and
-[verification fixture evidence](verification-plan.md) support D3. The old local
-specific verification expectations are explicitly superseded in D3, which
-requires two real generated primaries and a secondary. Prior 2025 fix addressed
-allocation race, not asynchronous application order.
+[B2](multi-primary-feasibility.md), [B3](implementation-feasibility.md) and
+[fixture/check evidence](verification-plan.md) support D4. Earlier node-local
+expectations in the check plan are superseded by D4's 2-primary + real-secondary
+acceptance. The 2025 fix corrected allocation race, not application order.
 
-Lead accepted proposal coverage, not implementation or the scheduling tradeoff
-on the user's behalf. Future bounded proof gates include combined graph,
-cancellation/failure hooks, authenticated group/receipt and legacy transition.
-No application changes/tests/builds/production work occurred. User takeover is
-the endpoint; retain session active and open.
+Lead accepted concrete proposal coverage, not implementation or the scheduling
+tradeoff on the user's behalf. D4 assigns exact application files, migrations,
+recovery, capability/drain transition and verification packages. Ordinary code
+and tests are future owner work after implementation authorization. No app edits,
+tests/builds/production work occurred; session remains open for user takeover.
