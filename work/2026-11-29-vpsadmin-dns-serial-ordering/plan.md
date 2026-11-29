@@ -63,6 +63,13 @@ Routine investigation/design records do not trigger final change review.
 
 ## Compatibility and deployment
 
+Assess signed pending transactions without modifying signed bytes; old/new API
+and daemon combinations; node JSON persistence/restore and software downgrade;
+uint32 wrap in the database; API allocation versus observed BIND serial; DNSSEC;
+and the multiple-generated-primary topology currently permitted by source.
+No topology restriction or deployment is approved. The proposal must offer the
+smallest single-writer path and a concrete path retaining independent primaries.
+
 ## Documentation
 
 For user takeover and future implementers: session design.md and source
@@ -72,3 +79,14 @@ inventories, linked from state.md. Project docs deferred to implementation.
 
 Plan deterministic regression matrix using existing test homes; do not run
 application checks. Validate proposal coverage, links and source revision.
+
+## Proposal result
+
+[Design](design.md) delivered and accepted by lead for requested coverage, with
+[API](api-investigation.md), [node](node-investigation.md), and
+[verification](verification-plan.md) evidence. Recommend node-time RFC 1982
+candidate/successor allocation, shared mutation lock, retained JSON/tombstone,
+advancing inverse publication and process-restart reconciliation, conditional on
+one generated writer. Retaining multiple generated primaries selects the shared
+publication-order alternative. No topology restriction approved; no application
+changes. User takeover is the endpoint of this task, with session left open.
