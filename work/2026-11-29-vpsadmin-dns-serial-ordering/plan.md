@@ -108,3 +108,24 @@ tradeoff on the user's behalf. D4 assigns exact application files, migrations,
 recovery, capability/drain transition and verification packages. Ordinary code
 and tests are future owner work after implementation authorization. No app edits,
 tests/builds/production work occurred; session remains open for user takeover.
+
+## Supervisor alternative under evaluation
+
+User proposes serial-free transactions and RabbitMQ requests from nodectld to
+supervisor for atomic allocation shared by all primaries. Architect D5 owns a
+separate concrete feasibility/comparison assessment, supported by implementer0
+A3's bounded RPC/DB source inspection. Preserve D4 unchanged for comparison;
+no application implementation or test execution authorized.
+
+## Supervisor alternative result
+
+[Supervisor readiness grant assessment](supervisor-alternative.md) D5 delivered
+and accepted for proposal coverage, with [RPC feasibility](supervisor-feasibility.md)
+A3. Feasible and recommended when avoiding construction-order backup delay matters:
+signed change identity/roster without serial, short atomic DB grant of L+1 once,
+one active zone/parent publication until all member DB ACKs, receipt-bound replay,
+new inverse grant and fail-stop/resume. Existing RPC transport is reusable;
+nonblocking predispatch coordinator/repoll is necessary. Construction tails and
+global reservation counter disappear; durable grants/ACKs/receipts remain.
+D4 design.md stays unchanged as comparison. User has not selected implementation.
+No application, test/build, production, deployment or lifecycle actions performed.

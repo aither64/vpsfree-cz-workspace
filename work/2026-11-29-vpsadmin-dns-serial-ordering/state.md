@@ -4,7 +4,7 @@ lifecycle: active
 
 # DNS publication implementation blueprint
 
-Phase: D4 concrete proposal delivered for user review/takeover. No application
+Phase: D5 supervisor/RabbitMQ alternative delivered for user review. No application
 implementation, production repair, deployment or integration authorized.
 Session remains open. The incident was repaired by the user before this work.
 
@@ -18,34 +18,41 @@ Session remains open. The incident was repaired by the user before this work.
 - Implementation, application checks, independent final change review, deployment
   and usability verification: future work, outside proposal scope.
 
-## Current recommendation
+## Current recommendation / comparison
 
-Read [design.md](design.md) D4. Add one signed Publish command per generated
-primary and one construction-ordered publication group per logical zone change.
-Use three new tables plus fields on existing transaction rows: reservation batch
-order, canonical zone head/tail/common version, and publications/member results.
-No separate manifest/runtime signer/ACK table. Ordinary depends_on remains intact;
-add the zone-head predicate before scheduler LIMIT and recheck at execution.
+Read [supervisor-alternative.md](supervisor-alternative.md) D5 first for the user's
+latest idea. Yes: existing nodectld RpcClient -> supervisor Node::Rpc can provide
+serial-free signed-change readiness grants. API creates one signed logical
+change UUID/roster/forward+inverse intent, no serial. Supervisor uses short DB
+locks and unique (change,direction) results to grant L+1 exactly once, one active
+publication per zone and per parent. All targets/retries reuse it; all-primary
+DB result/typed ACK reconciliation releases it. Keep local JSON receipts and
+blocked resume; no independent node serial bump or grant lease expiry.
 
-Allocate one effective serial per group, persist it before effects, reuse it on
-all primaries/retries, and advance head only after all typed ACKs. Publish batches
-mutation plus reload and bounded authoritative served-state confirmation. Canonical
-JSON stores receipt/content digest so a crash replay restores the same version.
-A later parent rollback reserves fresh inverse groups/common successor serials.
-Partial fan-out blocks with a durable failed-member cursor; dns-resume retries
-that exact member/direction without resetting successful members.
+D5 is recommended when avoiding D4's unready-chain/backup head-of-line latency
+matters. It removes construction tail/predecessor, global reservation singleton
+and up-front inverse batches. Contiguous members/release-before-next-group avoid
+multi-zone hold-and-wait. It adds a managed background predispatch grant requester,
+independent repoll and supervisor/broker availability dependency. Do not block
+the daemon loop/DNS workers or supervisor consumers while awaiting another group.
 
-Many parent chains remain queued. No usual chain-lifetime zone admission lock.
-Construction ordering can delay a newer DNS tail behind older non-DNS work;
-readiness-time arbitration is outside this selected first implementation. The
-blueprint proposes this tradeoff; lead coverage acceptance is not user acceptance
-or implementation approval. Transient fan-out lag is explicit; converged common
-serial/content and fail-stop successors are the guarantee.
+[design.md](design.md) D4 remains unchanged as the concrete construction-order
+alternative. User has asked to consider D5, not authorized implementation. No
+choice has been made on the user's behalf. Both preserve many queued chains
+and multiple generated primaries; common committed serial/content and explicit
+transient lag/failed-primary blocking remain the guarantee.
 
-D4 supersedes D3's separate manifest and initial conditional single-writer local
-counter. The user explicitly requires generated multi-primary support. DNSSEC
-served behavior, lifecycle/topology variants and process-versus-power-loss
-boundaries are explicit in D4 and must pass verification before relevant rollout.
+D5 still needs DB persistence/group IDs/ACKs/receipts despite RabbitMQ transport.
+A counter-only RPC fails: a delayed primary could apply A after B. D5 grants
+exclusive publication permission until all members finish. Lost reply repeats
+the same key; inverse is a new (change,inverse) grant; partial/unknown effects
+retain active ownership and original serial until group-aware resume converges.
+
+Lead accepted D5 proposal coverage using A3 and prior B3/D4 evidence. No tests or
+production checks run. D5 deployment would require new capability-gated signed
+serial-free commands, all executors updated, legacy drain/baseline transition,
+plus duplicated-message/restart/broker-outage/multi-primary verification. Existing
+DNSSEC and process-versus-power-loss limits remain explicit. Session stays open.
 
 ## Packages / evidence / acceptance
 
@@ -108,3 +115,33 @@ no archival/deletion/stop requested. Original recovered incident and task histor
 are in [plan.md](plan.md).
 
 [Stable session portal](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-11-29-vpsadmin-dns-serial-ordering/)
+
+## Current user alternative: supervisor-assigned serials over RabbitMQ
+
+User proposes removing serials from transaction payloads, having nodectld request
+serials over RabbitMQ from supervisor, which must return one serial to all
+primaries for a logical zone change. Evaluate fairly against D4; preserve many
+queued chains, generated multi-primary and proposal-only scope. Current insight:
+a durable allocation key alone does not order application; readiness-time grant
+must also coordinate one active change/zone and retry/ack/failure state.
+
+| Deliverable | Owner | Acceptance | Status |
+| --- | --- | --- | --- |
+| [A3 supervisor feasibility](supervisor-feasibility.md) | implementer0 | Existing RPC/DB seams, restart/duplicate/security/blocking constraints | Accepted |
+| [D5 supervisor alternative](supervisor-alternative.md) | architect0 | Concrete minimal protocol/state, ordering proof, tradeoffs vs D4, recommendation | Accepted |
+
+Capacity and live saved roster reverified; no team/provider changes. D4 remains
+comparison blueprint, no rewrite requested yet. No app edits/checks/production.
+
+A3 accepted from artifact/report and targeted RPC/client sample. Existing transport
+supports this extension; durable DB logical-change idempotency is mandatory
+because request ACK precedes reply and reply queues/correlation are transient.
+Supervisor has multiple processes, so atomicity uses DB row locks/unique keys,
+not Ruby actor order. Request outside worker/main loop; busy normal response,
+bounded background re-poll. All-member-ready barrier would deadlock sequential
+primary member dependencies. D5 synthesis pending, no more research needed.
+
+D5 complete artifact readback accepted; A3 accepted through targeted current
+RPC ACK-before-reply/client-retry samples. Local links/whitespace checked and
+revised handoff checkpoint prepared. No further investigation needed to answer
+this alternative question; concrete implementation still requires authorization.
