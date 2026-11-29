@@ -6,7 +6,11 @@ when i look at vps backups in vpsadmin webui, it shows "Disable backups and remo
 
 ## Affected repositories
 
-- vpsadmin (PHP WebUI); inspect the React UI repository for an equivalent block.
+- vpsadmin: PHP WebUI perex, documentation, existing browser scenario and
+  hook-required generated POT source references.
+- vpsfree-kb-contracts: required exact-feature pin and documentation-contract check.
+- React vpsadmin-webui was inspected; no equivalent snapshot-list perex exists,
+  so it needs no change. Dedicated/Backup Center Plans cleanup remains.
 
 ## Approach
 
@@ -20,6 +24,10 @@ when i look at vps backups in vpsadmin webui, it shows "Disable backups and remo
 
 - Remove the whole perex containing the quoted action, as requested, rather than
   merely changing its wording. Do not alter backend backup operations.
+- After original review/browser success, remote master advanced by one disjoint
+  development-parser update. Refresh preparation targets the fixed snapshot
+  `426c87cabd524bb37f37d9f2aa80b1eb35fcd601`, preserving original receipts and
+  proving equivalent feature history; do not chase subsequent moving targets.
 
 ## Compatibility and deployment
 
@@ -37,3 +45,13 @@ when i look at vps backups in vpsadmin webui, it shows "Disable backups and remo
 - Architect selects repository-native quick checks and any required KB checks.
 - Review the committed complete branch series and final diff independently.
 - Avoid adding tests that only mirror a low-impact deletion.
+
+## Prepared result
+
+- All scoped source/KB checks, independent original/refreshed reviews and the
+  final-head focused storage browser check passed. See [state](state.md) and
+  [evidence](evidence.md) for exact final ranges and retained receipts.
+- User approved both master integrations; both exact final heads were merged,
+  pushed and remotely verified with separate short claims, then released.
+- Broader hosted integration follow-up remains runtime-observed. No deployment
+  or session lifecycle action is included in the approval or performed.
