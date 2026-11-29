@@ -2,146 +2,114 @@
 lifecycle: active
 ---
 
-# DNS publication implementation blueprint
+# Supervisor DNS readiness grants — implementation plan
 
-Phase: D5 supervisor/RabbitMQ alternative delivered for user review. No application
-implementation, production repair, deployment or integration authorized.
-Session remains open. The incident was repaired by the user before this work.
+Phase: requested implementation plan delivered for user review/takeover.
+The user selected supervisor/RabbitMQ readiness grants and asked for a plan.
+Application implementation/checks/builds, production actions, integration and
+deployment remain unauthorized. Original incident was repaired by the user.
+Session stays open; no lifecycle action requested.
 
 ## Phase checklist
 
-- [x] Identity, scope, live saved roster and required guidance.
-- [x] Fresh source/history investigation and package acceptance.
-- [x] Preserve many queued chains and multiple synchronized generated primaries.
-- [x] Concrete D4 schema/command/scheduler/recovery blueprint accepted.
-- [x] User handoff records reconciled and locally checked.
-- Implementation, application checks, independent final change review, deployment
-  and usability verification: future work, outside proposal scope.
+- [x] Verify identity, saved roster/access/settings and required guidance.
+- [x] Investigate source/history, RPC feasibility and multi-primary constraints.
+- [x] Select supervisor readiness grants per user direction.
+- [x] Write selected design and concrete staged implementation plan.
+- [x] Lead coverage acceptance and handoff/link/whitespace checks.
+- Implementation, quick checks, independent final change review, longer tests,
+  deployment and usability verification: future phases, not started.
 
-## Current recommendation / comparison
+## Read first / selected plan
 
-Read [supervisor-alternative.md](supervisor-alternative.md) D5 first for the user's
-latest idea. Yes: existing nodectld RpcClient -> supervisor Node::Rpc can provide
-serial-free signed-change readiness grants. API creates one signed logical
-change UUID/roster/forward+inverse intent, no serial. Supervisor uses short DB
-locks and unique (change,direction) results to grant L+1 exactly once, one active
-publication per zone and per parent. All targets/retries reuse it; all-primary
-DB result/typed ACK reconciliation releases it. Keep local JSON receipts and
-blocked resume; no independent node serial bump or grant lease expiry.
+- [implementation-plan.md](implementation-plan.md): authoritative executable
+  package sequence, files/owners/dependencies/acceptance/checks/rollout/recovery.
+- [design.md](design.md): selected brief and invariants.
+- [supervisor-alternative.md](supervisor-alternative.md): accepted rationale and
+  comparison. [design-construction-order.md](design-construction-order.md) is
+  historical D4, superseded for selected execution.
 
-D5 is recommended when avoiding D4's unready-chain/backup head-of-line latency
-matters. It removes construction tail/predecessor, global reservation singleton
-and up-front inverse batches. Contiguous members/release-before-next-group avoid
-multi-zone hold-and-wait. It adds a managed background predispatch grant requester,
-independent repoll and supervisor/broker availability dependency. Do not block
-the daemon loop/DNS workers or supervisor consumers while awaiting another group.
+Signed commands contain shared change UUID, primary roster and forward/inverse
+intent, no serial. Supervisor's short DB transaction grants L+1 once per
+(change,direction), one active/blocked publication per zone and parent. Many
+chains remain queued; unready chains reserve nothing. All primaries/retries use
+the common grant, committed JSON receipt and matching directional DB ACKs.
+Grant/ACK RPC uses existing transport; predispatch background coordination avoids
+main-loop/worker/consumer blocking and has independent pending repoll. No
+construction tail/global reservation/up-front inverse batch. Inverse is a new
+readiness grant; partial failure retains serial/ownership/cursor for exact resume.
 
-[design.md](design.md) D4 remains unchanged as the concrete construction-order
-alternative. User has asked to consider D5, not authorized implementation. No
-choice has been made on the user's behalf. Both preserve many queued chains
-and multiple generated primaries; common committed serial/content and explicit
-transient lag/failed-primary blocking remain the guarantee.
+## Future implementation packages (not released)
 
-D5 still needs DB persistence/group IDs/ACKs/receipts despite RabbitMQ transport.
-A counter-only RPC fails: a delayed primary could apply A after B. D5 grants
-exclusive publication permission until all members finish. Lost reply repeats
-the same key; inverse is a new (change,inverse) grant; partial/unknown effects
-retain active ownership and original serial until group-aware resume converges.
-
-Lead accepted D5 proposal coverage using A3 and prior B3/D4 evidence. No tests or
-production checks run. D5 deployment would require new capability-gated signed
-serial-free commands, all executors updated, legacy drain/baseline transition,
-plus duplicated-message/restart/broker-outage/multi-primary verification. Existing
-DNSSEC and process-versus-power-loss limits remain explicit. Session stays open.
-
-## Packages / evidence / acceptance
-
-| Delivered artifact | Owner | Evidence / status |
+| Package | Proposed owner | Dependency / acceptance |
 | --- | --- | --- |
-| [API/history](api-investigation.md) A/A2 | implementer0 | All mutation paths/serial consumers, signed inputs, prior 2025 allocation fix; accepted |
-| [Node persistence](node-investigation.md) B | implementer1 | Local writes, rollback queues, restart/rename boundaries; accepted |
-| [Fixture/check plan](verification-plan.md) C | implementer2 | Actual test homes/commands; earlier local-only expectations superseded by D4; accepted evidence |
-| [Multi-primary feasibility](multi-primary-feasibility.md) B2 | implementer1 | Separate AND gate, signed membership, failure/cancellation constraints; accepted |
-| [Implementation seams](implementation-feasibility.md) B3 | implementer1 | Exact helper/query/result/retry seams and signed-Publish simplification; accepted |
-| [Implementation blueprint](design.md) D4 | architect0 | Exact schema/states/indexes, signed payload, scheduler/start/ACK, receipt, rollback/resume, graph proof, migration/files/tests; accepted for proposal coverage |
+| A API/schema/supervisor | implementer0 | Two durable concepts/tables, signed grouping, atomic grants, member validation/ACK reconciliation, capability/bootstrap and all API mutation callers; protocol fixtures first |
+| B node/coordinator/recovery | implementer1 | A's protocol/schema fixtures; nonblocking preflight, Publish receipt/served checks, result ACK and exact forward/inverse resume |
+| C real replication | implementer2 | Shared protocol/operation fixture; 2 generated primaries + real secondary, reversed readiness, loss/restart/partial failure/source switch |
+| D durable docs/recovery | implementer1 after B | API facts from implementer0; supported serial semantics, migration/recovery/limits linked in project docs |
 
-Packages owned disjoint session Markdown files. Acceptance used delivered
-reports/files and targeted source samples, stopping at proof: serial/save path;
-rollback queue/reload; signing and file-backed fixture; API allocator/settings/
-two-primary spec; cross-chain reverse query and forward-only hook; existing append
-helper and generic remote retry. Lead did not repeat owner investigations/checks.
+Disjoint edits/fixtures/checks may proceed after authorization; lead sequences
+schema/protocol shared dependencies and Git/index/commit windows. No artificial
+fourth task for implementer3. Architect retains design, peers clarify current
+packages directly; material deviations through lead. No work released by plan.
 
-Roster kept delegated_4/codex-lb settings. Architect retains design ownership;
-implementer0/1/2 completed bounded packages. Implementer3 unassigned, no artificial
-fourth task. Reviewer not automatically invoked for routine investigation/design.
-No application Git mutation window assigned. Capacity acknowledged before new
-packages. Exact package clock totals were not retained and are not summed.
+## Accepted planning packages / evidence
+
+| Artifact/package | Owner | Acceptance |
+| --- | --- | --- |
+| [API/history](api-investigation.md) A/A2 | implementer0 | Paths/consumers/signing, prior allocation fix; accepted |
+| [Node](node-investigation.md) B | implementer1 | Writes/queues/undo/restart; accepted |
+| [Check fixtures](verification-plan.md) C | implementer2 | Actual existing commands/homes; selected plan supersedes local-only expectations |
+| [B2](multi-primary-feasibility.md), [B3](implementation-feasibility.md) | implementer1 | Scheduler/result/auth/retry seams; accepted |
+| [RPC feasibility](supervisor-feasibility.md) A3 | implementer0 | Existing RPC, duplicates/restart/auth/preflight; accepted |
+| [Supervisor assessment](supervisor-alternative.md) D5 | architect0 | Minimal readiness-grant protocol and comparison; accepted |
+| A4 source drift report | implementer0 | Report-only, no new file; relevant source/guidance unchanged; accepted |
+| P1 selected design + implementation plan | architect0 | Complete coverage read and accepted; plan198 lines, selected brief77 lines |
+
+Acceptance used reports/files plus targeted source samples, stopping at proof:
+serial/save; queues/reload undo; signing/file fixture; allocator/settings/two-primary
+spec; reverse SQL/result hook; append/remote retry; RPC ACK-before-reply/client
+retry; A4 interval diffstat. No duplicated investigations/application checks.
+Roster retained delegated_4/codex-lb, saved models/efforts/access. Capacity
+acknowledged for packages; implementer3 unassigned, reviewer not invoked for
+routine planning. Timing totals unavailable/not summed.
 
 ## Source and tracking
 
-Canonical bare vpsAdmin source `repos/vpsadmin.git`, freshly fetched revision
-`426c87cabd524bb37f37d9f2aa80b1eb35fcd601`. Difference from incident source
-`e1ec33c7090c4d1cb94c0955f945c41a62604e87` is only WebUI dependency metadata.
-Prior fix `36e3c2dad8f1b8b7a286b844d6c46b9d5414f014`, 2025-05-22, corrected stale
-Ruby-instance allocation, not asynchronous application order.
+Fresh fetched plan baseline: vpsAdmin
+8df386afd5c32d8c03589fa4bd60f77509780a90 in canonical repos/vpsadmin.git.
+A4 inspected interval from426c87cabd524bb37f37d9f2aa80b1eb35fcd601: exactly one
+WebUI backup-cleanup commit/four unrelated files; relevant DNS/API/RPC/node and
+routed guidance unchanged. Prior fixed source links remain valid. No project
+branch/worktree or registered head; manifest repositories list stays empty.
 
-No application branch/worktree or registered project heads. Portal repositories
-list remains empty. Initial tracking `d78b07002`, initial proposal `6915cf0af`,
-multi-primary refinement `0e41a260e`; current checkpoint is for concrete D4 user
-handoff. Stage only own records under shared tracking lock, preserve unrelated
-workspace master/index. No declared workspace hook framework. No shared feature
-integration, branch deletion or lifecycle action authorized.
+Prior tracking: d78b07002 initial plan,6915cf0af initial proposal,0e41a260e
+multi-primary refinement,37909c73b D4 specifics,0a8b4a6be D5 alternative. Current
+checkpoint preserves the user-requested selected implementation plan. Stage only
+owned session records under shared tracking lock; preserve unrelated master/index.
+Workspace declares no hook framework. No feature integration or lifecycle action.
+Identity verified by current plus both environment markers matching thread binding;
+live roster checked per substantive package, settings/provider unchanged. No
+other-session content retained. Nonblocking assignment lock/steer races did not
+change team/runtime state; delivered results retained and accepted in records.
 
-Identity reverified at each substantive continuation: dev-session current and
-both environment markers exactly match thread binding. Saved live roster checked
-before assigning packages; model/effort/access/provider settings unchanged.
-No other-session content retained. Intermittent same-session notification races
-were retried with stable IDs where needed; nonblocking A acceptance was retained
-in state. No runtime/team repair or reconfiguration performed.
+## Checks, rollout boundary and next
 
-## Validation and next action
+Local session links/whitespace checked; no application tests/builds/CI/production
+queries/deployment executed. Future quick checks precede committed independent
+final review, then bounded real multi-primary/secondary tests under monitor.
+Mandatory review is not triggered by routine proposal/planning records themselves.
 
-Session local links and whitespace checked. No application tests, builds, CI,
-production queries or deployments run. Proposed commands/SQL/schema are design,
-not executed validation. No claims, guests, temporary services or raw production
-artifacts owned. No project docs changed in proposal phase; D4 assigns maintained
-behavior/upgrade/recovery docs to implementation.
+Future activation is prepared only: one-time mutation freeze, legacy drain,
+schema/supervisor/all-node capability update, equal-baseline bootstrap, enable
+new producers, unfreeze and verify. No old writer may bypass grants. Preserve
+schema/auth/ACK/receipts/tombstones; no automatic grant expiry after unknown effects.
+DNSSEC served-state tests and power-loss/state-loss limits remain explicit.
+No claims, guests, services or raw production artifacts owned. Project docs
+are assigned to implementation; none changed during planning.
 
-User reviews concrete blueprint and can then authorize implementation. Do not
-infer implementation from this request for specifics. Future work follows
-commits/quick checks, mandatory independent final review, then focused 2-primary
-+ real-secondary integration under monitor workflow. Keep session active/open;
-no archival/deletion/stop requested. Original recovered incident and task history
-are in [plan.md](plan.md).
+Next action belongs to user: review the plan and give direction for implementation.
+Do not infer that authorization from the plan request. Keep session active/open.
+Original incident/request history remains in [plan.md](plan.md).
 
 [Stable session portal](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-11-29-vpsadmin-dns-serial-ordering/)
-
-## Current user alternative: supervisor-assigned serials over RabbitMQ
-
-User proposes removing serials from transaction payloads, having nodectld request
-serials over RabbitMQ from supervisor, which must return one serial to all
-primaries for a logical zone change. Evaluate fairly against D4; preserve many
-queued chains, generated multi-primary and proposal-only scope. Current insight:
-a durable allocation key alone does not order application; readiness-time grant
-must also coordinate one active change/zone and retry/ack/failure state.
-
-| Deliverable | Owner | Acceptance | Status |
-| --- | --- | --- | --- |
-| [A3 supervisor feasibility](supervisor-feasibility.md) | implementer0 | Existing RPC/DB seams, restart/duplicate/security/blocking constraints | Accepted |
-| [D5 supervisor alternative](supervisor-alternative.md) | architect0 | Concrete minimal protocol/state, ordering proof, tradeoffs vs D4, recommendation | Accepted |
-
-Capacity and live saved roster reverified; no team/provider changes. D4 remains
-comparison blueprint, no rewrite requested yet. No app edits/checks/production.
-
-A3 accepted from artifact/report and targeted RPC/client sample. Existing transport
-supports this extension; durable DB logical-change idempotency is mandatory
-because request ACK precedes reply and reply queues/correlation are transient.
-Supervisor has multiple processes, so atomicity uses DB row locks/unique keys,
-not Ruby actor order. Request outside worker/main loop; busy normal response,
-bounded background re-poll. All-member-ready barrier would deadlock sequential
-primary member dependencies. D5 synthesis pending, no more research needed.
-
-D5 complete artifact readback accepted; A3 accepted through targeted current
-RPC ACK-before-reply/client-retry samples. Local links/whitespace checked and
-revised handoff checkpoint prepared. No further investigation needed to answer
-this alternative question; concrete implementation still requires authorization.

@@ -1,7 +1,7 @@
 # Supervisor grant alternative
 
 D5 assessment, architect0. Proposal only, fixed vpsAdmin
-`426c87cabd524bb37f37d9f2aa80b1eb35fcd601`. [D4](design.md) remains unchanged.
+`426c87cabd524bb37f37d9f2aa80b1eb35fcd601`. [D4](design-construction-order.md) remains unchanged.
 Evidence: [A3 RPC feasibility](supervisor-feasibility.md) and accepted B3/D4.
 No application edits, tests/builds, production access, commits or lifecycle actions.
 

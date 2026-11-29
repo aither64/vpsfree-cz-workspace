@@ -129,3 +129,26 @@ nonblocking predispatch coordinator/repoll is necessary. Construction tails and
 global reservation counter disappear; durable grants/ACKs/receipts remain.
 D4 design.md stays unchanged as comparison. User has not selected implementation.
 No application, test/build, production, deployment or lifecycle actions performed.
+
+## Selected approach and planning request
+
+User selected the supervisor readiness-time grant approach and requested an
+implementation plan. [implementation-plan.md](implementation-plan.md) was prepared by architect0 and
+accepted by lead, supported by a bounded fresh-source drift report.
+Signed changes contain shared identity/roster/intent and no serial; supervisor
+atomically persists one common grant, with all-target completion, receipts,
+nonblocking preflight and failure/inverse recovery. D4 construction machinery is
+superseded for selected work. Plan-only authority; implementation requires further
+user direction. Session remains active/open.
+
+## Implementation plan delivered
+
+[Selected design](design.md) and [implementation plan](implementation-plan.md)
+are complete and accepted for requested coverage at baseline8df386afd. Former
+D4 is retained as [construction-order comparison](design-construction-order.md).
+Execution packages: A implementer0 schema/API/supervisor and shared fixture;
+B implementer1 node coordinator/Publish/recovery; C implementer2 real 2-primary
++ secondary acceptance; D implementer1 durable docs after B. Dependencies, files,
+acceptance, conflict windows, quick→review→long-check order and prepared rollout/
+recovery are in the plan. No implementation package is released. User requested
+planning only; next user direction determines whether application work starts.
