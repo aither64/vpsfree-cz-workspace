@@ -4,8 +4,8 @@ lifecycle: active
 
 # DNS serial ordering proposal
 
-Phase: proposal delivered for user review/takeover. All source packages and
-architect design accepted for coverage; no implementation authorized.
+Phase: revised D3 proposal delivered for user review/takeover.
+No implementation authorized.
 Incident recovered by the user. No application changes, production repair,
 deployment or integration authorized. Session remains open for user takeover.
 
@@ -77,44 +77,104 @@ then exact-ID retry reported prepared message/thread mismatch. Acceptance is
 recorded here; no further package depends on waking that member. No settings or
 tooling were changed for this nonblocking delivery failure.
 
-## Recommendation and takeover
+## Current recommendation and takeover
 
-Read [design.md](design.md) first. Recommend execution-time RFC 1982 serial
-selection, preserving signed incoming serials as candidates and applying stale
-record deltas. Batch mutations under one shared forward/rollback DNS-operation
-lock; keep canonical JSON/serial through deletion, use fresh serials and reload
-on inverse changes, and reconcile committed JSON after process restart.
-Literal incident outcome: 73 → requested 75 → requested 74 publishes 75 → 76
-with both deletions retained.
+Read [design.md](design.md) D3 first. Required support is both many outstanding
+same-zone chains and multiple generated primaries with common serial/content
+revisions. The previous conditional single-writer/local-counter recommendation
+is superseded. The user has not accepted any primary-count restriction.
 
-This is the smallest end-to-end route conditional on one generated writer with
-transfer-based secondaries. Existing multi-primary support is not withdrawn:
-retaining independent generated primaries instead needs the documented shared
-per-zone publication order. No production topology was inspected or asserted.
+Recommend construction-ordered per-zone DNS publication groups, reserved using
+short DB preparation updates and a separate scheduler AND gate. Preserve normal
+chain dependencies and admission; never hold the usual resource lock through
+parent backups. Allocate effective serial once per group at execution, persist
+identity/receipt and reuse the same serial/content on all target primaries and
+retries. Release the next group only after every required mutation/reload is
+acknowledged; partial/unknown fan-out blocks for explicit recovery. Parent undo
+is a new ordered group and advancing common serial, not local inverse bumps.
 
-Future release gates: user topology choice; lifecycle snapshot ownership and
-witness path continuity; exact startup reconciliation entry point; DNSSEC
-transfer verification. API allocation needs atomic uint32 wrap. Power-loss/state
-loss and legacy daemon downgrade require explicit reconciliation; automatic
-power-loss durability is not promised. These are future implementation gates,
-not missing proposal work or current incident repair.
+Construction ordering has head-of-line DNS latency behind older slow parent
+prerequisites; readiness-time claiming is the explicit alternative with more
+runtime arbitration. Both preserve queued admission. At converged boundaries,
+serial/content agree; transient fan-out lag is unavoidable without stronger
+availability mechanisms and is not claimed atomic.
 
-Lead accepted complete proposal against A/B/C and requested dimensions. No
-independent change review applies to routine investigation/design records.
-Future implementation must perform final independent review after commits and
-quick checks, before longer VM tests. Read [verification-plan.md](verification-plan.md)
-for deterministic signed/file-backed 75-before-74, rollback/retry/restart/wrap,
-and true-secondary convergence checks; none were executed here.
+B2 establishes that existing depends_on must not be cross-linked across chains;
+reverse traversal can follow foreign edges. It also identifies skipped result,
+forward-only hook, cancellation-before-inverse, signed grouping and legacy
+migration constraints. These bounded findings support the proposal, not an
+implemented or tested protocol. D3 gives future proof gates and 2-primary plus
+secondary verification. Old node-local expectations in verification-plan.md are
+explicitly superseded by D3; retain that file for fixture/command evidence.
 
-The user owns design acceptance and any further implementation direction.
-No code, deployment or merge pending under this proposal-only scope. Keep the
-session active/open for takeover; no lifecycle action requested.
-Read [plan](plan.md) for original incident and scope.
-
-[Stable session portal](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-11-29-vpsadmin-dns-serial-ordering/)
+Lead accepted D3 complete coverage against user requirements and B2. No
+independent review applies to routine proposal records. Future implementation
+requires the normal quick checks, committed final review and longer verification.
+User next chooses construction-order latency versus readiness-time arbitration,
+then can authorize the bounded follow-through design/implementation. No code,
+production mutation, deployment, merge or lifecycle action authorized.
+Session remains active/open for takeover. Read [plan](plan.md) for incident scope.
 
 ## Handoff record validation
 
 Session links checked locally and representative source paths inspected; proposal
 coverage reconciled with accepted reports, no application behavior certified.
 Final tracking checkpoint prepared solely for the explicitly requested takeover.
+
+## User follow-up: queued-chain concurrency and history
+
+User requires several queued chains to change the same shared DNS zone,
+especially reverse zones; chain-lifetime resource locking is too disruptive.
+This is a retained requirement, distinct from multiple generated primaries.
+The local proposal uses only short node-operation exclusion, allowing many
+chains outstanding and publishing late deltas with a fresh advancing serial.
+Keeping the current serial unchanged for a stale candidate is insufficient.
+
+| Follow-up deliverable | Owner | Acceptance | Status |
+| --- | --- | --- | --- |
+| Prior-fix addendum in API inventory | implementer0 | Exact earlier commit and allocation-vs-application distinction | Accepted |
+| Queue-concurrency clarification in design | architect0 | Many chains outstanding, no parent-chain admission lock, candidate/successor example | Accepted |
+
+Live same-session roster rechecked; capacity confirmed by implementer0.
+No application work, checks, deployment or production inspection requested.
+
+## User clarification: retain synchronized generated primaries
+
+User explicitly requires multiple generated primaries with synchronized serials,
+as well as multiple queued chains. This resolves the previous topology choice;
+the conditional single-writer local-counter route is not the selected solution.
+A common serial/content publication order across primaries is required. Transient
+fan-out lag must be distinguished from converged publication sync. No independent
+node bumps may silently substitute for the common revision.
+
+| Current deliverable | Owner | Acceptance | Status |
+| --- | --- | --- | --- |
+| [B2 feasibility](multi-primary-feasibility.md) | implementer1 | Existing DNS-phase dependency/scheduler and authenticated common serial feasibility; minimum additions | Accepted |
+| D3 design.md | architect0 | Decision-ready shared-order/common-serial recommendation; queued admission preserved; retry/undo/fan-out/signed legacy treatment | Accepted |
+
+D2 and A2 accepted from reported diffs and earlier targeted history/source samples.
+No further history investigation needed. B2 is narrow scheduler/authorization
+feasibility for architect synthesis. Retain proposal-only scope; no production
+read or test execution needed. Prior design is being revised, not implemented.
+
+### D3 synthesis checkpoint
+
+Architect recommends construction-ordered DNS publication groups with a
+separate per-zone AND eligibility gate, preserving parent dependencies and
+queued admission. At execution allocate one common effective serial and reuse
+it across targets/retries. Do not cross-link existing depends_on across chains:
+it is signed/single-edge and existing rollback traversal can cross ownership.
+Construction order can delay later DNS behind an older slow parent prerequisite;
+readiness-time claim is the costlier alternative if this latency is rejected.
+Both need durable group identity, completion state and explicit failure/undo
+handling; local independent counters are insufficient. B2 evidence and final
+D3 doc are pending acceptance, not implementation authorization.
+
+B2 accepted from file/report plus targeted reverse-eligibility and result-hook
+source samples. No broad source reread/check execution. Architect has all needed
+evidence; only final synthesis remains.
+
+D3 complete proposal readback accepted by lead. B2 accepted; no further
+investigation needed for proposal delivery. A2 history and D2 queued-chain
+clarification remain accepted. Local-link and whitespace checks passed; all
+application checks remain future work.

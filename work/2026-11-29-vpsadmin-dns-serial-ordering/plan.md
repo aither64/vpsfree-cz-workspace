@@ -80,13 +80,30 @@ inventories, linked from state.md. Project docs deferred to implementation.
 Plan deterministic regression matrix using existing test homes; do not run
 application checks. Validate proposal coverage, links and source revision.
 
-## Proposal result
+## Proposal result and clarified requirements
 
-[Design](design.md) delivered and accepted by lead for requested coverage, with
-[API](api-investigation.md), [node](node-investigation.md), and
-[verification](verification-plan.md) evidence. Recommend node-time RFC 1982
-candidate/successor allocation, shared mutation lock, retained JSON/tombstone,
-advancing inverse publication and process-restart reconciliation, conditional on
-one generated writer. Retaining multiple generated primaries selects the shared
-publication-order alternative. No topology restriction approved; no application
-changes. User takeover is the endpoint of this task, with session left open.
+The user requires many queued chains changing one shared zone (especially
+reverse zones), so chain-lifetime zone admission locks are rejected. The user
+also requires multiple generated primaries with synchronized serials. Preserve
+both; the initial conditional single-writer route is superseded.
+
+[Design](design.md) D3 is the current recommendation: construction-ordered
+per-zone publication groups with a separate AND eligibility gate, one assigned
+common effective serial, receipt-bound retries, all-target mutation/reload
+acknowledgment, blocked partial fan-out and fresh ordered inverse publications.
+No usual resource lock is held for a chain lifetime. Later DNS can wait for an
+older group's slow prerequisites; readiness-time claiming is the costlier
+alternative if that latency is unacceptable. This choice remains for the user.
+
+[API/history](api-investigation.md), [node](node-investigation.md),
+[B2 scheduler/auth feasibility](multi-primary-feasibility.md) and
+[verification fixture evidence](verification-plan.md) support D3. The old local
+specific verification expectations are explicitly superseded in D3, which
+requires two real generated primaries and a secondary. Prior 2025 fix addressed
+allocation race, not asynchronous application order.
+
+Lead accepted proposal coverage, not implementation or the scheduling tradeoff
+on the user's behalf. Future bounded proof gates include combined graph,
+cancellation/failure hooks, authenticated group/receipt and legacy transition.
+No application changes/tests/builds/production work occurred. User takeover is
+the endpoint; retain session active and open.

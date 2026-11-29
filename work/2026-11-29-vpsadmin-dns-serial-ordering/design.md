@@ -1,363 +1,367 @@
 # DNS serial ordering proposal
 
-Status: proposal for user review, not an implementation or deployment approval.
+Status: D3 proposal for user review; no implementation or deployment approval.
 Design owner: `architect0`. Source: vpsAdmin
 `426c87cabd524bb37f37d9f2aa80b1eb35fcd601` from the canonical bare repository.
 No application edits, tests, builds, production access, commits or lifecycle
-actions were performed for this proposal.
+operations were performed for this proposal.
 
-## Recommendation and decision
+## Recommendation
 
-Choose the effective SOA serial **when the node applies a zone change**, from
-the last persisted effective serial. Keep the API-signed serial as a candidate,
-not an unconditional assignment. Apply a late command's record changes even
-when its candidate is old. Serialize loading, mutation, allocation and file
-replacement across both forward execution and rollback.
+Preserve **multiple generated primaries and many outstanding chains per zone**.
+Give each DNS change an explicit per-zone publication group: one ordered change,
+one common effective serial, and the required mutation/reload steps on every
+primary. All primaries apply the groups in the same order. A retry reuses that
+group's serial and committed content; it must not independently bump a node's
+serial. A later rollback is a new ordered publication with a newer common serial.
 
-For the incident, start at 73: the command carrying 75 deletes its records and
-publishes 75; the delayed command carrying 74 still deletes its records and
-publishes 76. Both deletions reach the secondary. Dropping the latter command
-would leave unwanted records and is not a fix.
+Recommend **construction-ordered DNS groups with a separate scheduler gate** as
+the smaller implementation. Reserve each group's predecessor with a short DB
+transaction when building the chain. Keep the ordinary chain dependency intact;
+a DNS member becomes eligible only when its ordinary prerequisite and its
+publication gate are both satisfied. Release the publication after all its
+required primary mutations/reloads are acknowledged, without waiting for the
+whole parent chain to finish.
 
-This is the smallest sound end-to-end route **for a zone with one generated
-primary and transfer-based secondaries**, provided the recovery details below
-are included. It requires an explicit topology/support decision before
-implementation: the current source allows and tests multiple generated
-primaries. That support has not been withdrawn by this proposal, and no current
-production topology was inspected. A local guard can prevent each primary
-from decreasing its own serial, but cannot ensure that equal serials on
-different primaries identify equal contents.
+This permits many chains to be accepted and queued for a shared reverse zone.
+It adds no chain-lifetime zone admission lock and holds no worker/SQL lock while
+waiting. Its explicit cost is **head-of-line DNS latency**: a newer chain's DNS
+phase can wait behind an older group's slow backup prerequisite. The newer
+chain's unrelated earlier work can still run. If avoiding that delay is required,
+choose readiness-time publication claiming instead; it needs more runtime
+arbitration but shares the same serial, replay and failure contracts below.
 
-If multiple generated primaries must retain their current role, choose the
-shared publication-order alternative below. Do not present independent local
-counters as a complete multi-primary fix. The choice is ready for the user:
-single generated writer plus a bounded node fix, or coordinated publication
-across all generated writers with greater implementation and failure-handling
-cost. Neither requires holding DNS work behind an unrelated backup merely to
-preserve chain creation order.
+The user's latest direction resolves the previous topology choice: independent
+node counters are no longer a suitable standalone recommendation. Queued-chain
+concurrency and generated-primary count are separate requirements, and this
+proposal preserves both. A shared counter alone is insufficient: every primary
+must attach the same serial to the same content revision.
 
-## Evidence and scope
+## What synchronized means
 
-The accepted investigations are authoritative inventories; this document adds
-the recommendation and contracts rather than repeating their full matrices:
+At a successfully converged publication boundary, every participating generated
+primary has acknowledged the same logical zone content and effective serial.
+Equal committed serials identify equal logical contents within the supported
+history. During fan-out, some primaries may still serve the preceding revision;
+simultaneous cross-machine reload is not promised. A secondary switching to a
+lagging primary must not replace its newer version with that older revision.
 
-- [API and mutation inventory](api-investigation.md), `implementer0`.
-- [Execution, persistence and recovery](node-investigation.md), `implementer1`.
-- [Verification and compatibility plan](verification-plan.md), `implementer2`.
-- [Recovered incident and authorized scope](plan.md).
+A group releases its successor only after its complete mutation/reload member
+set succeeds. An unavailable primary can therefore delay publication progress.
+A failed or uncertain group remains blocked for reconciliation; it is not called
+converged because another primary or the parent chain reports success. These are
+safety and convergence guarantees, not atomic multi-server availability.
 
-All source paths/lines below refer to the fixed SHA above. The only change since
-the incident's inspected `e1ec33c7090c4d1cb94c0955f945c41a62604e87` is
-`426c87cab webui: update dependencies`, limited to `webui/composer.lock` and
-`webui/php-packages.nix`. Relevant guidance and DNS/transaction code are unchanged.
+## Evidence and prior fix
 
-| Finding | Source at the fixed SHA | Design consequence |
-| --- | --- | --- |
-| PTR deletion captures the serial before execution. | `api/models/transaction_chains/dns_zone/unset_reverse_record.rb:35-53`; `api/models/transactions/dns_server_zone/delete_records.rb:7-24` | Readiness order can differ from allocation order, as the incident demonstrates. |
-| Supplied serial overrides current JSON; save emits it unchanged. | `libnodectld/lib/nodectld/dns_server_zone.rb:35-69,101-147` | The execution boundary must select an effective serial. |
-| Record methods edit IDs, but each saves the entire JSON. | `dns_server_zone.rb:77-98`; `commands/dns_server_zone/update_records.rb:6-23` under `libnodectld/lib/nodectld/` | Preserve deltas, load under a shared lock and batch a command into one save. |
-| Forward DNS has one worker by default; rollback has a separate concurrent queue. | `libnodectld/lib/nodectld/config.rb:82-100`; `queues.rb:150-155` | A forward worker count is not mutual exclusion. |
-| Undo writes records but Reload rollback is a no-op. | `libnodectld/lib/nodectld/commands/dns_server_zone/{create_records,delete_records,update_records}.rb:16-23`; `commands/dns_server/reload.rb:14-16` | Undo needs a fresh serial and an actual reload after restoring content. |
-| Create and undo-destroy replace complete prepared record snapshots; destroy deletes the serial witness. | `libnodectld/lib/nodectld/commands/dns_server_zone/create.rb:6-10`; `destroy.rb:14-19`; `dns_server_zone.rb:106-109` | Preserve the serial across removal, and do not infer stale snapshot safety from a newer SOA. |
-| API request serial and observed server serial are already separate. | `api/models/dns_zone.rb:88-93`; `api/lib/vpsadmin/supervisor/node/dns_status.rb:33-46` | Keep their meanings separate; status feedback must not become an asynchronous allocator. |
-| Multiple writable primaries are supported and tested. | `api/models/dns_server_zone.rb:45-77`; `api/spec/models/transaction_chains/dns_zone/create_record_spec.rb:12-55` | A secondary may switch between generated primaries; shared serial/content identity requires shared ordering. |
+Accepted bounded investigations:
 
-Scope includes internal primary record creation/update/deletion, PTR changes,
-zone SOA/NS settings, server membership, create/destroy restoration, retries and
-rollback. External-source zones and internal secondaries continue to obtain
-their zone contents and SOAs through BIND transfers. No API shape, WebUI flow,
-generated client or vpsAdminOS change is proposed for the local route.
+- [API mutation inventory and A2 history](api-investigation.md), `implementer0`.
+- [Node persistence/recovery](node-investigation.md), `implementer1`.
+- [Scheduler/authentication feasibility B2](multi-primary-feasibility.md), `implementer1`.
+- [Verification fixtures and commands](verification-plan.md), `implementer2`.
+- [Recovered incident and scope](plan.md).
 
-## Local route: settled behavioral contract
+All source references here use the fixed SHA above. The only change since the
+incident's inspected `e1ec33c7090c4d1cb94c0955f945c41a62604e87` is WebUI
+lock/package metadata; relevant DNS code and guidance are unchanged.
 
-### Serial arithmetic and ownership
+The earlier fix was
+[`36e3c2dad8f1b8b7a286b844d6c46b9d5414f014`](https://github.com/vpsfreecz/vpsadmin/commit/36e3c2dad8f1b8b7a286b844d6c46b9d5414f014),
+“api: fix race when incrementing DNS zone serial” (2025-05-22). It rereads the
+incremented DB value and passes it explicitly to all five record/PTR chains,
+correcting stale Ruby-instance allocation. It did not change node execution
+order: correctly captured 74 and 75 can still arrive as 75 followed by 74.
 
-Let `M = 2^32`, `L` be the last committed effective serial, and `C` the optional
-incoming candidate. For a valid candidate compute `d = (C - L) mod M`:
-
-- If `0 < d < 2^31`, choose `C`.
-- Otherwise choose `(L + 1) mod M`, including equal, stale or exactly-half-range
-  candidates. The requested content change still runs.
-- Without a candidate, use the same successor. Use serial zero at wrap; it is
-  a valid unsigned SOA value. Reject non-integer/out-of-range supplied serials
-  before changing state; do not silently truncate them.
-- With no previous served history, initialize a genuinely new primary from a
-  valid supplied seed. Missing state for an existing zone is a recovery error,
-  not evidence of first creation.
-
-Every generated content commit receives a newer serial under RFC 1982,
-including undo and repeated identical commands. Do not optimize away no-op
-retries initially: another serial is harmless and avoids an operation-receipt
-subsystem. Batch all records in one command into one content commit. Pure
-regeneration of an already committed JSON version retains its serial, because
-it publishes identical content, not a new mutation.
-
-The node owns the effective publication serial. `DnsZone.serial` remains the
-API allocation counter/candidate, while `DnsServerZone.serial` remains the
-observed BIND serial. After the incident ordering these may be 75 and 76
-respectively. Do not copy delayed status into the allocator or promise equality.
-Document this distinction beside the existing DNS/transaction behavior.
-
-End-to-end wrap also needs the small API allocation correction: the current
-`increment!` writes an unsigned 32-bit column and will overflow at its maximum
-(`api/models/dns_zone.rb:90-92`, `api/db/schema.rb:392`). Allocate modulo `M`
-atomically in the existing database transaction, preserving concurrency safety;
-do not implement an unlocked Ruby read/modify/write. No column/schema change is
-needed for this route. The exact locking/update expression belongs to the API
-package, with concurrent allocator coverage.
-
-RFC 1982 has no universal total ordering: participating copies must remain
-less than half the serial space apart. The fallback resolves an ambiguous
-*candidate against a trusted local baseline*; it does not repair replicas
-already separated by half the space or arbitrary restored history.
-
-### Exclusion, file state and rollback
-
-Use one shared DNS-operation critical section before any zone load, spanning
-batched mutation, serial selection, JSON and zone replacement, and related
-config updates. A single daemon-wide mutex is the smallest adequate initial
-mechanism: DNS forward work is already single-worker by default, and the mutex
-also excludes rollback workers. Per-zone locks are an optional refinement,
-not a required new framework. Keep one lock order: operation lock, then the
-existing DnsConfig mutex; do not recursively reacquire the operation lock.
-Reload/config/destruction paths must participate in the same ordering.
-This supports the existing single active nodectld writer process per node.
-Concurrent independent daemons/manual file writers need a separate ownership
-contract; an in-memory mutex does not protect them.
-
-Retain the existing zone JSON as canonical committed content and last serial,
-with an additive deleted/tombstone marker on removal. Do not add a separate
-serial service or journal. A destroy removes the served zone/config but keeps
-its last serial in this record. Creation/undo-destroy on that identity must
-load the witness and allocate a successor, never restore a historic snapshot's
-serial. A tombstone must not be interpreted as an active zone on startup.
-Keep the witness through daemon restart and ordinary destroy/recreate; pruning
-it while another DNS participant can retain history is not safe.
-
-The zone identity/witness must survive the supported source/type transitions
-and configured path templates. The default JSON template is name-based
-(`libnodectld/lib/nodectld/config.rb:277-280`), but custom templates can include
-type/source. The implementation must preserve/move the witness under the same
-operation lock or explicitly require reseeding for such a transition. Never
-mistake a new pathname for a new DNS history.
-
-Apply all record-ID deltas to the current locked JSON. Inverse record mutations
-restore only their affected IDs and retain unrelated intervening changes, then
-allocate another newer serial. After inverse content/config writes, perform the
-appropriate zone/global BIND reload before acknowledging rollback; the existing
-no-op rollback of the earlier Reload transaction is insufficient. For a disabled
-zone, retain the newer state and publish it when re-enabled. Reload failure
-remains an explicit failed/fatal operation under normal transaction recovery,
-not a successful undo.
-
-This serial fix does not establish same-record conflict resolution. It preserves
-the existing signed deltas/inverses and their API locking assumptions. Create
-and undo-destroy snapshots require exclusive lifecycle ownership and absence
-of intervening independent changes; if that cannot be established, stop for
-reconciliation rather than overwrite current records with a newer SOA. Do not
-silently discard a snapshot command or describe serial monotonicity as content
-freshness. This is an implementation release gate for those lifecycle paths.
-
-### Process restart and bounded recovery
-
-Prepare/render the complete next zone before replacement so formatting failure
-does not commit a partially constructed record set. Replace canonical JSON
-first, then its derived zone file. The existing helper supplies atomic rename
-per file, not one transaction across JSON, zone, named.conf, BIND and MariaDB.
-
-| Interruption | Required supported recovery |
+| Source at the fixed SHA | Consequence |
 | --- | --- |
-| Before JSON replacement | Previous complete state remains. Retry applies the delta under the shared lock. |
-| JSON committed, zone file old/missing | On daemon startup/re-entry, reconcile active committed JSON to the derived zone file without changing its serial, then reload as appropriate before serving recovered work. Retry may subsequently apply the idempotent record delta and allocate another serial. |
-| Zone/reload completed, DB result absent | Replayed signed command loads the committed baseline; it may consume another serial, but cannot decrease it. Ordinary confirmation completion remains required. No exactly-once promise. |
-| Tombstone committed, config removal incomplete | Reconciliation honors the tombstone, omits/removes the active config entry and never regenerates it as live. Undo-destroy deliberately reactivates it at a newer serial. |
-| Fresh create committed before config-map insertion | Transaction replay completes config registration from its signed intent. A startup scan must not invent activation of unknown files. |
-| Missing/corrupt witness, old backup, foreign file edit or primary replacement | Refuse ordinary publication for existing history. Reconcile a trustworthy baseline and intended records before resuming; the API candidate alone is insufficient. |
+| `api/models/transaction_chains/dns_zone/unset_reverse_record.rb:35-53`; `api/models/transactions/dns_server_zone/delete_records.rb:7-24` | Serial and delta are prepared before asynchronous DNS execution. |
+| `libnodectld/lib/nodectld/dns_server_zone.rb:35-69,77-147` | Supplied serial overrides JSON; individual record changes rewrite whole JSON and zone files. Batch a group's content mutation and protect load through persistence. |
+| `api/spec/models/transaction_chains/dns_zone/create_record_spec.rb:12-55`; `api/models/dns_server_zone.rb:45-77` | Multiple generated primaries are supported; secondaries can select different primary sources. |
+| `api/models/transaction_chain.rb:138-164,383-400` | Nested chains flatten into the parent; group boundaries cannot be inferred from a nested chain's completion. |
+| `libnodectld/lib/nodectld/daemon.rb:213-274` | Ordinary eligibility has one predecessor; rollback traversal assumes chain-local edges. Never repurpose `depends_on_id` as a cross-chain DNS fence. |
+| `libnodectld/lib/nodectld/command.rb:137-164,244-255` | Rollback overwrites command result state; skipped commands can be `done=1,status=0`. A durable publication outcome is needed. |
+| `libnodectld/lib/nodectld/command.rb:505-575`; `commands/dns_server/reload.rb:14-16` | Exec failure normally invokes immediate local undo, while Reload rollback is a no-op. Grouped DNS requires explicit failure and inverse-publication hooks. |
 
-The reconciliation is a small extension to the existing zone/config load and
-command path, not a general repair daemon. It must run before concurrent DNS
-work and honor disabled/deleted state. Preserve transaction failure evidence
-and use existing retry/fatal handling rather than marking damaged state done.
+Scope covers all generated-zone record/PTR deltas, SOA/NS/settings changes,
+server membership and lifecycle restoration, not just PTR deletion. External
+zones and transfer-based secondaries remain BIND-owned. Same-record conflict
+resolution and arbitrary stale whole-snapshot freshness are not established
+merely by serial ordering; preserve intended deltas and existing authorization,
+and reject unsafe lifecycle replacement until its ownership is established.
 
-These are **daemon/process-restart** guarantees assuming committed renames
-remain on the filesystem. The pinned libosctl `regenerate_file` lacks file and
-directory fsync (dependency evidence in `node-investigation.md`), so host power
-loss can violate persistence order. Automatic power-loss safety is not claimed.
-If required later, add and test explicit durable-write ordering before claiming
-it; do not infer it from atomic rename.
+## Two scheduling choices
 
-Recovery after state loss/manual serial advancement needs an operator to
-establish the last authoritative/secondary serials and intended records, select
-a successor valid for all surviving copies within RFC bounds, restore the
-witness, regenerate/reload, and verify content and SOAs before resuming. If no
-common successor can be established, use a controlled replica reinitialization
-procedure. No such repair is requested now; the reported incident is recovered.
-
-## Multiple generated primaries: concrete alternative
-
-If retaining several generated primaries is required, use a **shared per-zone
-publication order**, not just a shared counter. The ordered unit is a complete
-DNS mutation and its fan-out/reloads, beginning only when its parent dependency
-has made it ready. Reuse the signed transaction handles, DB-backed queued work,
-dependencies and acknowledgments; add a small explicit publication identity and
-durable per-zone ordering state where those primitives lack it.
-
-The proposed mechanism is:
-
-1. Prepare immutable signed forward/inverse deltas with one publication-group
-   identity and its target-primary set. At DNS readiness, atomically claim the
-   zone's active publication and assign one common serial. A waiting group is
-   deferred/requeued, not allowed to occupy every worker waiting on a held lock.
-2. All participating primaries must start from the same established content
-   baseline. Apply each publication in the same order with that exact serial;
-   retain per-primary apply/reload acknowledgments. A retry of a publication
-   uses its durable identity and serial, not another independent local bump.
-3. Do not release the zone to the next publication until every target has
-   acknowledged the current one, or a compensating publication has converged.
-   During fan-out, a lagging primary has an older serial; equal serials identify
-   the same canonical zone content. A secondary switching to a lagging source
-   must not replace its newer version. This trades availability for coherent
-   publication when a target is unavailable.
-4. If the parent later rolls back after other publications, enqueue its signed
-   inverse as a **new** publication with the next common serial, preserving
-   unrelated deltas. If fan-out fails midway, retain the active publication;
-   complete it or converge all targets to a compensating newer version before
-   admitting another group. Fatal/unknown effects cannot release ownership.
-
-Minimum durable state is a per-zone last/common serial plus active publication,
-and per-publication identity/direction/targets/acknowledgments. It need not store
-another full zone database: signed deltas plus an established shared baseline
-can define the sequence. Restart resumes the recorded active publication;
-replacement primaries must be seeded from the established common version before
-joining. Distinct payloads cannot share a publication identity. Whole snapshots,
-topology changes and inverse commands use the same ordering boundary.
-
-This is a concrete route, not a released implementation brief. The bounded next
-design package must settle durable schema, cooperative scheduling, group
-boundaries inside nested chains, atomic acknowledgment/replay rules, lock order
-for operations spanning several zones, and authenticated binding from each
-signed command to the shared publication. Existing chain locks last for the
-whole parent chain and cannot simply be reused as a short DNS-section lock.
-Do not let all workers block on a group whose completing transaction cannot run.
-New protocol fields/handles require capability ordering and draining or an
-explicit compatibility lane for old pending signed work; do not edit signatures
-in place. Multi-primary implementation stays blocked on this accepted brief.
-
-The full guarantee requires matching *logical zone content* at a common
-revision, not identical byte ordering. DNSSEC inline-signing may transform raw
-serials/content; coordinated raw publication alone cannot assert identical
-served signed state. Validate that boundary or restrict its topology explicitly.
-
-## Alternatives and tradeoffs
-
-| Approach | Assessment |
+| Choice | Exact ordering and tradeoff |
 | --- | --- |
-| Skip stale commands or clamp to the existing serial without advancing | Reject: loses intended content or publishes changed content at an equal serial, which a secondary may ignore. |
-| Ordinary numeric `max`, timestamps or bigger integers | Reject: DNS is unsigned 32-bit with RFC 1982 wrap; timestamps do not establish execution order. |
-| Atomic API increment only; more/fewer DNS workers; transaction-ID sorting | Insufficient: serial allocation is already separate from dependency readiness. An ineligible older command can still arrive late. |
-| Lock every affected zone for the full parent chain | Can serialize new admissions if all paths participate, but a long backup blocks unrelated DNS changes; legacy pending work, rollback advancement and restore still need treatment. It is not the preferred incident fix. |
-| Local effective serial, retained JSON and short shared operation lock | Recommended conditional single-writer route. Preserves old signed payloads and avoids a new distributed subsystem; requires the recovery and topology bounds above. |
-| Shared DB serial without common publication order | Insufficient for multiple generated primaries: different versions can receive incomparable histories and equal serials can mask unequal records. |
-| Shared per-zone publication sequence across generated primaries | Preserves multi-primary semantics when fully implemented, but needs durable fan-out/replay state, scheduler integration, ordered compensation and migration. Choose when that topology must remain. |
+| **Construction order — recommended minimum** | Append each per-zone group to a durable predecessor/tail within ordinary atomic chain preparation. Eligibility is the existing chain prerequisite AND that group's DNS gate. Later chains remain queued, but their DNS tails wait for earlier reserved groups, including groups delayed by backups. Ordering is explicit before dispatch; no readiness race chooses a winner. |
+| **Readiness-time claim — lower DNS latency, more runtime logic** | Prepare signed group membership without fixing the predecessor. Once its ordinary prerequisite is ready, a short serialized claim selects the next group, predecessor and common serial. Busy groups are deferred before worker dispatch. Later-ready/earlier-created groups may publish after newer chains. Requires durable active ownership, claim/cancel races and scheduling fairness; it does not remove replay, membership or failure state. |
 
-## Compatibility, migration and software recovery
+Both choices use the common publication contract below. Neither blocks API
+admission for the parent chain's lifetime. Construction order is the smallest
+sound starting point if its latency is acceptable; readiness-time claiming is
+an explicit alternative, not a silent promise of the recommended option.
 
-For the local route, retain command handles and parameter bytes. The API signs
-them in `api/models/transaction.rb:159-176`; node verification precedes dispatch
-in `libnodectld/lib/nodectld/command.rb:32-68,491-496`. A new daemon may interpret
-the verified serial as a candidate without rewriting or re-signing queued work.
-No DB migration or client regeneration is expected. Actual implementation must
-record a declaration-neutral API diff assessment; modulo allocation changes
-behavior, not exported resources/parameters.
+For the exact incident, construction order holds the newer 75 group until the
+older 74 group is eligible and finishes: all primaries publish 74, then 75.
+With readiness ordering, the 75 group may finish first; the delayed candidate
+74 group then publishes 76 **on every primary**, retaining both deletions.
+The scalar example is 73 / candidate 75 / candidate 74 → 75 / 76, allocated
+once per publication, not separately on each node.
 
-Legacy JSON is accepted as active canonical state with its existing serial.
-Additive tombstone/state handling is local persisted-format evolution. At upgrade,
-do not trust a pre-existing regressed JSON blindly: reconcile its baseline
-against the intended active zone/history before enabling the new guarantee.
-The recovered production incident is not evidence that every zone is aligned.
+## Minimal common publication contract
 
-Ordered rollout proposal, for a separately authorized future operation:
+### Reuse and additions
 
-1. Select writer topology and inventory its executors and existing state; prepare
-   recovery backups and validate the baseline. No rollout is authorized here.
-2. Upgrade every daemon that can generate the affected zones before declaring
-   protection. Old API plus new daemon remains payload-compatible. Old daemons
-   still regress serials even when the API has the wrap correction.
-3. Introduce the API modulo correction with the unchanged payload contract;
-   verify all consumers accept serial zero and unsigned maxima.
-4. Verify new/old pending forward and inverse commands, normal restart, real
-   primary-secondary content convergence and the DNSSEC boundary where enabled.
+Reuse atomic API chain preparation, original signed command bytes, existing
+mutation/reload handlers and transaction rows, node DB transactions, and normal
+queued execution. Keep original `depends_on_id` edges unchanged. Add a separate
+DNS eligibility predicate before bounded selection/dispatch; filtering only
+after LIMIT or waiting in a NoOp/worker can starve the work that releases a gate.
+No readiness-time signing service or general distributed transaction engine is
+proposed.
 
-Mixed fixed/unfixed executors and multiple uncoordinated generated primaries do
-not receive the full guarantee. Do not use an old executor as rollback recovery:
-it can overwrite the witness with a stale input and delete tombstones. Reading
-the additive JSON successfully is not semantic downgrade compatibility. For
-software downgrade, quiesce generation, preserve canonical/witness state and
-reconcile before any legacy writer resumes; retaining the patched executor is
-the safer recovery choice. State loss/host power loss follows the explicit
-operator recovery boundary above.
+The additional durable information is bounded: a per-zone ordering tail/current
+common serial; publication identity, direction, predecessor, immutable member
+and target authorization, assigned effective serial, and an outcome distinguishing
+unstarted, active, completed, canceled-unstarted and blocked. Exact table/column
+names are implementation decisions. Retain a completed forward outcome even
+when its original command rows later become rollback results.
 
-For DNSSEC, change only vpsAdmin's unsigned generated zone; do not manipulate
-BIND's signed/journal files as part of this fix. Existing inline-signing support
-(`libnodectld/lib/nodectld/dns_config.rb:134-137`) must be exercised for mutation,
-restart and undo to establish observed/transfer serial behavior. This is a
-verification gate, not a claim that JSON always equals the served signed serial.
+Use existing exact member rows as active acknowledgment evidence where safe:
+all required mutation and reload members must have the expected direction and
+successful status. `done=1` alone and a successful final reload are insufficient.
+Record group completion atomically with final result handling. Existing on-save
+hooks run only for forward success; add a direction-aware finalization boundary
+for inverse publications. Do not duplicate every command flag in a new subsystem
+when its authoritative row already supplies the needed evidence.
 
-## Proposed implementation packages and release gates
+### One serial and content version
 
-These are future ownership recommendations using the retained roster. The lead
-must accept allocation after user implementation authorization; none is released
-by this proposal. Git/index/commit windows remain lead-owned. Only `architect0`
-owns this design file; application implementation belongs to implementers.
+Allocate the common serial exactly once when the group obtains permission to
+publish, then persist it before node effects. Let `L` be the last common serial,
+`M = 2^32`, and `C` a valid supplied candidate. Use `C` only when
+`0 < ((C - L) mod M) < 2^31`; otherwise use `(L + 1) mod M`. Missing candidate
+also selects the successor; reject malformed/out-of-range values before effects.
+Use zero at wrap. Equal, stale and half-range candidates do not discard deltas.
+`max(current,incoming)` would reuse a serial for changed content and is wrong.
 
-| Package / proposed owner | Files and deliverable | Dependencies, acceptance and evidence |
+Every target must use the same assigned serial for the same publication.
+A node with incompatible predecessor state blocks rather than silently choosing
+a different serial. Retrying a committed publication is not a new content
+publication and must not consume another serial. A new inverse or later change
+gets a new group and advancing common serial. RFC 1982 requires participating
+history to remain within half the serial space; arbitrary divergent backups
+cannot be repaired by ordinary numeric comparison.
+
+Each primary starts from an established equal logical baseline and applies the
+same authorized logical delta in group order. Persist a node receipt atomically
+with its canonical zone JSON: publication/direction identity, effective serial,
+and content identity. A canonical logical-content digest can verify predecessor
+and result consistency; define it over zone data, excluding target-specific
+transfer configuration. The exact receipt/digest format is a bounded implementation
+gate, not a second zone database. Validate before publication so an incompatible
+local baseline cannot publish different records under the assigned serial.
+
+On replay of the current committed group, regenerate/reload that same committed
+version without reapplying the delta. Before its first commit, apply the delta
+only to the expected predecessor. An older replay must never overwrite a newer
+committed version; resolve it from durable completion evidence or block. These
+rules close the crash-before-DB-ack gap that a shared counter alone leaves open.
+
+`DnsZone.serial` can remain a request-time candidate, while the new publication
+state owns the effective common serial and `DnsServerZone.serial` reports BIND's
+observed value. Do not feed asynchronous status back into the allocator. If the
+request counter remains, fix its unsigned-32-bit overflow atomically as well
+(`api/models/dns_zone.rb:88-93`, `api/db/schema.rb:392`); node wrap handling alone
+does not fix API construction at the maximum. Document these distinct meanings.
+
+### Rollback and partial fan-out
+
+A complete publication can release its successor before its parent finishes.
+If that parent later rolls back, append a new ordered inverse group using the
+authorized inverse delta, the current common predecessor and a newer common
+serial. Restore affected IDs while retaining unrelated changes, then reload all
+targets and acknowledge the inverse. Never restore the original serial.
+
+On parent failure, first cancel only its **provably unstarted** forward groups,
+serialized with claim/allocation and direction change. Otherwise a parent that
+finished G1 but never reached later reserved G2 could append inverse(G1) behind
+G2 and wait forever: the rollbacking parent can no longer execute G2 forward.
+Claimed, partially applied or uncertain groups are not clean cancellations.
+
+Grouped DNS failures must intercept the generic immediate local rollback and
+subsequent chain rollback. After partial/uncertain fan-out, mark the publication
+blocked and preserve its serial, receipts and authorization; do not undo one
+primary independently, reuse the forward serial for inverse content, or release
+later groups. An inverse failure likewise stays blocked. Existing keep-going,
+fatal closure or skipped-follower statuses do not establish publication success.
+
+The minimal policy is **fail-stop with explicit reconciliation**, not automatic
+multi-server compensation. Recovery determines each target's committed/served
+version, resumes the same authorized forward publication where valid or prepares
+an authorized newer common compensation, and verifies convergence before release.
+The remaining parent rollback then uses ordered inverse publications. An unknown
+effect is never resolved by deleting a gate or marking its predecessor done.
+
+### Local persistence and restart
+
+Keep the existing per-node canonical JSON, extended with the publication receipt,
+and retain a deleted/tombstone witness across destroy/restore. Batch a group's
+record changes into one content commit. A shared local operation mutex must
+cover load, mutation and persistence across forward and rollback queues; the
+single forward DNS worker is insufficient. This is local execution exclusion,
+not ownership of a zone through a long parent chain.
+
+Render before committing; replace canonical JSON first, then the derived zone
+file. After a process crash between them, reconcile that committed JSON/receipt
+to its derived file and reload the same group/serial. After reload but before DB
+ack, the receipt allows replay acknowledgment without another content version.
+Startup/re-entry honors disabled/tombstoned state and must not reactivate a zone
+whose config removal was interrupted. A create interrupted before config-map
+insertion can finish through its authorized replay.
+
+Destroy/undo and configured path/type changes must preserve group/serial identity;
+missing/corrupt witnesses and restoring older backups require explicit baseline
+reconciliation, not initialization from an old API candidate. Lifecycle snapshots
+need exclusive ownership and validated baseline before replacement. A new primary
+must be seeded from the current common version before joining the frozen target
+set; membership changes themselves use the publication ordering boundary.
+
+These are daemon/process-restart guarantees assuming committed renames survive.
+The pinned libosctl helper lacks file/directory fsync, so automatic host-power-loss
+safety is not claimed. After state loss or manual edits, block publication and
+reconcile intended content and surviving serial history; reinitialize replicas
+in a controlled way if no common RFC-valid successor can be established. No
+production repair is requested here: the original incident is already recovered.
+
+## Authentication, migration and mixed versions
+
+A shared DB row is not an independent signature for a newly chosen serial.
+Use a prepare-time **signed immutable publication manifest** binding group/zone,
+exact original input digests and transaction/target identities, authorized
+forward/inverse intent, and explicit delegation of serial allocation to the
+trusted DB publication mechanism. Keep original signed input bytes unchanged.
+Verify manifest membership, direction and allocated group before effects.
+Require the promised signature explicitly; the current generic verifier permits
+missing signatures. The runtime serial is authorized by delegation under the
+stated DB trust model, not individually signed by a new runtime signing service.
+
+Retain publication authorization independently of original transaction signature
+columns: `command.rb:219-226` clears those even on fatal parent closure. Do not
+identify groups by a shared serial, parent ID or zone name alone. Nested groups
+and inverse work need their explicit identity.
+
+Old pending commands lack this authorization/group mapping. The smallest upgrade
+route is an explicit mutation-admission freeze, drain/resolve legacy chains,
+reconcile equal primary baselines, install schema and all capable executors, then
+enable grouped generation and resume admission. This is a one-time migration
+window, not normal per-chain locking. Old execution during the drain still has
+the old defect; validate/reconcile convergence before enabling the guarantee.
+If waiting for long legacy chains is unacceptable, a separately implemented
+adoption path can authorize exact existing bytes/member mappings in a new signed
+manifest. Do not silently regroup by candidate serial or rewrite old signatures.
+
+New grouped work must not reach an old daemon that can ignore the gate. Use a
+capability gate/new command handle or equivalent explicit refusal, deployed before
+enabling grouped preparation. Mixed versions may read unaffected state, but no
+unfixed executor may write participating zones under the new guarantee. Software
+downgrade requires quiescing publication and retaining compatible executor/schema
+and recovery records; old-daemon readability is not semantic safety. Define the
+new DB migration and retention/rollback path before implementation release.
+
+No exported API change is inherently required; inspect the actual implementation
+diff before declaring client generation unnecessary. This replaces the earlier
+node-only proposal's no-migration/payload-compatibility assumption: the selected
+multi-primary route needs shared persisted state and authenticated grouping.
+
+DNSSEC inline signing is a separate served-state verification boundary. Preserve
+BIND's signed/journal ownership; raw generated-zone equality alone does not prove
+identical served signed serials across independently signing primaries. Validate
+existing supported DNSSEC topology/rollover, or document its explicit operational
+constraint before claiming that part of synchronized publication. No new DNSSEC
+subsystem is proposed.
+
+## Rejected shortcuts
+
+| Approach | Why it does not meet the selected requirements |
+| --- | --- |
+| Drop stale commands or keep `max(current,incoming)` | Loses requested changes or assigns changed content an equal serial. |
+| Independent local successor counters | Stops local regression but retry/order differences can leave primaries with unequal serial/content histories. Earlier single-writer recommendation is superseded. |
+| Shared counter without group order/receipt | Does not bind every primary to the same content version or make retries safe. |
+| Usual zone lock for the whole parent chain | Blocks admission for shared reverse zones through unrelated slow work; many queued chains are required. |
+| Reuse ordinary cross-chain `depends_on_id`, worker count or ID sorting | Loses an ordinary prerequisite or breaks rollback assumptions; eligible-ID sorting cannot order unready older work. |
+| Treat any terminal/failed predecessor as complete | Can release successors after skipped, partially applied or unknown effects. |
+
+## Future packages and bounded release gates
+
+No implementation is authorized. Lead acceptance/allocation is required before
+these packages start; architect owns only this design, implementers own application
+edits. Keep overlapping schema/command hooks and Git mutation windows sequenced.
+
+| Package / proposed owner | Deliverable and files | Dependencies, acceptance and evidence |
 | --- | --- | --- |
-| L1 node mutation and recovery / `implementer1` | `libnodectld/lib/nodectld/dns_server_zone.rb`, `utils/dns.rb`, DNS command handlers, `dns_config.rb`, focused libnodectld specs. Implement shared exclusion, batching, allocator, retained tombstone, reconciliation and inverse reload. | Accepted local route; settled lifecycle snapshot ownership and path identity. Pass literal incident, rollback exclusion, arithmetic, tombstone and process-restart cases. Supply exact diff/head, command results and supported recovery boundary. Own substantive fixes in these files. |
-| L2 API counter and writer contract / `implementer0` | `api/models/dns_zone.rb`, affected DNS model/chain specs; topology validation paths only if the user accepts single-writer enforcement. | May design/test modulo allocation independently after authorization. Topology restriction cannot ship without explicit product decision and migration treatment for existing multi-primary zones. Preserve signed payloads, validate concurrent wrap and record unchanged declared API contract. |
-| L3 real transfer regression / `implementer2` | `tests/suite/dns/`, DNS machine fixture, `tests/all-tests.nix`, CI selection metadata where affected. Add one real BIND secondary and deterministic command gating. | Local runtime contract settled; independent fixture preparation can proceed without editing L1 files. Prove 75 then 76 and both deletions on both servers, supported undo/restart and wrap. Existing transfer-config/log-injection tests are insufficient. |
-| L4 maintained docs and evidence / `implementer1`, after L1 | New `docs/dns-serials.md`, link from `docs/README.md`/transactions docs; upgrade/recovery material in existing operations layout. | Describe effective/requested serials, topology, failure boundaries and reusable upgrade/recovery steps. Keep rollout-specific evidence in this session. Include docs with completed implementation review. Lead retains final user-facing wording and packet acceptance. |
-| M1 multi-primary brief / `architect0`, only if selected | Extend this proposal with exact DB publication schema and transaction/scheduler interfaces; allocate disjoint API/node packages afterward. | Bounded questions are the six integration points in the alternative above. Acceptance is one implementable group/retry/compensation contract plus deterministic primary-switch tests. No new broad incident investigation or production access required. |
+| D3 follow-through / `architect0` | Settle group boundary/combined-graph proof, manifest/receipt contract, cancellation/finalization hooks and migration activation; update this brief. | Use accepted B2, no renewed incident investigation. Exact table names are not a product decision; construction latency versus readiness remains the meaningful scheduling choice. |
+| API/group preparation / `implementer0` | DNS chain builders and transaction definitions, publication models/migration/core schema, signer/manifest path, API specs and applicable capability gate. | Settled shared contract. Many same-zone chains admitted, stable ordered members, atomic tail/unsigned allocation, signed membership and no ordinary dependency rewrite. Supply exact heads, migration provenance and focused checks. |
+| Node scheduling/replay/failure / `implementer1` | `libnodectld` daemon eligibility, DB/result hooks, command failure boundaries, DNS handlers, zone/config persistence and specs. | Same contract and API identity fixture. Prove common serial, receipt-bound replay, both-direction acknowledgments, blocked partial fan-out and canceled-unstarted handling. Own recovery docs with this behavior. |
+| Replication acceptance / `implementer2` | DNS VM fixture/suite, test registration and CI selection where affected. | Two real generated primaries plus a real secondary. Force reordered readiness, node retry/partial failure and primary switching; assert serials and complete records. Fixture work can be independent once protocol fixtures are fixed. |
 
-Settled for the local route: stale deltas execute; RFC comparison and zero-wrap;
-one serial per batched commit; signed inputs unchanged; global operation lock is
-sufficient; canonical JSON/tombstone; fresh-serial undo and explicit reload;
-process-restart rather than power-loss guarantee. Remaining release gates are
-topology choice, lifecycle snapshot ownership/path continuity, and selecting the
-small startup reconciliation entry point. DNSSEC transfer behavior is a required
-verification gate. These are bounded implementation/design decisions, not a
-reason to withhold this proposal. Unrelated design work need not block safely
-independent authorized packages.
+Remaining implementation proof gates: acyclicity of ordinary plus publication
+edges (including multi-zone/nested parents); exact mutation/reload membership;
+atomic claim/cancel and parent-direction change; node receipt/content identity;
+group-aware failure/inverse finalization; capability/manifest retention and legacy
+drain/adoption; lifecycle bootstrap/path continuity; DNSSEC served-state behavior.
+These are bounded integration questions, not authority to implement a general
+transaction framework. Stop proposal work here; the mechanism and latency tradeoff
+are concrete enough for the user to select the next step.
 
-## Acceptance and checks
+Maintained behavior/serial explanations belong in a linked `docs/dns-serials.md`;
+reusable migration/recovery instructions belong in the project's operations docs.
+Keep rollout-specific revisions/results in this session. Completed implementation,
+including docs, follows ordinary commits, quick checks, independent final review
+and then longer verification; proposal-only evidence does not trigger that review.
 
-Use [verification-plan.md](verification-plan.md) for the complete cases and
-repository-derived commands. The essential acceptance test is literal
-73 → candidate 75 → candidate 74 producing effective 75 → 76 while retaining
-both deletions and an unrelated sentinel. It must fail against the pinned old
-implementation. Preserve the original signed bytes/signatures.
+## Acceptance and verification plan
 
-At VM level, hold the older chain staged and queue it only after the newer
-chain and real secondary have reached 75. Then prove both servers reach 76 and
-both records are absent, with direct authoritative queries and content comparison.
-This reproduces the dependency-readiness inversion without real backup delays.
-The ordinary PTR checker omits now-unlinked records and cannot prove deletion.
+Reuse the fixture/command knowledge in [verification-plan.md](verification-plan.md)
+and B2's scheduler cases. Its earlier node-local scheduling/numeric expectations
+are superseded by this D3 contract; do not accept a one-primary test as sufficient.
+No tests have been run for any proposal stage.
 
-Quick batch: real file-backed and signed command specs, explicit RFC boundary
-values, forward/rollback thread barriers, write-boundary failures, duplicate
-replay, tombstone/restore, API modulo concurrency, affected status specs and
-component RuboCop. Use existing Nix component shells. A passing spy-based
-command spec or successful `rndc` alone does not prove persistence/replication.
+- Admit older and newer chains concurrently for the same reverse zone. Hold the
+  older group's ordinary prerequisite unready. Under construction ordering, prove
+  newer non-DNS work can proceed but its DNS group cannot publish; release the
+  older group and verify common 74 then 75 on both primaries and the real secondary.
+  Both deletions and an unrelated sentinel must be correct, not merely equal SOAs.
+- Test common allocator 73 / candidates 75 then 74 → 75 / 76, wrap through zero,
+  equal/half-range/invalid candidates and API maximum. If readiness ordering is
+  selected, exercise that literal publication inversion across all three servers.
+- Crash one primary after JSON, zone-file or reload but before DB result. Replay
+  must use the same group/serial/content while the other primary does not bump.
+  Switch the secondary's source between primaries and compare authoritative data.
+- Fail after only one primary has applied a group. Assert blocked publication,
+  no automatic local inverse, no successor release, and explicit recovery to a
+  common authorized version. Exercise a later parent rollback as a new group,
+  fresh common serial and reloads, preserving unrelated record changes.
+- Cover skipped `done=1,status=0` members, keep-going failures, forward-completion
+  persistence after inverse row updates, canceled-unstarted G2 before inverse G1,
+  simultaneous claim/cancel, multi-zone graph ordering and both worker directions.
+- Verify signed manifest tampering/missing signature/member substitution, legacy
+  drain or separately authorized adoption, old-node refusal, tombstone/recreate,
+  baseline loss and DNSSEC cases within the stated support boundary.
 
-After intended implementation commits and quick checks, perform required
-independent final review, then the focused longer DNS lifecycle and new real
-transfer/restart/wrap VM checks under the monitor workflow. Add multi-primary
-switch/fan-out-failure checks only if that route is selected. Existing DNS config
-and transfer-error tests remain complementary. No tests have run during this
-proposal; durations and exact added test name remain implementation evidence.
+Quick checks use existing Nix API/libnodectld shells, focused real-file and
+signed-command specs, scheduler/result-hook cases and component RuboCop; tests
+must cover actual boundaries, not only spies or helper arithmetic. API model and
+supervisor specs use existing foundation-topic coverage; assess actual declarations
+before any generated-client work. Add/update CI selection only where files/tests
+require it.
 
-Stop implementation verification when the selected supported contract is proven
-at these boundaries. Report exact heads, commands/results, migration/format
-provenance and unresolved limits. A proposal acceptance is not an implementation,
-deployment, merge or session-lifecycle instruction.
+After completed implementation commits, quick checks and independent review,
+run the focused real multi-primary/secondary VM cases and existing relevant DNS
+lifecycle regressions under the monitor workflow. Report exact heads, migration
+and dependency evidence, commands/results and remaining limits. Passing `rndc`,
+chain success, injected transfer logs or equal serials without content comparison
+is insufficient. No merge, deployment or session lifecycle action is implied.
 
 Session: <https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-11-29-vpsadmin-dns-serial-ordering/>

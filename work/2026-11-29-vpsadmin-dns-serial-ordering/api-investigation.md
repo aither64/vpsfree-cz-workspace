@@ -167,6 +167,43 @@ Package complete for lead acceptance. Next dependency: architect integrates
 this map with node/verification evidence into the proposal; no implementation
 is authorized. [Stable session portal][portal].
 
+## A2 addendum: the earlier serial fix
+
+The remembered fix is visible in Git:
+[`36e3c2dad8f1b8b7a286b844d6c46b9d5414f014`][serial-history],
+**`api: fix race when incrementing DNS zone serial`**, authored and committed
+**2025-05-22 21:04:58 +0200**. Its message describes two concurrent requests
+whose database counter increments correctly twice, while stale Ruby model
+instances can each calculate the same local serial. This is an allocation race.
+
+The diff introduces `DnsZone#increment_serial`: increment the database counter,
+then read the database value back. All five record/PTR chain builders capture
+that result explicitly. `CreateRecords`, `UpdateRecords` and `DeleteRecords`
+change from reading `dns_server_zone.dns_zone.serial` themselves to accepting
+the captured `serial:` keyword. A small `TransactionChain#do_append` change
+also allows absent positional arguments for these keyword-only calls. There
+are no node writer, scheduler or resource-lock changes in this commit.
+The immediate predecessor demonstrates the former PTR allocation and payload
+read ([chain:35–38][old-ptr-unset], [payload:7–14][old-delete-payload]).
+
+At fixed source `426c87cabd524bb37f37d9f2aa80b1eb35fcd601`, the helper and
+construction-time capture remain ([model:90–93][zone-model],
+[PTR chain:35–43][ptr-unset]). Thus the earlier fix can correctly allocate
+different serials **74 and 75** and still permit the shorter chain carrying 75
+to reach DNS before the longer chain carrying 74. The node gives a supplied
+serial precedence over saved JSON (`@serial ||= json['serial']`)
+([writer:59–69][writer-serial-load]). Correct allocation does not prevent the
+later application of 74. This explains the reported incident without claiming
+the earlier fix was ineffective against its original duplicate-allocation race.
+
+The required follow-up preserves **multiple queued chains against the same
+zone**. The earlier admission-lock discussion is a rejected alternative under
+the user's clarified requirement; A2 imposes no chain-lifetime zone lock.
+Queued-chain concurrency and the number of generated primaries are separate
+design constraints. This bounded inspection stopped at the identified commit,
+its relevant parent snippets and the fixed-source continuation; no broader
+history rediscovery, production investigation or application checks were run.
+
 [zone-model]: https://github.com/vpsfreecz/vpsadmin/blob/426c87cabd524bb37f37d9f2aa80b1eb35fcd601/api/models/dns_zone.rb#L88-L93
 [zone-resource]: https://github.com/vpsfreecz/vpsadmin/blob/426c87cabd524bb37f37d9f2aa80b1eb35fcd601/api/lib/vpsadmin/api/resources/dns_zone.rb#L20-L25
 [schema-zone]: https://github.com/vpsfreecz/vpsadmin/blob/426c87cabd524bb37f37d9f2aa80b1eb35fcd601/api/db/schema.rb#L380-L399
@@ -225,4 +262,7 @@ is authorized. [Stable session portal][portal].
 [serial-history]: https://github.com/vpsfreecz/vpsadmin/commit/36e3c2dad8f1b8b7a286b844d6c46b9d5414f014
 [records-history]: https://github.com/vpsfreecz/vpsadmin/commit/cbaa55be02e02dd2d01b645948a3a8dec48dbd48
 [snapshot-history]: https://github.com/vpsfreecz/vpsadmin/commit/0e710010f53919035373e93dff8dd3c842105c6c
+[old-ptr-unset]: https://github.com/vpsfreecz/vpsadmin/blob/3996eb2bc2fc212fb2b30861b014c4836143a41a/api/models/transaction_chains/dns_zone/unset_reverse_record.rb#L35-L38
+[old-delete-payload]: https://github.com/vpsfreecz/vpsadmin/blob/3996eb2bc2fc212fb2b30861b014c4836143a41a/api/models/transactions/dns_server_zone/delete_records.rb#L7-L14
+[writer-serial-load]: https://github.com/vpsfreecz/vpsadmin/blob/426c87cabd524bb37f37d9f2aa80b1eb35fcd601/libnodectld/lib/nodectld/dns_server_zone.rb#L59-L69
 [portal]: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-11-29-vpsadmin-dns-serial-ordering/
