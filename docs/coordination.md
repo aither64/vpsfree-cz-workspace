@@ -30,7 +30,7 @@ turn when only waiting remains. Read `claim-status` before acting on any notice.
 A notice neither authorizes work nor proves command completion.
 
 Run the shared merge or deployment only while its claim is held. Independent
-feature commands remain available during a merge wait. Follow the workspace's
+feature commands remain available during a merge wait. Follow the
 [machine retention and release policy](#machine-retention) and the configuration
 repository's operations guide.
 Use `release SESSION --as-is --id UUID` after the applicable release requirements
@@ -163,25 +163,30 @@ the switch; never release or rewrite evidence merely to make it pass.
 ## Machine retention
 
 This workspace's policy defines when the owner must release a deployed machine.
-Release promptly once deployment or rollback is verified, local and remote
-mutations have ended, and no unfinished recovery can still change the machine.
-Failed or uncertain effects retain ownership until reconciled or transferred
-under [administrative recovery](#administrative-recovery).
+Keep a deployed machine reserved until its deployment and recovery effects are
+verified and settled, and its complete deployed feature lineage has been merged
+into the approved remote default branches. Unmerged workspace, runtime,
+configuration or dependency changes keep the reservation held. Release promptly
+once both conditions are met. Deployment approval does not authorize merging,
+and releasing a reservation does not complete or archive the session.
 
-Outstanding merges, review, CI, documentation or UI acceptance alone do not
-justify retaining an otherwise settled machine. Record the exact live revisions,
-recovery references and outstanding delivery work before releasing it. Keep the
-session active until its completion criteria are met; a later deployment needs
-a fresh reservation. Deployment approval alone does not approve integration.
+Prepare builds, copies and tests before acquiring a new deployment claim.
+Existing deployed ownership remains held across follow-up work until the release
+conditions are met. Review, CI, documentation or UI acceptance alone cannot
+replace deployment verification or integration proof. A later deployment needs
+a fresh reservation.
 
-Read `workspace-host coordination guide` for the installed commands and recovery
-formats. This site policy supersedes the upstream
-[machine retention policy](https://github.com/aither64/dev-workspace/blob/master/docs/coordination.md#machine-retention)
-where it requires default-branch integration before release. Normal claim release
-already separates release from integration. For retained legacy operations whose
-commands enforce the older requirement, use administrative recovery while
-preserving their journals and unresolved effects; never invent merge proof or
-discard recovery state to unlock a machine.
+Record exact live revisions, complete source/input lineage, recovery references
+and fresh remote integration evidence before release. Failed or uncertain
+effects and missing integration proof keep ownership held. Reconcile unfinished
+effects through the original recovery procedure; administrative recovery does
+not substitute for missing integration proof. Preserve journals and unresolved
+effects, and never invent merge proof or discard recovery state to unlock a
+machine.
+
+Read `workspace-host coordination guide` for the installed commands and original
+recovery contracts, including the upstream
+[machine retention policy](https://github.com/aither64/dev-workspace/blob/master/docs/coordination.md#machine-retention).
 
 ## Git and deployment
 

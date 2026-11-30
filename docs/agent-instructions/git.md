@@ -83,7 +83,7 @@ This gate does not apply to tracking-only coordination commits on the shared
 workspace `master`; stage only owned tracking paths and never include feature
 content in that exception.
 
-For deployed-lineage evidence and machine release, follow the workspace policy
+For deployed-lineage evidence and machine release, follow the authoritative policy
 in [machine retention](../coordination.md#machine-retention).
 Repository merge claims remain short and separate; release them before CI or
 records.
