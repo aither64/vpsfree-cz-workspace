@@ -6,38 +6,56 @@ The workspace workers can go idle, but leave monitors around that will wake them
 
 Suggest a solution.
 
+On 2026-11-30 the user requested implementation, then added a fix for frequent
+“Activity unavailable” and “Timing update unavailable” messages, including this
+session. The brief pause preceded this expanded request.
+
 ## Affected repositories
 
 - `dev-workspace`: runtime monitor records, worker status and portal shell.
-- `codex-web`: inspect only if the shared worker-status contract requires it.
-- This request authorizes investigation and a proposal, not implementation.
+- `codex-web`: conditional scope if the activity/timing diagnosis locates the
+  cause in its shared activity contract; monitor visibility remains dev-workspace.
+- Implementation, regression checks, independent review and feature publication
+  are authorized. Deployment and default-branch integration are not requested.
 
 ## Approach
 
-Architect-owned bounded source investigation followed by a recommendation for
-an idle-worker monitoring indicator, links to waiting operations, and a portal
-monitor list. Reuse existing monitor ownership and notification semantics.
-Lead accepts the source-grounded proposal and presents the UX and tradeoffs.
+Implement the accepted recipient-specific monitoring indicator and Resources →
+Monitors list. Architect refreshes the sufficient implementation brief against
+current sources. A bounded diagnostic package investigates activity/timing
+unavailability, including read-only evidence from this session where possible.
+Release disjoint implementation packages once interfaces and file ownership are
+settled; sequence shared UI edits and all index/commit windows. Owners supply
+regression evidence and documentation, followed by independent final review.
 
 ## Decisions
 
-- Preserve the existing execution state and expose waiting context separately.
-  Exact presentation and interface changes remain provisional pending investigation.
-- No runtime changes, deployment, integration or new monitors for this task.
+- Preserve the existing execution state and expose monitor context separately.
+- Fix the cause of incorrect unavailable status; preserve honest stale/unknown
+  behavior when data cannot be obtained. Do not fabricate activity or timing.
+- Read-only monitor visibility; no new monitor controls or wake-up mechanism.
+- Current root, runtime registration and session binding were reverified after
+  the user's move notice. Current source heads replace yesterday's baseline.
 
 ## Compatibility and deployment
 
-Assess additive portal/API exposure, backend neutrality and retained records;
-record any migration requirement in the proposal. Deployment is future work.
+Use additive portal/API exposure and unchanged monitor records. Preserve exact
+current recipient identity across provider/lead changes; old root provenance
+does not authorize retargeting monitors. Record any additional compatibility
+constraints uncovered by the activity diagnosis. Deployment is future work.
 
 ## Documentation
 
 Readers: workspace users choosing the solution and developers implementing it.
-Current proposal belongs in this session's `design.md`; implementation would
-update the owning runtime documentation alongside code.
+Current design belongs in this session's `design.md`; implementation updates
+the owning runtime documentation alongside code. Diagnosis/evidence remain in
+session records.
 
 ## Testing plan
 
-Validate feasibility against current source and representative state transitions.
-The proposal includes implementation acceptance criteria and a bounded check
-plan. No application test run is needed for investigation-only work.
+Use focused existing Go/Node fixtures for monitor visibility, recipient mapping,
+terminal/notification distinction and activity/timing regressions. Add actual
+failed-request/state transition evidence before choosing a fix. Run quick checks
+and commit all intended changes before independent final review; run applicable
+longer checks afterward under the monitor skill. Avoid live CI runs or worker
+restarts merely to prove a read-only view.
