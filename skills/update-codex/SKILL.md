@@ -13,8 +13,10 @@ This skill does not grant deployment, merge or lifecycle permissions.
 ## Run the repository-owned processes
 
 Resolve the latest stable OpenAI Codex release unless the caller selected an
-exact version. Freeze the version and an exact llm-agents revision containing it.
-Record current and selected versions plus the exact native/source identities.
+exact version. Freeze the version and an exact `llm-agents.nix` revision
+containing it. Consume its `packages.x86_64-linux.codex` unchanged, with its own
+input graph. Do not override native sources, Cargo flags/vendor hashes, V8 or
+upstream nixpkgs. Record the selected revisions and actual native/output identities.
 
 Read skills/update-aitherdev-codex/SKILL.md from this initiative's
 vpsfree-cz-configuration checkout. Its canonical repository is
@@ -22,11 +24,24 @@ git@github.com:vpsfreecz/vpsfree-cz-configuration.git. That skill points to the
 runtime's update-dev-workspace-codex skill, which points to codex-web's
 update-codex-web skill. Read each repository's instructions before edits.
 
+Before product builds or checks, require the runtime's signed Numtide closure
+substitution proof under its
+[native cache policy](https://github.com/aither64/dev-workspace/blob/master/docs/codex-package.md#native-cache-policy).
+That gate disables local and remote builders, fallback and evaluation-time builds
+(IFD). A cache miss stops the update; retain the working selection and report the
+missing upstream package or closure. A new release is not necessarily cached yet.
+Do not silently compile native Codex or publish a private replacement cache.
+
 Pass the same selected version and explicit dependency roots through the chain.
 Run dependency changes before consumer pins, publish exact feature revisions,
 and retain returned check evidence. Each layer owns its repository changes;
 the workspace owns combined review and deployment ordering. Do not duplicate
 lower-level procedures here or repeatedly rerun already-proven checks.
+
+Follow the runtime's materialization contract without recompiling native Codex.
+Treat the standalone `codex-exec-server` as an optional input capability; normal
+execution uses `codex exec-server`. Keep the actual package capability checks
+and exact-native acceptance in the owning runtime procedure.
 
 ## Compose the workspace package
 
@@ -59,8 +74,8 @@ Build the exact final system and application outputs. When deployment is
 authorized, reserve aitherdev through the selected coordinator and submit system
 activation before dependent user-profile activation. Read the installed
 coordination guides and preserve the reservation through acceptance/review.
-Changed native invocation needs idle sessions: wait without interrupting other
-sessions or bypassing transition refusals.
+Use the supported maintenance/package-transition workflow for a changed native
+invocation; preserve conversations and unresolved-operation recovery contracts.
 
 Verify system/profile/native daemon identities, naming, providers, terminal and
 browser operation, saved-thread continuity and service health. Record actual
