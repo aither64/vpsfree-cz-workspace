@@ -241,7 +241,9 @@ please investigate.
 ## Affected repositories
 
 - vpsadmin: nodectld cloud-init installation and transaction/API/WebUI error visibility.
-- vpsadminos only if needed to establish `osctl ct runscript` output behavior.
+- vpsadminos reference for `osctl ct runscript` output and focused test runtime.
+- vpsfree-cz-configuration: generated staging/production node-side vpsAdmin pins,
+  preserving the separate vpsAdmin services channel.
 
 ## Approach
 
@@ -301,3 +303,16 @@ in this session; no public product documentation change is part of the request.
 Targeted source and upstream documentation tracing establishes the plan. Design
 will identify existing quick and integration checks for later implementation;
 no build, test execution, CI run or live VPS operation is planned this turn.
+
+## Approved integration and channel update
+
+User directed: "ok, merge it. cancel the full CI workflows to save time. update
+vpsadmin on staging/production channels in vpsfree-cz-configuration".
+vpsadmin/master integrated exact reviewed31586a347 after focused integration
+passed; fullCI cancelled. Configuration scope is generated flake.lock only using
+pinned confctl channel update --commit for quoted{staging,production}, role
+vpsadmin. Preserve all other inputs/mappings, including vpsadminServices.
+Architect0 brief appended to design.md; implementer1 owns complete config bump.
+No physical deployment authorized; configuration/master integration needs its
+separate explicit direction. Review actual generated history/graph before
+publication; no fullCI waits or broad machine builds for this mechanical update.

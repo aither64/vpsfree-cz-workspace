@@ -2,8 +2,10 @@
 
 Implementation brief, 2026-11-30. Design owner: architect0. Lead accepted the
 non-APK scope and APK command direction. Revised to the user's decision that
-refresh failure is non-fatal and Gentoo stays unchanged. This turn authorizes
-planning only, not implementation, tests, commits or deployment.
+refresh failure is non-fatal and Gentoo stays unchanged. The user subsequently
+authorized implementation; the lead assigned the package to implementer0.
+Current execution and verification evidence belongs in [state.md](state.md)
+and the implementation review packet. Merge and deployment are not authorized.
 
 ## Scope and settled behavior
 
@@ -88,8 +90,8 @@ sampled the option handling and update exit-status paths.
 
 ## One implementation package
 
-Proposed owner: **implementer1**, subject to lead allocation and capacity
-confirmation. Design is sufficient; no technical blocker remains. This is one
+Owner: **implementer0**, allocated by the lead after capacity confirmation.
+Design is sufficient; no technical blocker remains. This is one
 small package, with no parallel source edits or new framework.
 
 Owned files:
@@ -109,7 +111,7 @@ enablement and seed-writing regardless of refresh outcome. Gentoo is unchanged.
 No unrelated behavior changes. Owner supplies exact
 base/head, diff, check results, limitations and no-migration evidence for review.
 
-## Verification plan — not executed
+## Verification plan
 
 Quick batch: enter `nix develop .#libnodectld` (component shell), run
 `bundle exec rubocop` and `bundle exec rspec
@@ -138,7 +140,9 @@ Do not add a distro-wide VM matrix for this patch. Real package-manager checks,
 if required for rollout confidence, should use disposable Debian/Ubuntu and
 APK 2/3 guests with the existing cluster tooling, not production VPSes. Record
 any untested real-manager behavior explicitly; monitor long work under the
-normal monitor skill. No long checks are authorized by this planning package.
+normal monitor skill. The lead coordinates verification execution. Commit and
+prepare the review packet after quick checks, then complete mandatory final
+review before feature publication triggers automatic long CI.
 
 ## Deployment and recovery
 
@@ -155,3 +159,84 @@ If installation succeeds, enablement and seed-writing proceed. If installation
 fails, the new seed remains unwritten; repair sources and retry deployment rather
 than claiming transactional guest rollback. No
 deployment, merge or session lifecycle action is part of this brief.
+
+## Configuration channel update package
+
+Sufficient execution brief, 2026-11-30; owner **implementer1**, subject to lead
+allocation. The user has since authorized vpsadmin integration and updating its
+staging/production configuration channels. The lead reports vpsadmin master
+fast-forwarded and freshly verified remotely at
+`31586a347d3d99ef75c0fc980b5a8633058f80c1`; this satisfies the source prerequisite.
+Configuration master integration and deployment remain outside this package.
+
+Configuration baseline inspected: `vpsfree-cz-configuration`
+`7093211ef3e708ab4e24c4e4055c376a92d2f342` (local and published master agreed).
+Its [flake.nix:57-78](https://github.com/vpsfreecz/vpsfree-cz-configuration/blob/7093211ef3e708ab4e24c4e4055c376a92d2f342/flake.nix#L57)
+defines separate node and services inputs; [lines 94-107](https://github.com/vpsfreecz/vpsfree-cz-configuration/blob/7093211ef3e708ab4e24c4e4055c376a92d2f342/flake.nix#L94)
+map them as follows:
+
+| Channel | Role | Input | Required result |
+| --- | --- | --- | --- |
+| `staging` | `vpsadmin` | `vpsadminStaging` | Advance `07b9fca3a5d6e54d38aae96b5db6a520840c8e80` to published `31586a347d3d99ef75c0fc980b5a8633058f80c1`. |
+| `production` | `vpsadmin` | `vpsadminProduction` | Same advance. |
+| `vpsadmin` | `vpsadmin` | `vpsadminServices` | Preserve `991c455b1d515886642e680939fc2a5db8d39e87`. |
+
+**File boundary:** generated `flake.lock` only, in this session's configuration
+feature worktree. Preserve every unrelated locked input, root mapping and follows
+edge, including nixpkgs/vpsadminos and the separate services channel. No changes
+to `flake.nix`, machine modules, application source or reusable documentation.
+Lead retains state/plan; execution evidence belongs in session records.
+
+**Procedure and quick checks:** fetch current defaults, establish a clean owned
+feature worktree and capture its exact base and original lock outside the checkout.
+Confirm vpsadmin's published default still selects the intended revision; if it
+advanced, report the new range before accepting additional content. Enter the
+repository's `nix develop` shell, which supplies pinned confctl
+`d8ab7d4c062a5d0b36ff65ac42c8617f10fb8c49` and local Ruby dependencies.
+Install/verify hooks with `bundle exec overcommit --install`; inspect and sign
+the trusted configuration using `bundle exec overcommit --sign` if required.
+The repository enables Nixfmt/RuboCop; preserve ordinary hooks even though this
+lock-only change has no Nix/Ruby source to lint.
+
+```sh
+confctl inputs channel ls '{staging,production}'
+confctl inputs channel update --commit '{staging,production}' vpsadmin
+confctl inputs channel ls '{staging,production}'
+confctl inputs ls --json 'vpsadmin*'
+git diff --check HEAD^
+```
+
+Quote the selector, leave the useful changelog enabled and keep confctl's generated
+commit message unchanged. Do not edit the lock by hand or update all inputs.
+Parse the committed lock as JSON and compare its complete graph against the
+saved baseline: only the selected inputs' locked revision/hash/timestamp may
+change, both revisions must match the published target, and the commit must
+contain only `flake.lock`. Channel listing supplies a focused configuration
+evaluation. Expected cost is minutes with cached shell/source inputs; cold fetches
+may take longer. No machine build, deployment, new test framework or full CI wait
+is needed for this mechanical update. Stop and diagnose unexpected graph changes
+or hook failures rather than broadening the update; reconcile any candidate lock
+left behind by a failed commit before retrying.
+
+**Compatibility and acceptance:** the complete old-pin-to-target range is five
+commits (`31586a347`, `8df386afd`, `426c87cab`, `e1ec33c70`, `32ad6647b`).
+Read-only comparison found no migrations or flake dependency changes. Besides
+the cloud-init fix, it contains WebUI/dependency and integration-test changes;
+the services pin remains unchanged. No API/schema coordination or new persistent
+format is introduced. Supply exact config base/head, old/new input identities,
+published source proof, hook/check results and whole-branch history/no-migration
+conclusion. Keep one final logical channel-update commit and publish the feature
+branch under normal policy; lead owns acceptance and any later integration.
+
+**Deployment/recovery:** changing these pins does not activate software on nodes
+or modify guests. A later authorized deployment uses the existing node procedure;
+the cloud-init behavior and rollback limits above still apply. If a later pin
+rollback is requested, use the normal channel `set --commit` workflow for the
+previous exact revision, retaining generated history. This alone does not roll
+back deployed systems or guest package effects.
+
+Procedure sources: configuration `AGENTS.md`, `README.md` and `.overcommit.yml`
+at the baseline above; pinned confctl
+[flake-inputs.md](https://github.com/vpsfreecz/confctl/blob/d8ab7d4c062a5d0b36ff65ac42c8617f10fb8c49/docs/flake-inputs.md)
+and `lib/confctl/{cli/inputs/channels,inputs/updater,inputs/git_commit}.rb`.
+This is planning evidence; architect0 ran no update, hooks, tests, build or deploy.
