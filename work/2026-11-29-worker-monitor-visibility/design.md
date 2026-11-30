@@ -5,9 +5,528 @@ implementation and fixes for frequent activity/timing unavailability. The monito
 brief below is sufficient for release by the lead. Activity diagnosis is a
 separate package; it does not block disjoint monitor work. Lead owns plan/state,
 worktree/branch setup, allocation, acceptance and commit windows. Architect edits
-this document only and makes no commits. Merge and deployment are not authorized.
+this document only and makes no commits. Merge is not authorized. Deployment was
+subsequently authorized conditional on successful checks. D0 resumed after M3
+implementation; its sufficient preparation/activation brief is in [rollout.md](rollout.md).
 
-## Current implementation brief (2026-11-30)
+## A3 sufficient fix brief: initial activity recovery (2026-11-30)
+
+**Ready for lead release to implementer0**, one complete package from clean DW
+`09435b1301b956aa0965f4145083ce29f7ec554c`, pinned CW
+`3360e1bc6b8a56f1fcb5b235c4498dde6bad863c` (app90/CW33). Lead grants the sole DW
+source/index window. Architect retains clarification ownership; implementer2's
+existing-log evidence is complete. No second live capture is required to start.
+
+The user now specifies that Activity/Timing unavailable lasts **more than 20
+seconds immediately after opening/reloading the page**. Image 4 is this session,
+not the earlier livepatch session; it shows all three unavailable labels beside
+IDLE and Monitoring 1. Its acquisition time remains unknown. The user had already
+confirmed reloading after deployment. See [A3 occurrence evidence](availability-recurrence.md#a3-post-d4-image-4-and-existing-log-metadata);
+the one attributable canceled transcript request does not establish the failure's
+cause, nor do unscoped successful reads establish recovery.
+
+### Demonstrated cause and correction
+
+At this source, `web/activity.go:240` returns cached idle data with `Stale=true`
+when an event invalidated it within the existing one-second read floor, even
+without a native read failure. The invalidation is legitimate uncertainty:
+CW's untyped subscription hints may indicate new work. It cannot be ignored or
+relabeled fresh. However, the remaining floor can be awaited as part of the
+pending read instead of immediately returning an unusable observation.
+
+Separately, `static/app.js:5267` selects the 30-second idle cadence from HTTP
+success/currentState, even when `projectActivityDisplay` rejects the snapshot
+as stale or from another turn. That predicate drives Activity unavailable,
+Timing update unavailable and the aggregate Update unavailable suffix together
+(`:869`, `:5191–5247`). Initial transcript application and connection callbacks
+can join the first activity read; its queued follow-up can hit the same floor.
+Once that follow-up returns stale idle, neither has another transition debt,
+and the browser waits 30 seconds. This is a demonstrated avoidable response and
+retry-selection defect compatible with the user's delay, **not proven image-4
+attribution**. It is distinct from A1 transition debt and A2 monitor clock fixes.
+
+1. **Producer:** in `readSnapshotValidated`, absent a genuine failure/backoff,
+   await only the remaining existing one-second invalidation floor before the
+   single permitted fresh display read. Release `readMu` during the wait; honor
+   context cancellation promptly. Recheck validation/current binding,
+   failure/backoff and cache eligibility afterward, and capture the current
+   invalidation generation before the native read. Events during the wait are
+   covered by that later observation; an event during the read still invalidates
+   its result. Do not restart the wait indefinitely, loop native retries or
+   clear failure evidence. Genuine failure/backoff retains the existing stale
+   fallback. `readFreshActivity` execution/wake admission is unchanged.
+2. **Consumer:** select idle30s only when `currentActivityDisplay().available`
+   and the snapshot is idle with no active transcript; otherwise use the
+   existing active5s cadence. Apply this one predicate to both local throttling
+   and next-read scheduling. Preserve single flight, transition follow-up,
+   binding/identity/cancellation guards and all current failure/stale predicates.
+   No timeout increase, warning suppression or readiness change.
+
+This keeps a routine revalidation pending: the existing renderer shows Loading
+activity on first load, or retains same-target values with Refreshing activity.
+Only a coherent successful observation produces Idle and current timing. Real
+stale/failing/mismatched responses remain unavailable and recover on existing5s
+cadence; healthy idle remains30s. The wait occupies the already-held per-thread
+gate and one of four read slots for at most the remaining1s, within the existing
+request context (background4s). Preserve that bounded concurrency/cancellation
+cost; do not introduce a scheduler or new subscription interface.
+
+### Files, verification and compatibility
+
+Owned files: `portal/internal/web/activity.go`, `activity_test.go`,
+`static/app.js`, `read_cycle_browser_test.cjs`, a short correction to
+`docs/workspace-portal.md`'s activity-refresh explanation, and the existing
+template app asset references for the normal cache bump. No CW change/pin,
+monitor code, API/schema, persisted timing, historical totals, receipts,
+authorization or native wake behavior changes. Lead owns visible wording.
+
+Diagnostic evidence: ignored/untracked [actual-consumer prototype](verification/a3-activity-cadence.cjs)
+extracts the existing `activityPage` fixture and shipped renderer/read lane,
+loads actual CW refresh policy, and changes only the candidate predicate in
+memory. It does not execute the suite or modify source. Current stale/wrong-turn
+idle stays unavailable at21s and recovers after the30s read; candidate recovery
+uses5s. Modeled producer pending/fresh responses preserve Loading/Refreshing
+then Idle, including native/Pi and initial transcript/connected follow-up order.
+The Go producer itself is still to be implemented and tested. Fixed client
+clock offsets are not a cause at this predicate: it uses local request duration
+and local time since receipt, not client time minus server observation time.
+No further clock investigation is needed.
+
+Required regression/check batch:
+
+- Server fixture: idle cache + event + read within1s remains pending until the
+  allowed refresh, then returns one fresh result; simultaneous readers share
+  the gate/cache. Cancellation exits and releases slots; failed reads/backoff,
+  changed admission and events during the native read keep their existing
+  failure/stale semantics. Ordinary active output retains its existing budget.
+  Use the existing clock/observer fixtures and bounded synchronization, without
+  a general test framework or arbitrary sleep-based ordering.
+- Actual browser consumer: initial transcript/activity/connected ordering,
+  follow-up behind the older read, no unavailable flash from a successful floor
+  wait, stale/wrong-turn HTTP200 chooses5s, coherent idle chooses30s, genuine
+  failure remains visible, and hide/resume/replacement cancels/fences old work.
+  Cover both adapters and preserve current totals/partial coverage/readiness.
+- In the repository Nix shell, run focused `TestActivity` Go tests with
+  `-mod=readonly` and the existing host-test provider-catalog setup, plus the
+  existing `read_cycle_browser_test.cjs` and JS syntax checks. Then intended
+  commit and affected independent review; final package/CI follows review.
+
+Prototype execution used `nix develop --no-update-lock-file --command node`
+with the linked file; its diagnostic scenarios completed successfully. No
+production source check/build or live mutation was performed by architect.
+After reviewed final-source deployment and asset reload, lead assigns an
+initial-load check of this session; it must distinguish Loading/Refreshing from
+real failure and confirm truthful recovery. No new monitor/input is needed.
+If the user's post-reload symptom persists, the remaining discriminant is the
+contemporaneous failed display plus activity payload stale/turn state and
+transcript/request/abort identity, not another broad healthy polling window.
+Deployment uses the existing profile/pin procedure and recovery contract;
+this package introduces no stored-state migration or new rollback constraint.
+
+## A2/M4 postdeployment follow-up (2026-11-30)
+
+Availability acceptance is reopened by the user's affected-session reports.
+Deployed source is DW `6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c` with CW
+`3360e1bc6b8a56f1fcb5b235c4498dde6bad863c` (configuration `46757a10`, workspace
+`e19b7810`, profile prefix `xh9kk`). Earlier own-session browser evidence does
+not establish behavior in `2026-11-18-livepatch-backport-process`.
+Implementer2 exclusively owns its one bounded passive availability observation;
+architect owns source/contract diagnosis and this brief. No additional live
+observation, source implementation, test/build, service action or claim is
+authorized for architect. S1's accepted one-line spacing correction remains
+implementer1-owned and is not reinvestigated here.
+
+### M4 ready for independent release: blue monitor results
+
+The user's current requirement is a subtle **blue background** distinguishable
+from ordinary user messages. Messages placement is acceptable; do not broaden
+this package merely to force Activity placement.
+
+Actual evidence: one recent retained runtime-owned result in the affected
+session's deployed `/thread/page` response already has `kind=userMessage`,
+`summary=GitHub Actions monitor`, readable `displayText`, original full `details`
+and `activity={status:passed,links:[...]}`. Its canonical envelope matches M3's
+exact prefix/shape. Source sensitivity was checked (manifest marker absent,
+ordinary under `session/sensitive.go`); the minimal raw entry is retained only
+in ignored, untracked `verification/monitor-format-sample.json`. No unrelated
+prompts were saved. The page request uses its existing default page size;
+unsupported `limit` query attempts returned `transcript_cursor_invalid` and
+provided no sample. No monitor launch/input/redelivery occurred.
+
+The sampled deployed projection is working. CW `conversation.js:80–109` at
+`3360e1bc` classifies its typed activity as an event; DW `app.js:704–727`
+delegates that classification and `appendMessage` at `:5874` renders the shared
+typed body. Current source imports module revision `v=33`. This does **not**
+prove what code was loaded in the user's tab or classify every historical entry.
+The user explicitly confirmed, "I had reloaded it after deployment"; simply
+leaving the old tab unreloaded is excluded. Actual loaded assets and request
+state at the reported failure remain unobserved, so no cache cause is established.
+No speculative legacy-envelope parser is justified by this sample. The cause
+of its reported filter discrepancy remains unproven,
+and the user's revised requirement does not require resolving it first.
+
+Smallest implementation: in both existing DW monitor projection assignments,
+set the already-supported `Activity.Action` to a fixed semantic value
+`monitorOutcome`, alongside status/links. The existing native-to-neutral
+projection carries this field; no CW type/module change, new schema or transport
+marker is needed. It is presentation metadata, not trusted provenance. Preserve
+M3 exact-envelope recognition, canonical Kind/Text/IDs/digest/copy, Details,
+safe links, existing metadata priority and native/Pi parity.
+
+DW `appendMessage` adds the semantic class `monitor-outcome` when that typed
+action is present, independently of the ordinary `user`/`event` class. Add a
+rule after the existing semantic message rules in `static/style.css`, using the
+normal `.message` padding/radius/layout and a subtle dark blue background,
+blue border and existing readable text color (for example `#162b45`, `#355f86`,
+`var(--text)`). The background must visibly differ from `.message.user`'s green
+`#183328`; a border alone does not satisfy the request. Reuse normal details,
+copy, timestamp and link behavior; no new renderer, inline HTML/style or controls.
+Ordinary user messages, arbitrary JSON, malformed envelopes and unrelated typed
+activities retain their colors.
+
+M4 deliberately preserves current filter behavior: correctly projected monitor
+entries remain in All/Activity under the current shared module. Blue treatment
+does not depend on that filter category and must also work if the host renders
+the tagged entry with ordinary message placement. Do not regress a working
+Activity presentation or add a filter migration solely for this request. A
+normal reload is needed to pick up new browser assets; old tabs cannot be
+retroactively restyled by server metadata alone.
+
+Owner/package: `implementer1`, after lead release. Files are
+`portal/internal/web/monitor_transcript.go` and its focused tests,
+`static/app.js` only at message-class assignment, `static/style.css` including
+the already accepted S1 line, relevant shipped-consumer cases in the existing
+browser/native/Pi test files, and a short `docs/workspace-portal.md` update.
+Lead grants the combined S1/M4 cache-version/commit window for the existing
+session/index/automatic-archival template references. No dependency pins or CW
+work. A2 may later touch app.js in different functions; sequence its mutations
+and commits explicitly, without holding this independent package for diagnosis.
+
+Quick acceptance: actual M3-shaped native and Pi projected entries reach the
+shipped append/render path with the blue class, readable body, complete Details
+and unchanged copy/IDs. Assert ordinary JSON/user text and other typed activity
+remain unstyled. Check color contrast and desktop/mobile rendering through the
+existing browser fixture, including the accepted S1 geometry. Preserve existing
+filter assertions instead of requiring a new placement change. Use the existing
+focused monitor projection and browser contract commands below in the repository
+Nix shell, followed by intended commit and affected independent review. Affected
+longer verification is ordinary final-head package/CI plus a postdeployment
+reload of this affected session and inspection of its retained result; no
+synthetic monitor or result redelivery. Lead owns visible wording and deployment.
+
+### A2 monitor freshness correction ready for release
+
+Implementer2's [single 180.67-second observation](availability-recurrence.md)
+captured eleven monitor responses, all HTTP 200 / available with the same
+identity and 38 records. One of two current-recipient runtime-CI monitors was
+stale/ineffective in the first four, then current/effective in the remaining
+seven. In each false-stale response its successful source observation was
+407–665 ms after GET start and only 859–1085 ms old at response completion.
+This establishes a backend contribution to the changing count; the screenshot's
+actual browser frame was not captured.
+
+Source at DW `6249cc4` establishes the cause: `web/monitor_view.go:39,80`
+captures request-start `result.ObservedAt` and passes it into
+`monitoroperation.ViewReader.Read`. That reader obtains strict List and
+ListObservers snapshots before `view.go:161` requires
+`now.Sub(Remote.ObservedAt) >= 0`. A valid observer update during those reads
+therefore appears future-dated relative to the earlier request-start clock.
+The handler later updates the response timestamp, explaining why the returned
+source observation is already fresh. The API did not fail during the capture.
+
+Correction: sample the evaluation clock **after both strict store snapshots
+have been acquired**, then derive their freshness. Replace the internal
+`ViewReader.Read(ctx, scope, now time.Time)` argument with a clock callback,
+called at that boundary; the two web adapters pass `time.Now`. Tests can supply
+a controlled clock through this existing internal seam. One sampled time is
+sufficient for a projection. Keep the final response's observation timestamp
+and existing admission rechecks. This changes no public DTO, persistent state,
+poll schedule, controller ownership, source I/O or native/Pi behavior.
+
+Preserve the negative-age guard for genuinely future-dated evidence, the
+60-second age limit, failed/unknown-poll behavior, exact recipient/controller
+proof, terminal-result precedence and bounded request cancellation. No clock
+clamping, new tolerance window, increased deadline or warning suppression.
+`monitors.mjs` already derives the count from returned effective health and
+needs no change for this source-proved fault.
+
+Owner/package proposed to lead: `implementer0` after capacity confirmation.
+Files: `portal/internal/monitoroperation/view.go`, `view_test.go`,
+`portal/internal/web/monitor_view.go` and relevant `monitor_view_test.go` cases.
+No app.js/CSS/template edits or extra browser module. This is disjoint from
+M4's source files; lead still sequences shared index/commit operations. The
+existing documented freshness semantics remain correct, so a nearby code
+comment and this causal record suffice without another product-doc edit.
+
+Meaningful regression: exercise the strict reader with a controlled store-read
+boundary and clock so `request start < newly captured Remote.ObservedAt <=
+post-snapshot evaluation time`. A valid current poll must produce current health
+and effective true; the handler/real consumer count remains two. Cover a truly
+future timestamp and an observation older than 60 seconds with the same fixture,
+plus existing failed/unowned poll and terminal exclusions. Coordinate any race
+with the existing store locking/fixture mechanisms; do not rely on timing sleeps
+or introduce a production callback framework solely for the test. Verify both
+native and Pi callers compile against the same internal signature.
+
+Quick checks in DW's Nix environment: focused monitor view tests in
+`go -C portal test -mod=readonly ./internal/monitoroperation ./internal/web`
+using the existing View/MonitorView test-name selections, with the documented
+absent provider catalog for host-side web tests. Reuse unchanged browser count
+coverage; extend its fixture only if the owner finds a missing boundary.
+After intended commits and affected independent review, ordinary final-head
+package/CI plus one bounded postdeployment affected-session observation should
+confirm no false stale transition when a valid poll lands during the read.
+Real terminal transitions, old observations and failed polls must still change
+the display truthfully. Lead assigns that verification; architect launches none.
+
+### A2 activity/timing failure captured; cause remains unresolved
+
+Implementer2's [image 3 evidence](availability-recurrence.md#subsequent-supplied-image-3-activitytiming-failure-captured)
+confirms a visible failure in the affected session: the totals show **Update
+unavailable**, and the lower bar shows **Activity unavailable · Monitoring 2**
+with a truncated **Timing update unava...** label. This establishes the reported
+UI symptom, but the IDLE badge, green styling and monitor count do not prove
+contemporaneous native, activity or monitor freshness. Screenshot acquisition
+time is unknown; visible transcript entry times do not date the screenshot.
+
+The user subsequently confirmed, **"I had reloaded it after deployment"**.
+The Activity/Timing failure is therefore a post-reload report; it must not be
+attributed to simply never reloading an old tab. The reply does not identify
+the assets actually loaded or the failure-time request/display state. Whether
+the tab stayed visible or the warning followed a return remains unanswered.
+
+The earlier passive window had six successful activity reads and three successful transcript
+reads, all on the same thread/turn and coherent idle/completed state, without
+stale/refreshing flags or a turn transition. It did not reproduce the separate
+Activity/Timing warning. HTTP success alone does not establish what the browser
+rendered. It cannot be described as recovery from the screenshot or evidence
+that the activity/timing warning shares the monitor timestamp race. A1's
+idle-only invalidation and transcript-transition follow-up remain in place;
+current evidence justifies no activity source or UI mutation.
+
+The authorized [A2-B fresh-browser capture](availability-recurrence.md#a2-b-one-fresh-https-browser-window)
+is now complete: 170.002 seconds on deployed assets, visible and focused,
+with no Activity/Timing/Update-unavailable frame. Ten busy refresh samples kept
+the Idle presentation. Activity and transcript responses were successful and
+coherent, but are network evidence rather than the renderer's consumed pair;
+private clock/request-age/display bindings were inaccessible. Nine automatic
+queue-reconcile POSTs were deliberately blocked and produced artificial aborts,
+so this browser differs from the user's unobserved existing tab. No effect on
+other UI bookkeeping is assumed away. No failure/recovery transition was
+captured, and this result neither disproves image 3 nor establishes its recovery.
+
+The smallest remaining measurement is **one failing browser frame with its
+contemporaneous request and paired display state** in
+the affected session: record loaded app/shared-module revisions, visible/focus
+state, relevant request status/latency/abort and `X-Portal-Read` value, plus the
+currently paired transcript thread/turn/status and activity state/turn/status,
+stale flag, request age and local freshness state. No entries/prompts are needed.
+That distinguishes transport failure, pending/superseded reads and the exact
+display-consistency predicate, to the extent those values are exposed without
+instrumentation. The confirmed reload does not change this smallest diagnostic
+requirement. Only the user's visibility/return clarification remains pending;
+there is no automatic second browser or passive window. Lead can allocate
+trigger-based evidence when the warning recurs; do not change failure
+backoff/freshness merely to hide the message. Availability acceptance remains
+open for this separate symptom. Existing historical timing/partial coverage and
+truthful stale/error display must be preserved.
+
+## M3 sufficient implementation brief (2026-11-30)
+
+The user now requests that monitor outcome notifications appear as formatted
+**Activity**, rather than raw JSON under **Messages**. M3-I evidence at the end
+of this document establishes the producer and both consumers at DW
+`8fe8db89ad4d4ee98258b57b6efe5cb1238040a6`, with CW
+`f7b22deccea4dad0bb222dc982e84f905ca3b88a`. The following is the settled design,
+ready for lead release to `implementer1`; it is not an implementation result.
+No further source trace is needed. Existing source CI remains foundation evidence,
+not evidence for the future M3 head.
+
+### Presentation contract and invariants
+
+Use DW's existing native `presentTranscript` and neutral `presentPiTranscript`
+hooks to project the same envelope into the existing `Summary`, `DisplayText`,
+`Details` and typed `Activity` fields. One small pure DW parser/projection helper
+owns the interpretation; thin native/neutral assignments use their existing
+types. No monitor-store lookup, provider query, provenance reader or new API.
+
+Recognition applies only to an otherwise unannotated `userMessage` whose entire
+canonical text begins with the exact producer prefix
+`Monitoring operation outcome (runtime-owned):\n\n`, immediately followed by one
+complete JSON object. Require a valid operation ID, object-valued `source` and
+`report`, known source kind (`local` or `ci`), known report slot (`terminal` or
+`escalation`) and outcome (`passed`, `failed`, `incomplete`), and correctly typed
+required source/result fields. Validate the known envelope shape with bounded
+pure checks; do not call effect admission or impose newer start/event rules on
+retained history. Additional unknown JSON fields may remain in Details. Invalid,
+truncated, quoted, code-fenced or surrounding prose, other prefixes, unknown
+shapes and ordinary JSON keep the existing message fallback. Preserve existing
+communication, attachment, question and presentation metadata rather than
+overwriting another recognized presentation.
+
+This is display classification, not authentication. An exactly pasted valid
+envelope is indistinguishable under the present transcript contract and may
+receive the same formatting. Record that limit beside the helper; it grants no
+identity, monitor control, navigation authority or wake permission. Do not add a
+transport marker or ledger to distinguish the paste.
+
+Keep `Kind=userMessage`, canonical `Text`, IDs, digest, timestamps, turn and
+attachment fields unchanged. These remain real received inputs for receipts,
+history and statistics. Full history, older pages, live refresh, lead/member
+views and retained read-only history use the same projection. Copy continues to
+return the original canonical notification, including all evidence.
+
+CW owns the two small generic consumer corrections:
+
+- In `transcriptEntryPresentation`, a typed activity object uses event/Activity
+  presentation before ordinary user/agent kind classification. Keep error and
+  explicit communication precedence, including DW's existing session extension.
+  Use the same object validity boundary as the existing typed body; malformed
+  metadata keeps the ordinary fallback. CW does not parse monitor text or know
+  monitor-envelope fields. **All** and **Activity** include the notification;
+  **Messages** and **Team** do not. Errors retain their existing filter behavior.
+- `createTranscriptActivity` renders `displayText` when it is a string, including
+  an explicitly empty string; otherwise it renders canonical `text`. Preserve
+  the existing text-node renderer, status, safe links and Details disclosure.
+  `transcriptEntryCopyText` remains unchanged for `userMessage`.
+
+No DW copy/fork of the shared module and no parallel filter or body renderer.
+The existing DW `appendMessage` already consumes the shared typed body. Use the
+ordinary asset revision convention so a reloaded page selects the new module.
+
+### Readable result and evidence
+
+Use a short source-specific summary such as **GitHub Actions monitor** or
+**Local command monitor**, with **Passed**, **Failed** or **Incomplete** as the
+reported outcome. The shared status renderer may add the missing generic labels
+for `passed` and `incomplete`; it must not translate incomplete into success or
+failure. DisplayText gives the repository/run/attempt for CI, or the command
+name for a local invocation, and useful reported conclusion/exit status.
+Show **Reported duration** only when `elapsedMillis` is positive; omit zero
+because the runtime-CI producer may leave that field at its default. Retain the
+typed nonnegative field and original value in Details, without inferring another
+clock. Cover zero omission and positive reported duration in focused fixtures.
+For an escalation, identify it as an update and retain its
+reason/still-running report as reported text; never imply that work finished.
+An incomplete terminal report likewise does not prove the command stopped.
+Keep lengthy detail and complete source/report evidence in the normal collapsed
+Details block, using the original envelope or lossless pretty-printed JSON.
+Do not substitute the monitor inventory's narrower DTO: this already-admitted
+transcript contains the original source/evidence, including local paths/argv.
+
+Provider clarification: a well-shaped retained `ci` source with a non-GitHub
+provider still receives Activity presentation, using **CI monitor** and plain
+source/provider text. Existing source semantics permit such providers; display
+support does not imply an available observer adapter. Reserve **GitHub Actions
+monitor** and constructed run links for the known GitHub provider. Unknown
+provider text alone is not a malformed envelope. Add one focused non-GitHub
+fixture proving Activity classification, generic label and no constructed link.
+
+Only the exact validated GitHub repository/run/attempt identity may produce a
+constructed HTTPS run link, using the existing monitor-view convention. Other
+evidence remains text in Details; no path access or automatic linkification is
+needed. Preserve browser URL validation, credential/control-character rejection,
+`noopener noreferrer`, text escaping and sanitized Markdown fallback. Neither
+source labels nor report detail may become raw HTML.
+
+For example, a notification currently shown in Messages as the runtime-owned
+prefix plus JSON will appear in Activity as **GitHub Actions monitor · Passed**,
+with `aither64/dev-workspace · run 46432160886 · attempt 1`, its reported
+conclusion and elapsed time, a validated run link, and expandable **Details**.
+This is illustrative wording and outcome, not a claim about that pending run.
+It reports the monitor outcome, not notification acceptance or worker resumption.
+Lead performs the required visible-wording pass before commit.
+
+### One execution package: M3, owner implementer1
+
+Lead has registered the clean CW worktree
+`worktrees/2026-11-29-worker-monitor-visibility/codex-web` on the session branch
+at `f7b22deccea4dad0bb222dc982e84f905ca3b88a` (fresh origin/master agrees).
+Keep the existing DW worktree at `8fe8db89`. Lead grants commit windows.
+Implementer1 owns both sides sequentially; no other member
+edits these files during that package. Architect retains this design record.
+
+| Repository | Owned files and deliverable |
+| --- | --- |
+| CW | `conversation/assets/conversation.js`, `test/conversation_browser_contract_test.cjs`, and the transcript-presentation paragraph in `docs/reference.md`: generic typed-activity classification and DisplayText rendering, with consumer regression coverage. No protocol/native-client changes. |
+| DW | New `portal/internal/web/monitor_transcript.go` and focused companion test; small calls in `server.go` and `pi_workflows.go`; relevant cases in `server_test.go`, `pi_workflows_test.go` and `browser_contract_test.cjs`; a short `docs/workspace-portal.md` presentation explanation. `static/app.js` is limited to the existing module version/import convention if needed, not a renderer fork. |
+| DW dependency | `flake.nix`, `flake.lock`, `portal/go.mod`, `portal/go.sum`, and `nix/workspace-portal.nix` vendor hash as required: one final coherent CW revision, no unrelated dependency upgrades. Existing `nix/check-codex-web-pin.sh` is a check, not a planned edit. |
+
+Complete CW quick checks, commit, affected independent review and publication
+before selecting its remote feature revision in DW's Go and Nix inputs; lead
+sequences those steps. Verify the real consumer against that exact revision;
+do not introduce a local replacement/distribution path. Lead controls worktree,
+index/commit/publication scheduling and review. There are no new records,
+migrations, backend capabilities, notification schemas, deliveries, native/Pi
+worker operations or wake behavior. Pi uses identical display semantics when
+the envelope is present; the evidence does not establish live Pi outcome
+dispatch, and this package must not implement or claim it.
+
+### Acceptance and focused checks
+
+In each repository's Nix environment, run syntax checks for changed JS and its
+existing focused browser contract. CW tests must cover typed user input filter
+membership, DisplayText absent/empty/present, original copy and existing typed
+activities/communication/errors. In DW run focused Go web tests for the new
+helper and actual native/Pi presentation hooks, plus the existing browser
+contract. Include the already identified Pi full/page/live consumer test.
+
+Concrete focused entry points (not run by architect): CW
+`nix develop --command node test/conversation_browser_contract_test.cjs`; DW
+`nix develop --command node portal/internal/web/browser_contract_test.cjs` and
+`nix develop --command go -C portal test -mod=readonly ./internal/web -run 'Test(MonitorTranscript|CommunicationTranscriptProjection|CommunicationPresenterPreservesExistingMetadata|PiTranscriptUsesSharedSanitizedMarkdownForFullPageAndLive)'`.
+Use `TestMonitorTranscript...` for the new real-hook cases. Set the documented
+absent test provider-catalog path for focused host-side DW web tests. Run the
+existing DW pin consistency check with its declared arguments after pinning.
+
+The central regression must feed genuine producer-shaped native and Pi
+notifications through those hooks and the **shipped pinned CW** filter/body/copy
+functions. Assert readable default body without raw envelope JSON, accessible
+complete Details, unchanged canonical text/IDs/digest/attachments, original copy,
+all four filters and repeat-projection/history parity. Include terminal CI,
+local result and incomplete escalation; ordinary/quoted/malformed JSON and
+unsafe text/links must preserve fallback or safe display. Do not settle for a
+test that replaces the shared renderer/filter with stubs.
+
+The owner reports exact CW/DW heads, changed files, focused commands/results and
+dependency consistency. After quick green and intended commits, lead requests
+affected independent review, then ordinary final-head package/CI checks under
+existing verification ownership. No live monitor launch, synthetic wake or
+deployment is required to prove this presentation change. Older servers without
+the annotation retain their old display in a newer browser; older browser assets
+may retain old classification/raw body until reload. No persisted content is
+rewritten, so mixed assets degrade presentation only. Runtime package recovery
+keeps its existing forward-only contract; this design grants no activation.
+
+## D0 deployment brief ready (2026-11-30)
+
+The resumed D0 read-only refresh and sufficient execution boundary are in
+[rollout.md](rollout.md), including refreshed registered bases, the pending final
+M3 DW source dependency, exact channel/nested pins, artifact checks, system then
+profile activation, continuity and recovery/claim rules. The earlier checkpoint
+below is historical; its config base and parked status are superseded there.
+
+### Earlier parked checkpoint
+
+Lead parked D0 after the user added M3. No config/source pins, builds, checks,
+claims or activation were performed by architect0. Established read-only bases
+were configuration master `7093211ef3e708ab4e24c4e4055c376a92d2f342` and workspace
+master `285ea61e583249802762c52814d1470fd2ab60e4`. The observed selected profile was
+`/nix/store/zzb605qj57njx5bdhmjpawk8fi8qvwyr-dev-workspace-0.2.0`; the observed
+system was
+`/nix/store/piq4jqfddv3mdmbz00fdajkxp52n9knk-nixos-system-aitherdev-26.05.20261127.2ced669`.
+Future preparation must recheck freshness and select the final accepted M3 DW/CW
+graph. Configuration's `dev-workspace` channel/`devWorkspace` role and workspace's
+nested `vpsfree-dev-workspace/dev-workspace` input must agree; the application
+remains in the workspace user profile, without a new system application pin.
+Exact candidate/store paths and activation evidence remain unset. Conditional
+deployment approval is neither default-branch integration nor lifecycle approval.
+Lead owns renewed package release and claims. The later [rollout brief](rollout.md)
+distinguishes its current site release rule from architect0's member-local
+higher-priority instruction conflict. No further
+D0 work is needed before M3 delivers its final source.
+
+## Accepted M1/M2/A1 implementation brief (2026-11-30)
 
 This section supersedes provisional implementation details in the accepted
 2026-11-29 proposal retained below. The user-facing scope remains read-only
@@ -32,8 +551,8 @@ Read-only SSH remote-master checks on 2026-11-30 matched:
 Lead created the clean feature worktree
 `worktrees/2026-11-29-worker-monitor-visibility/dev-workspace` at that DW base,
 branch `2026-11-29-worker-monitor-visibility`. Implementation uses that worktree.
-No codex-web change is needed for the monitor feature. If diagnosis establishes
-a dependency defect there, return the additional repository scope to the lead.
+No codex-web change was needed for the original inventory/activity packages.
+The later M3 presentation addition above deliberately extends that scope.
 
 Important new invariant: DW `portal/internal/monitoroperation/types.go:20` now
 separates `RootThreadID` provenance from schema-3 `LeadThreadID`.
@@ -542,3 +1061,118 @@ read projection but do not prove every installed worker can currently create or
 actively run those monitors. Where fresh effective-state evidence is unavailable,
 the contract already specifies **Activity unknown**. These uncertainties do not
 block choosing the proposed UX and scope; no implementation readiness is claimed.
+
+## M3 source evidence — monitor outcome notifications (2026-11-30)
+
+M3-I owner: `implementer1`. Evidence only, for `architect0` to settle the next
+brief; this section makes no final normalization or rendering choice. Inspected
+DW `8fe8db89ad4d4ee98258b57b6efe5cb1238040a6` and its pinned CW
+`f7b22deccea4dad0bb222dc982e84f905ca3b88a`. Session/current, absent shell identity
+markers, saved roster/write access, project/verification routes and both local
+repository guides were checked. No product edits, builds or tests were made.
+
+### Producer and transport
+
+- DW `portal/internal/monitoroperation/service.go:137–176` (`AddEvent`) creates
+  exactly `Monitoring operation outcome (runtime-owned):\n\n` followed by
+  `json.Marshal({operationId, source, report})`. The event/client message ID is
+  `derivedID(operationId, report.slot)` (`service.go:32–33`); action context is
+  `monitor:<operationId>:<eventId>`. Report slots are `terminal` or `escalation`;
+  outcomes are `passed`, `failed`, `incomplete`. `types.go:125–134` defines
+  `exitStatus?`, `conclusion?`, `elapsedMillis`, `evidence?`, `stillRunning?`,
+  `detail?`. Validation/bounds are in `service.go:102–132`; new terminal-report
+  invariants are separate from identical historical-event replay.
+- `observer_service.go:315–324` feeds an exact terminal CI attempt into that same
+  `AddEvent`: outcome/conclusion, run URL evidence, and runtime-observed detail.
+  `delivery.go:81–136` keeps notification admission/receipt state separate;
+  `native.go:131–139` sends the frozen envelope to the saved lead using
+  `SendWithOptions`, the stable client message ID and action context. These are
+  actual native user inputs, not new protocol activity items.
+- Pi `pi_service.go:24–59` creates the same envelope, IDs and report shape.
+  `PiReportService.Report` (`:181–194`) persists the authenticated utility report;
+  its comment at `:22–23` explicitly separates publication from lead delivery.
+  `PiDeliveryRecord` is declared in `pi_records.go:93`. The bounded source trace
+  did not establish a current Pi outcome-to-lead dispatch path. Do not infer one
+  or add one for presentation. If the envelope is present in a Pi transcript, its
+  shared presentation can still be covered independently of live delivery.
+
+### Why Message-only currently contains the JSON
+
+- CW `codex/client.go:4483–4509` maps native `userMessage` content to canonical
+  `Text`, preserving `ClientUserMessageID` and its digest; it has no monitor
+  envelope normalization. DW selects `PresentTranscript: s.presentTranscript`
+  in `server.go:4588`. That hook (`:4610–4634`) annotates only existing team and
+  session communication, then renders user text with the shared sanitized
+  Markdown path (`:4648–4656`). The monitor prefix has no recognized metadata.
+- Pi `piruntime/adapter.go:263–283` maps native user role to `userMessage`.
+  `transcript_snapshot.go:47–59` attaches accepted-input identity/digest without
+  rewriting text. DW's `presentPiTranscript` (`pi_workflows.go:1718–1733`) applies
+  the same team/session recognition and sanitized Markdown; the backend target
+  supplies it at `:1389`.
+- CW `conversation/assets/conversation.js:80–103` classifies an unannotated
+  `userMessage` as `user`; Message-only includes user/agent presentation, while
+  Activity includes `event`. DW `static/app.js:704–727` delegates to these shared
+  functions (with an existing session-communication extension). Its
+  `appendMessage` (`:5871–5900`) falls through to Markdown for this envelope.
+  Consequently the prefix plus JSON is ordinary visible message content.
+
+### Existing extension seams and constraints for the designer
+
+- Application-owned normalization already has a suitable boundary in the two
+  DW presentation hooks above. CW native `TranscriptEntry` (`codex/client.go:207`)
+  and neutral `backend.TranscriptEntry` (`conversation/backend/types.go:78`)
+  already carry `Summary`, canonical `Text`, optional `DisplayText`, `Details`,
+  and typed `Activity`. The native-to-neutral projection preserves these fields
+  (`conversation/backend_codex_projection.go:22–46`, `:102–112`). No new monitor
+  engine, delivery mutation, persisted-message rewrite or general JSON classifier
+  is necessary to reach a shared consumer seam.
+- Both full reads and pages run the hook: CW `backend_codex.go:70–108`, and
+  neutral `handler.go:334–340` / `:393–399`. A display projection can therefore
+  cover saved history and live refresh alike. Preserve IDs, timestamps, canonical
+  text/digest and existing communication/attachment metadata; raw content still
+  participates in receipt reconciliation and copy/history behavior.
+- Typed body rendering already exists at CW
+  `conversation/assets/conversation.js:120–173`, consumed by the standalone
+  conversation (`:1312–1326`) and DW `appendMessage` (`app.js:5879–5889`). It uses
+  text nodes, a status/summary, safe links and ordinary Details disclosure. But
+  setting `Activity` on a `userMessage` alone does **not** change its shared
+  filter classification, and the typed renderer's line 135 reads `entry.text`,
+  not `displayText`. The designer must settle these together; otherwise the raw
+  JSON remains visible or classification/copy semantics diverge. Existing copy
+  behavior is at CW `:178–202`, including canonical text for `userMessage`.
+- Restrict any recognition to this exact envelope and a valid monitor shape;
+  an arbitrary JSON object, a quoted/discussed prefix, malformed/truncated text
+  or unrelated user request must retain ordinary fallback. The prefix and
+  presentation labels are not authentication or routing authority (the existing
+  communication precedent says so at DW `server.go:4599` / CW module `:78–79`).
+  `Source` (`monitoroperation/types.go:73–87`) includes local argv/cwd and input
+  references as well as CI identity, so inventory allowlist assumptions must not
+  silently become a new transcript-disclosure contract.
+- Keep result versus notification versus resumed-worker claims distinct.
+  Evidence strings may be local paths or URLs; they are not automatic links.
+  The existing typed renderer rejects non-HTTP(S), credential-bearing and
+  whitespace/control URLs (`:137–145`), adds `noopener noreferrer`, and treats
+  thread IDs as text, never navigation authority. Any source-specific run link
+  construction must validate exact repository/run/attempt identity as the current
+  monitor inventory does. Preserve sanitization if Markdown is used.
+
+### Focused verification seams (identified, not run)
+
+In DW's Nix environment, existing normalizer/consumer checks are:
+
+```sh
+go -C portal test -mod=readonly ./internal/web -run '^Test(CommunicationTranscriptProjection|CommunicationPresenterPreservesExistingMetadata|PiTranscriptUsesSharedSanitizedMarkdownForFullPageAndLive)$'
+node portal/internal/web/browser_contract_test.cjs
+```
+
+`pi_workflows_test.go:1249–1306` already consumes actual projected Pi entries
+through the shipped CW filter functions, asserting canonical text/receipt
+preservation, ordinary-user fallback and sanitization. CW's existing typed-body
+and filter checks are `test/conversation_browser_contract_test.cjs`,
+`TestTypedActivityPreservesFallbackAndRejectsUnsafeLinks` and
+`TestTranscriptPresentationOrder`. If the settled brief changes CW, use its own
+Nix environment and declared commands rather than DW's environment. A bounded
+rendered fixture should cover genuine native/Pi projections, All versus Messages
+versus Activity, older page/live refresh parity, ordinary/malformed JSON fallback,
+escaped detail/evidence, copy/disclosure preservation and safe links. No live
+monitor launch, CI run, delivery or deployment is needed to prove presentation.

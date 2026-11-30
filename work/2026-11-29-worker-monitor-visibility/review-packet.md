@@ -3,8 +3,8 @@
 Assembly owner: implementer0, E1/E2. This packet consolidates package-owner
 evidence; it is not an independent review. **Current status: both R1 findings
 are remedied and accepted; consolidated head
-`cb340ff7961b045eb6f20c9db38f81ed5f3d9d4b` is published and exact-head CI is in
-progress.** See the [R1/E2 appendix](#r1-remediation-and-e2-consolidated-final-receipt)
+`8fe8db89ad4d4ee98258b57b6efe5cb1238040a6` is published after a two-line
+fixture correction; fresh exact-head CI is running.** See the [R1/E2 appendix](#r1-remediation-and-e2-consolidated-final-receipt)
 for current ranges, acceptance, equivalence and CI receipts. The original packet
 below records the pre-review head `e806ace3` and remains historical context.
 Lead owns acceptance and verification decisions. E1/E2 added no test reruns.
@@ -398,3 +398,823 @@ Remaining action belongs to the lead: observe this exact attempt, diagnose any
 failure with its owner, and record terminal results. Pi passive utility health
 remains unsupported; no deployed usability result or default-branch integration
 is claimed. The session remains open.
+
+### CI attempt 1 follow-up
+
+Runtime observation of run `46413802273`, attempt 1, ended with failure.
+Session creation smoke passed. Essential application contracts failed in
+`TestComposerHandoffRetainsOriginalIntent` and
+`TestShippedBrowserClientMatchesSessionAPI`; both reported
+`ReferenceError: refreshActivityForTranscript is not defined`. Complete failed
+job output is retained in `verification/ci-46413802273-attempt1-failed.log`.
+The failing package derivation was
+`/nix/store/lvdks687jxhjqfxlvqdvzf1dmjr7afrs-dev-workspace-0.2.0.drv`.
+Lead returned bounded diagnosis/correction to the retained A1 owner, without a
+blind rerun. Current status and next exact-head verification belong in [state](state.md).
+
+### Accepted CI fixture correction and fresh final head
+
+A1 owner amended the tip to `8fe8db89ad4d4ee98258b57b6efe5cb1238040a6`,
+with unchanged parent `3612c75e8dc953c61229daf315dc448ddaef10c2`. The exact
+old-to-new delta supplies `refreshActivityForTranscript() {}` alongside existing
+display stubs in `composer_handoff_contract_test.cjs` and
+`composer_retry_contract_test.cjs`. Production defines that collaborator before
+the callback executes; neither production code nor existing assertions changed.
+Lead inspected the two-line diff and accepted the focused passing Go wrappers:
+`TestComposerHandoffRetainsOriginalIntent` (0.87s) and
+`TestShippedBrowserClientMatchesSessionAPI` (1.42s), web 2.348s, process 12789,
+`verification/ci-fixture-followup-focused.log`. No full review rerun is needed
+for this direct narrow verification support. Original review remains unchanged.
+
+The old head is retained at
+`refs/heads/2026-11-29-worker-monitor-visibility-ci-46413802273-attempt1`.
+There are now 20 changed paths; the original M1/M2 commits remain unchanged,
+and final A1 includes these two test support lines. No new migration, dependency
+or product boundary. Lead verified clean source, unchanged remote master,
+published with an exact old-head lease, confirmed remote head equality and
+refreshed the comparison. [New Check run 46432160886](https://github.com/aither64/dev-workspace/actions/runs/46432160886),
+attempt 1, targets exact `8fe8db89ad4d4ee98258b57b6efe5cb1238040a6`.
+Runtime-CI monitor `b80f7746-3b99-4ad0-ae94-74f7b2a028e9` acknowledged durable
+observation. CI is pending; no duplicate local package build, deployment or
+integration was performed.
+
+## M3 CW provider review packet
+
+This is final review of the completed CW provider change before publication and
+remote selection by DW. The later DW monitor projection/pin has a separate
+committed review boundary. User requested monitor notifications under Activity,
+with readable formatting instead of JSON in Message-only chat. The settled M3
+brief at the top of [design](design.md) and M3-I evidence identify both current
+consumers and the unchanged canonical-data requirements.
+
+CW worktree: `/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-11-29-worker-monitor-visibility/codex-web`.
+Exact full range: `f7b22deccea4dad0bb222dc982e84f905ca3b88a..3360e1bc6b8a56f1fcb5b235c4498dde6bad863c`.
+One commit, `conversation: present typed messages as activity`, three files,
+47 insertions / 4 deletions: `conversation/assets/conversation.js`,
+`test/conversation_browser_contract_test.cjs`, `docs/reference.md`.
+No native-client/protocol change, dependency update, migration, obsolete history
+or repeated update stream. Clean source/index and whitespace independently
+checked by lead. Author remains implementer1; reviewer is independent reviewer0.
+
+The generic shared filter treats the existing activity object as Activity while
+preserving error/team precedence. The existing typed renderer honors string
+`displayText`, including empty, and retains canonical `text` for user-message
+copy and receipts. CW never parses monitor envelopes. DW's native/Pi presentation
+hooks will supply the annotation after selecting this exact provider. Standalone
+CW and the DW mounted conversation share these functions; current DW baseline
+`8fe8db89` pins the old CW base. Older servers lacking annotations retain old
+presentation; no persisted content is rewritten. No monitor worker/delivery/wake
+behavior or new provenance infrastructure is part of M3.
+
+Quick check reported by owner, process 96017 exit 0, from CW:
+
+```sh
+nix develop --no-update-lock-file --command bash -c 'set -e; node --check conversation/assets/conversation.js; node --check test/conversation_browser_contract_test.cjs; node test/conversation_browser_contract_test.cjs'
+```
+
+The existing shipped consumer exercises filter/body/copy, absent/empty/present
+display text, malformed metadata and precedence. Owner's staged/working whitespace
+checks passed; no declared hook framework and no hook bypass. No long checks or
+publication yet. Required writing pass applied directly by lead to labels and
+reference paragraph; adjacent filter prose was made consistent. Documentation
+home is CW `docs/reference.md` (consumer developer reference, existing README
+entry path); no moves, retired instructions or new rollout claims.
+
+Lead risk classification: high for shared public presentation/canonical-data
+compatibility. Assign the same retained reviewer0, gpt-6.1-sol/xhigh/read-only,
+all four applicable lanes. Inspect the complete CW range and representative
+consumer seams; do not treat this provider stage as final DW or deployment
+approval. Save report unchanged through lead as `review-m3-cw.md`.
+
+### M3 CW review and publication outcome
+
+Reviewer0 completed independent final review of the exact full CW provider range
+`f7b22dec..3360e1bc` in all four lanes with no findings; the complete report is
+saved unchanged in [review-m3-cw.md](review-m3-cw.md). Lead accepted its complete
+history/no-migrations/no-obsolete-streams and documentation conclusions, verified
+clean exact source and fresh unchanged upstream base, published the feature
+branch over SSH and confirmed remote exact-head equality. Comparison captured.
+[CW Check run 46448439509](https://github.com/aither64/codex-web/actions/runs/46448439509),
+attempt 1, exact `3360e1bc6b8a56f1fcb5b235c4498dde6bad863c`, passed via runtime-CI
+observer `db922a56-234d-44e8-ae25-8fa4a118f2a6`. DW consumer preparation remains
+uncommitted and requires its own coherent pin/check/review boundary.
+
+## M3 DW committed consumer appendix
+
+Owner: implementer1. This receipt supersedes the preceding uncommitted DW
+status. The M3 delta is
+`8fe8db89ad4d4ee98258b57b6efe5cb1238040a6..6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c`,
+one logical commit, `portal: present monitor notifications as activity`.
+The worktree is
+`/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-11-29-worker-monitor-visibility/dev-workspace`.
+Source and index are clean. Commit used a temporary message file with `git commit
+-F`; no hook framework is declared, only sample Git hooks are installed, and no
+hooks were bypassed. No DW publication, merge or deployment was performed.
+
+### Delivered scope and files
+
+The exact runtime envelope receives typed Activity, readable source/result,
+bounded report excerpts, a validated GitHub run link where applicable, and
+complete original Details. Non-GitHub CI remains plain text under CI monitor.
+Zero duration is omitted; positive duration is explicitly reported. Canonical
+kind/text/identity/digest/attachments and copy text remain unchanged. Native and
+Pi use their existing presentation hooks and the shipped shared CW consumer.
+Malformed/ordinary JSON keeps fallback; valid pasted envelopes share formatting
+as an intentional display hint. This grants no runtime authority or wake.
+
+Seventeen files, 400 insertions / 14 deletions:
+
+```text
+docs/workspace-portal.md
+flake.lock
+flake.nix
+nix/workspace-portal.nix
+portal/go.mod
+portal/go.sum
+portal/internal/web/browser_contract_test.cjs
+portal/internal/web/monitor_transcript.go
+portal/internal/web/monitor_transcript_test.go
+portal/internal/web/pi_workflows.go
+portal/internal/web/pi_workflows_test.go
+portal/internal/web/server.go
+portal/internal/web/server_test.go
+portal/internal/web/static/app.js
+portal/internal/web/templates/automatic-archival.html
+portal/internal/web/templates/index.html
+portal/internal/web/templates/session.html
+```
+
+App module version is 33 (from 32); all three app entry points use 89 (from 88).
+The approved writing is unchanged. Documentation routing: monitor presentation
+→ portal users/developers, feature reference →
+`docs/workspace-portal.md#monitor-notification-presentation` → the native/Pi and
+shipped-consumer checks below. Generic field/filter behavior remains owned by
+CW `docs/reference.md`. No documentation was moved or recovery rule retired.
+
+### Dependency and complete history
+
+The only dependency update stream selects reviewed/published CW
+`3360e1bc6b8a56f1fcb5b235c4498dde6bad863c` from `f7b22dec` once in this M3
+commit: Go `v0.0.0-20261130150437-3360e1bc6b8a`, matching Nix input/lock revision,
+NAR hash `sha256-exeN8pKEMdO/pvyf3lqHbJbOIW8LhIAJZWnlctT2OpU=`, and vendor hash
+`sha256-FNKQGMr7LMtHEazIUaC5ZnyqJyOKFjN0uRxbjoFx5D4=`. No unrelated module or
+flake input changed, no local replacement/distribution was added, and no
+intermediate pin commit remains. CW source stayed clean at the reviewed head.
+CW review/publication/CI evidence is retained above, without another owner watch.
+
+Complete DW history from original base
+`857b16b75e7958f7595a661a0c8779120cdf2e7e` to current head:
+
+```text
+ca795a6b2c5c294cf37ccac1637b9f4db361ff08 portal: expose read-only monitor inventory
+3612c75e8dc953c61229daf315dc448ddaef10c2 portal: show recipient-specific monitor status
+8fe8db89ad4d4ee98258b57b6efe5cb1238040a6 portal: refresh activity across transcript transitions
+6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c portal: present monitor notifications as activity
+```
+
+Earlier R1 corrections were consolidated as documented above; M3 adds no fixup,
+superseded approach or unused compatibility path. There are no migrations in
+the complete feature range and no new persistence/protocol/delivery format.
+No migration was merged, released, deployed or externally consumed. Existing
+retained-state recovery remains unchanged. Older browsers/servers can retain
+the old presentation until compatible assets reload; canonical history is not
+rewritten. Pi projection parity does not establish live Pi notification dispatch.
+
+### Focused verification and failed-attempt accounting
+
+Commands ran from the DW worktree, using its Nix environment and the documented
+absent test-provider catalog path. The retained scripts in `/tmp` contain these
+exact focused commands; no full package/integration suite was launched:
+
+```sh
+export DEV_WORKSPACES_CODEX_PROVIDERS=/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/absent-test-providers.json
+nix develop --no-update-lock-file --command bash -c 'set -e
+node --check portal/internal/web/static/app.js
+node --check portal/internal/web/browser_contract_test.cjs
+bash nix/check-codex-web-pin.sh portal/go.mod v0.0.0-20261130150437-3360e1bc6b8a "$(command -v jq)"
+go -C portal test -mod=readonly ./internal/web -count=1 -run "Test(MonitorTranscript|CommunicationTranscriptProjection|CommunicationPresenterPreservesExistingMetadata|PiTranscriptUsesSharedSanitizedMarkdownForFullPageAndLive|ShippedBrowserClientMatchesSessionAPI|BrowserAssetVersionsForRetryAndQuestionUI)"'
+nix build --no-link --print-build-logs .#packages.x86_64-linux.default.goModules
+```
+
+- Initial parent-owned process 1561 ended exit 1: minimal DOM fixture lacked
+  `childNodes`, and an older-page fixture used literal `older` instead of a valid
+  opaque cursor. Both fixture assumptions were corrected together, preserving
+  production validation and all assertions. Log:
+  `verification/m3-dw-focused-fixture-red.log`.
+- Fresh installed Luna/low watcher `m3_dw_verify`, sole batch process 89489,
+  ran `bash /tmp/m3-dw-batch.sh` once. Focused commands passed, web 1.954s:
+  `verification/m3-dw-focused.log`. The subsequent vendor probe ended exit 1
+  with the expected fixed-output mismatch after the CW update; its reported hash
+  is the final hash above: `verification/m3-dw-vendor-probe.log`.
+- Applied that hash and ran only the same measured-quick vendor command inline,
+  process 67287, exit 0: `verification/m3-dw-vendor-green.log`. Final evaluated
+  dependency derivation is
+  `/nix/store/0dm0mb18vlr8yp0xl8f9519mbcnvkjpx-dev-workspace-0.2.0-go-modules.drv`,
+  output `/nix/store/y52n9r78253i9dbk0djfwgjk9ra9j52v-dev-workspace-0.2.0-go-modules`.
+- Before commit, extended the existing shipped-consumer matrix with non-GitHub
+  CI and explicit link counts, proving Activity membership/generic label/no link.
+  Only that affected test was repeated, process 60043, exit 0, web 0.211s:
+  `verification/m3-dw-consumer-provider.log`. Exact supplemental command:
+
+  ```sh
+  nix develop --no-update-lock-file --command bash -c 'set -e
+  gofmt -w portal/internal/web/monitor_transcript_test.go
+  DEV_WORKSPACES_CODEX_PROVIDERS=/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/absent-test-providers.json go -C portal test -mod=readonly ./internal/web -count=1 -run "^TestMonitorTranscriptSharedConsumer$"'
+  ```
+
+All check processes are terminal; no owned check remains running. Working and
+staged whitespace checks passed. No existing successful test was rerun solely
+for index/commit changes. Tests cover producer-shaped envelopes through both
+presentation hooks and actual pinned filter/body/copy functions, native
+full/current/older HTTP reads, Pi full/live presentation, all four filters,
+complete Details/copy, identity preservation, repeat projection, malformed and
+ordinary fallback, reported duration, and safe links/text.
+
+Remaining gates belong to lead: affected independent DW review, final-head
+package/CI verification, publication and any authorized deployment preparation.
+No current product gap is known inside the settled M3 scope. The exclusive DW
+source/index/commit window is released; findings ownership remains implementer1.
+
+
+### M3 DW final review and publication outcome
+
+Retained reviewer0 completed all four lanes with no findings at the full range
+`857b16b75e7958f7595a661a0c8779120cdf2e7e..6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c`.
+The unchanged report is [review-m3-dw.md](review-m3-dw.md). Lead accepted the
+history, migration, dependency and documentation conclusions. Fresh default is
+still `857b16b7`; exact feature publication was verified over SSH and comparison
+captured. Final Check run `46453223532`, attempt 1, exact `6249cc4b` is observed
+by runtime operation `6405f084-650e-469e-b366-058a8905cae6`. No duplicate local
+package suite. Earlier baseline run `46432160886` succeeded on `8fe8db89`.
+Deployment preparation is separate in [rollout.md](rollout.md); no deployment or
+integration success is asserted.
+
+## M4/S1 committed styling appendix
+
+Owner implementer1; sufficient direct/architect briefs and package boundaries
+are at the top of [design.md](design.md). M4 requested a subtle blue monitor
+result background, with current filter placement preserved. S1 corrects the
+crowded separator in the existing conversation status bar. There is no new
+classifier, parser, filter migration, renderer, framework, dependency or control.
+Availability work remains the separate A2 package.
+
+Exact M4/S1 range:
+`6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c..aec6b770c93644e5684e616f34135a014a99fd9d`.
+One logical commit: `portal: distinguish monitor results with blue styling`.
+Ten files, 70 insertions / 21 deletions:
+
+```text
+docs/workspace-portal.md
+portal/internal/web/monitor_transcript.go
+portal/internal/web/monitor_transcript_test.go
+portal/internal/web/pi_workflows_test.go
+portal/internal/web/server_test.go
+portal/internal/web/static/app.js
+portal/internal/web/static/style.css
+portal/internal/web/templates/automatic-archival.html
+portal/internal/web/templates/index.html
+portal/internal/web/templates/session.html
+```
+
+Both native/Pi assignments set existing `Activity.Action=monitorOutcome`.
+`appendMessage` adds `.monitor-outcome`, with blue `#162b45`, border `#355f86`
+and normal readable text color after the existing semantic rules. Styling also
+wins against ordinary user placement; ordinary messages/JSON/malformed inputs
+and other typed activities retain their colors. Canonical kind/text/IDs/digest,
+Details, copy, safe links, metadata priority and current shared filtering stay
+unchanged. S1's accepted scoped `white-space: pre-wrap` is included unchanged.
+No DOM/control or visible label was added.
+
+Cache delivery is one coherent stream in this commit: session stylesheet
+31 → 32 and app 89 → 90 across the three owning templates. Shared CW module
+version 33, reviewed CW `3360e1bc6b8a56f1fcb5b235c4498dde6bad863c` and every
+Go/Nix pin/hash remain unchanged. The earlier M3 cache/dependency update is an
+already reviewed, published and deployed source boundary, not a superseded
+unconsumed styling attempt. S1 never had a separate commit. No obsolete M4/S1
+history, fixup-only commit, transitional migration or repeated dependency update
+was introduced.
+
+Full DW series from original base
+`857b16b75e7958f7595a661a0c8779120cdf2e7e` through this package's receipt head:
+
+```text
+ca795a6b2c5c294cf37ccac1637b9f4db361ff08 portal: expose read-only monitor inventory
+3612c75e8dc953c61229daf315dc448ddaef10c2 portal: show recipient-specific monitor status
+8fe8db89ad4d4ee98258b57b6efe5cb1238040a6 portal: refresh activity across transcript transitions
+6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c portal: present monitor notifications as activity
+aec6b770c93644e5684e616f34135a014a99fd9d portal: distinguish monitor results with blue styling
+```
+
+No migrations exist in the complete range. M4 uses an existing optional Activity
+field, adds no protocol/store/delivery/wake behavior and rewrites no retained
+history. Old browser code ignores the styling marker until reload. No supported
+recovery path was removed. Earlier consolidated R1 history and migration
+provenance remain recorded above; A2's later commit belongs to its own receipt.
+
+### Quick verification and ownership
+
+Formatted the four touched Go files with `gofmt -w` and passed
+`node --check portal/internal/web/static/app.js` plus working/staged
+`git diff --check` in the repository Nix environment. No product test was added
+solely to mirror separator spacing. The existing shared-consumer fixture now
+executes the real DW append path and pinned shared CW renderer/filter/copy;
+its small DOM collaborator remains limited to the Node contract, while Chromium
+uses the real browser DOM for computed colors/contrast.
+
+The single focused command ran with these exact environment selections:
+
+```sh
+export NODE_PATH=/nix/store/fg778x0631ld4xd8fim2kbvxll5715xp-playwright-test-1.59.1/lib/node_modules
+export PLAYWRIGHT_BROWSERS_PATH=/nix/store/f0rap655j6wmqbfvqdw445kwcxkxwf7n-playwright-browsers
+export PORTAL_BROWSER_TEST=1
+export DEV_WORKSPACES_CODEX_PROVIDERS=/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/absent-test-providers.json
+nix develop --no-update-lock-file --command go -C portal test -mod=readonly ./internal/web -count=1 -v -run 'Test(MonitorTranscript|CommunicationTranscriptProjection|CommunicationPresenterPreservesExistingMetadata|PiTranscriptUsesSharedSanitizedMarkdownForFullPageAndLive|ShippedBrowserClientMatchesSessionAPI|BrowserAssetVersionsForRetryAndQuestionUI)'
+```
+
+Run once by `bash /tmp/m4-s1-focused.sh`, tool session `44944`, exit 0; web
+4.438s. Log: `verification/m4-s1-focused.log`. All selected tests passed;
+`TestMonitorTranscriptSharedConsumer` passed in 2.57s and reported 17 actual
+append results at desktop 1365px and mobile 390px, blue/ordinary color checks
+and text contrast ≥4.5:1. It includes a tagged ordinary-user container to prove
+styling independence from filter category. Native/Pi hooks, canonical
+identity/copy/Details, existing precedence/fallback and asset equality checks
+remain covered. The accepted unchanged S1 geometry/keyboard results in
+[activity-diagnosis.md](activity-diagnosis.md#s1-monitor-separator-spacing-2026-11-30)
+are reused within their exact selector scope; no mobile retry was added here.
+
+The owner mistakenly launched the batch in the parent instead of the planned
+fresh verification utility, reported that ownership deviation and joined the
+same process. No duplicate watcher/run or outstanding command/browser effect
+remains. The shared tree included disjoint uncommitted A2 code, but this batch
+did not select its monitor-view tests. No broad package/CI run was started.
+
+Documentation routing: monitor result appearance → portal users/developers,
+feature reference → existing
+`docs/workspace-portal.md#monitor-notification-presentation` → projected
+native/Pi and actual append/color assertions above. Lead directly approved the
+one added sentence, “Monitor results use a blue background.” Existing contracts
+are preserved; no document moves or operational instructions were added.
+
+Commit used a temporary message file and `git commit -F`; no declared hook
+framework is present and no hook was bypassed. Only the ten owned paths were
+staged; index was empty at explicit window release, with the four peer A2 Go
+files preserved unstaged. Source/index/commit window released to implementer0
+and lead; findings ownership retained. No push, claim, activation or runtime
+input. Remaining gates are affected independent review, ordinary final-head
+package/CI and any later authorized deployment/reload. Candidate rendering is
+verified; blue styling is not claimed active in the user's retained old tab.
+
+
+## A2 committed freshness correction and final branch inventory
+
+Implementer0; 2026-11-30. This appendix supplies package evidence for the lead's
+already assigned affected independent review; it is not a review conclusion.
+
+A2 follows the top `design.md` brief and observed backend race in
+[availability-recurrence.md](availability-recurrence.md). A poll published while
+strict snapshots were read could be compared with request-start time and
+falsely counted stale. The internal reader now accepts a clock callback,
+sampled once **after both strict snapshots**; both native and Pi web callers
+pass `time.Now`. The public DTO, final response timestamp, admission/owner
+rechecks, real-future negative-age guard, inclusive 60-second cutoff, failed/
+unowned poll handling, terminal precedence and bounded native reads remain.
+No clock clamping, grace window, polling/control change or UI code was added.
+
+### Exact source and complete series
+
+DW repository `git@github.com:aither64/dev-workspace.git`, worktree
+`/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-11-29-worker-monitor-visibility/dev-workspace`.
+Complete base `857b16b75e7958f7595a661a0c8779120cdf2e7e` → final
+`09435b1301b956aa0965f4145083ce29f7ec554c`:
+
+| Commit | Logical purpose |
+| --- | --- |
+| `ca795a6b2c5c294cf37ccac1637b9f4db361ff08` | portal: expose read-only monitor inventory |
+| `3612c75e8dc953c61229daf315dc448ddaef10c2` | portal: show recipient-specific monitor status |
+| `8fe8db89ad4d4ee98258b57b6efe5cb1238040a6` | portal: refresh activity across transcript transitions |
+| `6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c` | portal: present monitor notifications as activity |
+| `aec6b770c93644e5684e616f34135a014a99fd9d` | portal: distinguish monitor results with blue styling |
+| `09435b1301b956aa0965f4145083ce29f7ec554c` | portal: evaluate monitor freshness after snapshot reads |
+
+Full final inventory: **31 files, 2,883 additions / 44 deletions**.
+The [exact inventory receipt](verification/a2-final-inventory.json) retains all
+31 full paths, full commit series and diffstats, plus the 14-path postdeployment
+and four-path A2 inventories. Existing earlier review/history/rewrite mappings
+in this packet retain their original provenance; this follow-up rewrites none.
+
+Accepted deployed base `6249cc4b` → final `09435b13` is **14 files,
+205 additions / 59 deletions**, covering M4/S1 and A2 only:
+
+```text
+docs/workspace-portal.md
+portal/internal/monitoroperation/view.go
+portal/internal/monitoroperation/view_test.go
+portal/internal/web/monitor_transcript.go
+portal/internal/web/monitor_transcript_test.go
+portal/internal/web/monitor_view.go
+portal/internal/web/monitor_view_test.go
+portal/internal/web/pi_workflows_test.go
+portal/internal/web/server_test.go
+portal/internal/web/static/app.js
+portal/internal/web/static/style.css
+portal/internal/web/templates/automatic-archival.html
+portal/internal/web/templates/index.html
+portal/internal/web/templates/session.html
+```
+
+A2 alone is parent `aec6b770c93644e5684e616f34135a014a99fd9d` →
+`09435b1301b956aa0965f4145083ce29f7ec554c`, **four files,
+135 additions / 38 deletions**:
+
+```text
+portal/internal/monitoroperation/view.go
+portal/internal/monitoroperation/view_test.go
+portal/internal/web/monitor_view.go
+portal/internal/web/monitor_view_test.go
+```
+
+It is one focused logical correction, with no abandoned A2 commits or repeated
+update stream. There are **no migrations**, persisted-format changes, new
+protocol/schema versions or transitional state in A2/M4, and no new dependency
+bump. The complete historical range still includes the previously accepted
+M3 CW pin/vendor update to `3360e1bc6b8a56f1fcb5b235c4498dde6bad863c`;
+this is not an A2 dependency change or another pin stream. CW, configuration
+`46757a10` and workspace `e19b7810` were untouched. M4/S1 remains a separate
+accepted-purpose presentation commit; no peer change was repaired or staged.
+
+### Regression and quick evidence
+
+`TestMonitorViewFreshnessClockFollowsBothSnapshots` uses the existing store
+read counter, one native record and two observers: the clock must be sampled
+exactly once after all three strict record reads. Controlled timestamps model
+`request start < successful poll <= evaluation time`, with a current count of
+two. The same fixture covers genuinely future evidence by 1 ns, the exact
+60-second cutoff, 1 ns beyond it and a failed poll. No sleep, new store
+interface or production test hook is used. It also checks zero read effects.
+Existing native/Pi, ownership, previous-target, terminal/canceled, unknown/
+unowned poll, cold probe and timeout tests remain. The real HTTP fixture
+verifies two current/effective records through both ordinary and catalog-free
+admission. Both adapters compile against the same changed internal signature.
+
+Formatting in the repo Nix shell passed. Sole focused batch, tool session
+`61988`, exit 0:
+
+```sh
+nix develop --no-update-lock-file -c bash -c 'set -o pipefail
+export DEV_WORKSPACES_CODEX_PROVIDERS=/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/absent-test-providers.json
+go -C portal test -mod=readonly -count=1 -run "^TestMonitorView(Empty|Native|Current|CI|Freshness|PiRetains|Probe|Multiple|Detached|Reactivated|Unknown|HTTP|Passive|Post)" ./internal/monitoroperation ./internal/web 2>&1 | tee /home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/a2-monitor-view.log'
+```
+
+Results: monitoroperation **0.778 s**, web **1.649 s**.
+[Exact log](verification/a2-monitor-view.log); four source hashes in
+`verification/a2-owned-source.sha256` matched the committed bytes. Existing
+browser/count coverage is reused; no UI/browser/Contracts selection, broad
+package, CI or repeated passing check ran for A2. Owned and staged whitespace
+checks passed. Nix `git commit -F` session `32114` exited 0 with normal hooks;
+no hook framework is declared and the common hook directory has samples only.
+Commit window was released after clean worktree/index proof. No source bytes
+changed between quick checks and commit, so no rerun was needed for indexing.
+
+### Documentation, limits and next dependency
+
+| Topic | Reader / class | Authoritative placement | Evidence / limit |
+| --- | --- | --- | --- |
+| Freshness evaluation boundary | Implementer / source rationale | `portal/internal/monitoroperation/view.go` comment beside clock sample | Both strict snapshots precede evaluation; deterministic regression |
+| Captured fault and A2 execution | Lead/reviewer / individual evidence | `availability-recurrence.md`, this appendix and focused log | Source race fixed; postdeployment affected-session confirmation remains |
+| Existing inventory freshness contract | Operator/user / reference | `docs/workspace-portal.md` monitor subsection | 60-second and failed-poll semantics unchanged; no A2 prose rewrite needed |
+
+No new user-visible wording or product documentation was necessary for A2.
+The existing feature reference stays accurate; M4's separate wording and blue
+presentation evidence are in its preceding appendix. The activity/timing
+recurrence remains a **separate unresolved browser-evidence issue**, not a
+claimed result of this backend monitor fix.
+
+The retained reviewer is already assigned the combined committed delta and
+complete history by lead. Its decision is pending; this appendix does not
+assert an independent pass. Prior package/variant results at `6249cc4b` do not
+prove final `09435b13` checks. After affected review, lead owns final-head
+verification and one bounded postdeployment affected-session observation under
+the existing design. No push, merge, claim, activation, new package framework or
+lifecycle action is part of A2. Findings ownership remains with implementer0.
+
+
+## A3 committed initial-load activity recovery
+
+Implementer0; 2026-11-30. This appendix supersedes the earlier next-phase source
+status for review of the added A3 delta; it is implementation evidence, not an
+independent review conclusion. [Top A3 design](design.md#a3-sufficient-fix-brief-initial-activity-recovery-2026-11-30)
+and [occurrence evidence](availability-recurrence.md#a3-post-d4-image-4-and-existing-log-metadata)
+own the accepted scope and attribution limits. The avoidable stale-response /
+30-second retry defect is corrected; attribution of the user's image to this
+specific ordering, and postdeployment initial-load acceptance, remain unproven.
+
+### Source, complete history and compatibility
+
+Repository/worktree remain `git@github.com:aither64/dev-workspace.git` /
+`/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-11-29-worker-monitor-visibility/dev-workspace`.
+A3 is one focused commit, parent `09435b1301b956aa0965f4145083ce29f7ec554c` →
+**`2697283aa8ff4989d8463b671d8136106a2c19ea`**, `portal: recover activity promptly on initial page reads`.
+Its eight files are **318 additions / 88 deletions**:
+
+| Owned file | Delta / purpose |
+| --- | --- |
+| `portal/internal/web/activity.go` | 51+/33−; one bounded cancellable remaining-floor wait and post-wait revalidation |
+| `portal/internal/web/activity_test.go` | 163+/41−; deterministic floor, sharing, cancellation/admission/backoff and event-generation regressions |
+| `portal/internal/web/static/app.js` | 1+/1−; reconciled display availability selects idle cadence |
+| `portal/internal/web/read_cycle_browser_test.cjs` | 89+/2−; initial-load / recovery / cadence through actual renderer and lane, fixture alignment |
+| `portal/internal/web/templates/session.html` | 1+/1−; app90 → app91 |
+| `portal/internal/web/templates/index.html` | 1+/1−; app90 → app91 |
+| `portal/internal/web/templates/automatic-archival.html` | 1+/1−; app90 → app91 |
+| `docs/workspace-portal.md` | 11+/8−; existing activity paragraph, lead-approved wording |
+
+Complete base `857b16b75e7958f7595a661a0c8779120cdf2e7e` → A3 head is seven commits:
+
+| Exact commit | Logical purpose |
+| --- | --- |
+| `ca795a6b2c5c294cf37ccac1637b9f4db361ff08` | M1 read-only inventory |
+| `3612c75e8dc953c61229daf315dc448ddaef10c2` | M2 recipient-specific UI |
+| `8fe8db89ad4d4ee98258b57b6efe5cb1238040a6` | A1 transcript-transition refresh |
+| `6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c` | M3 notification presentation and CW pin |
+| `aec6b770c93644e5684e616f34135a014a99fd9d` | M4/S1 blue styling and spacing |
+| `09435b1301b956aa0965f4145083ce29f7ec554c` | A2 post-snapshot freshness clock |
+| `2697283aa8ff4989d8463b671d8136106a2c19ea` | A3 initial-load activity recovery |
+
+Final complete inventory is **31 files, 3,136 additions / 67 deletions**. Exact
+base-to-head numstat (including the existing M3 dependency stream):
+
+```text
+60	0	docs/workspace-portal.md
+4	4	flake.lock
+1	1	flake.nix
+1	1	nix/workspace-portal.nix
+1	1	portal/go.mod
+2	2	portal/go.sum
+10	0	portal/internal/agentbackend/README.md
+293	0	portal/internal/monitoroperation/view.go
+533	0	portal/internal/monitoroperation/view_test.go
+91	37	portal/internal/web/activity.go
+262	0	portal/internal/web/activity_test.go
+11	0	portal/internal/web/browser_contract_test.cjs
+1	1	portal/internal/web/composer_handoff_contract_test.cjs
+1	1	portal/internal/web/composer_retry_contract_test.cjs
+174	0	portal/internal/web/monitor_transcript.go
+200	0	portal/internal/web/monitor_transcript_test.go
+224	0	portal/internal/web/monitor_view.go
+252	0	portal/internal/web/monitor_view_browser_test.cjs
+126	0	portal/internal/web/monitor_view_browser_test.go
+399	0	portal/internal/web/monitor_view_test.go
+1	0	portal/internal/web/pi_workflows.go
+9	1	portal/internal/web/pi_workflows_test.go
+132	5	portal/internal/web/read_cycle_browser_test.cjs
+5	0	portal/internal/web/server.go
+28	0	portal/internal/web/server_test.go
+48	6	portal/internal/web/static/app.js
+230	0	portal/internal/web/static/monitors.mjs
+21	0	portal/internal/web/static/style.css
+1	1	portal/internal/web/templates/automatic-archival.html
+1	1	portal/internal/web/templates/index.html
+14	5	portal/internal/web/templates/session.html
+```
+
+[Exact machine-readable inventory](verification/a3-final-inventory.json) retains
+both ranges and the full series. No history was rewritten for A3; no obsolete A3
+commit stream exists. Earlier reviewed/consolidated mappings stay intact.
+There are **no migrations**, persisted-format/protocol changes, new dependency
+updates or pin changes in A3. The pre-existing M3 CW pin remains
+`3360e1bc6b8a56f1fcb5b235c4498dde6bad863c`; style32/CW33 remain unchanged.
+The deployed predecessor boundary is DW `09435b13`, configuration `5633fccd`,
+workspace `0d591e0e`, profile `2fszk27z…`; A3 is not yet deployed or published by
+this owner. No earlier deployed commit is relabeled merged. No default changes,
+claim, activation or lifecycle action occurred.
+
+### Behavior and focused evidence
+
+A dirty idle cache read waits only the remainder of the existing one-second
+floor, once. It releases `readMu`, retains its per-thread gate and one of the four
+read slots, honors cancellation and rechecks admission, failure/backoff and cache
+state afterward. The invalidation generation is captured after waiting: events
+during the wait join that observation; an event during the native read still
+makes its result stale. There is one native read, no retry loop. Existing fresh
+wake admission, observer budgets, current ownership, failure evidence, timing
+totals and partial coverage remain intact. Browser scheduling and local throttle
+both require `currentActivityDisplay().available` before using idle30s;
+unusable observations use active5s without hiding their warnings.
+
+Standard `testing/synctest` in the pinned Go **1.26.6** environment provides virtual
+time, not a production clock/wait hook or wall-clock ordering sleeps. Tests cover
+a 250ms-old idle cache waiting exactly the remaining750ms, duplicate reader
+sharing, unrelated-thread progress, events during wait/read, immediate canceled
+waits and released gates/slots, changed admission and retained genuine backoff.
+Existing active-five-second and global-four-slot checks also pass.
+
+The existing consumer fixture mounts shipped `currentActivityDisplay`, renderer,
+clock, read lane and initial transcript/connected callbacks for native and Pi.
+It checks initial Loading through the pending floor, one follow-up behind an old
+read, retained Refreshing then Idle, genuine stale/wrong-turn HTTP200/failure
+warnings and five-second recovery, and coherent idle30s in both scheduling and
+local throttling. Existing hide/resume, replacement/late-response, deadlines,
+readiness, totals and partial-timing assertions remain. Fixture cadence/freshness
+values now match shipped policy; an old expiry assertion uses that budget, and
+the slot-only fixture explicitly has no available mounted display.
+
+Exact focused batch, canonical DW cwd above:
+
+```sh
+nix develop --no-update-lock-file --command bash /home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/a3-quick.sh
+```
+
+The retained thin script guards base/head and ten source/module hashes, checks
+Go formatting and app/fixture syntax, then runs:
+
+```sh
+node --test portal/internal/web/read_cycle_browser_test.cjs
+export DEV_WORKSPACES_CODEX_PROVIDERS=/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/absent-test-providers.json
+go -C portal test -mod=readonly -count=1 -json -run '^(TestActivity|TestBrowserAssetVersionsForRetryAndQuestionUI)' ./internal/web
+```
+
+It also checks whitespace and final hashes. Final input manifest SHA256:
+`6d95eb7d1d92fca59e853bab4b9146246f7dd3c0e7709774af7e3c8ad4eb4991`.
+Fresh watcher `a3_corrected_quick_watcher`, command session **68354**, **exit0**,
+about44.6s including Nix preparation: Node **41/41**, Go web **4.836s**,
+**15** top-level Activity tests plus asset contract, **19** pass events including
+three subcases, no skips/failures. [Full log](verification/a3-quick.log) and
+[Go JSON](verification/a3-activity-green.jsonl) retain complete results. Selected
+watcher package `2fszk27z…`, catalog `4ae58b06…`, Luna/low/full_access and matching
+native utility config were used; all owned work terminated before commit.
+
+The initial batch, session66787 exit1 (~21s), stopped before Go: Node36/41.
+Four narrow lane fixtures lacked the new display-helper dependency; one retained
+idle-expiry assertion assumed the older shortened budget. New A3 consumer cases
+already passed. These fixture-only causes were repaired together, preserving
+assertions and all production source bytes. Original log/manifest/script remain
+as `verification/a3-quick-attempt1.log`, `a3-quick-attempt1.sh` and
+`a3-quick-inputs-attempt1.sha256`; there was no unchanged retry or full-suite run. No warning suppression, native-read timeout increase or test alarm change
+was made.
+
+Normal Nix `git commit -F`, session **67612**, exited0. The repo declares no hook
+framework and has no active nonsample hooks; no bypass occurred. Only the eight
+owned files were staged. Committed bytes match green hashes; clean index/worktree
+and source/cache/index/commit-window release were reported to lead. No passing
+check was rerun for staging/commit metadata.
+
+### Documentation and remaining acceptance
+
+| Topic | Reader/class | Owning location | Evidence / limit |
+| --- | --- | --- | --- |
+| Cadence, pending floor and cancellation/backoff | Portal reader / reference | Existing `docs/workspace-portal.md` activity paragraph | Lead's writing pass applied; no extra document or UI string |
+| Wait locking and generation boundary | Implementer / source rationale | Comment beside the floor wait in `activity.go` | Virtual-time producer tests |
+| Initial-load ordering and limitations | Lead/reviewer / individual evidence | This appendix and [activity diagnosis](activity-diagnosis.md#a3-initial-load-activity-recovery-implementation-receipt) | Actual consumer tests; no deployed initial-load claim |
+
+Lead owns affected independent review of the committed delta plus complete
+history, final-head package/CI and any later publication/deployment/initial-load
+acceptance. Prior V2 success at09435b13 does not prove package checks at2697283a.
+The user screenshot's precise cause is not certified by these regressions.
+No code/check/runtime package remains executing. Capacity returns with A3 findings
+ownership retained through review.
+
+## R2 instruction correction: deployed ownership includes integration
+
+Owner implementer2 executed the lead's bounded direct brief after A3 evidence
+acceptance. The user identified the faulty release rule and authorized merging
+after the work is done, deployed and verified; integration and machine release
+remain lead-owned. This package changed instructions/tests only, with no machine
+claim, deployment, integration or lifecycle operation.
+
+Workspace worktree:
+`/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-11-29-worker-monitor-visibility/workspace`.
+Exact package parent `0d591e0e31a56d4f09ae6e579e7014ae564ba4d7` → committed head
+`c379d7d140784a3d14d27661d21c424f444ea99f`.
+Five assigned files, 44 additions / 35 deletions:
+
+- `docs/coordination.md`: one authoritative machine-retention section requires
+  settled, verified deployment/recovery **and** complete deployed lineage merged
+  into approved remote defaults; unmerged workspace/runtime/configuration/
+  dependency work retains ownership through follow-up. Missing integration proof
+  cannot be bypassed through administrative recovery.
+- `docs/agent-instructions/deployment.md`, `git.md`, `lifecycle.md`: route to
+  that section and restore original installed-guide/integration-proof contracts.
+- `test/agent_instructions_test.rb`: existing focused policy assertions now
+  require both release conditions, follow-up retention, approval/lifecycle
+  separation and removal of the faulty exception. No new framework.
+
+The faulty semantics were traced to
+`b848e8e5604a27af2910cdc5ecfe84568c5664a3` (November 27,
+“rules: release settled machines independently of merge work”). The correction
+preserves unrelated `0635c3912a8a2d74c472592fb84396536763f2ae` administrative
+authority. Its entire Administrative recovery section is byte-identical to the
+parent, SHA256 `668dac03f89f3cdeaa82d23c274b45e7019865e55334b406a2f2e1910b0a1fdc`.
+Original journals, identity/rollback safeguards and genuine recovery remain.
+The main retention paragraph follows the lead's reviewed wording.
+
+Focused check, from the workspace feature worktree:
+
+```sh
+nix develop --no-update-lock-file --command ruby test/agent_instructions_test.rb
+```
+
+Tool session **61970**, **exit 0**: **10 tests, 234 assertions**, zero
+failures/errors/skips; Ruby execution 0.089820s after Nix shell preparation.
+`git diff --check` and staged whitespace checks passed. No full package/build or
+duplicate check was launched. Normal
+`nix develop --no-update-lock-file --command git commit -F
+/tmp/worker-monitor-r2-message.txt` completed in session **31418**, exit 0.
+No hook framework is declared; no hooks were bypassed. Final worktree/index were
+clean and the source/index/commit window was explicitly released.
+
+### Workspace history and pin boundary
+
+At this checkpoint the complete feature range is
+`76c87c112a5b3626cbc96cc308e0623f3d07312b..c379d7d140784a3d14d27661d21c424f444ea99f`:
+
+1. `0d591e0e31a56d4f09ae6e579e7014ae564ba4d7`: existing D4 runtime selection,
+   `flake.nix`/`flake.lock`, unchanged by R2.
+2. `c379d7d140784a3d14d27661d21c424f444ea99f`: this focused instruction/test
+   correction.
+
+There are **no migrations**, persisted-format changes, dependencies, pin updates
+or history rewrites in R2; no superseded R2 approach or compatibility path was
+introduced. The existing D4 pin is not this owner's rewrite. Implementer0 owns
+the next runtime-pin preparation/consolidation after this released window and
+must provide the final repeated-pin-stream disposition to independent review.
+No readiness or integration claim for that future range is made here.
+
+Lead owns acceptance, affected independent review and approved integration;
+machine ownership remains held by the lead until the release conditions are
+proved. R2 findings remain with implementer2 through review follow-up.
+
+
+## D5 final pin/history and deployment-preparation appendix
+
+Lead accepted exact reviewed DW2697283aa8ff4989d8463b671d8136106a2c19ea and R2,
+then authorized final mergeable pin consolidation. Detailed identity, commands,
+reuse and recovery evidence is in [D5 rollout receipt](rollout.md#d5-final-a3-pins-and-buildcopy-preparation).
+This appendix records preparation, not built/deployed/merged success.
+
+Configuration final range:
+`cf4759d50a8c789a6b032e1dff20601e8f9125af` →
+`82cbe466ffeb1af598a344965f03b45ab7a06f08`, one generated runtime pin with complete
+changelog, `flake.lock`7+/7−. Lead explicitly adopted the current target's six
+upstream lock-node changes and rubyzip update; those are not silently reverted.
+Workspace final range: tracking base `76c87c112a5b3626cbc96cc308e0623f3d07312b` →
+pin `e32e78a588ea8f9c0ade444c432781e998508dc7` →
+R2 **`4db1af198373c3a8cce57e7ef41b9219e3f1cf76`**, seven files53+/44−. The two
+pin paths are `flake.nix`/`flake.lock`; R2's separate five paths remain
+`docs/agent-instructions/{deployment,git,lifecycle}.md`, `docs/coordination.md`
+and `test/agent_instructions_test.rb`.
+
+R2 raw binary patch is byte-identical to reviewed0d591e0e..c379d7d1; stable
+patch ID25d7a33efe8e596ef8823e1beb305104b6ddce02 and range-diff “=” are retained
+in [history receipt](verification/d5-workspace-history.json). No R2 behavior,
+admin-recovery text, dependency or migration changed on replay. No obsolete pin
+stream remains in either final feature range. D1 and exact D4 deployed refs /
+receipts remain preserved; rewritten nonancestor pins are not called literally
+merged. DW's seven-commit857b16b7..2697283a series is unchanged from the A3
+appendix, as is CW3360e1bc. No DW/CW source edit occurred in D5.
+
+Normal Nix hooks/format/checker/commits passed; the ambient post-checkout
+rubyzip warning was resolved by correct-environment bundle/hook success,
+without bypass. Both indexes/worktrees were clean and exclusive windows released.
+Lead published final pins/D4 backups with exact remote equalities, defaults
+unchanged and no branch CI. Independent [review-d5.md](review-d5.md) found no
+findings in final general+risk lanes; lead independently confirmed nineteen
+matching runtime paths and R2 equivalence. Prior R2 four-lane review remains
+applicable to its exact preserved patch.
+
+Candidate profile is `/nix/store/jh49bgxfw94q6dmyav6bjpp7090wsdd5-dev-workspace-0.2.0`;
+system is `/nix/store/3cdhz78dxbg2vmby1h43kaf8mwwl1j4k-nixos-system-aitherdev-26.05.20261129.9aa1957`.
+Native/Pi/kernel derivations are unchanged and required outputs are warm;
+no cold compilation is expected.
+One frozen D3-style profile + five workspace compositions + system build/copy-only
+recipe is ready, manifest3e81316a…; no builder/copy/observer ran. The five targets
+are disjoint from V3's five changed application targets. Lead reports final V3
+package pass90015 and owns the remaining separate serial check, then D5 execution,
+claim/activation/integration and release. A new genuine confctl generation must be
+captured from that future build; original347/2026-11-30--21-30-27/maz80 and2fszk
+predecessor/forward-only recovery are retained. D6 received exact profile identity
+only; no browser cutover acceptance is claimed. No executing package remains;
+capacity returned with D5 findings ownership retained.
+
+
+### D5 correction terminal outcome
+
+D5 build/copy preparation is now executed successfully under corrected operation
+`ead87620-ea11-414c-a44b-8743e2390258`, command42869, **exit0**, reported302200ms;
+lead confirms native termination/all effects joined and accepts the exact outputs.
+[Terminal rollout receipt](rollout.md#d5-correction-terminal-buildcopy-receipt)
+links completed artifacts and preserves the earlier failed run and `.git`
+preparation/build-context cause, including bounded source/packaged-skill equivalence.
+The original jh49 expectation is superseded by ordinary Git-context profile
+`/nix/store/p84sl6xvhbwilmz1ryf08k3d74kq9c02-dev-workspace-0.2.0`, drv
+`jjk8aq81pq9pnmqmfgyqax3gz54mg33h`. That successful profile was reused, not rebuilt.
+
+All five corrected workspace compositions passed with the exact planned
+identities. Genuine local confctl generation **`2026-11-30--23-45-48`** records
+`/nix/store/3cdhz78dxbg2vmby1h43kaf8mwwl1j4k-nixos-system-aitherdev-26.05.20261129.9aa1957`
+and DW2697283a / stable9aa1957a; system build and exact-generation copy-only
+completed. Final guards verified unchanged live selections at copy completion.
+This does not certify subsequent activation or D6 acceptance; those remain
+lead/implementer1-owned. Exact pin/history/review/recovery boundaries above remain;
+no source/pin/migration or dependency change occurred in closeout. Original failure
+artifacts, scripts and manifests are unchanged, V3 is not repeated, and no new
+check/build/observer/live-state read was launched. No terminal artifact contradiction
+was found. Evidence closure complete; capacity returned, findings retained.

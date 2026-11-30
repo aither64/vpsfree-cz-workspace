@@ -239,3 +239,507 @@ verified clean, and the third index/commit window was explicitly released to
 the lead and E1 packet owner. No dependency, protocol, persisted format or
 migration changed; A1 has one focused commit and no superseded history.
 Independent final review and broader package verification remain lead-owned.
+
+## CI fixture follow-up
+
+CI run `46413802273`, attempt 1, failed Essential application contracts at
+published head `cb340ff7961b045eb6f20c9db38f81ed5f3d9d4b`. Session creation
+smoke passed. The two failing web cases were
+`TestComposerHandoffRetainsOriginalIntent` and
+`TestShippedBrowserClientMatchesSessionAPI`, both with
+`ReferenceError: refreshActivityForTranscript is not defined`.
+
+The production helper is defined in `app.js` before the sync callback executes.
+Two composer fixtures extract that callback into isolated VM contexts with
+manual display collaborators; neither supplied the newly called helper. The
+read-cycle fixtures already include the real helper. The correction adds a
+no-op collaborator in those two existing composer contexts, preserving all
+admission, retry, readiness and intent assertions. No production source changed.
+
+The lead authorized amending the A1 tip after the focused checks. The unchanged
+parent is `3612c75e8dc953c61229daf315dc448ddaef10c2`; amended head is
+`8fe8db89ad4d4ee98258b57b6efe5cb1238040a6`. The failing published head remains
+at local ref
+`refs/heads/2026-11-29-worker-monitor-visibility-ci-46413802273-attempt1`.
+Old-to-new diff and range-diff contain only the two fixture-line additions and
+the explanatory commit-message paragraph. No migrations, dependency changes or
+other commit rewrites occurred.
+
+Focused checks ran once through the repository Nix environment, with an absent
+fixture provider catalog: `go -C portal test -mod=readonly -count=1 -run
+'^(TestComposerHandoffRetainsOriginalIntent|TestShippedBrowserClientMatchesSessionAPI)$'
+-v ./internal/web`. Both passed (0.87s and 1.42s; package 2.348s).
+`verification/ci-fixture-followup-focused.log` retains the output; the completed
+failure log is `verification/ci-46413802273-attempt1-failed.log`. The check tool
+session 12789 and amendment session 11950 both exited 0. `git diff --check`
+passed; the amended worktree and index were clean and the exclusive window was
+released. No package build, CI rerun, push, merge, deployment or lifecycle action
+was performed. The lead owns acceptance, fresh publication and CI evidence.
+
+The lead accepted this follow-up as direct narrow verification support after
+checking the exact amended head, unchanged production/assertions, focused green
+results and clean worktree. The original independent review is preserved; no
+full review rerun or further owner checks were requested. Fresh final-head
+publication and CI observation remain with the lead.
+
+## Deployed M3 usability verification (2026-11-30)
+
+Implementer1 completed the bounded read-only feature check after lead reported
+activation and machine release. Session identity and retained workspace-write
+settings were verified. Selected profile resolved to
+`/nix/store/xh9kkcmnbnw4j2gb00gns174igvbwwh7-dev-workspace-0.2.0`, containing
+reviewed DW `6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c` and CW
+`3360e1bc6b8a56f1fcb5b235c4498dde6bad863c`.
+
+Feature HTTP reads used the existing private socket
+`/run/user/1000/dev-workspaces/vpsfree-cz/portal.sock` for this session only:
+
+- `GET /api/sessions/2026-11-29-worker-monitor-visibility/thread/page`: 200,
+  newest 50 entries; this window contained no monitor outcome.
+- `GET /api/sessions/2026-11-29-worker-monitor-visibility/thread`: 200,
+  268 entries, including six retained exact runtime outcome envelopes. The three
+  latest sampled outcomes had readable Local command monitor presentation,
+  typed failed/failed/passed status and Details equal to canonical text.
+- `GET /static/app.js?v=89`: 200, SHA256
+  `3216d11655c354fb5cbfaba5c48b6e3e395f2bdfa9950b61d611d2785c0dca8d`;
+  `GET /codex/assets/conversation.js?v=33`: 200, SHA256
+  `0a455bd24e64858afdccb40c4e848c7848fe9f33cfc27092605904f5671d28f1`.
+  Both response bodies matched the corresponding reviewed source bytes.
+- `GET /api/sessions/2026-11-29-worker-monitor-visibility/monitors`, with the
+  current page's `X-Session-Observation` supplied in memory: 200, availability
+  `available`, ten items. Every recipient was current member `lead`, exact
+  thread `01a2286b-b25a-7d52-aa91-26766fdca7f9`; every phase was terminal and
+  notification state accepted. Runtime-CI health was stale and native health
+  unknown. These retained facts establish neither an active healthy wait nor
+  recipient resumption. No new CI observation was started.
+
+A single headless Chromium client then used the actual existing HTTPS session
+page and mounted UI. It consumed the established authentication only in memory;
+the configured development CA validated the server certificate before Chromium
+pinned its leaf SPKI. No credential content was printed or retained. This was
+an existing-portal browser client, without a new server or test-suite launch.
+
+Fresh installed Luna/low utility `m3_deployed_browser` ran the prepared Node/
+Playwright command once, tool session `90387`, exit 0 in about nine seconds.
+The disposable command script `/tmp/m3-deployed-browser.cjs` had SHA256
+`b13d6389872b8835ebb632ad9cdb7d2685fd33ed3a0712598fc216dfcf109bdb`.
+It used the existing Playwright 1.59.1 package/browser paths from the earlier
+rendered fixtures and the repository's Nix environment. No page errors occurred.
+All mutation, off-origin and health requests were blocked; three automatic POST
+attempts were aborted, without sending model input or reconciling delivery.
+
+One upward history action reached real retained item
+`01a22da7-ca73-7020-8516-0882a4f7b638`, canonical input ID
+`2031240e48efb084db5194fbdcb85c5e`. The mounted entry was an event with
+Local command monitor / Passed and visible body
+`bash`, `Exit status: 0`, `Reported duration: 12m 30s`, rather than the raw
+envelope. Details started collapsed and opened visibly. Its complete 1,485-byte
+original and the actual Copy message clipboard result matched byte for byte,
+SHA256 `e9d0dc2125984c76b004b9f975c50024d12767b249293c679ff3a85ae9d8345d`.
+Switching the real tabs kept this item in Activity and All and excluded it from
+Messages. Five thread-page reads occurred during the sole browser run.
+
+This verifies the deployed HTTP projection, installed asset identity and those
+rendered desktop Chromium interactions for retained real native outcomes.
+It does not establish human visual acceptance, mobile/keyboard behavior, live Pi
+notification dispatch, or rendered monitor-inventory-table behavior. Earlier
+review/check evidence remains authoritative for those source contracts. No
+source change, build, new monitor, redelivery, session, model prompt, service
+restart, claim or activation was performed; rollout/state were untouched.
+All owned commands and browser processes are terminal. Evidence is sufficient;
+capacity returned to lead with M3 findings ownership retained.
+
+## S1 monitor separator spacing (2026-11-30)
+
+Owner: implementer1, direct bounded lead brief; DW base
+`6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c`, unchanged CW `3360e1bc`.
+The supplied screenshot remained input only, outside Git. No other session's
+records, worktrees, identity or runtime inputs were modified.
+
+The owning DOM is the conversation status composition in `session.html:198`.
+`monitors.mjs` inserts the existing `" · "` text node before each monitor link.
+Its indicator span is a flex item under `.monitor-activity`, so normal
+whitespace handling collapses the first space. Comparable portal text already
+uses `white-space: pre-wrap` to preserve significant whitespace. The correction
+adds that property only to `.monitor-activity .monitor-indicator` in
+`static/style.css:644`; inline Team row presentation and all application logic
+remain unchanged. The only required cache-delivery change is the session
+stylesheet URL `31` → `32`, pending lead's short cache/commit window.
+
+Actual owning-consumer Chromium geometry was measured read-only against the
+existing portal, with the candidate rule inserted only in browser CSSOM.
+Authentication stayed in memory; the configured CA validated the certificate
+and the browser pinned its SPKI. Mutation/off-origin/health requests were blocked.
+No server, model prompt, monitor or suite was launched.
+
+| View / rule | Space before dot | Space after dot |
+| --- | ---: | ---: |
+| Desktop 1365 × 900, deployed baseline | 0 px | 4.0625 px |
+| Desktop 1365 × 900, candidate | 4.078125 px | 4.0625 px |
+| Mobile 390 × 844, candidate | 4.078125 px | 4.0625 px |
+
+The observed text remained `Idle` and `Monitoring 2`; the accessible label and
+`#monitors` target were unchanged. The link received keyboard focus and Enter
+opened the existing Monitors section. No page errors occurred. The successful
+client blocked two automatic mutation attempts; no backend mutation was sent.
+This verifies the candidate spacing and existing link behavior, not a deployed
+correction or a new availability/health policy.
+
+The first fresh Luna/low geometry command, session `35469`, ended exit 1 at its
+mobile visibility/positive-gap assertion after desktop assertions passed. It
+did not retain mobile rectangles, so its exact failed layout is unknown. The
+diagnostic was corrected to record rectangles and account for the existing
+responsive wrapping boundary, without changing the product candidate. The
+same bounded browser client then ran inline once, session `9087`, exit 0; both
+views were on one line in that recorded run. All owned commands/browser
+processes are terminal. The disposable diagnostic script
+`/tmp/s1-separator-browser.cjs` has SHA256
+`38e5085ec8a2e66fc6922a8b94eaa13e9255483f687c9ff93eb18a244c0f9703`.
+It used the existing Playwright package/browser paths and repository Nix shell.
+CSSOM accepted the actual candidate rule and computed `pre-wrap`; whitespace
+checks passed. No implementation-mirroring test was added.
+
+At this checkpoint only the CSS line is edited, with an empty index. Await the
+lead's short cache/commit release for the two owned product files: `style.css`
+and the session template's stylesheet revision. No app/module/dependency,
+refresh, count, status, wording or availability change is needed. Independent
+affected review and deployed cache refresh remain later lead-owned gates.
+
+## M4 blue monitor results and S1 commit receipt (2026-11-30)
+
+Lead released one coherent M4/S1 styling/cache commit after accepting S1.
+Implementer1 committed
+`6249cc4ba7f12d22262f35b88c5ae3f8eeeacf4c..aec6b770c93644e5684e616f34135a014a99fd9d`
+as `portal: distinguish monitor results with blue styling`. The previous S1
+awaiting-window checkpoint is superseded by this receipt.
+
+Both existing monitor transcript assignments now set the supported
+`Activity.Action` to `monitorOutcome`; `appendMessage` adds `monitor-outcome`
+from that action independently of user/event placement. The existing message
+container receives background `#162b45`, border `#355f86` and `var(--text)`.
+Ordinary user messages retain `#183328`; ordinary JSON, malformed monitor text
+and unrelated typed activities do not receive the semantic class. No parser,
+classifier, filter, canonical input, copy, Details or availability policy changed.
+The accepted S1 `pre-wrap` line is preserved. Cache revisions are session CSS
+31 → 32 and app 89 → 90 in session/index/automatic-archival; CW import 33 and
+all Go/Nix dependency selections are unchanged.
+
+Lead approved the exact additional documentation sentence, “Monitor results use
+a blue background.” It is in the existing monitor presentation paragraph of
+`docs/workspace-portal.md`; all surrounding contracts remain. No UI string was
+added. Product delta: ten owned files, 70 additions / 21 deletions; exact paths
+and the complete branch history are in the M4/S1 review-packet appendix.
+
+Known-quick Go formatting, app.js syntax and whitespace checks passed in the
+repository Nix environment. One focused batch ran from `/tmp/m4-s1-focused.sh`
+(SHA256 `ec197ae68478fca64eeab0a779d2e548d5745c990783a1a7b9b9d9a624dd6a9c`),
+tool session `44944`, exit 0, web 4.438s. Exact command/environment and all
+individual results are retained in the packet and
+`verification/m4-s1-focused.log`. The extended existing monitor consumer fixture
+feeds genuine native/Pi projected entries through shipped CW filter/body/copy
+and DW `appendMessage`, retaining canonical IDs/digest/full Details. Chromium
+verified 17 actual append results at each of 1365px and 390px, including blue
+treatment when the tagged container also has the ordinary user class, unchanged
+ordinary colors, a distinct blue background/border and text contrast at least
+4.5:1. Native full/current/older HTTP and Pi full/live presentation assertions,
+metadata precedence, fallback, existing browser contracts and cache coherence
+also passed. Exact unchanged S1 geometry/action evidence above was reused.
+
+Verification ownership deviation: the owner launched this single batch in the
+parent instead of the planned fresh utility. The same process was observed to
+terminal completion; no duplicate watcher/run was launched, and no command or
+browser process remains active. This deviation was reported to lead explicitly.
+The batch compiled the shared tree with peer A2 changes, but did not select its
+monitor-view tests; A2 verification remains its owner's responsibility.
+
+The commit used a temporary message file with `git commit -F`, without bypassing
+hooks; the repository declares no hook framework. Only the ten owned paths were
+staged. At explicit window release the index was empty and implementer0's four
+A2 monitor-view files remained unstaged. The source/index/commit window and
+watcher slot were released directly to peers and lead. No push, claim,
+activation, runtime input, new dependency or migration was introduced.
+
+Remaining gates: lead acceptance and affected independent review, final-head
+package/CI, then any authorized deployment and affected-session reload. The
+blue result was verified in the candidate's actual append/render path, not
+claimed deployed into an existing open tab. Existing tab assets need reload.
+Availability/timing recurrence remains independently owned and unmodified.
+
+## D4 deployed presentation: preparation and terminal receipt
+
+Implementer1 confirmed capacity, exact session identity and retained access after
+accepted V2 closeout. No browser, selected-profile read or live request was made
+during this preparation. Execution is held until lead confirms profile cutover.
+Expected deployment is
+`/nix/store/2fszk27zlj16na2gmis9mch42q4z0zdl-dev-workspace-0.2.0`, reviewed DW
+`09435b1301b956aa0965f4145083ce29f7ec554c` / CW `3360e1bc`, app 90, session
+stylesheet 32 and shared module 33.
+
+The existing M3/S1/M4 actual-consumer recipes are adapted in ignored
+`verification/d4-deployed-presentation.cjs`, with the thin launcher
+`verification/d4-deployed-presentation.sh`. Exact future argv is
+`["bash","/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/d4-deployed-presentation.sh"]`,
+cwd the registered DW worktree. Script SHA256 is
+`438dc7a936f8c79ac275a506ffbc836234b9bb86208d5ef7346af9f65455789f`;
+launcher SHA256 is
+`7865534eade1c6e152ffdae6cbb2e18c47f8a47d8599864805a28ea012874acc`.
+Node syntax and `bash -n` parsed successfully without executing either script.
+The launcher uses the existing Playwright paths and Nix environment, guards clean
+exact source, and will capture the sole run in `verification/d4-deployed-presentation.log`.
+
+After confirmation, the browser first guards the selected profile, validates
+the established development CA and pins the verified server SPKI. Authentication
+is consumed only in memory. All mutation/off-origin/health requests are blocked.
+It checks the actually loaded URLs and served app/style/CW bytes against the
+reviewed hashes, finds one real retained projected result in this session,
+and checks its blue background, readable body, complete Details and canonical
+clipboard copy. A temporary local base-class change, restored immediately,
+checks that blue styling also wins against user placement; this does not change
+payloads, classification or claim that the server used that placement.
+
+Ordinary mounted user-message color is checked when present, with absence
+reported explicitly. Desktop/mobile separator geometry is sampled once from
+the existing affected-page status consumer if its monitor link is visible;
+otherwise the unchanged installed CSS identity and accepted S1 geometry above
+remain the scoped evidence, with live absence recorded. No broad recurrence
+window is added. Only metadata, hashes/lengths and geometry are emitted, without
+saving original payloads or unrelated transcript content. Current filter
+semantics are preserved. Fresh Chromium does not establish an old tab's loaded
+code, human visual acceptance, live Pi dispatch or Activity/Timing resolution.
+
+Dependency: explicit lead cutover confirmation, then one short fresh Chromium
+utility under the selected installed monitor policy if duration is uncertain.
+No server/test-suite/build/model input/new monitor/claim/activation/source/index
+operation is part of this recipe. Rollout and state remain untouched. This is
+preparation only; no deployed blue/spacing acceptance is claimed yet.
+
+### D4 terminal browser receipt
+
+After explicit lead cutover confirmation, one fresh native utility
+`/root/d4_deployed_presentation` ran the exact prepared launcher once, command
+session `91074`, **exit 0**, about 47 seconds including environment preparation.
+It used current installed profile `2fszk27zlj16na2gmis9mch42q4z0zdl`, catalog
+`4ae58b06cf34c345d952f2ce0288a78d739c5ee06584292062220a217e7f7922`,
+Luna/low/full_access and the matching verification-watcher configuration.
+The utility reported all owned commands/cells/browser processes terminal.
+No parallel run or log poll was started.
+
+The [completed D4 log](verification/d4-deployed-presentation.log) records the
+selected expected profile and actually loaded app 90, stylesheet 32 and CW 33.
+All three assets returned HTTP 200 and their exact hashes matched the reviewed
+bytes frozen in the prepared recipe. No candidate style override was applied.
+The existing development CA validated HTTPS before the browser pinned the leaf
+SPKI; authentication and original payloads remained in memory only.
+
+Real retained item `01a22e28-f3c6-7482-b049-df4cb2c9a36d`, canonical kind
+`userMessage`, rendered Local command monitor / Passed with its readable
+projected body. Its actual background was `rgb(22, 43, 69)`, border
+`rgb(53, 95, 134)` and text `rgb(237, 242, 247)`. The blue background remained
+when a temporary local DOM base-class probe used user placement; the original
+class was restored, with no server classification or payload change claimed.
+Desktop and mobile retained the blue background. All/Activity included the
+item and Messages excluded it, preserving the existing filter semantics.
+
+Details opened from collapsed state; the actual Copy message clipboard result
+matched the complete original 1,584-byte notification byte for byte, SHA256
+`75be737f0828bdf1450aa834921b914f8bee211e65feea21ed4ceb19581dfad6`.
+One upward history action reached this item. Actual installed separator
+geometry at both 1365px and 390px was 4.078125px before the dot and 4.0625px
+after it, with computed `pre-wrap`. No page errors occurred. The read-only
+request guard blocked five requests; no application mutation was sent.
+
+No ordinary user message was visible in the loaded sample, so this run does
+not claim a fresh ordinary-message color observation. The unchanged exact
+served stylesheet hash and accepted M4 17-case desktop/mobile color checks
+remain the evidence that ordinary user/JSON/other-activity colors are preserved.
+No additional live reads or broad recurrence window were added to fill that
+limit. Fresh Chromium does not establish an old tab's loaded code, human visual
+acceptance, live Pi dispatch or Activity/Timing resolution.
+
+The D4 package is complete and capacity returned, with findings ownership
+retained. Only this activity-diagnosis receipt and ignored prepared/log artifacts
+changed. No source/index/policy/state/rollout edit, server/suite/build/model
+input/new monitor, claim, activation or service restart was performed by D4.
+Lead's independent claim release and continuity conclusions are not held behind
+this presentation receipt.
+
+
+## A3 initial-load activity recovery implementation receipt
+
+Implemented the sufficient top A3 design from clean DW
+`09435b1301b956aa0965f4145083ce29f7ec554c`; focused commit
+**`2697283aa8ff4989d8463b671d8136106a2c19ea`**, eight owned files318+/88−.
+The server now keeps event-invalidated idle reads pending for only the remaining
+one-second floor, releasing the cache mutex and rechecking cancellation,
+admission, cache and genuine backoff afterward. It captures the event generation
+after the wait and preserves read-time invalidation, one native read and existing
+thread/global budgets. Wake admission is unchanged. The actual browser consumer
+uses coherent available idle for30s, otherwise5s, in scheduling and throttling.
+No stale/failure warning is hidden and no timeout is increased.
+
+[Complete A3 source/history/docs/check receipt](review-packet.md#a3-committed-initial-load-activity-recovery)
+records all paths, seven-commit base857b16b7 series, deployed09435b13 boundary,
+unchanged style32/CW33/pins and no migrations/dependency change. Lead-approved
+wording corrects only the existing portal activity paragraph; app references move
+90→91. Standard Go synctest virtual-time tests cover the producer floor,
+sharing/cancellation/admission/backoff/event races, and the existing actual
+renderer/lane fixture covers initial transcript/connected ordering and recovery
+for both adapters, retaining totals, partial timing and readiness checks.
+
+Final sole corrected focused batch/session68354 exited0 (~44.6s): Node41/41,
+Go web4.836s,15 Activity tests plus asset contract (19 pass events incl subcases),
+format/syntax/whitespace and final hashes clean. Initial session66787 stopped on
+five fixture issues before Go; its original evidence and causes are retained in
+the linked packet. Normal Nix commit/session67612 exited0, committed bytes match
+green inputs, tree/index clean and exclusive window released. No broad package,
+CI, live capture, pin/push/claim/activation or lifecycle action was performed.
+
+This corrects the demonstrated avoidable initial-load response/retry defect;
+it does not prove that exact ordering caused the user's image. Affected review,
+final-head broader verification and a postdeployment initial-load observation
+remain lead-owned. Capacity returned, no executing package; A3 findings retained.
+
+## D6 initial-opening/reload acceptance preparation (not executed)
+
+Implementer1 confirmed capacity/session/access after accepted V3 preparation.
+Only ignored `verification/d6-initial-load.cjs`, its thin `.sh` launcher and this
+subsection were prepared. Node syntax / `bash -n` parsed only: no browser,
+watcher, live request or selected-profile read occurred. The registered V3
+package execution was not polled or duplicated. Source/index/policy, rollout,
+state and review-packet remain untouched; all execution/claims stay with lead.
+
+D5 owner supplied the evaluated expected profile
+`/nix/store/jh49bgxfw94q6dmyav6bjpp7090wsdd5-dev-workspace-0.2.0`, derivation
+`/nix/store/rxk6irla29jwxjj38jy72cmlh1cs999l-dev-workspace-0.2.0.drv`, from
+DW `2697283aa8ff4989d8463b671d8136106a2c19ea` and workspace
+`4db1af198373c3a8cce57e7ef41b9219e3f1cf76`. This is preparation identity only,
+not build/cutover proof. Explicit lead cutover confirmation remains required.
+The recipe guards that exact selected profile before any HTTPS connection.
+
+Exact future argv (the outer timer covers environment setup and cleanup):
+
+```json
+["/run/current-system/sw/bin/timeout","--signal=TERM","--kill-after=5s","165s","bash","/home/aither/workspace/ai/vpsfree.cz/work/2026-11-29-worker-monitor-visibility/verification/d6-initial-load.sh"]
+```
+
+Cwd is the registered DW worktree. CJS SHA256 is
+`c40da1055267c8d33e80ca25ee34dfe1579f43d5e8d8545ddd69dd7c57d5a89d`;
+launcher SHA256 is
+`a98a6ed998e1dbd0216d6b9b97f6119ba98e124d42e7b93e75bc2d84f419de5d`.
+The launcher guards clean exact source and uses existing Nix/Playwright inputs.
+Expected app91/style32/CW33 hashes are respectively
+`3992d81db105115ef1d9d451f561869a84b8872ab823b1b789427e756fb68003`,
+`743f63408655df47ad50b4a5d6b0e185d89e30c0933da158df03bef92e161061`,
+`0a455bd24e64858afdccb40c4e848c7848fe9f33cfc27092605904f5671d28f1`.
+Normal reload cache revalidation may reuse a previously verified asset hash;
+that provenance is recorded rather than claiming new bytes for HTTP 304.
+
+One fresh Chromium opening of this session and one ordinary reload are separate
+navigation generations, associated using public document time origin and request
+start metadata. A pre-navigation public-DOM observer records only selected
+state flags/categories, visibility/focus, selected thread, Loading/Refreshing,
+`aria-busy`, elapsed-state kind, aggregate warning and partial-timing flags.
+Only whitelisted thread/activity JSON scalars, request IDs/status/latency/abort,
+asset hashes and warning/recovery durations are retained. No entries, bodies,
+HAR, full DOM, headers, auth or unrelated content is saved. There is no private
+lexical-state access or source/timer override.
+
+Architect0 confirmed the minimum semantic criterion: each generation needs
+matching successful selected thread/turn metadata, `activity.stale=false` and
+compatible state/status, corroborated by visible public label/elapsed/aggregate,
+no Loading/Refreshing/unavailable and `aria-busy=false`. Real working/waiting is
+valid; Idle/header state and monitor count are not freshness evidence. First
+Loading/pending is recorded if observed, otherwise explicitly unobserved.
+Every observed warning and its duration/recovery, failed read or abort is kept;
+reload/cleanup supersession is distinguished from a product request failure.
+Partial coverage remains an observation, not an assertion of complete history.
+
+Each trigger has a 25-second minimum observation once settled and a 60-second
+phase ceiling. The browser observation stops at 150 seconds from launcher start,
+reserving cleanup margin; the outer 165-second TERM / five-second kill allowance
+bounds the owned command to 170 seconds. Only its own browser/processes are in
+that deadline scope. Persistent warnings or settlement lag after corroborating
+data of 20 seconds or more flag acceptance for review, not automatic attribution
+to A3; there is no universal one-second network SLA. Missing settlement/assets
+or errors likewise preserve an incomplete result, with no automatic repeat.
+
+Metadata corroborates presentation but cannot prove the renderer's inaccessible
+consumed pair. A healthy opening that never encounters the dirty-floor race
+verifies deployed initial-load behavior only; deterministic regression owns that
+edge proof. CA validation and current verified SPKI pinning precede navigation;
+auth is origin-bound and memory-only, and mutation/off-origin requests are blocked
+before navigation. Blocked automatic POST paths/counts are explicit fidelity
+limits: this is not an unmodified interactive browser flow. No new model input,
+monitor, framework, server or source/policy mutation is included. Planned sanitized
+artifacts are `verification/d6-initial-load.jsonl` and `.log`, not created yet.
+Preparation complete and capacity returned; lead owns acceptance of the recipe,
+cutover confirmation and any single future utility launch.
+
+## D6 terminal opening/reload interpretation (2026-12-01)
+
+The sole lead-owned watcher `d7cb1d4f-4e16-44de-8fa4-b77cc081929f`
+completed command `54428` with exit0 and joined effects. Lead supplied cutover and
+continuity acceptance. This interpretation reads only its completed
+`verification/d6-initial-load.log` / `.jsonl` and frozen recipe; no browser,
+request, check, build or runtime observation was repeated.
+
+The executed p84 launcher supersedes the earlier jh49 preparation expectation:
+`/nix/store/p84sl6xvhbwilmz1ryf08k3d74kq9c02-dev-workspace-0.2.0` was guarded
+before HTTPS. The distinct launcher SHA256 remains
+`64a1a866129529ef375be760d629b3c2cfaa040c181573c10ed0247d24a72822`;
+shared CJS remains `c40da1055267c8d33e80ca25ee34dfe1579f43d5e8d8545ddd69dd7c57d5a89d`.
+Both navigations returned HTTP200. Each loaded app91/style32/CW33 with HTTP200
+and the exact three expected hashes recorded above; no cached-byte inference
+was needed. The artifact summary is `settled-in-this-observation`,
+`assetMatch=true`, with `closed.deadline=false`.
+
+All following times are milliseconds from each navigation's own start:
+
+| Generation | First Loading flag | First relevant request pending | Visible Loading activity | Coherent settlement | Lag after corroborating data | Observation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fresh opening | 1905 | 2812 | 2819 | 4528 | 1 | 25303 |
+| Ordinary reload | 1806 | 2287 | 2292 | 3208 | 166 | 25159 |
+
+The two documents have separate time origins. Both settlement pairs match
+selected thread `01a2286b-b25a-7d52-aa91-26766fdca7f9` and turn
+`01a22e4c-7728-7011-8d36-34c75ad629b9`: activity reports `working` /
+`inProgress`, transcript reports `active` with `metadataPending=false`.
+Opening uses requests52/55; reload uses127/138. No activity response marks
+`stale=true` (the field is omitted). The visible, focused public bar agrees:
+`Working`, elapsed kind `turn`, usable aggregate timing, `aria-busy=false`,
+and no Loading, Refreshing or unavailable flag at settlement and phase end.
+The actual state is working. All 12 activity
+responses report `coverageComplete=false` / `timingApproximate=true`, and both
+settled displays retain partial timing; complete historical coverage is not
+claimed.
+
+No Activity, other-work, Timing-update or aggregate-unavailable warning was
+observed. Routine Refreshing intervals all recovered: opening 8 intervals,
+222–751ms; reload 11 intervals,209–350ms. Loading cleared after1906/1402ms from
+its first observed frame. There were 31 successful HTTP200 metadata responses
+(opening 6 activity+8 transcript; reload 6 activity+11 transcript), no captured
+unblocked `requestFailed`, navigation failure or page error. One transcript
+metadata read, request88, emitted `metadataUnavailable` during reload: its
+request was initially tagged opening and its completion reload. The sanitized
+artifact does not establish its cause. Successful reload transcript132 arrived
+at2752ms, followed by the matching pair and settlement above; no warning or
+persistent failure resulted. This transition ambiguity is retained, not counted
+as a proven product request failure or silently discarded.
+
+Eight automatic POSTs to this session's `/queue/reconcile` were deliberately
+blocked (opening 4/reload 4); their eight failed-request events are capture
+effects. Thus this is a read-only browser observation, not an unmodified
+interactive flow. CA/SPKI validation, origin-bound in-memory authentication and
+mutation/off-origin blocking were preserved. No entries, bodies, HAR, full DOM,
+headers or credentials were retained. The watcher reported70700ms; the artifact
+independently records81456ms launcher-relative through browser cleanup. These
+timing receipts are kept distinct without attributing their difference.
+
+Ordinary deployed opening/reload behavior at app91 meets the bounded criterion
+in this observation. Public presentation and metadata corroborate each other;
+they do not prove the renderer's private consumed pair, reproduce the dirty-floor
+race, identify the user's screenshot cause, or establish a universal latency
+SLA. Deterministic regression retains the edge-case proof. Only this evidence
+subsection was appended; source/index/state/rollout/review-packet and reservation
+remain untouched. Capacity returned; D6 findings ownership retained. Stable
+session: <https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-11-29-worker-monitor-visibility/>.
