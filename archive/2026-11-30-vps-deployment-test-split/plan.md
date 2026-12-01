@@ -39,6 +39,12 @@ I'd like to split vpsadmin test vps/deploy-public-key-and-user-data so that publ
   NixOS activation uses create/reinstall's ApplyUserData path.
 - A NixOS test-local template and compatible inputs are prerequisites; source
   support is established, runtime feasibility remains unverified.
+- Execution decision: NixOS coverage is deferred after the bounded fixture
+  assessment. A published image exists, but pre-first-start routing/input
+  availability is not established and plain-config selection on the modern
+  flake-based image remains unverified. Complete the three Debian formats;
+  document missing NixOS coverage and register no unusable selectors. Details
+  are in state.md and the implementer's evidence packet.
 
 ## Ordered implementation steps
 
