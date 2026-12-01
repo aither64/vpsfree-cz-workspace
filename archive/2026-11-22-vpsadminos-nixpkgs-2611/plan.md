@@ -6,18 +6,19 @@ I'd like you to port vpsadminos to nixpkgs 26.11, which will be released soon. U
 
 ## Affected repositories
 
-- `vpsadminos` only; base is the current upstream `staging`. No fleet configuration, kernel source, or service rollout is in scope.
+- `vpsadminos` only; delivery target is upstream `staging`. No fleet configuration, kernel source publication, or service rollout is in scope. Escalate if a verified blocker genuinely requires another project.
 
 ## Approach
 
 1. Find the repository's port workflow and the newest appropriate upstream 26.11 ref. Verify the revision actually reports 26.11 and pin it so the candidate is reproducible.
 2. Map the pin consumers and port the supported build, install and test entry points. Make only the compatibility changes required by the new inputs; carry forward supported downstream patches and defaults.
-3. Use quick evaluation to isolate porting failures, then independently review the committed branch before integration checks. Publish only the feature branch for CI.
+3. Fix the disk-image fixture conflict and isolate the independent pre-release CI build failures with focused tests; avoid cold full runs until they can answer a concrete question.
+4. At release, switch to the official channel, refresh from current vpsAdminOS `staging` as needed, and verify the exact release pin, existing guest compatibility and release image promotion rules. Run final independent review and fresh CI before calling the branch ready for merge. Publish only feature branch revisions until the user explicitly authorizes integration.
 
 ## Decisions
 
-- Prefer `nixos-26.11`, then `release-26.11` if available and appropriate; otherwise select a verified 26.11 development snapshot and record its provenance and refresh conditions. Do not present a pre-release pin as released.
-- The architect will record implementation boundaries and exact verification targets in `design.md`.
+- The user directed a repin to `staging-26.11`, superseding the initial exact `nixos-unstable` snapshot. Use the exact observed staging commit `fe08e4f8a90a7db0eeaa0916247187cf09ea4c71` as the primary pin and keep the separate unstable input unchanged. Do not let pre-release guest locks track a moving ref. `nixos-26.11` and `release-26.11` still do not exist; switch to the official channel only after it exists and the new pin has been tested.
+- [Design and verification](design.md) owns exact package boundaries and check targets. Keep 26.05 guest support and do not publish or relabel pre-release guest images as stable.
 
 ## Compatibility and deployment
 
@@ -25,7 +26,7 @@ Keep existing module interfaces, state-version defaults, persisted pool/containe
 
 ## Documentation
 
-Use existing project developer/OS docs for durable port instructions and any operator-facing compatibility notes. Keep exact prerelease provenance, evidence, and any deployment limits in this session; do not duplicate a project workflow.
+Follow the repository's `PORTING.md`. Reconcile any obsolete instructions needed by this port with the current Makefile and `AGENTS.md`; keep exact prerelease provenance, evidence and rollout limits here.
 
 ## Testing plan
 
