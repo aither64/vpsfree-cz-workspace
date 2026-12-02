@@ -1,0 +1,9 @@
+# Lead picker current-baseline review
+
+Reviewed `dev-workspace` `3961d7285abc6c996206bc50a7cd68977086312b..e1a53106392fe9dd445f4cb02239226feca49dde` (one commit, six files, full-index diff SHA-256 `5a2bcc9bf66007237161a5eb8c3908b9dfbc58c2f9e727711363c060c9a6f3fa`). The range-diff matches the previously reviewed `f3bd843f..eb63320c`; see [earlier review](pi-lead-settings-release-review.txt) for unchanged behavior and [current baseline](design.md#current-release-baseline--2026-11-24-supersedes-historical-package-choices-below) for adopted inputs.
+
+Independent current-catalog standalone reviewer `01a20d78-f230-7bc3-bae7-c7a416693b24`, `gpt-6.1-sol` / `xhigh`, read-only. The retained reviewer could not establish shell identity in prior attempts. The reviewer verified the exact session and applied the general, architecture, scope, and risk lanes. It inspected the complete range and current checked-input, workflow mutation-demand and lifecycle-attachment intersections. It found that the typed negative witness remains private, permits only one Models GET reobservation, and does not change settings POST. It checked existing runtime/provider documentation, unchanged by this private wire change. Independent read-only output before starting the separate SDK conclusion:
+
+> S’s review is complete with no Blocking, Important or Advisory findings. Its history has no obsolete commits, migrations or dependency updates; live adoption remains unverified.
+
+The combined session later timed out while checking the separate SDK package. The SDK has no final review verdict. Raw local evidence: `~/.cache/dev-workspace-review-current-pi.BG3zsp/{events.jsonl,status,stderr}`. Lead accepts the explicit completed S verdict, not the SDK, and does not treat exit 124 as success for the combined run. No candidate build, matching pins, live profile switch, retained upgrade or settings save established by this review.
