@@ -12,6 +12,45 @@ integration of the separate livepatch batch branch.
 
 ## Current phase
 
+**2026-12-02: vpsAdmin nodectl/nodectld source isolation is implemented,
+reviewed and fully verified.** The clean vpsAdmin branch
+`2026-12-02-nodectld-package-isolation` is at
+`ddfc1510b31c5023205f36deb52b47813c86d28a`, tree
+`8316cab14eef59796dce682d70064f14b213ceae`, one commit over exact fetched
+master `0d235bb25e98b55f9ea1eecca043bd33e77bf566`. Its 14-case no-IFD identity
+matrix, lint, formatting, hooks and dry graph passed without product
+realization. Retained reviewer0 completed General, Architecture/repetition,
+Scope/proportionality and Risk/compatibility lanes with no findings, and
+confirmed the one-commit history, documentation placement, no migrations and
+no repeated update streams. A narrow post-review documentation correction
+replaced an invalid Nix command with the proven explicit-import form; direct
+inspection, hooks and exact package/service identity comparison passed, so the
+original independent review remains applicable. The focused realized
+source-isolation check then passed with all ten materialized artifacts, and the
+final fresh `admin/nodectld-minimal-watchdog` run passed all 14 examples with
+prebuild enabled, exact source binding, the requested resource caps and clean
+VM/socket teardown. The exact branch was then pushed over canonical SSH with an
+absence lease and freshly verified at remote head `ddfc1510`, while
+`origin/master` remains the reviewed base. Staging deployment and
+default-branch integration remain separate and unauthorized.
+
+**Design authority for nodectl/nodectld packaging isolation.** Architect0
+established that vpsAdmin's source-gem helper passes
+the complete vpsAdminOS source into `libosctl`, `osctl` and `osctl-exportfs`,
+which then changes all node bundles and the nodectld service path after any
+unrelated vpsAdminOS change. The accepted plan is vpsAdmin-only: filtered
+complete gem subtrees plus exact shared files, explicit generated-configuration
+restart triggers for systemd and runit, negative identity controls for unrelated
+source/configuration changes, and positive controls for every genuine source,
+metadata, dependency and configuration input class. Design authority is
+`design.md` lines 17867--18075, SHA-256
+`f8330d04b75ea09ab89edb0a18066c875bc51e8d37054959af58052241374d27`.
+
+| Package | Owner | Acceptance / checks | Status | Next result |
+| --- | --- | --- | --- | --- |
+| N1: vpsAdmin packaging, service triggers, tests and docs | implementer0 | Exact unrelated-change equality; positive input propagation; quick eval/dry graph; focused check; mandatory review | complete and published at `ddfc1510`; all checks passed | none before separate integration decision |
+| N2: one staging activation proof | lead-coordinated verification | Same reviewed vpsAdmin head/config; unrelated vpsAdminOS delta; stable nodectld PID and run/command path plus nodectl target | ready after publication; not authorized or started | staging receipt or leaked-input stop |
+
 **2026-12-02: the accessible transition-progress refinement is reviewed and
 published for the user's next staging loads.** On `node1.stg`, the exact
 published `c8bae10f4d3285868443387b97fb178fe02e2458` manager resumed the already
