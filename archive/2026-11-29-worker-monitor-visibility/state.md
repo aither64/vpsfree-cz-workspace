@@ -1,79 +1,103 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # 2026-11-29-worker-monitor-visibility
 
-## Current status — deployed, verified, four repositories integrated
+## Archive preparation — local metadata repaired, portal retry required
 
-User direction: “fix the instructions”; then “okay, when the work is done,
-deployed and verified, merge your changes and release aitherdev”. The four
-registered repositories are now integrated into their remote master branches.
-The session remains active for the additional selected-extension decision and
-remote CI. Earlier contrary approval/deployment statements below are historical.
+On 2026-12-01, normal development was paused for the user's archive-preparation
+request. The saved portal check passed five of six checks, with monitoring
+quiescent. Its full conversation blocker was `archive preparation ready authority
+changed`: `portal.yml` retained Codex client version `0.165.0`, while the exact
+session's ready runtime authority and live terminal both recorded `0.172.0`.
+The root thread, socket and terminal incarnation agreed.
 
-| Repository | Exact final head verified on remote master |
-| --- | --- |
-| aither64/codex-web | 3360e1bc6b8a56f1fcb5b235c4498dde6bad863c |
-| aither64/dev-workspace | 2697283aa8ff4989d8463b671d8136106a2c19ea |
-| vpsfreecz/vpsfree-cz-configuration | 82cbe466ffeb1af598a344965f03b45ab7a06f08 |
-| aither64/vpsfree-cz-workspace | 4db1af198373c3a8cce57e7ef41b9219e3f1cf76 |
+Corrected only that manifest version to `0.172.0` under the existing transition,
+creation, session and tracking locks. Preserved the original manifest locally at
+`verification/archive-portal-before.yml`; inverse-byte comparison confirms the
+single-field change. The accepted archive target remained identical, and runtime
+authority plus lifecycle operation/preparation records were unchanged by the
+repair. An initial lock refusal and a subsequent changed-preparation guard both
+stopped before writes.
 
-- A3 implementation and R2 instruction correction are complete. Focused checks
-  and independent [A3](review-a3.md), [R2](review-r2.md), and
-  [final pin/history](review-d5.md) reviews passed. Final histories match those
-  reviews: one final pin per repository, equivalent R2 replay, no migrations.
-- V3 passed: exact finite20m package variant, five changed nonpackage targets
-  including Codex/Pi creation smoke, and seven exact-equal earlier successes.
-  The default600s output is distinct. Prior remote runner exit143 is not
-  relabeled success. See [CI diagnosis](ci-final-diagnosis.md).
-- Corrected D5 build/copy42869 passed. System switch46690 and ordinary profile
-  switch26961 passed with normal health checks/auto-rollback. System is
+The portal preparation independently recorded `failed: context deadline exceeded`
+while this turn was active. Its receipt remains untouched; retry preparation in
+the portal. The standalone advisory check cannot replace the accepted portal
+admission and was not repeated. No full post-repair readiness pass is claimed.
+No archive/delete/stop, lifecycle-evidence edit, infrastructure change or queued
+development was performed; the lead remains available.
+
+## Complete — deployed, verified, all five repositories integrated; aitherdev released
+
+The user's “merge” reply on 2026-12-01 explicitly approved the remaining exact
+selected extension39470c64 into vpsfreecz/dev-workspace:master. This completed
+the earlier direction to deploy, verify, merge the changes and release aitherdev.
+No extra source, dependency pin or runtime deployment was needed.
+
+| Repository | Deployed and integrated final head | Fresh remote master |
+| --- | --- | --- |
+| codex-web | 3360e1bc6b8a56f1fcb5b235c4498dde6bad863c | 3360e1bc6b8a56f1fcb5b235c4498dde6bad863c |
+| dev-workspace | 2697283aa8ff4989d8463b671d8136106a2c19ea | c38ad71f10b1d40006118befeb434c9c1f24b9f1 |
+| vpsfree-cz-configuration | 82cbe466ffeb1af598a344965f03b45ab7a06f08 | 22302f2151a8ef19776a0793a4b6d87064583589 |
+| workspace | 4db1af198373c3a8cce57e7ef41b9219e3f1cf76 | 7e9629081e83ce313c41ea814aba200aad0ea9b8 |
+| vpsfree-dev-workspace | 39470c642bace7a09d25194aea30100575c5efe2 | 39470c642bace7a09d25194aea30100575c5efe2 |
+
+Fresh SSH checks prove each deployed head is an ancestor of its remote master.
+The original four approved merges remain integrated despite subsequent default
+advancement. Extension394 was merged FF-only from39e, with clean source/target,
+the reviewed one-commit/four-file history and no migrations or repeated update
+streams. Its five tests/513 assertions and independent all-lane
+[review](review-selected-extension.md) remain applicable. Own registered branch
+`2026-11-29-worker-monitor-visibility` is published; its canonical worktree is
+`worktrees/2026-11-29-worker-monitor-visibility/vpsfree-dev-workspace`.
+The exact39e..394 comparison was saved. Broader owner branches remain untouched.
+
+- **Aitherdev reservation b311f04c-53ab-419d-97e1-3e3ed2f3624a is released**,
+  confirmed by authoritative status, revision2, 2026-12-01T09:08:15Z.
+  Extension merge claimca63d243 is also released, revision3. Other merge claims
+  were released previously. The clean temporary extension merge checkout was
+  removed; feature refs and recovery evidence remain.
+- Release followed fresh live verification: both system links still select
   `/nix/store/3cdhz78dxbg2vmby1h43kaf8mwwl1j4k-nixos-system-aitherdev-26.05.20261129.9aa1957`;
-  profile is `/nix/store/p84sl6xvhbwilmz1ryf08k3d74kq9c02-dev-workspace-0.2.0`.
-  Genuine generation2026-11-30--23-45-48 retained. Native PID1898227,
-  invocation and registration are unchanged; portal/router serve p84 and
-  four relevant user services plus portal health are good. No reboot/native restart.
-- D6 opening/reload54428 passed; current app91/style32/CW33 hashes match.
-  Loading was observed, then coherent Working with usable totals and no warning,
-  at4528ms/3208ms. Partial timing stayed truthful. This establishes ordinary
-  deployed behavior in this bounded observation, not exact screenshot attribution
-  or dirty-floor reproduction. Blocked automatic POSTs limit fidelity. Detailed
-  owner interpretation is in [activity diagnosis](activity-diagnosis.md).
-- Original D5 identity-guard failure remains documented: impure path evaluation
-  included a72-byte .git pointer; ordinary Git context correctly yields p84.
-  Other filtered bytes/modes match; no source/pin correction was needed.
-  All original evidence and recovery references remain in [rollout](rollout.md).
-- Four FF-only SSH integrations and fresh remote equalities are complete.
-  All four short repository claims are released; temporary merge checkouts were
-  removed, feature/preservation refs retained, unrelated shared changes preserved.
-- **Aitherdev claim b311f04c-53ab-419d-97e1-3e3ed2f3624a remains held.**
-  Public lineage gap: already-selected extension39470c64 is an unmerged child
-  of vpsfreecz/dev-workspace:master39e7a09e. Five focused tests passed513
-  assertions; independent [exact-commit review](review-selected-extension.md)
-  found no issues. User was asked through async input to approve exact394 into
-  that additional repository’s master. No answer or extra merge authority yet.
-  Keep the reservation until that lineage proof is closed; do not adopt later tips.
-- Remote A3 CI46521543203/attempt1 is still in_progress as observed23:10:42Z,
-  sole runtime operationa642e89e-538a-4f90-bd03-9aac1c7600d7. All local monitor
-  operations are terminal and joined. No duplicate observer or rerun is needed.
+  user profile remains `/nix/store/p84sl6xvhbwilmz1ryf08k3d74kq9c02-dev-workspace-0.2.0`.
+  Portal/router/coordinator and native are active/running; portal health okay.
+  Native PID1898227/invocatione70e18e3b70a446db6c8cfbc5dafa16a remain unchanged.
+  No local command or deployment/recovery effect remains unresolved.
+- A3 activity recovery, R2 machine-retention correction, consolidated pins,
+  independent reviews, local package/nonpackage/composition checks, system/profile
+  activation and D6 opening/reload acceptance are complete. No repeated test/build.
+  See [rollout](rollout.md), [activity diagnosis](activity-diagnosis.md) and
+  [CI diagnosis](ci-final-diagnosis.md) for exact evidence and limits.
+- Remote A3 run46521543203 failed when its Essential runner received shutdown
+  during cold Codex compilation, before package checks (exit143). Creation smoke
+  succeeded. Bounded diagnosis found no source failure or required repair.
+  The default600s output and remote overall result remain distinct from passing
+  local finite20m-package evidence. This finding is accepted without a rerun.
+- Extension feature CI46612940217/attempt1 **passed** at exact39470c64,
+  workflow355130097. Runtime operation1d210cc7-0514-4eb6-84f4-d2dc56838e94
+  observed success2026-12-01T09:25:15Z; bounded read joined, terminal delivered.
+  Master run46613225662/attempt1 also **passed** at the same exact39470c64,
+  reported by runtime operation8754dc21-0e91-498b-a8c0-6566a0c52d60. Its bounded
+  read is joined and terminal report delivered. No duplicate observer, rerun or
+  native watcher. All required follow-up is complete; no unresolved command,
+  review, CI diagnosis, deployment, merge or reservation work remains.
 
 ## Current completion checklist
 
 - [x] A3 implementation, focused checks, independent review and publication.
-- [x] R2 instructions/tests, independent review and final consolidated pins.
+- [x] R2 instructions/tests, independent review and consolidated final pins.
 - [x] Final local package/nonpackage/composition/build checks.
 - [x] System/profile deployment, continuity, opening/reload acceptance.
-- [x] All four registered exact final heads integrated into remote master.
-- [ ] Additional exact selected-extension merge approval and integration proof.
-- [ ] Release aitherdev once complete deployed lineage is integrated.
-- [ ] Receive and assess existing remote CI terminal result.
+- [x] All five registered final heads integrated into approved remote masters.
+- [x] Complete deployed lineage verified; aitherdev released and status confirmed.
+- [x] Original remote A3 failure diagnosed; no source remediation indicated.
+- [x] Extension feature-branch CI at exact merged39470c64 passed.
+- [x] Extension master CI at exact merged39470c64 passed; follow-up complete.
 
-Next action: on explicit approval, integrate only selected394 into
-vpsfreecz/dev-workspace:master under its own claim, verify full deployed lineage,
-then release exact held b311 claim. No new runtime pin/build is needed for that
-unchanged selected commit. Preserve original operation/journal recovery and
-forward-only profile recovery. Do not archive, delete or stop the session.
+No further action is required. The session remains available without archival,
+deletion or stop. A later deployment requires a fresh machine reservation.
+Earlier statements below describe superseded historical boundaries.
 
 ## Earlier status (historical deployment boundary)
 

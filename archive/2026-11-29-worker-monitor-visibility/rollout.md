@@ -1270,3 +1270,51 @@ The same aitherdev b311 machine claim stays held. Extension394 remains selected
 and outside its remote default; tests and independent source/history review are
 complete, with separate user integration decision pending. Four-repo completion
 does not substitute for that deployed dependency’s integration proof.
+
+## Selected extension integration and final release proof — 2026-12-01
+
+The user replied “merge” to the exact selected-extension request, authorizing
+39470c64 into vpsfreecz/dev-workspace:master. Fresh target39e7a09e and the
+reviewed one-commit/four-file range were unchanged. The lead registered an own
+initiative branch/worktree from39e, fast-forwarded it to394, published that
+feature ref and captured the exact39e..394 comparison. No source or pin changed.
+
+Repository claim ca63d243-b2da-4399-9911-e55c32ec487c was verified held before
+the final fresh target check, ordinary FF-only merge and non-force SSH push.
+Command38471 exited0, fresh remote equality proved39470c64, and the repository
+claim is released (revision3). Required hooks were not bypassed; the extension
+declares no hook framework. Other owners' branches and later commits are intact.
+
+Before machine release, live system links remained3cdhz78d, profilep84sl6x,
+portal/router/coordinator and native were active/running. Native PID1898227 and
+invocatione70e18e3b70a446db6c8cfbc5dafa16a were unchanged; portal health okay.
+Accepted deployment/D6 proof remains applicable. All owned local commands and
+monitor effects are terminal; remote CI failure was diagnosed as runner shutdown
+before package checks, with no demonstrated source failure or pending repair.
+Original journals and genuine recovery generations are preserved.
+
+Fresh SSH remote ancestry proof (full SHAs; each deployed head is an ancestor):
+
+| Repository | Deployed head | Remote master |
+| --- | --- | --- |
+| codex-web | 3360e1bc6b8a56f1fcb5b235c4498dde6bad863c | 3360e1bc6b8a56f1fcb5b235c4498dde6bad863c |
+| dev-workspace | 2697283aa8ff4989d8463b671d8136106a2c19ea | c38ad71f10b1d40006118befeb434c9c1f24b9f1 |
+| vpsfree-cz-configuration | 82cbe466ffeb1af598a344965f03b45ab7a06f08 | 22302f2151a8ef19776a0793a4b6d87064583589 |
+| workspace | 4db1af198373c3a8cce57e7ef41b9219e3f1cf76 | 7e9629081e83ce313c41ea814aba200aad0ea9b8 |
+| vpsfree-dev-workspace | 39470c642bace7a09d25194aea30100575c5efe2 | 39470c642bace7a09d25194aea30100575c5efe2 |
+
+This closes the complete deployed feature lineage, including the selected
+extension. Later remote default advancement does not alter the selected profile.
+Exact machine claim b311f04c-53ab-419d-97e1-3e3ed2f3624a was freshly confirmed
+held by this session before the normal release command.
+
+Normal machine release succeeded; fresh claim-status confirms b311 released,
+revision2,2026-12-01T09:08:15Z. No archive/delete/stop or new deployment occurred.
+New push-triggered extension CI (master46613225662 and feature46612940217)
+retains runtime-only observation; their completion is a session follow-up, not
+an unresolved machine mutation or missing deployed-lineage proof.
+
+Final CI follow-up: extension master46613225662/attempt1 passed at
+exact39470c64, alongside feature46612940217 success. Both runtime terminal
+reports are delivered and bounded reads joined. No pending delivery work remains;
+state is complete. No archival, deletion, stop or further machine action occurred.

@@ -22,8 +22,8 @@ as readable status updates instead of raw JSON in Message-only view.
   are authorized. The user subsequently authorized deployment to aitherdev via
   `vpsfree-cz-configuration` after successful completion. Default-branch
   integration was subsequently authorized by the user and completed for all four
-  registered repositories. The additional already-selected extension merge is
-  awaiting its explicit repository/target decision; see state.md.
+  registered repositories. The additional already-selected extension merge
+  was explicitly approved by “merge” on 2026-12-01 and is now integrated; see state.md.
 
 ## Approach
 
@@ -58,7 +58,8 @@ channel and workspace user-profile runtime pins; deploy to aitherdev after
 required checks pass. Preserve the extension selection and the existing profile
 deployment boundary. Integrate approved final heads with fast-forward merges
 after verification and retain feature refs. The four registered integrations
-are complete; the selected-extension decision remains separate.
+are complete; the selected-extension merge was separately approved and completed.
+Complete deployed lineage was verified before aitherdev was released.
 
 ## Documentation
 

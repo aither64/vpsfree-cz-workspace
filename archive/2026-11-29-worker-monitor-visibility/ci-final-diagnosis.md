@@ -940,3 +940,86 @@ Only this evidence appendix was added. No source, check, build, observer, poll,
 rerun or D5 observation occurred during closeout. No state, rollout or review
 packet was changed. Receipt package complete; capacity returned, with findings
 ownership retained. Activation, integration and release remain lead-owned.
+
+## CI 46521543203 attempt 1: Essential runner shutdown at A3 head
+
+Completed metadata verifies repository `aither64/dev-workspace`, workflow
+`354263807`, [run46521543203/attempt1](https://github.com/aither64/dev-workspace/actions/runs/46521543203/attempts/1),
+exact source `2697283aa8ff4989d8463b671d8136106a2c19ea`, overall `failure`.
+Only **Essential application contracts**, job `142211337842`, failed;
+step **6**, **Build essential application contracts**, ran
+`2026-11-30T21:55:21Z`–`22:59:11Z` on runner `1000002985` (`ubuntu-latest`).
+Session creation smoke job `142211338362` succeeded; three extended jobs were
+skipped. The successful creation conclusion comes from completed job metadata,
+not a newly downloaded successful-job log.
+
+The failed step is the existing twelve-target Nix invocation (raw lines782–794),
+including default `checks.x86_64-linux.package`. Evaluation records its exact
+default derivation `bw1ik9r8calwmig2bj1m1vyf6xky4y0s-dev-workspace-0.2.0.drv`
+at line710. This is an interrupted aggregate build, not evidence that a specific
+application assertion failed. The relevant completed-log anchors are:
+
+| Raw line | UTC timestamp,2026-11-30 | Evidence |
+| --- | --- | --- |
+| 8624 | 21:57:44.3966245Z | Building `/nix/store/29n447kr59k2mdkw4vfnjynl7jd5fb7b-codex-0.172.0.drv`. |
+| 11448 | 22:50:38.9016409Z | Last compiler progress: `Compiling codex-exec v0.172.0`. |
+| 11449 | 22:59:11.2838712Z | `Process completed with exit code 143.` |
+| 11450 | 22:59:11.2865294Z | `The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.` |
+
+The defensible cause is **runner-shutdown interruption while the cold native
+Codex dependency was compiling**. The actor/service or originating shutdown
+reason is unknown; the generic message does not establish manual cancellation,
+OOM or a configured job timeout. There is no package `checkPhase` start,
+Go600s alarm, panic or failing application assertion in this log. Thus this
+attempt does not demonstrate the default Go-budget failure, or a new source
+defect requiring a patch.
+
+The accepted exact-head V3 finite20m variant (`y6kmvvhw...drv` /
+`wl8i12w...`), its completed five changed checks, and deployed D6 opening/reload
+observation retain their documented scopes. They do not turn this remote
+failure or the default package into a pass. Current remote creation smoke is
+successful at the job-metadata level; the earlier run46501084605 creation
+runner shutdown remains separately recorded and is not rewritten. No source,
+dependency, timeout or check-policy change follows from this evidence. Any
+requirement for another remote Essential result is a lead-owned execution
+decision; no rerun or infrastructure investigation was started.
+
+Retained raw evidence: `verification/ci-46521543203-attempt1-run.json`,
+`-jobs.json`, and `-job142211337842.log`. The complete failed-job log is
+1,303,154bytes / 11,451lines, SHA256
+`1056884a034b95e19d2c30d1053c7474458b6ed2c3f31cfc26b41fa99dccd24f`;
+excerpts above have terminal control sequences removed. Metadata read session
+`58309` exited0. A fresh installed-policy Luna/low utility downloaded only that
+job log once, session `19412`, exit0 (~1.2s), with empty
+`ci-46521543203-attempt1-download.stderr`. Utility package was selected p84,
+catalog `4ae58b06cf34c345d952f2ce0288a78d739c5ee06584292062220a217e7f7922`,
+native utility `dw_318b9dc041ba4a34341a3afb985331828740176eb559fd46`,
+`full_access`/approval-never. All operation-owned commands and the utility are
+terminal; no work remains running. Only this appendix and ignored evidence
+changed. No observer, poll, check/build/rerun, source/pin/index edit, live browser,
+deployment or claim action occurred. Capacity returned; findings retained.
+
+## Selected extension feature CI passed at 39470c64
+
+Runtime operation `1d210cc7-0514-4eb6-84f4-d2dc56838e94` observed
+completed success for vpsfreecz/dev-workspace workflow355130097, run46612940217,
+attempt1, exact39470c642bace7a09d25194aea30100575c5efe2 at09:25:15Z on
+2026-12-01. The bounded read is joined and terminal report delivered.
+[Exact attempt](https://github.com/vpsfreecz/dev-workspace/actions/runs/46612940217/attempts/1).
+No logs, rerun or additional verification were needed for this successful result.
+Master run46613225662 remains under its existing runtime observer; its separate
+result is not inferred from this success. Prior generic runtime runner-shutdown
+evidence and default-package limits remain unchanged.
+
+## Selected extension master CI passed; follow-up complete
+
+Runtime operation `8754dc21-0e91-498b-a8c0-6566a0c52d60` confirmed
+completed success for vpsfreecz/dev-workspace workflow355130097, master
+run46613225662, attempt1, exact39470c642bace7a09d25194aea30100575c5efe2.
+The bounded read is joined and terminal report delivered.
+[Exact attempt](https://github.com/vpsfreecz/dev-workspace/actions/runs/46613225662/attempts/1).
+Together with feature run46612940217 success, this closes the final extension
+CI follow-up. No rerun, additional logs or checks were needed. All five final
+feature heads are integrated; deployment verification and aitherdev release
+remain complete. Prior generic runtime runner-interruption results keep their
+recorded failed status and scoped local-verification distinction.
