@@ -5,12 +5,48 @@ lifecycle: active
 # Selective security livepatch backports
 
 Integration authority: in this conversation the user explicitly directed that
-the reusable vpsAdminOS infrastructure be merged to `staging` and that ensuing
-failures be resolved afterward. This covers the reviewed staging-owned test
-repairs that make that infrastructure's ordinary CI truthful; it does not cover
-integration of the separate livepatch batch branch.
+the reviewed vpsAdminOS livepatch-manager branch be merged to `staging` and the
+reviewed vpsAdmin nodectl/nodectld source-isolation branch be merged to
+`master`. This supersedes the earlier restriction that kept the livepatch batch
+branch out of default-branch integration. It does not authorize deployment,
+activation or rollout beyond the user's own staging-node verification.
 
 ## Current phase
+
+**2026-12-02: both repositories are ready for approved default-branch
+integration.** The vpsAdminOS branch was rebased onto exact fetched staging
+`8cab9a6003b2d039d35f37d7bfd17f3433802eda`; range-diff and binary comparison
+proved the nine logical feature owners patch-equivalent, with the only baseline
+delta being staging's osctl-exporter Puma 8.1.4 lock/gemset refresh. Mandatory
+complete-history review found no source defect. Its sole current-base evidence
+gap is closed by the exact documented `ruby-source-gem-isolation` check at
+final clean head `7019f933390d65284f5a1b0fc4ce51a35de6f55f`, tree
+`daa14db88283c425479af3442ea78a093c56543c`: all 12 package drv/output
+identities and osctld/osctl-oomd paths remain stable under both unrelated-change
+controls, and osctl-exporter consumes Puma 8.1.4. The final manager suite passes
+102 task/PTY/protocol, three configuration and 70 manager tests. The reviewed
+presentation advisory was folded into the unpublished final owner: if the
+transition completes before an administrator answers the same-line consent
+prompt, the prompt is terminated and flushed before progress output. No schema,
+state-machine or lifecycle behavior changed.
+
+The vpsAdmin branch remains exact reviewed clean head
+`ddfc1510b31c5023205f36deb52b47813c86d28a`, tree
+`8316cab14eef59796dce682d70064f14b213ceae`, directly atop fetched master
+`0d235bb25e98b55f9ea1eecca043bd33e77bf566`. Its prior no-findings review,
+focused realized source-isolation check and 14-example watchdog remain valid.
+The vpsAdminOS feature ref was lease-updated to exact head `7019f933` and
+verified remotely. Under repository claim
+`5f1724f1-1b14-44d8-9d51-c95239a71e46`, root freshly rechecked staging at
+`8cab9a600`, fast-forwarded the disposable target checkout, pushed over SSH and
+verified remote `staging` at exact head `7019f933`; the claim was then released
+and its released state verified. Under the separate repository claim
+`a8ec1cf9-ec60-43fd-a9d8-ec6fc6c9e74b`, root freshly rechecked vpsAdmin master
+at `0d235bb25`, fast-forwarded to `ddfc1510b`, pushed over SSH and verified
+remote `master` at that exact head; this claim was likewise released and
+verified released. No claim was held across checks, tracking or cleanup. Both
+feature refs remain retained. No session-owned deployment, activation or
+rollout followed integration.
 
 **2026-12-02: the release-5 polling race and structured lifecycle diagnostics
 are fixed, reviewed, published and verified on `node2.stg`.** Initially, the
@@ -80,8 +116,9 @@ final fresh `admin/nodectld-minimal-watchdog` run passed all 14 examples with
 prebuild enabled, exact source binding, the requested resource caps and clean
 VM/socket teardown. The exact branch was then pushed over canonical SSH with an
 absence lease and freshly verified at remote head `ddfc1510`, while
-`origin/master` remains the reviewed base. Staging deployment and
-default-branch integration remain separate and unauthorized.
+`origin/master` was the reviewed base. The approved fast-forward integration is
+now complete at remote `master` `ddfc1510`; staging deployment remains a
+separate action and was not performed by this session.
 
 **Design authority for nodectl/nodectld packaging isolation.** Architect0
 established that vpsAdmin's source-gem helper passes
