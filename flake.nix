@@ -29,6 +29,7 @@
           relative != "work" && relative != "archive";
       };
       teamConfig = import ./config/agent-teams.nix;
+      providerFallbackConfig = import ./config/provider-fallback.nix;
       piModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-models.json);
       piProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-providers.json);
       piWorker = vpsfree-dev-workspace.inputs.dev-workspace.packages.${system}.pi-worker;
@@ -62,7 +63,7 @@
           integrationConfig = import ./config/integration.nix;
         }).override
           (previous: {
-            inherit piModelConfig piProviderConfig;
+            inherit piModelConfig piProviderConfig providerFallbackConfig;
             extensions = previous.extensions // {
               skills = previous.extensions.skills // {
                 update-codex = "${workspaceSource}/skills/update-codex";
@@ -83,6 +84,14 @@
         program = "${package}/bin/workspace-host";
       };
       checks.${system} = {
+        provider-fallback-composition =
+          pkgs.runCommand "workspace-provider-fallback-composition-tests" { } ''
+            expected=${pkgs.writeText "workspace-provider-fallback-expected.json" (builtins.toJSON providerFallbackConfig)}
+            actual=${package}/share/dev-workspace/provider-fallback.json
+            cmp "$expected" "$actual"
+            test "$(${pkgs.coreutils}/bin/stat -c %a "$actual")" = 444
+            touch "$out"
+          '';
         pi-runtime-composition =
           pkgs.runCommand "workspace-pi-runtime-composition-tests"
             {

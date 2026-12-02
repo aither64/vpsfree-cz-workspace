@@ -73,3 +73,6 @@ managed through its existing confctl channel. Run
 against the final locks before deployment. The application still comes from the
 workspace user profile; configuration selects the matching host module/runtime
 contract and does not install the application.
+
+The workspace's concrete automatic provider rules and their disable/recovery
+behavior are documented in [site provider fallback policy](../operations/provider-fallback.md).
