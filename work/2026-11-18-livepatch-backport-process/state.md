@@ -13,8 +13,8 @@ integration of the separate livepatch batch branch.
 ## Current phase
 
 **2026-12-02: the release-5 polling race and structured lifecycle diagnostics
-are fixed, reviewed and published for staging redeployment.** On `node2.stg`,
-the aggregate load reached release 5 in the kernel but returned with the module
+are fixed, reviewed, published and verified on `node2.stg`.** Initially, the
+aggregate load reached release 5 in the kernel but returned with the module
 active and its applied marker absent. The retained root-owned same-boot load
 receipt, complete active prefix, exact object/function coverage and owned module
 link admitted the existing marker-only `live-patches load 5` recovery, which the
@@ -41,8 +41,25 @@ differs only by source revision. The exact branch
 `2026-12-01-livepatch-legacy-r1-continuity` was lease-fast-forwarded from the
 deployed `3c5402d4` boundary and remotely verified at `c59fcc8a`, tree
 `2353e020f1c4b0bc4ef437ac508429ced5948aa2`. No default-branch integration or
-session-owned node deployment occurred. The next gate is a user-coordinated
-staging redeploy and focused real-node transition/syslog verification.
+session-owned node deployment occurred.
+
+The user redeployed and exercised the full release stack on `node2.stg`: four
+selective unloads from release 5 through 2, followed by one aggregate load from
+2 through 5. A bounded read-only query of the canonical central logger found
+210 valid schema-1 `live-patches` events across five complete invocation IDs.
+Every sequence is contiguous with no gap, duplicate, malformed or truncated
+record; every command exits zero with the expected active-prefix result, and
+the aggregate load finishes at release `6.12.113.5` with no pending ordinal.
+Both release-2 directions record consent, samples, assistance round 1 and one
+paired pause/resume result for the persistent `io_cqring_wait` task, including
+`stop_issued=true`, guardian success and confirmed cleanup. Kernel, convergence,
+link, marker and receipt ordering is present; payload and privacy bounds pass
+with no emitter error. The central format does not preserve facility/priority,
+so those transport attributes remain covered by packaged tests rather than the
+remote receipt. After assisted convergence, the successful operation end and
+metadata events establish completion without a second explicit successful
+`convergence_end` record; this is a minor diagnostic limitation, not a lifecycle
+failure. No session-owned node mutation or additional remote query occurred.
 
 **2026-12-02: vpsAdmin nodectl/nodectld source isolation is implemented,
 reviewed and fully verified.** The clean vpsAdmin branch
