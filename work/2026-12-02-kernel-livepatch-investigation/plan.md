@@ -63,6 +63,7 @@ Identify both NFS crashes on log.int during November–December 2026 and inspect
 - User explicitly requested changing the existing team members to Daybreak Blue. Preserve member effort, access and instructions.
 - Architect owns technical synthesis; implementer0 owns crash/runtime evidence; implementer1 owns livepatch-series and loader analysis. Other implementers remain unassigned unless evidence creates a separate necessary package.
 - Do not force livepatch transitions, kill tasks, unload modules or repair kernel state during investigation.
+- Current published modules require an unbroken standard lineage. Recommended engineering direction is a separately identified native-rooted selective sequence carrying .2–.5 payloads, with explicit omission of the NFS fix and preservation of staged TCP boundaries. No implementation or production activation is part of this request.
 
 ## Compatibility and deployment
 
