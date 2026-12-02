@@ -12,6 +12,38 @@ integration of the separate livepatch batch branch.
 
 ## Current phase
 
+**2026-12-02: the release-5 polling race and structured lifecycle diagnostics
+are fixed, reviewed and published for staging redeployment.** On `node2.stg`,
+the aggregate load reached release 5 in the kernel but returned with the module
+active and its applied marker absent. The retained root-owned same-boot load
+receipt, complete active prefix, exact object/function coverage and owned module
+link admitted the existing marker-only `live-patches load 5` recovery, which the
+user confirmed succeeded. Source inspection then established the manager bug:
+one polling iteration could read `1/1/0`, observe the kernel complete before its
+second read, and incorrectly reject the valid forward `1/0/0` tuple before
+verification and marker publication.
+
+Commit `67e98bef2f0078a819622116bce88eb78ef7f41d` accepts that exact second-read
+completion and retains full uname, identity, coverage, link, marker and receipt
+verification. Commit `c59fcc8a47e19bfd5e7bf28491d50d91f6bb01a5`
+adds bounded schema-1 lifecycle events through Python's standard syslog API,
+correlating aggregate members and recording operation, convergence, assistance,
+cancel, recovery, metadata and refusal outcomes without changing CLI/JSON or
+receipt schemas. Logging is best-effort, excludes sensitive/unbounded data and
+never runs inside guardian or signal-handler ownership. The final review's sole
+Important pre-guardian admission-event gap was folded into the unpublished L8
+owner and narrow rereview closed it with no remaining findings.
+
+The final packaged suites passed 99 task/protocol/PTY/emitter, three
+configuration and 70 manager tests; documentation, hooks and strict rendering
+passed. Five producer identities remain byte-identical and the 24-row plan
+differs only by source revision. The exact branch
+`2026-12-01-livepatch-legacy-r1-continuity` was lease-fast-forwarded from the
+deployed `3c5402d4` boundary and remotely verified at `c59fcc8a`, tree
+`2353e020f1c4b0bc4ef437ac508429ced5948aa2`. No default-branch integration or
+session-owned node deployment occurred. The next gate is a user-coordinated
+staging redeploy and focused real-node transition/syslog verification.
+
 **2026-12-02: vpsAdmin nodectl/nodectld source isolation is implemented,
 reviewed and fully verified.** The clean vpsAdmin branch
 `2026-12-02-nodectld-package-isolation` is at
