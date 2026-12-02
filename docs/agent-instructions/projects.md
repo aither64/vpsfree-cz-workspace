@@ -27,9 +27,11 @@ These repositories are in scope for this workspace:
   evaluation, and preparation of unpublished vpsAdmin drafts.
 - `vpsfree-kb-contracts`: independent, reproducible Czech/English page,
   runtime-test, screenshot, and WebUI documentation contracts for an explicit
-  subset of the vpsFree.cz knowledge bases. Its canonical
-  `docs/webui-change-workflow.md` must be followed when a vpsAdmin feature can
-  change visible labels, navigation, forms, layout, or screenshots.
+  subset of the vpsFree.cz knowledge bases. Use its canonical
+  `docs/webui-change-workflow.md` to assess visible WebUI changes and API/runtime
+  changes that can affect KB claims, examples, captures, fixtures or page tests.
+  Assessment does not require a contracts edit: unrelated vpsAdmin work leaves
+  the repository and its pin unchanged.
 - `ruby-lxc`: Ruby native extension wrapping liblxc. It is consumed by
   vpsAdminOS `osctld` and may need coordinated gem releases for Ruby or LXC
   upgrades.
