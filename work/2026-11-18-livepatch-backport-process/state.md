@@ -12,6 +12,31 @@ integration of the separate livepatch batch branch.
 
 ## Current phase
 
+**2026-12-02: the accessible transition-progress refinement is reviewed and
+published for the user's next staging loads.** On `node1.stg`, the exact
+published `c8bae10f4d3285868443387b97fb178fe02e2458` manager resumed the already
+pending release `.2` transition. It found three persistent `io_cqring_wait`
+blockers, paused and resumed all three process groups in one assistance round,
+and the kernel then completed the transition during the next rescan. The user
+confirmed the lifecycle result and requested a less repetitive interactive
+display.
+
+Follow-up commit `3c5402d43e6aa0a073e7b82083700e339f6a4b11`
+(`livepatch: streamline transition progress output`), tree
+`ec5d0439b0f41af1d4ec4731e3038b191936d3a9`, prints the complete blocker report
+only once, shortens consent, labels each round and process pause/resume, reports
+rescan/completion plainly, and routes low-level TTY audit records to best-effort
+syslog while retaining exact non-TTY audit output. Its four-path quick package
+passed 85 task/guardian, three configuration and 60 manager tests, real-PTY and
+syslog failure coverage, strict MkDocs, manpage/ShellCheck, hooks, five producer
+identity equality and all 12 Ruby package plus osctld/osctl-oomd identity
+comparisons. Retained reviewer0 found no issue in the narrow and complete
+six-commit history. The exact head was lease-pushed from expected remote parent
+`c8bae10f4` and freshly verified at remote branch
+`2026-12-01-livepatch-legacy-r1-continuity`. The user may redeploy this head and
+continue selective staging loads. No merge, default-branch integration or
+session-owned deployment occurred.
+
 **2026-12-02: busy-host discovery and Ruby source isolation are complete and in
 mandatory final review.** Design authority is `design.md` lines 17465--17793,
 section SHA-256
