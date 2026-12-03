@@ -583,18 +583,29 @@ post-Oops corruption invalidates the narrow “permanently quiescent” assumpti
 
 Therefore the break-glass gate is all-or-nothing:
 
-1. Freshly prove the exact boot ID, `.1` artifact and pending forward state.
-2. Require complete fresh blocker discovery to prove that the only pending
-   tasks are the same long-lived identities, start times and unchanged stacks
-   supplied for this incident; treat partial/uninspectable discovery or any
-   additional task as a stop. Record that force still writes every process
-   thread and idle task in the transition, not only the reported blockers.
-3. Prepare and authorize immediate failover/fencing and reboot before force;
-   keep later automatic loading disabled.
-4. Record boot-scoped immutable force provenance: module/transition/direction,
-   time and operation receipt, complete pre-force task evidence, approver and
-   stated exception. Mark the boot `forced`, degraded and ordinarily ineligible.
-5. After mechanical `.1` completion, verify the expected published state but
+1. Prepare and authorize immediate failover/fencing and reboot, and keep later
+   automatic loading disabled. Before starting `.1`, suppress new VPS/container
+   shutdown or reboot and NFS lifecycle work for the whole transition window.
+   This includes new NFS mounts and mount-failure paths, not only teardown:
+   `.1` replaces `nfs_init_server` as well as `nfs_free_server` and
+   `shutdown_store`.
+2. Freshly prove the exact boot ID and `.1` artifact, start the forward
+   transition, and let the ordinary 60-poll window finish without force or
+   task-pause assistance.
+3. After ordinary polling, take two fresh, complete blocker snapshots separated
+   by the manager's 15-second stability interval. Both must show the exact same
+   pending transition and only the known long-lived task identities, start
+   times and unchanged stacks. Partial/uninspectable discovery, any changed
+   identity or stack, or any additional pending task is a stop.
+4. Revalidate the boot, artifact and transition under the manager lock, then
+   minimize the time from the final snapshot to force. Quiescing the workload
+   and using paired snapshots reduces accidental exposure but cannot eliminate
+   the race: force still writes every process thread and idle task in the
+   transition, including a task which becomes pending after the final snapshot.
+5. Record boot-scoped immutable force provenance: module/transition/direction,
+   time and operation receipt, both pre-force snapshots, approver and stated
+   exception. Mark the boot `forced`, degraded and ordinarily ineligible.
+6. After mechanical `.1` completion, verify the expected published state but
    record `.1` as `forced`, never skipped or ordinarily converged. If separately
    authorized despite the upstream warning, load `.2-.5` one at a time and
    require normal convergence and exact evidence for each.

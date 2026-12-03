@@ -77,6 +77,7 @@ Read-only production authorities: configuration snapshot `9cec687a676a8648df5f8c
 - The preferred product model keeps logical target `6.12.113.5` across the fleet and registers variant `b` as one immutable plan selecting source ordinals `.2-.5` and omitting `.1`. The human UI may show `6.12.113.5b`, but structured target/variant/coverage fields—not suffix parsing—are authoritative.
 - The Oops path bypasses `kernfs_fop_write_iter`'s post-callback active-reference release. `kernfs_drain` is consequently waiting on a leaked reference with no ordinary remaining owner, which makes the observed long-lived waits plausibly permanent.
 - Force `.1` can mechanically publish the canonical predecessor and admit `.2-.5`; it changes all tasks pending in the one transition and is not PID-scoped. Under the user's risk decision it is an explicitly unsupported break-glass path gated on fresh complete blocker identity, durable force provenance and ready failover/reboot—not registered variant `b` or ordinary `.1` coverage.
+- Accidental force exposure is reduced by suppressing VPS/container shutdown/reboot and NFS mount/unmount lifecycle work, allowing the ordinary poll window to finish, and requiring two complete identical blocker snapshots 15 seconds apart before force. This cannot eliminate the final snapshot-to-force race or change force's global task scope.
 
 - All eight retained members verified as `gpt-daybreak-blue-latest` / xhigh; saved purposes, access and instructions preserved.
 - Initial tracking commit: `2eb81292f`.
