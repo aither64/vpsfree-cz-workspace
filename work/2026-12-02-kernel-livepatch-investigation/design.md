@@ -1,6 +1,6 @@
 # Kernel livepatch recommendation for node5.brq and node25.prg
 
-Package A is complete. Packages B and C are linked below; the unavailable
+Packages A through F are complete for this investigation. The unavailable
 current-node snapshot and all activation limits remain explicit.
 
 ## Status and scope
@@ -37,6 +37,15 @@ both nodes, recovery, and what remains untested.
   [`livepatch-analysis.md`](livepatch-analysis.md). It supplies the exact
   catalog, module, loader, lineage, later-release, kernel taint-gate, rollback,
   and selective-track analysis.
+- Package E (`implementer2`) is complete in
+  [`deployment-topology.md`](deployment-topology.md). It supplies the exact
+  configuration inputs, machine precedence, branch/pin, dormant deployment,
+  activation and rollback topology.
+- Package F (`implementer3`) is complete in
+  [`vpsadmin-coverage-model.md`](vpsadmin-coverage-model.md). It supplies the
+  existing vpsAdmin evidence and event model, security-advisory matching
+  semantics, missing coverage/health fields, boot-epoch rules, and the minimum
+  fail-closed additive contract.
 
 ## Settled safety and compatibility invariants
 
@@ -232,12 +241,66 @@ It should report at least:
 
 Monitoring and alerting must evaluate fix coverage from that manifest rather
 than infer complete protection from the highest label or a changed `uname`.
+The label is an admission, predecessor and operator-display value; it is not a
+security-coverage assertion.
 
 Optional alternative: leave the base `uname` unchanged and move alternate
 predecessor identity entirely into explicit KLP/manager state. That can also be
 truthful, but it changes more of the callback, receipt and operator contract and
 therefore is not the recommended minimum. Neither design may claim the
 canonical `.1` -> `.2` lineage or canonical tip.
+
+### vpsAdmin evidence and security-advisory contract
+
+The current vpsAdmin evidence is a sound base but cannot represent a selective
+track honestly. It binds observations to a `boot_id`, kernel source/build and
+booted/current system identities, and reports module ID, kernel/patch version,
+loaded/enabled/transition state, timestamps and patch name/version rows. Stable
+public events are only `applied` and `removed`; pending or reversed inventories
+remain internal observations. It does not report a track or set, module bytes,
+coverage manifest, included/omitted fixes, `replace`, pending/cancel intent, or
+same-boot taint/incidents.
+
+The current security-advisories evaluator accepts an exact module ID,
+patch-version, kernel-version, Linux-source and vpsAdminOS-revision tuple. It
+preserves mitigation only under narrow transition rules, but has neither a
+fix-manifest query nor a boot-health dimension. A selective track therefore
+requires new structured evidence; the canonical tuple path must remain a
+legacy path and must not accept selective modules.
+
+For every report, the authoritative identity is the exact boot/source/module
+manifest tuple, not `uname`:
+
+- boot ID, booted kernel release/source, booted system closure and clean booted
+  vpsAdminOS identity;
+- track ID, immutable coverage ID and digest of a canonical manifest which
+  binds the native base, ordered module IDs and byte digests, included fix IDs,
+  and every omitted fix with its reason;
+- exact configured stages and observed per-module digest,
+  loaded/enabled/transition/replace state; and
+- same-boot health, eligibility and incident evidence with stable reason IDs,
+  first/last observation, source and source digest.
+
+The effective fix set is the union of included fix IDs only from modules whose
+digest belongs to the accepted manifest and which are loaded, enabled,
+non-transitioning, qualified for the observed `replace` value, and on this exact
+boot/track/coverage tuple. Configured-but-unloaded, disabled, transitioning,
+wrong-digest, wrong-track or wrong-boot modules add no coverage. An explicit
+omission is not covered; missing or contradictory evidence is `unknown`.
+
+Each advisory dossier should declare its required fix IDs and accepted
+structured coverage manifests. A CVE is mitigated only when all required fix
+IDs are in the effective set. `reported_release` remains display/predecessor
+evidence for an alternate track; native source evaluation uses
+`booted_release`. Until every consumer understands structured coverage, the
+alternate label must fail old canonical version parsing to `unknown`. A pending,
+reversed or cancelled transition never starts mitigation.
+
+Boot health is a separate result. A stable module can provide an exact fix on a
+degraded boot, but the node must still be reported degraded/ineligible and must
+not be described as fully patched or healthy. Conversely, an omitted unrelated
+fix does not erase accurately observed coverage for another CVE. This separation
+permits truthful selective coverage without falsifying the incident.
 
 ### Required proof before proposing activation
 
@@ -255,6 +318,229 @@ canonical `.1` -> `.2` lineage or canonical tip.
 - A separate incident-risk decision for these already-Oopsed production boots.
   Passing on a clean boot proves artifact mechanics, not absence of hidden
   post-Oops corruption.
+
+## Concrete branch, input, and deployment shape
+
+The smallest isolated implementation has two feature branches and one shared
+candidate input, not a separate OS fork or channel for each node:
+
+| Question | Decision |
+| --- | --- |
+| Dedicated vpsAdminOS branch? | Use one retained vpsAdminOS feature branch for the general track capability and all four alternate batches. Both nodes use the same reviewed full commit. The branch is a development/publication vehicle; the runtime identity is the exact commit, NAR/input graph, kernel target and captured artifacts. After integration into the ordinary production input, the special branch is no longer architecturally required. |
+| Dedicated configuration input? | For the initial isolated rollout, add one root input such as `vpsadminosSelective612113` on a vpsFree.cz-configuration feature branch, following `nixpkgsProduction` and `nixpkgsUnstable`. Pin it to the reviewed vpsAdminOS feature commit with confctl. Both nodes share it. |
+| Dedicated confctl channel? | No. Keep both machines on their existing `production` channel and set `inputs.overrides.vpsadminos = "vpsadminosSelective612113"` only for node5 and node25. Per-machine overrides already take precedence over channels. |
+| Dedicated deployment? | Yes, each node receives and verifies its own exact generated system generation, sequentially. The generation selects the alternate track and explicitly sets `loadOnBoot=false`, `loadOnSwitch=false`, and automatic task-pause approval false. Deployment installs the manager/artifacts but leaves kernel livepatch state native. |
+
+The vpsAdminOS feature must remain site-neutral. Node names and the two
+per-machine overrides belong only in vpsFree.cz configuration. Advancing the
+shared `vpsadminosProduction` input is the preferred steady state only after the
+generic capability is integrated and suitable for the fleet; it is too broad
+for the initial two-node candidate. One extra input isolates the unmerged source
+revision without inventing a long-lived cohort channel.
+
+### Build and qualification order
+
+1. Implement and review one vpsAdminOS feature revision, preferably based on the
+   exact deployed production revision unless a newer baseline is deliberately
+   chosen. Publish and retain its exact head.
+2. Build and capture all four alternate modules. Prove new identities,
+   predecessor checks and exact included/omitted coverage while leaving every
+   canonical artifact immutable.
+3. On the configuration feature branch, add the shared root input, pin the exact
+   feature SHA with confctl, add only the two machine overrides/selectors, and
+   inspect the lock diff. Existing production inputs must not move.
+4. Build node5 and node25 from the final configuration input graph. Require both
+   candidates to select the exact 6.12.113 target and shared producer/artifact
+   tuple. Stop an unexpected local kernel build.
+5. Qualify the final configured artifacts on an exact-build disposable guest:
+   native -> alternate 1 -> 2 -> 3 -> 4 and reverse 4 -> 3 -> 2 -> 1 -> native,
+   with full convergence and oracles at every boundary. Alternate 2 (canonical
+   `.3` payload) must converge before alternate 3 (canonical `.4` payload).
+
+Any relevant source, configuration or input-graph change invalidates the
+affected capture and qualification. A clean guest result proves mechanics and
+compatibility, not safety on an already-Oopsed production boot.
+
+### Dormant deployment, activation and recovery order
+
+1. Preflight each node read-only: exact boot and system identity, taint/incidents,
+   module/transition state, current stuck stacks, artifact tuple and a usable
+   failover/reboot route. Stop on uncertainty that invalidates the plan.
+2. Copy the already built generation, dry-activate it, then switch one node at a
+   time with both automatic loading hooks false. Verify the alternate manager
+   and artifacts are configured while live kernel state remains native. Accept
+   node5's dormant deployment before repeating it on node25.
+3. Stop there under current policy. Deploying a generation does not authorize
+   activation. Manual activation on these boot epochs needs a separate explicit
+   incident-risk decision, production authorization and policy basis.
+4. If that gate is later satisfied, load one alternate ordinal at a time and
+   require exact identity, `enabled=1`, `transition=0`, `replace=0`, published
+   alternate label, coverage manifest, health checks and fix oracles before the
+   next ordinal. Complete and observe node5 before considering node25.
+
+Before any module loads, rollback is an ordinary switch to the retained
+production generation. After a module loads, reconcile kernel state first:
+unload only the actual alternate tip, newest-first, with full reverse
+convergence and removal at every step. Only after native state and absence of
+all alternate modules are proven may configuration switch back or remove the
+input override. Configuration rollback does not unload modules. If reverse
+convergence or cleanup cannot be proved, retain the selective generation and
+receipts, fail over or fence, and reboot through the separately approved
+recovery path. Never let a generation which does not understand the active
+track adopt it.
+
+## Reusable degraded-boot operation and recovery
+
+A reboot starts a new boot epoch. Do not carry livepatch, omission, eligibility,
+health or incident conclusions across a changed boot ID; require fresh evidence.
+A zero taint mask alone does not prove that no incident occurred. If the incident
+source is unavailable, health is `unknown`. An Oops/`TAINT_DIE` makes that epoch
+degraded and ordinarily ineligible even when an independent fix is observed as
+covered.
+
+For any exceptional selective operation authorized by policy:
+
+1. Under the manager lock, preflight the exact boot/source/track/coverage tuple,
+   current taint and incident digest, existing modules/transitions, current task
+   states/stacks, and overlap with the next module's changed functions. A new
+   incident or changed digest invalidates the approval and preflight.
+   Before load, compare the candidate's exact function closure with separately
+   collected read-only task stacks; the manager cannot predict future blockers
+   from an inactive module. If a transition is already present or later stalls,
+   use `live-patches blockers ORDINAL --json`. It binds the sample to the boot
+   ID and unchanged global state and reports task `patch_state`/stack evidence;
+   a partial collection is unknown, not clearance to proceed.
+2. Load one stage only. The current manager first allows at most 60 polls at a
+   one-second interval. Reaching that deadline leaves the receipt and kernel
+   transition pending; it is neither convergence nor permission to force. The
+   manager can then report/discover blockers and, with separate explicit
+   consent, offer task pause/resume assistance. Keep automatic task-pause
+   approval off for these nodes and do not consent under this design. Wait for
+   the exact module/digest to reach
+   `enabled=1`, `transition=0` and the qualified `replace` value before the next
+   stage. Record the observed state and manifest; do not infer it from `uname`.
+3. If an accidental forward transition is still pending, use the manager's
+   `live-patches cancel ORDINAL` operation under the same lock. It writes the
+   opposite `enabled` value and invokes ordinary reverse convergence. Tasks
+   still in the old/unpatched state are already at the reverse target; tasks
+   which reached the patched state must switch back safely. A patched task with
+   a function about to be unpatched on its stack is a relevant reverse blocker.
+4. Inspect blockers through task `patch_state` and stacks. Normal fake
+   notifications and wakeups merely encourage safe points; they are neither
+   force nor proof of convergence. Process pause/resume assistance is also
+   distinct from force: it asks tasks to reach an ordinary safe point and does
+   not overwrite `patch_state`, but it is an operational mutation requiring its
+   own approval. Never force and never remove a module with an unfinished
+   transition.
+5. If reverse reaches the exact pre-transition effective set before the forward
+   target was ever stable, record an observed cancellation. If forward
+   convergence had already completed, disabling is an ordinary new reverse
+   transition, not cancellation. If snapshots were missed, do not invent a
+   cancel event or exact action time.
+6. If reversal cannot converge, retain the active generation, modules, partial
+   coverage and receipts; prevent further automatic loads; fail over or fence;
+   and reboot into the approved recovery generation. Configuration rollback
+   alone neither cancels nor unloads live kernel state.
+
+Once a transition has been forced, the supported recovery is reboot with no
+further livepatches. Do not treat an enabled write after force as an ordinary
+safe cancellation.
+
+Exact manager references at vpsAdminOS `7019f933390d65284f5a1b0fc4ce51a35de6f55f`
+are `os/modules/services/livepatches/default.nix:154-175` and
+`live_patches.py:1225-1321,1434-1484,1988-2027,2078-2245,2279-2372` in the same
+directory.
+
+## What forcing a livepatch transition does
+
+Force cannot directly skip `.1`. The published `.2` module fails its
+`pre_patch` predecessor check with `-ESTALE` before it can enter a transition,
+so there is no `.2` transition to force. Loading `.1`, forcing `.1` to appear
+complete, and then loading `.2` is mechanically different, but it is rejected
+for safety as described below.
+
+During an actual transition, every task has a livepatch `patch_state` and tasks
+which have not reached the target state carry `TIF_PATCH_PENDING`. The normal
+mechanisms preserve consistency:
+
+- reliable stack checking switches a sleeping task only when no function being
+  patched or unpatched is on its stack;
+- kernel/user exit, scheduler safe points and the idle-loop hook switch tasks at
+  defined safe locations; and
+- the kernel periodically sends fake notifications to pending user tasks and
+  wakes eligible kthreads. This encourages a safe point but does not deliver a
+  real signal or blindly rewrite task state.
+
+Writing `1` to `/sys/kernel/livepatch/<patch>/force` is different. On this exact
+kernel, `klp_force_transition()` calls `klp_update_patch_state()` for every
+process thread and idle task. That clears `TIF_PATCH_PENDING` and assigns the
+current transition target to `task->patch_state` without the ordinary
+running-task and affected-stack checks. For an enable operation the target is
+patched; for a disable operation it is unpatched. It neither moves nor repairs
+the stack, wakes the blocked NFS teardown, releases `kernfs_drain`, nor repairs
+the client/RPC state which caused the Oops.
+
+The risk is semantic inconsistency: ftrace begins treating the task as being in
+the target universe while it may still be running or sleeping in functions
+from the previous universe. For `.1`, the supplied tasks are sleeping in the
+very `nfs_free_server` function being replaced, so force would discard the
+kernel's evidence that switching them is unsafe. The transition may later show
+complete while the original blocked work and uncertain kernel state remain.
+
+### Why force-`.1`-then-load-`.2` is mechanically possible but rejected
+
+If an operator starts `.1` and its forward transition stalls, writing `1` to
+`.1`'s `force` file marks every pending task patched. On the next completion
+pass the kernel clears the per-transition task states to idle and runs `.1`'s
+`post_patch` callback. The vpsAdminOS callback then publishes the `.1` KLP
+system-state ordinal and `6.12.113.1` uname label. Those are exactly the two
+predecessor markers which the published `.2` `pre_patch` callback checks.
+Therefore `.2` would be mechanically admitted after the forced `.1` forward
+completion, and the canonical manager could then attempt `.2` through `.5` in
+order.
+
+That admission is not evidence that `.1` safely converged. The forced task can
+still have the old `.1` function frame active while its livepatch state and the
+published system state claim the new universe. In this case the supplied frame
+is `nfs_free_server`, one of `.1`'s exact redirects. `.1` is preventive and
+cannot repair the already-failed client/RPC state, so the forced publication
+would turn a known consistency failure into the apparent prerequisite for four
+more patches. The Linux operator documentation explicitly says force can harm
+future livepatch applications and requires planning a reboot with no more
+livepatches applied. This path is therefore rejected even though the callbacks
+would mechanically allow it.
+
+There is a source-level nuance about module references. Forward-forcing this
+additive `replace=0` `.1` transition does not itself set `.1`'s `forced` flag.
+The exact kernel sets that flag when forcing an unpatch, or on affected older
+patches during a forced atomic-replace transition. A forced flag prevents the
+final `module_put`, retaining the module because its code may still be on a
+task stack. This nuance does not make forward force safe: the task-state lie,
+future-patch warning and reboot/no-more-patches rule already reject it. A later
+forced unpatch would additionally pin the affected module reference.
+
+Forced removal is also a recovery boundary. The kernel retains module
+references where a forced unpatch or atomic replacement could leave module code
+on a task stack; the documented operator contract treats module removal as
+permanently unsafe after force. Repeated disable/enable can accumulate
+unbounded references, and the inconsistent task states can make later
+livepatches unsafe. If force is ever used, apply no further livepatches and plan
+a reboot. This design does not recommend force.
+
+Canceling is safer and distinct. Writing the opposite value to `enabled` while
+a transition is pending runs `klp_reverse_transition()`: it stops the current
+direction, flips the target, marks tasks pending again and lets them converge
+back through the ordinary consistency checks. It does not clear the safety
+condition by assertion, does not repair the original failure, and can itself
+wait if a task cannot safely return. The supported response to a stuck
+transition is to inspect blockers and reverse/cancel when the release procedure
+allows it, never to force it for these nodes.
+
+Exact target references are Linux `kernel/livepatch/transition.c:184-205,
+648-692,719-751`, `kernel/livepatch/core.c:423-449,727-743`, and
+`Documentation/livepatch/livepatch.rst:132-171,382-395`; vpsAdminOS publishes
+the predecessor state and uname in
+`os/livepatches/framework/release-level.patch:63-144`.
 
 ## Package boundaries
 
@@ -289,7 +575,34 @@ canonical `.1` -> `.2` lineage or canonical tip.
   whether omission is representable and whether later modules are independently
   loadable, while distinguishing static proof from runtime qualification.
 
-The packages share no mutable production resource. Only A edits this file.
+### D: deployment and reusable-operation design (`architect0`)
+
+- **Files:** this `design.md` only.
+- **Dependencies:** accepted A-C synthesis and completed E-F evidence.
+- **Deliverable:** the smallest branch/input/node-selection shape; distinct
+  release and coverage identity; boot-epoch/advisory rules; exact force,
+  cancellation, reversal and recovery semantics.
+- **Acceptance:** both node-specific questions and the generic degraded-boot
+  process are answered without authorizing implementation or production work.
+
+### E: configuration topology (`implementer2`)
+
+- **Files:** [`deployment-topology.md`](deployment-topology.md).
+- **Deliverable:** exact current pins, input/channel/override precedence, staged
+  build/deploy order and kernel-state-first rollback.
+- **Acceptance:** one shared candidate input isolates only node5/node25 while
+  production channels and canonical identities remain unchanged.
+
+### F: vpsAdmin/advisory evidence (`implementer3`)
+
+- **Files:** [`vpsadmin-coverage-model.md`](vpsadmin-coverage-model.md).
+- **Deliverable:** existing reporter/API/advisory semantics, missing evidence,
+  minimum structured coverage and boot-health contract, and fail-closed rollout.
+- **Acceptance:** exact source locations support per-fix coverage, explicit
+  omissions, boot epochs and pending/cancel/reverse rules.
+
+The packages share no mutable production resource. Only `architect0` edits this
+file; E and F own their linked read-only evidence records.
 
 ## Recommended minimum solution
 
@@ -314,10 +627,18 @@ above: rebuild the canonical `.2` payload as its native-rooted alternate ordinal
 1, then rebase `.3`, `.4` and `.5` as alternate successors while preserving the
 `.3` -> `.4` convergence boundary. Give every batch new identity, digest,
 predecessor callback, published/rollback label and qualification. Report the
-omitted NFS fix explicitly. This is feasible source design, not an activation
-approval. The existing policy supplies no evidence that loading it on an
-already-Oopsed kernel is safe; reboot into approved native-fixed code remains
-the supported recovery.
+omitted NFS fix explicitly. Implement it once as a site-neutral vpsAdminOS
+feature revision, expose it through one additional configuration root input,
+and select that input only through the node5/node25 overrides while their
+production channels remain unchanged. Roll out the additive vpsAdmin evidence
+and security-advisory contract before relying on the track: the noncanonical
+alternate label identifies admission/order, while the exact structured
+boot/manifest/module/fix tuple alone establishes per-CVE coverage and reports
+degraded health separately.
+
+This is feasible source design, not an activation approval. The existing policy
+supplies no evidence that loading it on an already-Oopsed kernel is safe; reboot
+into approved native-fixed code remains the supported recovery.
 
 ## Verification plan
 

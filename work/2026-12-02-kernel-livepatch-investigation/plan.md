@@ -58,16 +58,36 @@ we could skip the .1 livepatch module and apply the others if possible. the nfs 
 
 Identify both NFS crashes on log.int during November–December 2026 and inspect the two nodes read-only. Compare the exact 6.12.113.1 fix and later livepatches, their build dependencies and activation order. Determine whether omitting the NFS patch permits the remaining fixes to converge without touching stuck tasks. Provide a concrete recommendation and state verification limits.
 
+Follow-up scope adds the smallest isolated vpsAdminOS/configuration topology,
+the exact manager timeout/blocker/cancel/force behavior, and a reusable
+boot-scoped health plus fix-specific coverage contract for vpsAdmin and
+security advisories. This remains investigation and design only.
+
 ## Decisions
 
 - User explicitly requested changing the existing team members to Daybreak Blue. Preserve member effort, access and instructions.
 - Architect owns technical synthesis; implementer0 owns crash/runtime evidence; implementer1 owns livepatch-series and loader analysis. Other implementers remain unassigned unless evidence creates a separate necessary package.
 - Do not force livepatch transitions, kill tasks, unload modules or repair kernel state during investigation.
 - Current published modules require an unbroken standard lineage. Recommended engineering direction is a separately identified native-rooted selective sequence carrying .2–.5 payloads, with explicit omission of the NFS fix and preservation of staged TCP boundaries. No implementation or production activation is part of this request.
+- Use one shared vpsAdminOS feature revision/input and per-machine overrides for
+  node5 and node25; do not create one branch per node or a dedicated channel.
+- A selective uname identifies the track but is not security evidence. vpsAdmin
+  coverage is the stable union of accepted module manifests for the exact boot,
+  source and artifact tuple; omitted fixes and degraded boot health remain
+  explicit and separate.
+- A pending transition can be inspected and cancelled through the manager.
+  Cancellation uses ordinary reverse convergence and can itself block. Force
+  changes task patch-state bookkeeping without proving stack safety and is not
+  an accepted bridge to later modules.
 
 ## Compatibility and deployment
 
-Account for exact running kernel/build identity, already applied patches, cumulative versus independent patches, changed functions on stuck task stacks and future update/rollback behavior. Deployment requires separate direction after the recommendation.
+Account for exact running kernel/build and boot identity, already applied
+patches, cumulative versus independent patches, changed functions on stuck task
+stacks, structured vpsAdmin/advisory evidence and future update/rollback
+behavior. A dormant selective generation keeps boot/switch loading and automatic
+task-pause approval disabled. Deployment and activation require separate
+direction after the recommendation.
 
 ## Documentation
 
@@ -75,4 +95,8 @@ Readers: the operator deciding how to patch these two affected nodes. Findings a
 
 ## Testing plan
 
-Bounded read-only production and source checks only. No kernel compilation or activation. Accept when crash identity, candidate module coverage/independence and transition constraints are supported by exact evidence; clearly identify any remaining activation test.
+Bounded read-only production and source checks only. No kernel compilation or
+activation. Accept when crash identity, candidate module
+coverage/independence, branch/input isolation, manager transition behavior and
+the vpsAdmin/advisory evidence contract are supported by exact evidence; clearly
+identify any remaining build, runtime snapshot and activation qualification.

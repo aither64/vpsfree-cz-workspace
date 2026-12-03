@@ -6,13 +6,19 @@ lifecycle: active
 
 ## Status
 
-Investigation complete; recommendation ready. No application changes, builds or production mutations were made. Session remains open for follow-up.
+Follow-up design is complete for a two-node alternate livepatch track, vpsAdmin
+fix-specific coverage, and safe cancellation/recovery. No application changes,
+builds, livepatch transitions or production mutations were made. Session
+remains open for follow-up.
 
 ## Phases
 
 - [x] Verify exact session identity and existing roster.
 - [x] Collect dated crash and source evidence; document unavailable fresh node runtime access.
 - [x] Accept technical synthesis and suggest a separately identified alternate patch sequence.
+- [x] Establish the isolated two-node vpsAdminOS/configuration deployment topology.
+- [x] Establish force, timeout, blocker-discovery and cancellation semantics.
+- [x] Reconcile the accepted vpsAdmin/security-advisory coverage contract into the final design.
 - Implementation, independent change review and deployment: not requested.
 
 ## Packages
@@ -22,21 +28,26 @@ Investigation complete; recommendation ready. No application changes, builds or 
 | Technical synthesis and design.md | architect0 | Exact fix, skip feasibility, transition safety, proposed procedure and limits | Accepted; final reporting convention reconciled with C |
 | log.int crashes and current node state | implementer0 | Dated oops; runtime evidence or explicit access gap | Accepted: dated logs; fresh runtime access unavailable |
 | Livepatch series and loader analysis | implementer1 | .1 versus later function/dependency coverage and selection behavior | Accepted: exact callback source sampled; taint versus policy distinction established |
+| Isolated two-node deployment topology | implementer2 | Exact vpsAdminOS/configuration inputs, automatic-load controls, activation and rollback order | Accepted: one shared feature revision/input and two machine-local overrides; no new channel or per-node branch |
+| vpsAdmin/security-advisory coverage model | implementer3 | Current schema and minimum additive fix/health contract | Accepted: exact source map, boot-bound fix coverage envelope, mixed-version and cancellation rules |
+| Follow-up synthesis | architect0 | Branch decision, coverage model, force/cancel behavior and reusable degraded-boot process | Accepted: final design reconciles E/F, manager behavior and recovery limits |
 
 ## Next actions
 
-For future implementation, build a distinct native-rooted alternate track carrying the .2/.3/.4/.5 payloads and explicitly omitting the NFS fix. Preserve staged TCP convergence, qualify forward/reverse behavior on the exact native build, and collect the read-only runtime snapshot before any production activation decision. No implementation/deployment is authorized by the completed investigation request.
+For future implementation, build a distinct native-rooted alternate track carrying the .2/.3/.4/.5 payloads and explicitly omitting the NFS fix. Use one shared vpsAdminOS feature revision and a configuration input overridden only on node5 and node25, with boot/switch automatic loading disabled. Extend vpsAdmin and advisory evaluation to use stable fix-specific coverage plus a separate degraded-boot health dimension before activation. Preserve staged TCP convergence, qualify forward/reverse behavior on the exact native build, and collect the read-only runtime snapshot before any production activation decision. No implementation/deployment is authorized by this investigation/design work.
 
 ## Documentation
 
 - [Technical recommendation](design.md), owned by architect0.
 - [Crash and runtime-access evidence](runtime-evidence.md), owned by implementer0; includes read-only operator snapshot.
 - [Module/loader source analysis](livepatch-analysis.md), owned by implementer1; exact source and function/semantic dependencies.
+- [Two-node deployment topology](deployment-topology.md), owned by implementer2; exact branch/input/override and dormant rollout/rollback shape.
+- [vpsAdmin and advisory coverage model](vpsadmin-coverage-model.md), owned by implementer3; exact current schema gaps and minimum additive boot/fix contract.
 - These are investigation/session findings; no reusable product documentation change was needed, and findings alone do not trigger mandatory change review.
 
 ## Repositories
 
-Read-only source authorities: configuration master `9cec687a676a8648df5f8c2167158d8b3bc5c256`, vpsAdminOS `7019f933390d65284f5a1b0fc4ce51a35de6f55f`, native Linux `1dfea587406b7dd79973831d1677fb2418e5e9aa`. No feature branches or worktrees created.
+Read-only production authorities: configuration snapshot `9cec687a676a8648df5f8c2167158d8b3bc5c256` pins vpsAdmin `ddfc1510b31c5023205f36deb52b47813c86d28a` and vpsAdminOS `7019f933390d65284f5a1b0fc4ce51a35de6f55f`; native Linux is `1dfea587406b7dd79973831d1677fb2418e5e9aa`. Refreshed topology checks used configuration `cd4a33258877b5fca5e92ee40d35dcc005a6dfed`, vpsAdminOS staging `a136df22632c164e0bcb225bfe20a900c4c41e3d`, confctl `d8ab7d4c062a5d0b36ff65ac42c8617f10fb8c49` and security-advisories `5edb29b36cde83750663d6810120209932f192be`. No feature branches or worktrees were created.
 
 ## Commands run
 
@@ -53,6 +64,10 @@ Read-only source authorities: configuration master `9cec687a676a8648df5f8c216715
 - Source milestone: .1 replaces nfs_free_server; later .2–.5 payloads are additive/disjoint from supplied blocked stacks, but ordinal validation and module pre_patch predecessor callbacks prevent loading published modules with .1 omitted. C owns exact source/coverage evidence.
 - A1/A2/final synthesis accepted: alternate track uses distinct published/rollback release labels and predecessor checks, new artifacts/digests, and explicit omitted NFS coverage. Leaving base uname unchanged is an optional, more invasive alternative.
 - Fresh node runtime inspection is unavailable after bounded existing-route checks. B package accepted with dated logs, explicit gap and guarded read-only operator snapshot.
+- One shared vpsAdminOS feature revision is sufficient for both nodes. Keep their production channel, override only the `vpsadminos` role to one exact candidate input, select the alternate track per node and set `loadOnBoot=false`, `loadOnSwitch=false` and automatic pause approval false.
+- The numbered manager waits 60 one-second polls before blocker reporting/assistance. A refused or interrupted command leaves the transition and receipt visible; `blockers` is read-only and `cancel` safely reverses the target subject to the same convergence rules.
+- Force changes task patch-state bookkeeping without proving the old/new patched-function frames left their stacks. It can mechanically make `.1` appear complete, but cannot repair the NFS/RPC failure and is rejected for these nodes.
+- vpsAdmin/advisory coverage must be based on the exact boot/source/module tuple and an accepted enabled, non-transitioning fix manifest. Track/uname is identity, not coverage; omissions and degraded boot health remain separate, explicit dimensions.
 
 - All eight retained members verified as `gpt-daybreak-blue-latest` / xhigh; saved purposes, access and instructions preserved.
 - Initial tracking commit: `2eb81292f`.
