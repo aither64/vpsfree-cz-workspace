@@ -6,10 +6,10 @@ lifecycle: active
 
 ## Status
 
-Follow-up design is complete for a two-node alternate livepatch track, vpsAdmin
-fix-specific coverage, and safe cancellation/recovery. No application changes,
-builds, livepatch transitions or production mutations were made. Session
-remains open for follow-up.
+Follow-up design is complete for the requested single logical target plus
+registered coverage variants and the user's accepted break-glass force risk.
+No application changes, builds, livepatch transitions or production mutations
+were made. Session remains open for follow-up.
 
 ## Phases
 
@@ -19,6 +19,9 @@ remains open for follow-up.
 - [x] Establish the isolated two-node vpsAdminOS/configuration deployment topology.
 - [x] Establish force, timeout, blocker-discovery and cancellation semantics.
 - [x] Reconcile the accepted vpsAdmin/security-advisory coverage contract into the final design.
+- [x] Prove the catalog/artifact implications of logical target `.5`, registered variant `b`, and skipped source ordinal `.1`.
+- [x] Explain the leaked kernfs reference and exact global force mechanics.
+- [x] Accept the final logical-version/variant and break-glass synthesis.
 - Implementation, independent change review and deployment: not requested.
 
 ## Packages
@@ -31,6 +34,8 @@ remains open for follow-up.
 | Isolated two-node deployment topology | implementer2 | Exact vpsAdminOS/configuration inputs, automatic-load controls, activation and rollback order | Accepted: one shared feature revision/input and two machine-local overrides; no new channel or per-node branch |
 | vpsAdmin/security-advisory coverage model | implementer3 | Current schema and minimum additive fix/health contract | Accepted: exact source map, boot-bound fix coverage envelope, mixed-version and cancellation rules |
 | Follow-up synthesis | architect0 | Branch decision, coverage model, force/cancel behavior and reusable degraded-boot process | Accepted: final design reconciles E/F, manager behavior and recovery limits |
+| Version/variant and force source analysis | implementer4 | Exact current parser/catalog limits, artifact identity and global force consequences | Accepted: registered-plan model and exact force behavior established |
+| Logical-target and break-glass synthesis | architect0 | Reconcile variant `b`, vpsAdmin display/coverage and the user's force risk decision | Accepted: final design separates productized variant and unsupported gated force exception |
 
 ## Next actions
 
@@ -43,6 +48,7 @@ For future implementation, build a distinct native-rooted alternate track carryi
 - [Module/loader source analysis](livepatch-analysis.md), owned by implementer1; exact source and function/semantic dependencies.
 - [Two-node deployment topology](deployment-topology.md), owned by implementer2; exact branch/input/override and dormant rollout/rollback shape.
 - [vpsAdmin and advisory coverage model](vpsadmin-coverage-model.md), owned by implementer3; exact current schema gaps and minimum additive boot/fix contract.
+- [Version variant and force analysis](version-variant-analysis.md), owned by implementer4; exact catalog/parser, rebuilt-artifact and force-provenance consequences.
 - These are investigation/session findings; no reusable product documentation change was needed, and findings alone do not trigger mandatory change review.
 
 ## Repositories
@@ -68,6 +74,9 @@ Read-only production authorities: configuration snapshot `9cec687a676a8648df5f8c
 - The numbered manager waits 60 one-second polls before blocker reporting/assistance. A refused or interrupted command leaves the transition and receipt visible; `blockers` is read-only and `cancel` safely reverses the target subject to the same convergence rules.
 - Force changes task patch-state bookkeeping without proving the old/new patched-function frames left their stacks. It can mechanically make `.1` appear complete, but cannot repair the NFS/RPC failure and is rejected for these nodes.
 - vpsAdmin/advisory coverage must be based on the exact boot/source/module tuple and an accepted enabled, non-transitioning fix manifest. Track/uname is identity, not coverage; omissions and degraded boot health remain separate, explicit dimensions.
+- The preferred product model keeps logical target `6.12.113.5` across the fleet and registers variant `b` as one immutable plan selecting source ordinals `.2-.5` and omitting `.1`. The human UI may show `6.12.113.5b`, but structured target/variant/coverage fields—not suffix parsing—are authoritative.
+- The Oops path bypasses `kernfs_fop_write_iter`'s post-callback active-reference release. `kernfs_drain` is consequently waiting on a leaked reference with no ordinary remaining owner, which makes the observed long-lived waits plausibly permanent.
+- Force `.1` can mechanically publish the canonical predecessor and admit `.2-.5`; it changes all tasks pending in the one transition and is not PID-scoped. Under the user's risk decision it is an explicitly unsupported break-glass path gated on fresh complete blocker identity, durable force provenance and ready failover/reboot—not registered variant `b` or ordinary `.1` coverage.
 
 - All eight retained members verified as `gpt-daybreak-blue-latest` / xhigh; saved purposes, access and instructions preserved.
 - Initial tracking commit: `2eb81292f`.

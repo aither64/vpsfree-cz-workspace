@@ -63,6 +63,11 @@ the exact manager timeout/blocker/cancel/force behavior, and a reusable
 boot-scoped health plus fix-specific coverage contract for vpsAdmin and
 security advisories. This remains investigation and design only.
 
+A later product decision keeps one logical target release across the fleet and
+uses registered coverage variants for qualified omissions. It also evaluates
+force-`.1` as an explicit break-glass exception under the user's assessment
+that the Oops-leaked kernfs waiters are permanent.
+
 ## Decisions
 
 - User explicitly requested changing the existing team members to Daybreak Blue. Preserve member effort, access and instructions.
@@ -78,7 +83,17 @@ security advisories. This remains investigation and design only.
 - A pending transition can be inspected and cancelled through the manager.
   Cancellation uses ordinary reverse convergence and can itself block. Force
   changes task patch-state bookkeeping without proving stack safety and is not
-  an accepted bridge to later modules.
+  an ordinary or supported bridge to later modules; the separately gated
+  break-glass exception deliberately accepts that departure.
+- Product identity is logical target `6.12.113.5` plus a structured stable
+  variant/coverage plan. Variant `b` selects rebuilt stages carrying source
+  ordinals `.2-.5` and explicitly omits `.1`; `6.12.113.5b` may be a display
+  cue but must not be parsed as coverage or ordering authority.
+- The exact Oops path leaks the kernfs active reference normally released after
+  `shutdown_store` returns, explaining why later `kernfs_drain` teardown has no
+  ordinary completion path. Force may therefore be considered only as a
+  separately approved unsupported exception after fresh complete blocker proof,
+  durable force provenance and prepared failover/reboot.
 
 ## Compatibility and deployment
 
