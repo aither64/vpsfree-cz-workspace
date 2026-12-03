@@ -1,5 +1,5 @@
 ---
-lifecycle: archived
+lifecycle: active
 ---
 # Live archive/revive fixture
 
