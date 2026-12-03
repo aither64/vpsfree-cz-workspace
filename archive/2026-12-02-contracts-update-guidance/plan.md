@@ -6,8 +6,11 @@ I notice that when changing vpsadmin, vpsfree-kb-contracts also gets updated eve
 
 ## Affected repositories
 
-- Workspace instructions; inspect canonical vpsadmin and vpsfree-kb-contracts
-  guidance and pin consumers to identify any additional authoritative changes.
+- Workspace: `docs/agent-instructions/projects.md`.
+- vpsadmin: `AGENTS.md`, `docs/agent-instructions/localization.md`.
+- vpsfree-kb-contracts: `AGENTS.md`, `docs/webui-change-workflow.md`.
+- The canonical workflow owns the decision procedure; other instructions route
+  to it. No pins, artifacts, checkers, runtime or CI changes.
 
 ## Approach
 
@@ -23,6 +26,10 @@ I notice that when changing vpsadmin, vpsfree-kb-contracts also gets updated eve
 - Preserve useful reproducibility and checks for genuine documentation impact;
   avoid pin-only churn for unrelated vpsAdmin changes.
 - Keep scope to instructions unless concrete evidence requires a product decision.
+- The pin remains a reproducible KB fixture dependency, rather than a rolling
+  pointer to every vpsAdmin commit. Assess impact before contracts edits; retain
+  exact synchronization when changing affected artifacts/tests or deliberately
+  qualifying a dependency revision.
 
 ## Compatibility and deployment
 
