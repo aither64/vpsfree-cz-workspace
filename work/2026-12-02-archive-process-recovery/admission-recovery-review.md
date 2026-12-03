@@ -1,0 +1,8 @@
+No Blocking, Important, or Advisory findings in `f806d0ff..2ea2cce4`. Completed all four lanes independently.
+
+- **Correctness/risk:** Modern recovery passes the host’s held transition descriptor through interactive execution to the CLI and communication helper. Neither child unlocks it. Communication expiry uses the invocation’s selected predecessor helper; native archive work uses the verified candidate. Predecessor profile, generation and token guards remain authoritative.
+- **Architecture/scope:** The correction reuses existing invocation and descriptor-passing mechanisms. Legacy recovery retains its previous path.
+- **History/migrations:** The complete range contains unchanged `dbfd5e16` and amended `2ea2cce4`. The correction is folded into its owning candidate commit; superseded `c6d7b9f1` is absent from the final series. No obsolete unmerged history, repeated update streams, migrations or persisted-format changes.
+- **Documentation:** The README-linked [recovery guide](/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-02-archive-process-recovery/dev-workspace/docs/session-archive-recovery.md:596) accurately explains helper routing and borrowed-lock ownership while preserving recovery restrictions.
+
+The expanded Go/Ruby test covers interactive descriptor propagation, selected-helper dispatch, child success/failure and retention of parent EX. Quick-check success is packet-reported; I ran no tests. Live recovery and deployment remain outside this review.

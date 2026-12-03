@@ -1,0 +1,9 @@
+No Blocking, Important, or Advisory findings in `f806d0ff..c6d7b9f1`. Completed all four lanes independently.
+
+- **CLI proof:** Discovered receipts remain attached to lifecycle validation. Monitor shutdown requires the matching original journal and inherited exclusive lock. Browser receipts retain their target and receipt identity. The reconstructed `work/` target remains subject to journal and saved observer-binding checks.
+- **Candidate recovery:** `DEV_WORKSPACES_PROFILE` reaches child helpers through the execution environment after candidate-build and contract verification. Explicit CLI profile arguments still select the real profile; predecessor generation/token checks, selected Codex checks and the host transition lock remain authoritative.
+- **Architecture/scope:** Both fixes use existing ownership and validation boundaries without introducing new recovery formats or bypasses.
+- **History/migrations:** The complete range contains two focused commits, `dbfd5e16` and `c6d7b9f1`. No obsolete unmerged approaches, repeated update streams or migrations. Persisted formats remain compatible.
+- **Documentation:** Both additions belong in the README-linked [recovery guide](/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-02-archive-process-recovery/dev-workspace/docs/session-archive-recovery.md). They match the implementation and preserve predecessor restrictions and recovery guidance.
+
+The tests cover receipt retention, moved targets, missing/mismatched journal refusal and candidate environment/profile arguments. Quick-check success is packet-reported; I ran no tests. Combined live recovery and deployment remain outside this review.

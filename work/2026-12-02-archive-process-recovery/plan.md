@@ -6,7 +6,7 @@ Resolve failed workspace portal archive processes, identify root causes, fix and
 
 Inspect portal receipts, lifecycle journals, selected runtime, and actual filesystem/runtime effects before retrying. Preserve original operation identities, evidence and unrelated work. Prefer supported recovery; when broken, use proportionate administrative recovery with backups and writer exclusion. Do not fabricate completion or integration evidence.
 
-Expected repositories: dev-workspace (runtime), workspace (runtime composition), vpsfree-cz-configuration (matching host selection if required). Confirm scope from failures. Integration authorization applies to their default master branches for this repair.
+Affected repositories: dev-workspace (runtime), workspace (runtime composition), vpsfree-cz-configuration (matching host selection if required). Integration authorization applies to their default master branches for this repair.
 
 Preserve persisted formats and predecessor recovery contracts. Avoid schema changes unless evidence requires them. Deploy a reviewed compatible candidate, reconcile existing journals, verify portal and conversations, merge the complete deployed lineage and release the machine only after effects settle.
 
