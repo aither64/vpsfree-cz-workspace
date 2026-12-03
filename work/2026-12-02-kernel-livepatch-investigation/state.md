@@ -36,6 +36,7 @@ were made. Session remains open for follow-up.
 | Follow-up synthesis | architect0 | Branch decision, coverage model, force/cancel behavior and reusable degraded-boot process | Accepted: final design reconciles E/F, manager behavior and recovery limits |
 | Version/variant and force source analysis | implementer4 | Exact current parser/catalog limits, artifact identity and global force consequences | Accepted: registered-plan model and exact force behavior established |
 | Logical-target and break-glass synthesis | architect0 | Reconcile variant `b`, vpsAdmin display/coverage and the user's force risk decision | Accepted: final design separates productized variant and unsupported gated force exception |
+| Forced-transition operator runbook | implementer0 | Exact manager/receipt/blocker/force/finalization sequence with fail-closed checks | Accepted after correcting forward pending-state and raw proc-stack predicates |
 
 ## Next actions
 
@@ -49,6 +50,7 @@ For future implementation, build a distinct native-rooted alternate track carryi
 - [Two-node deployment topology](deployment-topology.md), owned by implementer2; exact branch/input/override and dormant rollout/rollback shape.
 - [vpsAdmin and advisory coverage model](vpsadmin-coverage-model.md), owned by implementer3; exact current schema gaps and minimum additive boot/fix contract.
 - [Version variant and force analysis](version-variant-analysis.md), owned by implementer4; exact catalog/parser, rebuilt-artifact and force-provenance consequences.
+- [Forced `.1` transition runbook](force-runbook.md), owned by implementer0; reviewed one-node-at-a-time commands and stop conditions for the explicitly unsupported exception.
 - These are investigation/session findings; no reusable product documentation change was needed, and findings alone do not trigger mandatory change review.
 
 ## Repositories
@@ -78,6 +80,7 @@ Read-only production authorities: configuration snapshot `9cec687a676a8648df5f8c
 - The Oops path bypasses `kernfs_fop_write_iter`'s post-callback active-reference release. `kernfs_drain` is consequently waiting on a leaked reference with no ordinary remaining owner, which makes the observed long-lived waits plausibly permanent.
 - Force `.1` can mechanically publish the canonical predecessor and admit `.2-.5`; it changes all tasks pending in the one transition and is not PID-scoped. Under the user's risk decision it is an explicitly unsupported break-glass path gated on fresh complete blocker identity, durable force provenance and ready failover/reboot—not registered variant `b` or ordinary `.1` coverage.
 - Accidental force exposure is reduced by suppressing VPS/container shutdown/reboot and NFS mount/unmount lifecycle work, allowing the ordinary poll window to finish, and requiring two complete identical blocker snapshots 15 seconds apart before force. This cannot eliminate the final snapshot-to-force race or change force's global task scope.
+- The exact current manager sequence is initial noninteractive `load 1` refusal with a retained receipt, externally locked force write, verified `(enabled,transition,replace)=(1,0,0)` and uname `.1`, then `live-patches load 1 </dev/null` to publish the applied marker and clear the receipt. Later ordinals are explicit one-at-a-time loads.
 
 - All eight retained members verified as `gpt-daybreak-blue-latest` / xhigh; saved purposes, access and instructions preserved.
 - Initial tracking commit: `2eb81292f`.
