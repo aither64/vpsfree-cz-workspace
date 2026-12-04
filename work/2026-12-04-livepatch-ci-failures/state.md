@@ -6,7 +6,7 @@ lifecycle: active
 
 ## Status
 
-- Ready, awaiting merge approval. Three exact-input AMD 6.12.48.1 busy-row VMs passed through complete shutdown with no RSS/fatal signature. The demonstrated controller-warning validator false positive is fixed in the reviewed, patch-equivalent rebased commit `d9dfdfa88`; focused checks pass and the feature branch is published. Exact-head GitHub CI and livepatch qualification are queued. No Intel-equivalence or original RSS-cause claim.
+- Ready, awaiting completion of the remaining qualification queue and merge approval. Exact-head ordinary CI passed, and the previously failing Intel 6.12.48.1 busy-transition qualification job now passes through shutdown. The reviewed validator correction is published as `d9dfdfa88`; 30 qualification jobs have succeeded, one was skipped, none failed, and five other Intel rows remain queued. The original RSS event's cause is still unknown.
 
 ## Phases
 
@@ -15,7 +15,8 @@ lifecycle: active
 - [x] Current-head reproduction/diagnosis and corrective implementation for the demonstrated validator defect.
 - [x] Quick checks and independent final change review.
 - [x] Final bounded selected-row recurrence verification and handoff preparation.
-- [ ] Published feature-branch CI completion and explicit staging merge approval.
+- [x] Exact-head ordinary CI and previously failing Intel busy-transition qualification row.
+- [ ] Remaining livepatch qualification queue and explicit staging merge approval.
 - Deployment/default-branch merge: no approval supplied.
 
 ## Packages
@@ -36,7 +37,7 @@ lifecycle: active
 
 ## Next actions
 
-- Observe exact-head feature-branch CI runs 47323974775 and 47323974843 when the self-hosted queue starts; do not rerun without diagnosis.
+- Observe the five remaining queued Intel rows in livepatch qualification run47323974843; no rerun is needed or authorized.
 - Default-branch integration remains unapproved; merge to `staging` only after explicit user direction.
 - An Intel selected-row reproduction remains the shortest hardware-matched follow-up if the original RSS warning must be narrowed further; it is not required to complete the bounded local campaign.
 
@@ -69,6 +70,7 @@ lifecycle: active
 - Final I trial passed under watcher session60174 in about4m40s (selected row275.78s). The committed validator accepted marker `746b95097684fd8fd687aed25c6c400dce8dd3229b3e4b179ada9888594a7390`; all six dimensions progressed, cleanup completed, kernel health was clean, and console ended `[  235.023418] reboot: Power down` without an RSS/fatal match. H plus both I trials therefore give three clean AMD executions with full shutdown checks. No further VM trial is proposed.
 - Remote staging advanced by one unrelated Alpine-image commit to `b4f6f48ab`. The feature commit was cleanly rebased to `d9dfdfa88`; `git range-diff` reports exact patch equivalence (`=`), so the completed independent review remains applicable. Shell syntax, diff check and the focused `livepatch-qualification` Nix check passed again at the rebased head (fresh watcher session90133, 51.9s); no kernel build occurred.
 - Published branch `origin/2026-12-04-livepatch-ci-failures` equals `d9dfdfa88`. GitHub queued ordinary CI run47323974775 and livepatch qualification run47323974843 for that exact SHA. Runtime observer registration refused before submission due helper inventory mismatch; bounded direct status reads show both waiting for their first self-hosted job.
+- Exact-head ordinary CI run47323974775 completed successfully: both the OS/cache build and test-suite jobs passed. In livepatch qualification run47323974843, the original failing row `6.12.48.1--set-vendor-busy-transition--intel` completed successfully (job145089372804). Current qualification totals are30 success, one skipped, zero failed and five queued; the run is therefore not terminal yet.
 
 - F first pass: later6.12 stable RSS fixes found require file-backed huge PMD or device-DAX/PUD remap triggers absent from current fixture evidence; neither justifies a backport for the +11 shutdown residual. Source search stops at bounded negative result.
 - G first pass: local host is AMD EPYC7551 with KVM, cannot faithfully match Intel admission. Exact0b kernel/payload/QEMU cached paths present, guest system absent; canonical original plan/capture archives not downloaded. Existing single-row entrypoint needs guest/runner preparation; separate no-payload profile does not exist. Proposed next step is Intel exact unchanged row then explicit control, after input/cache preflight; none launched.
@@ -96,5 +98,5 @@ lifecycle: active
 
 ## Cleanup
 
-- No deployment, default-branch merge, machine/repository claim or session lifecycle action. All local commands/watchers are terminal; exact-head remote CI remains queued. Session remains open.
+- No deployment, default-branch merge, machine/repository claim or session lifecycle action. All local commands/watchers are terminal; five remote qualification jobs remain queued. Session remains open.
 - Raw supporting downloads remain ignored/untracked under ci-raw; compact Markdown contains the durable evidence.
