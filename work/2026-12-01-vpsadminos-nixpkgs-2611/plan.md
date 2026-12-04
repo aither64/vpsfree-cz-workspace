@@ -2,18 +2,137 @@
 
 ## Goal and scope
 
-Finish the vpsAdminOS port to the existing, unreleased nixpkgs `release-26.11`
-branch. Reconsider the work from `2026-11-22-vpsadminos-nixpkgs-2611` as read-only
-reference and create this session's own feature worktrees and branches.
+Current additional priority (2026-12-04): investigate the root cause of the
+main CI's excessive preparation time, as explicitly requested by the user.
+Architect0 owns the causal comparison of the current expensive producers,
+selected test consumers, prior staging behavior and cache availability. Preserve
+the progressing CI run and its sole observer; do not assume that active work
+explains the duration. Propose the smallest correction from established facts.
+This investigation does not reopen the parked host/provider/CONFIG port.
+
+Latest user steering (2026-12-04): "I'm wondering if we can merge support for
+nixos-26.11 containers first and hold on porting vpsadminos itself. i'd like to
+be able to build the container images, so that users could use them."
+Prioritize an independently deliverable container-support change. Architect0
+owns bounded source/dependency assessment of the existing guest patch641b1cfc,
+the actual image-build path and any strictly necessary builder/CONFIG pieces.
+Prepare the smallest source branch and faithful build/boot verification brief;
+keep source integration, image production and image publication distinct.
+The extracted change is additive: explicit numbered26.11 normal and impermanent
+producers with their own exact guest input; existing generic/stable guest aliases,
+older producers and repository tags stay outside this delivery. The earlier
+full-port retirement/promotion changes are not part of this source split.
+Broader host-port, perf/watchdog/livepatch work and the provider CI-check package
+are parked at their current joined/staged boundaries. Preserve all final and
+intermediate branches/worktrees, evidence and roots. No host/provider/CONFIG
+repin, deployment or full-branch integration follows from this prioritization.
+The user subsequently answered "Merge into staging" to the explicit
+container-only integration question. After final review and image tests pass,
+integrate that verified vpsAdminOS branch into staging by the ordinary
+fast-forward procedure. This approval excludes the parked host port and image
+publication.
+
+The user also requested a simpler correction for unnecessary livepatch CI.
+The accepted follow-up keeps the guest implementation in one owning file and
+adds only its exact path exemption. Every flake declaration, lock and shared
+binding change remains conservative; both content comparators were removed.
+After seeing that simplification, the user said "better, this can be merged if
+it works", authorizing this verified follow-up's vpsAdminOS staging integration.
+Public template paths and container module aliases must remain unchanged;
+existing selector, export, six-template and alias assertions cover that contract.
+Deliver the container branch first; keep the follow-up's publication/CI scope
+explicit. This adds no host-port, CONFIG, provider, deployment or image-publication
+authority.
+
+Runtime verification uses the published feature's existing image CI. Architect
+source comparison establishes the same default configuration, factory and
+assertions as the planned local pair; accept actual successful named26.11 and
+26.11-impermanence cases at the reviewed head/run/attempt, including normal final
+status and cleanup. Do not duplicate the local VM/setup-cost campaign or infer
+success from selection/aggregate status. Observe the existing eight-image,
+main-CI, RSpec and canonical-qualification fanout without trigger changes.
+
+Earlier user steering (2026-12-04): rebase branches that have fallen behind their
+defaults. Apply to the three final delivery worktrees, preserving old heads and
+exact historical verification: owner2 rebases vpsadminos-final onto fresh staging;
+owner5 rebases vpsadmin and vpsfree-cz-configuration onto fresh master as needed.
+This explicitly supersedes earlier selected-base/no-rebase dispositions, not
+the prohibition on default integration or deployment. Review changed patches and
+inputs before transferring verification or repinning consumers. No intermediate
+worktree refresh is requested. User also asks for the rationale of CONFIG strict
+reverse-path filtering and a complete OS change/scope explanation, especially
+livepatch changes. Owner5 owns the firewall fact check; retained reviewer0 owns
+the user-requested independent scope/rationale assessment on preserved5b9.
+
+User direction (2026-12-04): investigate and fix the vpsAdminOS CI failures.
+This resumes the exact main-CI perf recording failure, watchdog dispatch timeout
+and preparation/shared-deadline problem; other broad host/livepatch work remains
+parked unless directly necessary. The user explicitly requires delegated
+investigation. Architect0 owns synthesis/design, implementer2 owns perf, and
+implementer6 owns watchdog/preparation. Lead owns coordination, acceptance,
+review and verification admission. Use the existing final worktree and preserve
+the externally consumed OS02d/CONFIG8760 boundary; no default integration,
+deployment or automatic downstream repin is authorized. The three tests cut off
+by the previous timeout remain incomplete rather than presumed failed.
+
+Immediate priority (user direction, 2026-12-03): ship NixOS 26.11 container
+templates. Prepare and publish a `vpsfree-cz-configuration` feature branch moving
+`nixos-stable` to released `nixos-26.11`, port affected configuration and build
+the `cz.vpsfree/machines/build` deployment candidate. The user will deploy
+`build.vpsfree.cz` from that branch and then build the images. We do not deploy,
+merge to master or publish images as part of this package.
+
+Keep the completed vpsAdminOS port and evidence on
+`2026-12-01-vpsadminos-nixpkgs-2611-final` in `vpsadminos-final`. Further host
+input refresh, H runtime and K livepatch qualification are parked; they are not
+builder prerequisites without a concrete dependency. Earlier work from
+`2026-11-22-vpsadminos-nixpkgs-2611` remains read-only reference.
+
+Additional user direction: read the official NixOS 26.11 release notes and make
+applicable changes in both vpsAdminOS and vpsfree-cz-configuration. Architect0
+owns the complete notes/applicability assessment; implementers make justified
+source fixes. Reuse changes already present in the port. Configuration delivery
+remains first and this does not automatically restart broad H/K qualification.
+The user explicitly includes the separate nixpkgs 26.11 release notes and sets
+the support policy to current stable only (now 26.11). Remove compatibility
+branches introduced solely for 26.05 and state this policy in the existing
+porting guide. Keep persisted-state defaults and historical evidence accurate.
 
 ## Approach and ownership
 
-The retained Full team has architect0, implementer0 through implementer4,
+User follow-up (2026-12-04): update vpsAdminOS PORTING.md so every nixpkgs port
+preserves the outgoing release on a published `vpsadminos-<release>` branch,
+for example `vpsadminos-26.05`, for possible backports. Scope is the reusable
+porting instructions; no maintenance branch creation or downstream repin is
+part of this edit. Implementer2 owns the single-file edit/hooks/append commit
+under the lead's bounded brief45d792d6; retained general-lane review precedes
+normal feature publication. Keep the externally consumed02d code ancestor intact.
+
+The retained Full team has architect0, implementer0 through implementer6,
 reviewer0 and observer0. Preserve their saved settings. architect0 owns prior-work
 assessment, compatibility analysis, design and verification planning, recorded
 in [design.md](design.md). Implementers own released complete packages, including
 source, documentation, checks, commits, evidence and fixes. The lead owns scope,
 acceptance, tracking, approvals and resource coordination.
+
+For the configuration delivery, implementer5 owns channel/source changes,
+hooks, commits and review fixes; implementer6 owns disjoint read-only validation,
+monitored-check preparation and result consumption. Architect0's sufficient
+builder-first brief is recorded in [design.md](design.md). Use normal confctl
+channel commands and preserve unrelated channels, persistent state defaults,
+network/storage configuration and image-service semantics. Evaluate actual
+stable consumers, review the complete committed series, then build the exact
+builder target. Broader fleet realization is not part of this delivery.
+
+The actual 26.11 evaluation exposed a necessary vpsAdmin module dependency:
+the selected shared module declares removed `services.varnish` options. Owner5
+also owns its narrow Vinyl Cache port and existing fixtures/documentation, under
+the sufficient brief in design.md. Preserve the public options, VCL, socket and
+rollback behavior. Use an isolated branch from selected991c; newer master89d6
+leaves this module unchanged and brings unrelated application work. This branch
+supports the actual CONFIG26.11/ddb consumer, not vpsAdmin's retained26.05 root.
+Owner6 verifies affected consumers and explicit evaluation-source prerequisites;
+final independent review precedes scoped builder/utils/proxy/native checks.
 
 First establish prior provenance and current upstream state, then release safely
 independent implementation packages. Reuse earlier work only when its rationale
@@ -44,3 +163,15 @@ Stop unexpected local kernel builds and diagnose cache/provenance first.
 Inspect and consolidate obsolete unapplied branch history, preserve supported
 state paths and obtain independent whole-history/migration conclusions.
 Publish the final feature branch and report exact evidence and remaining limits.
+
+## Fresh baseline decision
+
+The final-history fetch found staging `c02023fb91aca5dcf098b67ebe43861c23d53bde`,
+six commits beyond our initial base. Accept its five retained 6.12.113 livepatch
+members as upstream baseline, preserving their bytes and release status. The
+architect released source-preserving equivalent replay; R owns its exclusive
+execution and proof. This adds final configured/catalog/lineage checks and a
+post-review five-producer capture with tip .5 qualification, while retaining
+source/compiler evidence only for exactly equivalent inputs. See the bounded
+staging-refresh brief in [design.md](design.md). No new numbered release,
+qualification promotion, deployment or default integration is authorized.
