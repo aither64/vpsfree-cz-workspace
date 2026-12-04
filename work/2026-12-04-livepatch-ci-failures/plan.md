@@ -6,8 +6,8 @@ We've recently merged some changes into staging regarding livepatches. I can see
 
 ## Affected repositories
 
-- vpsAdminOS staging is the initial candidate; confirm the supplied SHA before attribution.
-- Workspace records only. This request is investigation and recommendations, not implementation.
+- vpsAdminOS staging; the supplied SHA is confirmed in its canonical bare repository.
+- Initial scope was investigation/recommendations. Latest user steering prioritizes fixing recent failures at the current staging head; corrective development and necessary checks are now in scope, with no merge/deployment approval.
 
 ## Approach
 
@@ -19,8 +19,10 @@ Architect0 owns investigation planning and synthesis; implementer0 owns CI evide
 
 ## Decisions
 
-- Read existing runs; do not rerun workflows or change product code, remote branches, deployments or other sessions.
+- Initial investigation used existing runs only. For the corrective phase, reproduce/diagnose current failures and implement evidence-backed fixes on an owned feature branch; publish under normal repository rules. Default-branch integration and deployment remain separately approval-bound.
 - Stop each evidence thread when its mechanism is established or identify the exact missing evidence.
+- Keep shutdown kernel-failure detection intact. A passing semantic example and pre-shutdown health sample do not validate final VM shutdown.
+- Do not use the recent green 6.12.113.5 qualification row as a matched baseline for the failing 6.12.48.1 Intel row.
 
 ## Compatibility and deployment
 
@@ -32,4 +34,4 @@ Readers: maintainers diagnosing staging CI. Keep investigation evidence and prop
 
 ## Testing plan
 
-Use completed run logs and targeted read-only source/history checks first. No local kernel builds or long integration runs. Proposed fixes remain unverified until implemented and tested separately.
+Refresh current-head failures and use existing logs/source evidence first. Architect defines bounded reproductions and quick/long checks. Use mandatory final independent review after completed commits/quick checks and before long integration validation; investigation-only reproductions remain diagnostic checks. Long/uncertain operations use the monitor skill. Stop unexpected local kernel builds under the verification rule; do not hide kernel warnings or weaken acceptance. No unrelated historical CI work.
