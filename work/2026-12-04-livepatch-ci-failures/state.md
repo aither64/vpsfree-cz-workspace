@@ -6,7 +6,7 @@ lifecycle: active
 
 ## Status
 
-- Ready, awaiting completion of the remaining qualification queue and merge approval. Exact-head ordinary CI passed, and the previously failing Intel 6.12.48.1 busy-transition qualification job now passes through shutdown. The reviewed validator correction is published as `d9dfdfa88`; 30 qualification jobs have succeeded, one was skipped, none failed, and five other Intel rows remain queued. The original RSS event's cause is still unknown.
+- Merge approved; waiting for the remaining qualification queue before integration. Exact-head ordinary CI passed, and the previously failing Intel 6.12.48.1 busy-transition qualification job now passes through shutdown. The reviewed validator correction is published as `d9dfdfa88`; 30 qualification jobs have succeeded, one was skipped, none failed, and five other Intel rows remain queued. The original RSS event's cause is still unknown.
 
 ## Phases
 
@@ -16,7 +16,8 @@ lifecycle: active
 - [x] Quick checks and independent final change review.
 - [x] Final bounded selected-row recurrence verification and handoff preparation.
 - [x] Exact-head ordinary CI and previously failing Intel busy-transition qualification row.
-- [ ] Remaining livepatch qualification queue and explicit staging merge approval.
+- [x] Explicit user approval to merge vpsAdminOS into `staging`.
+- [ ] Remaining livepatch qualification queue and fast-forward integration.
 - Deployment/default-branch merge: no approval supplied.
 
 ## Packages
@@ -38,7 +39,7 @@ lifecycle: active
 ## Next actions
 
 - Observe the five remaining queued Intel rows in livepatch qualification run47323974843; no rerun is needed or authorized.
-- Default-branch integration remains unapproved; merge to `staging` only after explicit user direction.
+- After the remaining qualification jobs pass, fast-forward `d9dfdfa88` into vpsAdminOS `staging` under the repository claim and prove the remote head.
 - An Intel selected-row reproduction remains the shortest hardware-matched follow-up if the original RSS warning must be narrowed further; it is not required to complete the bounded local campaign.
 
 ## Documentation
@@ -51,6 +52,10 @@ lifecycle: active
 ## Repositories
 
 - vpsAdminOS feature worktree: `worktrees/2026-12-04-livepatch-ci-failures/vpsadminos`, branch `2026-12-04-livepatch-ci-failures`, current base `b4f6f48ab`, head `d9dfdfa88`, published at `origin/2026-12-04-livepatch-ci-failures` with exact remote-head equality.
+
+## Approvals
+
+- The user explicitly approved integration of this vpsAdminOS feature into `staging` in the message: “so we can be reasonably sure that we didn't break anything, right? in that case, merge”. This approval does not waive the remaining required qualification jobs or authorize deployment/session lifecycle changes.
 
 ## Commands run
 
