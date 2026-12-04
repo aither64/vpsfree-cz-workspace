@@ -4,8 +4,8 @@
 
 Add the Alpine Linux 3.25 image build script to vpsadminos and register it in
 the existing image repository configuration. Follow existing Alpine conventions.
-The user explicitly directs merging after verification; the architect will
-identify the owning repository and its configured default target before execution.
+The user explicitly directs merging after verification. Both changes belong to
+vpsadminos, whose configured default target is staging.
 No production deployment or session lifecycle action is requested.
 
 ## Approach and ownership
@@ -21,7 +21,7 @@ changes pass quick checks and independent review.
 
 Use an additive release entry, preserving older Alpine images and existing
 interfaces. No schema, protocol, state migration or coordinated node upgrade is
-expected. Confirm assumptions in the design. Revert the additive entries to
+expected. The accepted [design](design.md) confirms these assumptions. Revert the additive entries to
 withdraw future builds; existing containers remain unchanged.
 
 ## Documentation and verification
@@ -32,3 +32,12 @@ commands and results in state.md and linked evidence. Architect selects existing
 quick checks and focused Alpine image integration verification. Publish the
 feature branch, consolidate final history, obtain independent review, verify,
 then fast-forward merge into the confirmed target under a short repository claim.
+
+## Delivered outcome
+
+One logical two-file commit was independently reviewed and verified by the focused
+local image VM test (15/15 checks), then fast-forwarded and pushed to vpsadminos/staging.
+Queued feature CI was canceled before the local run to avoid duplicates; automatic
+post-merge CI is informational at the same exact verified commit. See state.md,
+implementation-evidence.md and review.md for source, results and integration proof.
+No deployment or session lifecycle action occurred.
