@@ -1,64 +1,81 @@
 # Versioned kernel build-tool profiles
 
-## Goal and scope
+## Goal and delivered scope
 
-Assess a generic vpsAdminOS interface that preserves livepatch production for
-supported older kernels across nixpkgs upgrades. Deliver a concrete recommended
-design and implementation plan. This phase authorizes public-source investigation
-and planning, without application source edits, builds, integration or deployment.
+Assess generic vpsAdminOS versioned kernel build-tool profiles so supported older
+kernels remain livepatch targets across nixpkgs upgrades. The recommended design
+and implementation plan are complete and accepted by the lead. Application
+implementation, integration and production rollout are outside this phase.
 
-## Requirements
+## Recommendation
 
-- Maintain versioned build-tool profiles, declared by each kernel entry.
-- Select original tools for 6.12.48; other kernels default to current tools.
-- Do not import an older nixpkgs package set. Assess narrow recipes inside the
-  current package set and exact immutable retained outputs as separate choices.
-- Preserve supported livepatch targets through future nixpkgs upgrades, including
-  the planned NixOS 26.11 transition.
-- Include selected tools and reference artifacts in system closures and publish
-  them to the binary cache together with kernels.
-- Retire tools only after their last supported boot, patch and recovery reference
-  ends. Separate catalogue removal from cache retention and garbage collection.
+The authoritative technical proposal and ordered packages are in
+[design.md](design.md#recommended-api-and-implementation).
 
-## Affected repositories and evidence
+- Add one `buildToolProfile` catalogue selector and current-package-set resolver.
+  Omitted entries use current tools. Admit exact retained original outputs for
+  6.12.48; never silently replace unavailable originals with current tools.
+- Preserve immutable concrete instances separately from the moving current alias.
+  Use original store paths and recursive closures, without importing old nixpkgs.
+- Add an explicit exact target reference for historical production, covering
+  source/preparation, generated config, development/ABI artifacts, image/notes,
+  ZFS and tools. One selection governs producer, manifest, runtime matching and
+  qualification; compiler retention alone does not establish a target match.
+- Root selected and explicitly retained tool instances in ordinary systems;
+  root explicit target artifacts separately. Publish both through kernel CI and
+  establish durable cache roots beyond temporary branch generations.
+- Audit references weekly with the existing retention review. Remove tools only
+  after supported boots, active patches/managing generations and recovery cease
+  to need them. Source removal and cache-root withdrawal are separate actions.
 
-vpsAdminOS is the feature owner. Investigate public staging commit
-`9e45da2f118d5a41dac891c6d70abb47ba6c4eef`; its remote equality was checked over
-SSH. Read canonical bare objects without modifying another initiative's checkout.
-No project worktree or feature branch is needed for this planning phase.
+## Evidence and compatibility
 
-## Approach and ownership
+Public vpsAdminOS staging baseline:
+`9e45da2f118d5a41dac891c6d70abb47ba6c4eef`, verified against the SSH remote.
+Five independent public-source investigations informed architect-owned design;
+private diagnostic records were not retained or used in the ordinary design.
 
-Use the saved `delegated_5` roster without reconfiguration. The architect owns
-investigation direction, design and verification planning in [design.md](design.md).
-Five implementers own bounded independent public-source investigations: profiles
-and recipes; kernel reference identity; producer targeting; closures and cache;
-retirement, migration and qualification. The lead allocates and accepts packages,
-maintains plan/state, and reports the recommendation. Do not force additional work
-to occupy available members. Preserve the selected provider and all role settings.
+Default kernel/current-tool and released generation-1 identities stay unchanged.
+Explicit historical production creates a distinct qualified candidate. Preserve
+existing retained artifacts and ordinary runtime refusal/reverse/recovery rules.
+Initial explicit-target operation requires the configured native release to match;
+there is no implicit cross-release selection or loaded-module adoption.
 
-## Compatibility and deployment
+## Ordered implementation plan
 
-Distinguish a tool profile from an exact configured-kernel target. Assess current
-selection defaults, immutable published references, existing producers and runtime
-metadata, mixed-version systems, rolling adoption and rollback. Identify required
-qualification without claiming that matching a version or compiler proves ABI or
-semantic compatibility. No production operation is part of this phase.
+[Packages F and P0-P4](design.md#ordered-implementation-packages) identify exact
+owners, files, dependencies, shared-file windows, acceptance and evidence:
 
-## Documentation and verification
+1. Small synthetic retained-output/wrapper feasibility proof, then the resolver.
+2. Kernel/config/ZFS binding and exact build-reference schema.
+3. Producer/manifest/runtime-guard/qualification target selection.
+4. Ordinary closure roots, joint cache publication and durable support roots.
+5. Retention invariants, the narrow shared-doc classification prerequisite,
+   migration/recovery guidance and qualification coverage.
 
-Current readers are maintainers deciding the supported contract and implementation
-packages. The design belongs in session tracking until implemented. The plan will
-identify lasting vpsAdminOS reference and operations documentation destinations.
-Use bounded read-only source evidence; no kernel/compiler builds or production
-queries. Record facts, proposals and unresolved provenance separately. Planning
-and investigation alone do not trigger automatic independent final change review.
-Any later completed substantive deliverable follows the normal committed-change,
-quick-check and independent-review workflow before long integration tests.
+These are proposed future packages, not executing assignments. No source branch
+or worktree was created in this planning phase. The saved full team remains
+unchanged; no extra role or provider configuration was introduced.
 
-## Milestones
+## Admission and verification
 
-1. Verify identity, saved roster, authority and public baseline.
-2. Complete five bounded investigations and accept their evidence.
-3. Settle the recommendation and architect-owned interfaces/invariants.
-4. Deliver an ordered implementation and verification plan with open dependencies.
+[Design gates G0-G4](design.md#verification-and-admission-gates) separate source
+feasibility from tested support. Required future evidence includes supported-Nix
+pure evaluation/wrapper behavior, original 6.12.48 tool and target provenance,
+recursive signed-cache availability/durability, and real old-boot/new-config
+capture and forward/reverse qualification. The matrix explicitly covers current
+NixOS 26.05 and planned 26.11 using exact locks and runtime versions.
+
+The original historical artifacts/provenance remain unverified. The design is
+feasible at source level; actual historical support is not established. No Nix
+evaluation, compiler/kernel build, product test, cache probe, deployment or merge
+was performed. Completed implementation will require quick checks and independent
+final change review before long integration tests; planning alone does not trigger
+that review.
+
+## Documentation and next action
+
+The design names future lasting reference/operations documentation in vpsAdminOS;
+this proposal remains session planning. All requested design milestones are done.
+Next implementation step, if subsequently requested, is package F, followed by P0.
+Keep the session open and preserve the original-artifact admission limits.
