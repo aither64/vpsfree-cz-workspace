@@ -2,6 +2,96 @@
 
 ## Current container-only source: image pair accepted; main CI pending
 
+**Historical main-CI baseline comparison COMPLETE (read-only).** Accepted
+prior image/integration work is frozen. Fresh roster54 confirms owner2 retained
+Sol/xhigh/workspace_write. Architect owns current e652 runner/producer/cache
+synthesis; owner2 inspected only two completed historical runs and immutable
+source. No current-run poll, watcher, evaluator/build/test/acquisition, host read,
+source/index/default/pin mutation, rerun or cancellation.
+
+One bounded five-completed-staging-run metadata page before e652 confirms nearest
+successful main CI is47224508810/attempt1/head
+`0b63ba353659632a98efa9b8e1e6722cd8718c81`, created Dec3 23:08:31 UTC,
+completed Dec4 08:20:23. Architect's complete saved raw test log was REUSED,
+not downloaded again. Test job144739576611 on gh-runner1.int.vpsadminos.org
+05:31:10–08:20:22; source/tree log lines255/256 bind0b63/tree7adfa1c61b4786224b9a135927e3ef65a5c0e414.
+Default ci/ci-tag/no pattern, empty CONFIG, ci.nix/jobsauto/prebuildtrue.
+
+| Historical head/run | Selection/prebuild evidence | Result |
+| --- | --- | --- |
+|0b63 /47224508810/a1 |112 selected;05:34:52.1220395 ->06:10:31.5303494 UTC =2139.4083s (35m39.41); first runtime06:10:31.5705 |319scripts/112tests in7783.29s,112 successful |
+|b4f6 /47319055388/a1 |112 selected;12:50:21.5843767 -> failure13:28:37.9648974 =2296.3805s (38m16.38), no preparation completion/runtime |Preparation failed on Linux archive HTTP429; not a successful post-pin timing |
+
+Both logs show100GiB assigned,8GiB reserve/8GiB job estimate, inherited Nix
+maxjobs48 and preparation maxjobs11. The successful baseline's detailed log was
+redirected to prebuild-20261204-3805778-kni34q/build.log; architect's completed
+artifacts query reports0, and available job stdout contains no i686-musl compiler
+identities. Thus no historical GCC/binutils/cache equality is established there.
+Successful log779125B/SHA
+`7aec6fcfc7fe8076e19dde2c339dffcf23a0787a7143f05355052ba79e55e27f`
+remains E/main-prebuild-47224508810-a1.raw.log; native line605 capacity,
+606/607 preparation boundaries,4138/4139 completion.
+
+The single adjacent preferred-base run is actual b4f6 failure47319055388/a1,
+workflow162100852. Build job144993496355 succeeded on runner1
+11:07:07–11:27:03 UTC; test145014919301 failed on runner3
+12:45:54–13:28:48. Default invocation/source match raw lines244–256;
+112/maxjobs11/preparation failure are lines612–615. No test completed; the38m
+observation is censored at failure, not a faster completed-batch comparison.
+
+Its only artifact15846768813, os-test-logs-47319055388-1-native,99370B compressed,
+was downloaded once; SHA256 matches published digest
+`39c337524c31eb5086a45e71aeb554d371a1ffd15cb29ceaddac0b9dd317f32f`.
+It contains complete prebuild-20261204-3406269-sgbk7u/build.log532826B and
+test.log11171B. Zip retained as E/main-baseline-47319055388-a1.artifact-15846768813.zip;
+complete extracted prebuild log as E/main-baseline-47319055388-a1.prebuild.log,
+SHA256 `93012f6268e31579cd4844c1ea5501a6621b0bc84643c80485c322459b4ab402`.
+Job raw log86261B/SHA
+`7d9a32afcd47e16d2c7c11264f6da81aae6bbd375a6cb4ba5674c39a620d3ca3`,
+metadata/artifact list and bounded history page remain under the same E prefix.
+
+Prebuild log identifies two exact ZFS recipes also held in architect's current
+graph BEFORE guest e652: line659 plans
+`/nix/store/pld70cfb8px3i9zgcawaf1v2jvr8gx76-zfs-kernel-2.3-vpsadminos-6.12.120.drv`;
+line331 plans and1461 actually builds
+`/nix/store/n3rnhlzm00b5jfjd01a6pbivwvyqm7v2-zfs-user-2.3-vpsadminos.drv`.
+Current vhbdx user producer, zndq GCC,2zm8 binutils,vfsa3 compat helper and all
+i686-unknown-linux-musl strings are absent. An action log does not inventory
+already-valid inputs: absence proves neither mismatch, unreachability nor a
+cache hit/miss. Exact prior cross identities remain unavailable from this scope.
+
+First failing producer is archive34igcjs8z6nwiv9q689df009zl170wc4 for Linux
+`a770f5086fc500ca258852aea1cb3e209a342d2b.tar.gz`, not a compiler. Full failure at
+lines5808–5834 shows GitHub HTTP429 after normal retries; dependency failures
+then reach kernel-selftests6.18.49 -> system-path -> selftests testJSON49bv ->
+prebuildz5n059. No timestamps inside build.log permit allocating38minutes to
+fetch retries or individual builds. Initial PLAN was1122local derivations and
+294fetch paths (1.4GiB download/5.4GiB unpacked), not completed work counts.
+
+Earliest PROVEN relevant input boundary:7d55f313f9cfbc84105a6d9a7fccb8aa6f592803
+at Dec4 03:29:44 UTC changes only primary lock rev/NAR/time from
+8c5f4a7eea85fbc561588082cbc4da65305f3cda /
+sha256-1y2szwdr6vwZPJjJIPUh8pK+OFvCTaKpjpRpqIEb+dA= to02c /
+sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=. Unstablec555 is unchanged.
+Then b4f6 adds Alpine3.25; e652 adds the guest pair. Immutable0b63..e652 diff is
+EMPTY for ci.yml, test-runner and wrapper, all-tests, make-test/template, ci.nix,
+compat-helper common.nix and stable kernel selector. This establishes that host
+input change and the two named ZFS recipes predate guest e652. It does NOT prove
+the first commit where80+minute current preparation appeared, historical cross
+cache state, or an exact duration cause. Current graph/cache/producer reasoning
+remains architect-owned; no time estimate or fixture/assertion relaxation follows.
+
+- [Nearest success](https://github.com/vpsfreecz/vpsadminos/actions/runs/47224508810/attempts/1)
+- [Successful baseline test job](https://github.com/vpsfreecz/vpsadminos/actions/runs/47224508810/job/144739576611)
+- [Adjacent base failure](https://github.com/vpsfreecz/vpsadminos/actions/runs/47319055388/attempts/1)
+- [Adjacent test/prebuild context](https://github.com/vpsfreecz/vpsadminos/actions/runs/47319055388/job/145014919301)
+
+Early facts sent architect cfcce909/55be58f0 and lead6cabd19a; initial early
+transport18696b6a was refused busy, not delivered, then superseded. All selected
+completed-log reads/downloads joined (55510/49569 exit0); no new live observation.
+All frozen source/target/roots remain preserved; main observer633cd8f7 remains
+sole terminal observer and no new container merge gate is introduced.
+
 **Detached integration target PREPARED outside any repository claim.** One
 canonical SSH fetch (session80138 joined0) left origin/staging at
 `b4f6f48ab984041e555e9f9fa7fd1d5eb894c246`; comparison against exact e652 is0/1,

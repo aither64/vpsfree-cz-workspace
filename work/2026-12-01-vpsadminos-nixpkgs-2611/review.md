@@ -1,3 +1,24 @@
+## Compat sysinfo helper final review, 2026-12-04
+
+Retained reviewer0 (thread01a230e0-d2bb-7ea3-bdc9-e6e718143704,
+Sol/xhigh/read-only/purpose review; roster54) completed assignment
+`e6d56423-828f-4f5a-b193-974fe994d477`: Blocking0, Important0, Advisory0.
+Exact new range cd690392..5032301, tree1f15f301cd78dfcdb675c1c3f184dff8e5767ca7;
+all four lanes and complete b4f6..503 history assessed. Reviewed unchanged
+ancestors are retained. The four-path test-only replacement preserves actual
+Linux/386 SYS_SYSINFO116, generated64-byte ABI, all six ordered integer JSON
+fields, uint64-before-multiplication semantics, copied executable path and all
+native/compat assertions. Native Go errno case is explicitly acceptable.
+Actual graph/ELF/same-call syscall evidence supports dependency removal and
+static32 behavior. The original partial exit1 for store-mode0755 remains;
+0555 suffix-only verification passes without rerunning successful work.
+No migrations, obsolete shipping history, repeated pin streams or documentation
+placement/preservation issue. The owning Nix rationale is sufficient.
+
+Lead accepts the review. Real container virtualization/copy execution remains
+unverified at this head until the single unchanged cgroups-v2 memory-view check.
+No unrelated loadavg/cgroup-v1 runtime claim or integration authority follows.
+
 # Independent final review
 
 ## CI selection follow-up: one finding, simplification requested (2026-12-04)

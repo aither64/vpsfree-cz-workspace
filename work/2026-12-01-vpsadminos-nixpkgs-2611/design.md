@@ -8,6 +8,264 @@ deployment, publication or session lifecycle authority.
 of this document supersedes further broad host-port work. Preserve the completed
 host-port branch and its evidence; it is not the container delivery branch.
 
+## Current package: retain compat sysinfo without a musl toolchain, 4 December
+
+**Owner6 completion receipt, awaiting independent review:** clean
+`5032301eb4e801a0bf0e49bfc121c4b52325ace1` on cd690392; four owning paths and
+all original callers/assertions unchanged. Owner reports the actual1002-record
+helper graph excludes specialized i686-musl GCC/binutils/musl, with existing
+native Go1.26.10 and only the helper needing realization. Built ELF32/static,
+Go386 integer/ABI tests and actual syscall116/error checks passed. Original
+command39614 remains exit1: its verifier expected writable0755 on an immutable
+Nix-store executable. Correcting only that expectation to0555 and consuming the
+remaining saved-evidence suffix passed without rebuilding or reexecuting the
+probe/trace. Keep the original failure and both scripts. This is owner-reported
+evidence, not architect independent review; native cgv2 integration remains
+unrun and subject to review/cost/admission. No new design gap follows from the
+normal store-permission correction.
+
+**Final scope and sufficient implementation brief:** retain every native and
+32-bit compatibility assertion; replace only the tiny C probe and its build
+with standard-library Go targeting Linux/386 with cgo disabled. The user's latest
+"let's keep the 32 bit test ... find a better way" supersedes the briefly proposed
+deletion; no deletion was implemented. The cache-publication recommendation
+below is deferred. This package grants no CI control, publication or integration.
+
+Implementer6 owns the lead-released isolated `vpsadminos-compat-sysinfo` worktree,
+branch `2026-12-04-vpsadminos-compat-sysinfo`, starting at exact
+`cd690392be4d0ced6d2f1e268ababdd2d6e6cd3a`. Container e652 and selector cd690392
+remain unchanged ancestors. Make one normal logical commit with declared hooks.
+Only four paths are needed under `tests/suite/kernel/vpsadminos/`: change
+`common.nix`, replace `sysinfo-compat-to-json.c` with
+`sysinfo-compat-to-json.go`, and add a small `sysinfo-compat-to-json_test.go` for
+the integer/ABI boundary. Do not edit memory-view/loadavg assertions, callers,
+selection, kernel choices, native Python sysinfo, runner or workflows.
+
+Use the native `pkgs.go` through `pkgs.stdenvNoCC.mkDerivation`, retaining
+`compatSysinfo`, pname/version and `$out/bin/sysinfo-compat-to-json`, installed
+as0755 and normally normalized to0555 in the immutable Nix store. Keep the
+existing0755 chmod at the copied `/scripts` execution path unchanged.
+Keep a directly referenced source file, `dontUnpack` and `strictDeps`. Set
+`CGO_ENABLED=0 GOOS=linux GOARCH=386 GO111MODULE=off GOTOOLCHAIN=local`, writable
+temporary GOCACHE, and no module/network resolution. Compile the explicit Go
+file with `go build -trimpath -ldflags=-linkmode=internal`; no external linker,
+`pkgsi686Linux`, `pkgsStatic`, new input, module manifest or vendor hash. Respect
+the admitted build core limit. A nearby Nix comment should explain that the
+native Go compiler emits the real static i386 probe without a musl cross compiler.
+Existing Go applications use buildGoModule for their module dependencies; this
+single standard-library file needs only the already supplied native compiler.
+
+Call `syscall.Sysinfo` on `syscall.Sysinfo_t` directly. Installed Go1.26.10's
+generated Linux/386 wrapper calls `RawSyscall(SYS_SYSINFO, ...)`, syscall116;
+its struct has int32 uptime, uint32 memory/load fields and Unit, size64, Unit
+offset52. This is the kernel compat path, not a native64 proxy or hand-built ABI.
+Emit exactly the existing six JSON keys in their existing order and types, plus
+newline: `word_bits` from the actual Go word width, three unsigned `loads_raw`,
+`bufferram`, `totalswap`, `freeswap`, `mem_unit`. Widen both multiplicands to
+uint64 before multiplying each memory counter by Unit. A small output function
+accepting the struct and writer permits meaningful boundary tests; do not add a
+syscall abstraction or helper framework. On syscall failure write the actual
+error to stderr with `sysinfo: ` prefix and newline, exit1 and emit no JSON.
+Use Go's native errno text: no caller parses its English capitalization.
+No EFAULT capitalization shim, libc or errno translation is needed.
+
+**Cheap binding and checks:** primary02c's already present source
+`/nix/store/x57v49jzlx8bq09f3jcm5xcp1494kn4s-source` sets `go = go_1_26`, version
+1.26.10. Saved e652 metadata binds ordinary Go drv
+`rdbpsbkv8hzclm8xv9h6iwasmilj58yv-go-1.26.10.drv` to present output
+`/nix/store/gh3yzw1pqfg8g8q6fmsqasrdb1gn5hvz-go-1.26.10` and existing ctstartmenu.
+This is source/store evidence, not yet the new helper's evaluated dependency
+receipt. Lead permits this one quick metadata query after checking the base's
+primary pin still matches; stop at60s or a missing input, without acquisition:
+
+```sh
+timeout --signal=INT --kill-after=10s 60s nix eval --json --offline --impure \
+  --no-write-lock-file --max-jobs 0 --cores 1 \
+  --option allow-import-from-derivation false --option substitute false \
+  --option builders '' --option fallback false --option eval-cache false \
+  --expr 'let p = import /nix/store/x57v49jzlx8bq09f3jcm5xcp1494kn4s-source { system = "x86_64-linux"; config = {}; }; in { packageVersion = p.go.version; compilerDrv = p.go.drvPath; compilerOutput = p.go.outPath; }'
+```
+
+Owner6's initial pure form refused the absolute store-source import; its original
+error is retained. The corrected offline impure query established the expected
+locally valid Go output, but an `outPath`-named result coerced the whole object
+to a string. The spelling above corrects both issues for reference only. Do not
+repeat that query: the prepared actual-helper projection uses neutral field
+names and supplies the remaining compiler version/DRV binding once.
+
+Before helper realization, owner prepares one bounded offline helper metadata
+projection from the actual common.nix and ordinary primary package set, then
+native derivation metadata/dry-run. Require the exact Go output locally valid
+or a declared available substitute; reject any missing compiler/bootstrap or
+i686-musl compiler/binutils build. Recursive metadata may contain ordinary
+native toolchain recipes behind the already built Go package; this is not a
+request to realize them. Acceptance proves the specialized chain absent from
+the helper's build graph, not merely absent from a warm missing-work list.
+
+Quick source checks are gofmt, Nix parse/format, diff and normal hooks. The
+small committed Go test exercises actual emitted JSON with zero, ordinary and
+max-uint32 counters/units, exact uint64 products above2^32 and2^53, raw loads and
+all six keys; decode as integers, never float64. Run it as GOARCH386 and check
+the struct size/essential offsets and actual word width. Do not build the old
+C helper for comparison. Prepare one monitored helper build/test/ELF receipt:
+one Nix job/two cores, about seconds to a few minutes,300s ceiling plus10s grace,
+2GiB RAM and2GiB temporary space. Bind output to its drv and inspect ELF32,
+EM_386, absence of PT_INTERP and DT_NEEDED with available native readelf.
+Execute that output, validate JSON and trace syscall116 with existing strace;
+inject EFAULT once to check exit1, empty stdout and `sysinfo: bad address`.
+No architecture fallback; no compiler/source acquisition on an unexpected miss.
+Staticness and cost remain checks to pass, not assumptions from CGO_ENABLED.
+
+After all intended changes and quick checks pass, commit and obtain independent
+review of ABI/arithmetic, exact caller/assertion preservation and dependency
+removal. **Revised affected runtime:** run only the existing unmodified
+`kernel/memory-view/cgroups-v2#memory-view-cgroups-v2` script. The runner's
+path/tag/label filters select TestScript objects; ExampleConfiguration only
+supports order, and ExampleGroup evaluates all unskipped examples. There is no
+ordinary per-example filter. Do not invent one, mutate example groups through
+debug internals or copy the test body into a shorter harness.
+
+This one existing test exercises the installed helper on the host and through
+the unchanged `/scripts`/`osctl ct runscript` path inside Alpine containers,
+including actual word_bits32, unconfined buffers, virtualized buffer zero and
+native/compat swap equality for zero, finite and unlimited limits, both without
+and with host swap. It covers the changed binary's integration boundary. The
+direct strace/JSON check must additionally compare the helper's emitted raw
+loads and scaled buffer/swap fields to the actual captured syscall result; use
+strace's decoded integers, not a timing-sensitive second syscall. The committed
+boundary tests cover nonzero/max loads and arithmetic beyond32/53bits. Together
+these preserve the probe's raw-load contract without repeating unchanged kernel
+load rise/decay, nested-cgroup, restart and isolation scenarios. No kernel code,
+controller selection, native probe or native/compat assertion changes here.
+The cgroups-v1 controller matrix is likewise unchanged; a second VM would
+repeat this binary boundary with another unchanged kernel controller. These
+checks do not claim new passes for the omitted matrices; their source remains
+byte-identical and they continue to run in ordinary CI.
+
+Prepare the ordinary command, not executed or runtime-admitted by this brief:
+
+```sh
+./test-runner.sh test --fresh --jobs 1 --stop-on-failure \
+  --test-config tests/test-configs/ci.nix \
+  --state-dir <fresh-owner-state-directory> \
+  'kernel/memory-view/cgroups-v2#memory-view-cgroups-v2'
+```
+
+First cost only its actual JSON closure, public runner and source snapshot
+without realization. Disclose missing artifacts, normal container image/package
+downloads and capacity before lead's ordinary monitored admission; no surprise
+kernel/compiler production. Saved successful0b63 ran this test in608.41s,
+including cleanup, on a different revision/runner. With cached prerequisites,
+plan about10minutes runtime, a20minute runtime ceiling plus native cleanup,
+8vCPUs and8GiB RAM/shm for its one VM. Preparation gets its own finite budget
+from actual missing work; do not hide it in the runtime estimate. Stop and retain
+evidence on preparation/assertion failure or unexpected production. The earlier
+three-test50minute/90minute proposal is superseded, never admitted. No full112
+campaign, runtime framework or active-CI action is required.
+
+No schema, persistence, API, kernel runtime or deployment change; no migrations
+or fleet coordination. Reverting the single test-helper commit restores the old
+probe, with its old build cost. Existing native/compat assertions are the runtime
+contract. The test-local Nix comment plus this design/evidence is sufficient
+documentation; no new product guide is needed. All work so far is source/store
+inspection and this brief, with no evaluator, build, VM or CI action by architect.
+
+## Current diagnosis: slow main-CI preparation, 4 December
+
+**Conclusion:** exact e652 run47338434318/attempt1 has a confirmed gap in test
+dependency cache coverage. It builds an i686-musl compiler chain and test-specific
+ZFS variants before the normal all-selected-tests prebuild barrier permits VMs.
+This establishes substantial avoidable repeated cold-build cost, not a complete
+attribution of every elapsed minute or proof that the guest patch caused it.
+No additional evaluator is needed to choose the cache correction below.
+
+The existing batch `qsc8wkdml9qmzqs5dsd08ivj542wxmsn-os-test-prebuild.json.drv`
+contains15,804 derivation records. Eleven selected kernel JSONs depend on
+`vfsa3mlhnsvwix2r1yd8rdkwicdq9xni-sysinfo-compat-to-json-static-i686-unknown-linux-musl-1.drv`.
+Its source is common.nix:70 and a separately copied C file, not the whole Git
+checkout. Its i686 static stdenv depends on binutils `2zm8...`, bootstrap GCC
+`zndq...`, musl, then full GCC `m5g5...`. Existing local producer logs give build
+phase durations8m40,27m38 and7m56 respectively. The stored dependency graph
+orders these phases serially:44m14 of compilation on this chain alone. This is
+not a sum of overlapping independent builds. Bootstrap configure/install and
+binutils unpack/install add time; do not combine this with the Nix client's
+38m43 CPU as though it were a measured non-overlapping evaluation phase.
+
+Three actual additional ZFS builds are bound to their consumers: external
+module `pld70...` to zfs/boot-modes and production-manager-stack; userspace
+`n3r...` to system/install-zfs; userspace `vhbd...` to zfs/mmap-write-truncate.
+The latter two retain/patch bundled test helpers through distinct postInstall
+overrides, producing separate full package builds. Their build phases were
+about one minute each plus autoreconf/install/fixup; the external module's
+configure/build phases were1m50/1m30. They can overlap other work and are not
+added to the compiler-chain total.
+
+Substitution works: the exact prebuild log records432 copies from
+cache.vpsadminos.org and1023 from cache.nixos.org. The configured caches match;
+the client supplied max-jobs11, and the recipes do not disable substitution.
+During diagnosis, HEAD requests for the bootstrap GCC, binutils and static
+helper main outputs returned404 from both caches (zero artifact bytes). The
+three ZFS outputs also returned404 from the vpsAdminOS cache. These are current
+availability observations, not reconstructed historical HTTP responses.
+ci.yml publishes only the ordinary ci-toplevel runtime closure; the native test
+job does not publish its prepared closure. Test-only outputs are consequently
+left in whichever runner built them. The realized prebuild manifest
+`/nix/store/qzkwgrgfjpsy6f99xqd0c1bs6whv9c04-os-test-prebuild.json` has all four
+helper/ZFS outputs in its actual runtime requisites, verified without rebuilding.
+
+Owner2's historical comparison bounds attribution. Successful staging0b63 run
+47224508810 prepared the same112 tests with max-jobs11 in35m39.41 on runner1.
+The subsequent automated7d55 host-input update8c5->02c precedes the container
+patch; relevant test/runner/workflow source is unchanged. Exact baseb4f6 run
+47319055388 on runner3 failed after38m16.38 during prebuild on a GitHub Linux
+archive HTTP429, before any VM. Its retained log already contains the exact
+current external-ZFS `pld70...` plan and `n3r...` userspace build. It does not
+establish the old compiler/helper identity or cache state: absence from a
+missing-work plan is not evidence that a producer was unselected or different.
+There is no successful post-pin baseline in the bounded retrieved history.
+
+No new test coverage, disabled global substitution, changed max-jobs policy,
+current lock stall or resource exhaustion is demonstrated. The same test code
+and count, pre-feature pin update and exact prior ZFS matches prevent assigning
+this cost to the guest change. Old compiler identity, prior runner-local store
+retention, precise evaluation time and the cause of every extra minute remain
+unknown. Do not open an old-input evaluation or GC/resource campaign merely to
+fill those limits. The existing CI observer remains the sole activity owner.
+
+**Smallest corrective recommendation, not an implementation release:** let the
+normal runner retain/export its already-built prebuild manifest via an explicit
+caller-owned output link, and have ordinary native CI publish that exact closure
+through the existing cache-copy mechanism before its normal state cleanup.
+Reuse the current selection, producer and source/lock context; add no second
+package list, factory, selector or dependency registry. Keep default root cleanup
+unchanged when export is not requested; keep the exported root valid through
+copy and remove it through the attempt's existing cleanup. A failed preparation
+must not advertise a complete result. Publishing valid prepared outputs can be
+independent of later VM assertion outcomes. No credentials enter runner APIs.
+
+This covers the actual static helper and ZFS variants without rebuilding them
+on another runner solely because they were never published. It does not remove
+the first build after a genuinely new compiler/helper input, nor prove that
+evaluation is cheap. Cache transfer/storage for the selected image closure is
+unmeasured: the owner must prepare a metadata-only missing-output/size estimate
+before copy; do not hide that cost or launch publication from this diagnosis.
+
+Faithful low-cost validation is the existing prebuild/CLI/GC-root tests extended
+for opt-in export, failure and cleanup ownership; verify that exported selection
+and producer are unchanged. Use the realized manifest's requisites as the cache
+coverage contract. After separately authorized publication, verify metadata for
+the four outputs and consume the next ordinary CI preparation timing/build list;
+do not rerun or alter the active attempt to manufacture a performance result.
+No parallelism retuning, timeout increase, source pin adoption or test weakening
+is recommended by this evidence.
+
+Evidence remains in containers `.gems/final-composition/`: slim existing-store
+graph `main-prebuild-e652.drv-graph.json` (SHA2561fa90a32d92ddd8d0a9c9e2d28a387634064feb6ccf8af44c757a1d58cb679fe),
+successful raw job log `main-prebuild-47224508810-a1.raw.log` (SHA2567aec6fcfc7fe8076e19dde2c339dffcf23a0787a7143f05355052ba79e55e27f),
+and owner2's `main-baseline-47319055388-a1.*` failed-base artifact receipts.
+All diagnostic commands are joined; no target evaluation, realization, VM,
+cache publication, source mutation, restart or CI control was performed.
+
 ## Scope, baseline and source disposition
 
 Finish the vpsAdminOS nixpkgs port in our own worktree, preserving supported

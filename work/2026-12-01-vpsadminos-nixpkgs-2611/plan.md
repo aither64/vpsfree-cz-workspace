@@ -2,13 +2,22 @@
 
 ## Goal and scope
 
-Current additional priority (2026-12-04): investigate the root cause of the
-main CI's excessive preparation time, as explicitly requested by the user.
-Architect0 owns the causal comparison of the current expensive producers,
-selected test consumers, prior staging behavior and cache availability. Preserve
-the progressing CI run and its sole observer; do not assume that active work
-explains the duration. Propose the smallest correction from established facts.
-This investigation does not reopen the parked host/provider/CONFIG port.
+Latest correction request (2026-12-04): replace the tiny static 32-bit C sysinfo
+probe so native tests no longer need its specialized musl GCC/binutils chain.
+The user suggests Go or Rust; prefer the smallest proven compatible option,
+starting with standard-library Go and CGO disabled. Preserve real 32-bit syscall
+coverage and all existing test assertions. Keep this isolated from the accepted
+container and selector deliveries; defer broader cache-publication changes.
+
+Current additional priority (2026-12-04): the requested preparation root-cause
+investigation is complete. Exact producer logs and dependency/cache evidence
+establish costly uncached test prerequisites and the full-batch preparation
+barrier. See design.md for the bounded conclusion and recommended prepared-closure
+publication; old compiler identities and every extra elapsed minute remain
+unproved. The separate helper replacement is now committed at 5032301; no cache
+publication change has been launched.
+Preserve the progressing CI run and its sole observer. This does not reopen the
+parked host/provider/CONFIG port or expand the two existing staging approvals.
 
 Latest user steering (2026-12-04): "I'm wondering if we can merge support for
 nixos-26.11 containers first and hold on porting vpsadminos itself. i'd like to

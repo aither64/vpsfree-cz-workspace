@@ -42,6 +42,18 @@ records. Required image/main acceptance and existing observers remain separate.
 
 ## Conditional final container-only integration evidence
 
+Read-only historical main-CI comparison is now complete in current K records:
+nearest successful staging0b63/run47224508810/a1 prepared112 tests in35m39.41 and
+passed319scripts/112tests. Exact baseb4f6/run47319055388/a1 failed preparation
+at38m16.38 on a Linux archive HTTP429; no completed post-pin runtime baseline.
+Two exact current ZFS recipes already appear at base, one actually built.
+Cross compiler/helper identities and historical cache state are unavailable in
+those logs; absence is not evidence of differing identities. Host primary pin
+changed at7d55 before guest e652, while selected CI/runner/helper source is
+unchanged. No current-run poll or causal duration guess; architect owns current
+producer/cache diagnosis. Source, accepted image proof and prepared target stay
+frozen, without a new merge gate.
+
 Temporary detached integration target is prepared outside any repository
 claim at `worktrees/2026-12-01-vpsadminos-nixpkgs-2611/vpsadminos-staging-target-20261204T155354Z`,
 HEADb4f6/treea5f2e8ba4ad92c98b4f8379d7dd4a893d20c7ca6, clean. One fresh canonical
@@ -250,6 +262,168 @@ Main-CI assessment, fresh target/integration checks and merge remain pending. No
 is authorized by this source packet.
 
 ---
+
+# Current compat sysinfo helper
+
+**Implementation, quick checks and independent review accepted; the single
+affected cgroup-v2 integration test remains unrun.** Retain 32-bit coverage and remove
+the specialized musl GCC/binutils build dependency. See the sufficient current
+package at the top of [design.md](design.md). Cache-export work is deferred;
+container/selector delivery, parked host work and existing CI remain independent.
+
+- Repository: vpsAdminOS; registered isolated worktree
+  `/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-01-vpsadminos-nixpkgs-2611/vpsadminos-compat-sysinfo`.
+- Branch `2026-12-04-vpsadminos-compat-sysinfo`; exact base
+  `cd690392be4d0ced6d2f1e268ababdd2d6e6cd3a`.
+- Clean final head `5032301eb4e801a0bf0e49bfc121c4b52325ace1`, tree
+  `1f15f301cd78dfcdb675c1c3f184dff8e5767ca7`.
+- Complete follow-up history: one logical commit, the head above,
+  `tests/kernel: avoid a musl toolchain for compat sysinfo`.
+  Four paths, 118 insertions/39 deletions. No pins, migrations, vendor dependencies,
+  repeated update streams or superseded shipping commits. Reviewed container and
+  selector commits remain unchanged ancestors; no published history is rewritten.
+
+`tests/suite/kernel/vpsadminos/common.nix` replaces only compatSysinfo's static
+cross-C stdenv with native `pkgs.go`/`stdenvNoCC`, CGO disabled, Linux/386,
+modules off, local toolchain and internal linker. The C file becomes a 40-line
+standard-library Go program. It directly calls `syscall.Sysinfo` on the generated
+i386 structure, uses the actual word width, preserves all six ordered JSON fields,
+raw loads and uint64-before-multiplication memory scaling, and retains the installed
+name/path. Failure is stderr `sysinfo: <native Go error>` plus newline, exit1 and
+no success JSON. Latest brief deliberately uses native lowercase `bad address`;
+no English errno parser or capitalization shim is retained. The small 66-line Go
+test covers 32-bit width, 64-byte layout/essential offsets and exact JSON integers
+at zero/ordinary/max uint32 values, including products above2^32 and2^53.
+
+All original loadavg/memory-view callers, native/compat assertions, selectors,
+thresholds, kernel choices and runner/workflow code are unchanged. Reviewer0's
+accepted final review `e6d56423-828f-4f5a-b193-974fe994d477` reports zero Blocking,
+Important or Advisory findings across all four lanes at this head/tree. It
+confirms ABI/arithmetic/error fidelity, dependency removal and documentation,
+plus the complete b4f6-to-5032301 history and no migrations. Native
+host execution below proves the compat syscall but not container virtualization;
+that remains the later unchanged integration boundary.
+
+Actual dependency/cost receipt (one parent-monitored command3497, exit0) binds
+ordinary primary02c Go1.26.10 drv `rdbpsbkv8hzclm8xv9h6iwasmilj58yv` to locally
+valid output `/nix/store/gh3yzw1pqfg8g8q6fmsqasrdb1gn5hvz-go-1.26.10`.
+Actual helper drv `/nix/store/2lv0370wv0xx39dz5r4y78lnss17cghz-sysinfo-compat-to-json-1.drv`
+produces `/nix/store/fax7hmncwijmg16vlqp6ildyf2agsmzr-sysinfo-compat-to-json-1`.
+Its 1002-record recursive graph contains no i686 musl GCC/binutils chain; the
+ordinary dry-run required only this helper build, with no downloads. No compiler
+or kernel was built. Metadata/graph stderr is empty. Source guard hashes bind the
+actual common.nix and Go files to both cost and realized result.
+
+Parent-monitored build/check command39614 remains **partial exit1**: Nix helper
+build succeeded; Go386 ABI and all integer/JSON boundary tests passed; native
+readelf found ELF32/EM_386 with no PT_INTERP/DT_NEEDED; syscall116 succeeded;
+injected EFAULT yielded exit1, empty stdout and `sysinfo: bad address`.
+The final Python verifier then expected install mode0755, but Nix correctly
+normalized the immutable store executable to0555. Original script70726028,
+outer logs and partial failure remain preserved. Only that saved verifier's mode
+expectation was corrected to0555; the remaining read-only ELF/JSON/same-syscall
+checks then passed inline. Build, Go tests and syscall executions were not repeated.
+The captured raw loads `[1260480,1161856,1019872]`, bufferram2212347 and mem_unit4096
+match emitted bufferram9061773312 and the same call's swap values exactly. Saved
+Nix log records phases but no elapsed phase durations; no timing is invented.
+
+Complete files live under `.gems/compat-sysinfo/{cost,build-check}/` in this
+worktree, plus `commit.{stdout,stderr}`. The failed pure-mode compiler query and
+corrected offline partial output binding are retained as go/go-2 files; no
+standalone query was repeated after the actual helper metadata bound all fields.
+The runtime monitor7380489c refused inventory verification before submission;
+lead used visible active-parent fallback, without duplicate registration.
+Both actual command sessions joined. All source hashes match; gofmt, Nixfmt,
+Nix parse/diff checks and normal Nixfmt/KernelEntryCorrectness/message hooks pass
+(one advisory >72-character message line, all ≤80). No target/CI mutation occurred.
+
+Documentation: the nearby Nix comment explains why native Go preserves a real
+static i386 probe without a musl cross compiler; the test-local implementation
+has no new product API, schema, deployment or user guide. This matches the
+proportionate brief; no new dossier, framework or cache-export feature was added.
+No push/merge/publication or separate approval is inferred.
+
+Only the existing `kernel/memory-view/cgroups-v2#memory-view-cgroups-v2` remains
+required, with normal CI config, fresh isolated state and one job. Its cost
+command `/run/current-system/sw/bin/bash --login
+<worktree>/.gems/compat-sysinfo/cgv2-cost.sh`, SHA256
+`9d3df68bfb1cbef5572af12a38b7bb13f35f6a6f1d69e7344042b62a7f2692b9`;
+companion `cgv2-identity.nix` SHA256
+`6f7281f4267d8c68934f94dfc479374ce83af524803d8cb05548183e91f73451`.
+ran once under lead's180s+10s active-parent fallback, session68015 joined exit0.
+No retry or duplicate observation occurred. It binds immutable5032301/provider
+source `/nix/store/zq8s5p0hsq6j7n0yr70zsx80pzrr6j19-source`, ordinary sourceInfo,
+public runner and source snapshot, explicitly calls the original evaluator for
+one JSON under `tests/test-configs/ci.nix`, and retains four direct metadata roots
+in `/nix/var/nix/gcroots/per-user/aither/vpsadminos-compat-cgv2-5032301-0fb1ba`.
+`--cores 1` was a build setting, not an evaluator CPU cap. Source/cleanliness
+guards passed. Source import generated local file:// Git progress in
+identity.stderr; test/graph and outer stderr are empty. No output realization
+or remote input acquisition occurred in this cost batch.
+
+Actual JSON drv `i72qy3qw027v7xv3nprmzc1cgprwdzcj` produces
+`1n029257kfv3kmsrziq6i5c1brrz9i3i-os-test-kernel-memory-view-cgroups-v2.json`.
+Public runner drv `pz6z25v6lhladj6zq46z4kyk6ynlzppd` binds locally present
+`2324pdf9c4g4h2zfn9jlaxhm00zhh5rb-test-runner`; source snapshot drv
+`mjx18d2rw50vfb2298npspxjz84sgzvn` produces
+`47l6hhfwcczqycw55l1ix3g4fq9f3h2r-test-runner-repository-source` and symlinks
+the exact source above. The3334-record schema4 graph and rendered JSON bind
+exactly the one requested script, normal CI config and already-built helper
+`2lv0370`/`fax7hm`. The ordinary dry-plan reports64 builds and16 substitutions
+(471.1KiB download/128.4MiB unpacked). Selected kernel `jc8n7y`/`r68kan`6.18.49
+is a substitution; no kernel/compiler build or specialized i686-musl compiler
+ancestry is present. Module assembly/shrinking, mdadm4.4 compilation and ordinary
+version/config/service/initrd/system/squashfs/script/JSON/snapshot production
+remain. The `bm9p...-zfs` recipe only makes an empty directory.
+Complete logs/graph remain in `cgv2-cost-5032301` and outer prefix
+`/tmp/2026-12-01-vpsadminos-nixpkgs-2611-compat-cgv2-cost-1`.
+
+Lead's one preparation command58606 joined exit0 within its600s+10s ceiling,
+one local Nix job/two build cores/noIFD/fallbackfalse. It realized the same three
+outputs, retained through native Nix `result`, `result-1`, `result-2` links in
+`.gems/compat-sysinfo/cgv2-prep-5032301`. Their exact identities match above.
+Realized JSON15917B is byte-equal to retained recipe text, SHA256
+`8de2318f84191c74a76217fd8bd9b2a5de07db31e364227a0665cf4fdf602f0e`.
+Preparation stdout is empty; stderr12463B retains64 expected builds, including
+mdadm/module assembly/initrd/system/squashfs, with no full kernel/compiler build.
+Outer prefix is `/tmp/2026-12-01-vpsadminos-nixpkgs-2611-compat-cgv2-prep-1`.
+No evaluator or build was repeated for consumption.
+
+Runtime launcher `.gems/compat-sysinfo/cgv2-run.sh`, SHA256
+`7d521c85438e9c030114a2babfe1191a691c17a1112802d1e895b5c4c193c01e`,
+has passed Bash/embedded-Ruby syntax checks and remains UNRUN. It calls the
+existing public `test-json-runner` on this exact JSON, with default900s command
+timeout, jobs1, fresh disks, normal destructive cleanup and the existing
+source-owned failure-log hook. No runtime Nix evaluation/build is needed.
+It guards clean5032301, native root links, snapshot/provider equality, store
+validity and exact JSON bytes before starting any VM. It reuses the ordinary
+ResourcePool/TestResources classes for explicit8CPU/8GiB RAM+shm admission
+with normal reserves, rejecting unknown/insufficient capacity, and requires
+20GiB free in `/tmp`. No scheduler reservation is claimed. Fresh state is
+`/tmp/os-test-compat-sysinfo-cgv2-5032301-0fb1ba`; ordinary test state/logs live
+under `os-test-kernel__memory-view__cgroups-v2-a931bac3` there.
+At20minutes, report an incomplete overrun and preserve owned handles/evidence
+while native cleanup finishes. No blanket process-group kill or shared-state
+cleanup is authorized. Native TestEvaluator owns stop/kill/destroy/finalize/
+cleanup; managed disks follow normal destructive mode, with failure evidence
+retained and preparation roots kept through cleanup.
+
+The one ordinary VM requests8vCPU,8GiB RAM and8GiB shm with a sparse10G tank.
+Normal runtime downloads remain separate. One authorized bounded index GET
+returned200 and47261B (SHA256
+`e4ff27cf6873bd18b91b8641ed2ebfb08b601122bc69c805b841f72a7b09b62b`).
+The ordinary default/default/stable/x86_64 Alpine lookup resolves to
+`vpsadminos/minimal`3.24. Both selected artifact HEADs returned200: stream
+10011648B (~9.55MiB), fallback archive9798656B (~9.34MiB), both modified
+7November04:24:55GMT. Raw metadata remains in `.gems/compat-sysinfo/alpine-metadata`.
+Existing `container_apk` Python3 installation/retries are unchanged; exact package
+byte accounting is unnecessary. No image/package download occurred. Normal
+downloads were accepted by lead for this single script; native runtime still
+needs lead admission. The proposed
+~10min runtime/20min ceiling is based
+on historical timing, not a current prediction or admitted batch. No native
+integration, loadavg-pressure or cgroup-v1 replay has run, and none is claimed
+passed. Existing current CI observer remains sole and untouched.
 
 # Current CI selection follow-up
 

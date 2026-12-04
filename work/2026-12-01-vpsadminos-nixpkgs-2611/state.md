@@ -6,17 +6,196 @@ lifecycle: active
 
 ## Current status
 
-**Preparation performance investigation (2026-12-04).** The user explicitly
-requested the root cause of the unacceptable main-CI preparation time.
-Architect0 owns package `97289f08-c237-4b66-a537-a9cd3596d337`: trace the costly
-producers and their test consumers, compare the previous staging behavior, and
-establish why cached outputs were unavailable. Existing derivation metadata,
-logs and bounded root reads are authorized; no new build, evaluation, rerun,
-service change or source mutation is launched. The earlier activity diagnosis
-is accepted but does not explain the regression. Main observer `633cd8f7`
-remains the only observer, with an in-progress snapshot at 16:23:53 UTC.
-Container and simplified-selector staging approvals remain valid; integration
-still awaits applicable main-CI acceptance. Host/provider/CONFIG work is parked.
+**Workspace-update pause checkpoint, 4 December 18:00 UTC.** The original
+focused helper integration has completed successfully. Session63092 joined
+exit0; there is no active local test or lead command. All330 examples passed.
+The script completed at17:58:15 UTC in881.85s; the test and runner completed
+at17:58:35 UTC in902.24s/902.25s. Stderr is empty. Source remains the reviewed
+5032301; no source changes, rerun, publication or merge occurred.
+
+Complete stdout/stderr remain at
+`/tmp/2026-12-01-vpsadminos-nixpkgs-2611-compat-cgv2-run-1.{stdout,stderr}`.
+State remains `/tmp/os-test-compat-sysinfo-cgv2-5032301-0fb1ba`, with directory
+`os-test-kernel__memory-view__cgroups-v2-a931bac3`. Startup progressed normally
+through Linux, shell and service readiness; the earlier BIOS-only observation
+was superseded without intervention. **Resume first with owner6's bounded
+terminal evidence consumption:** confirm the compat-helper assertions and exact
+QEMU/native disk cleanup from retained results and process identity, without
+repeating the test. That terminal consumption assignment has not yet been sent.
+Existing source/output roots remain retained. Do not equate runner exit alone
+with independently checked cleanup evidence.
+
+All owned lead tool sessions/cells are joined, including runtime63092 and
+roster read70982. Last owner6 message was clarification21cfe257, accepting its
+completed read-only startup diagnosis and retaining capacity for final evidence;
+no substantive owner operation was requested. No new watcher was started.
+Selected CLI is `/home/aither/.local/state/dev-workspaces/profile/bin/dev-session`
+(profile321/1acq26); live roster54 and original root identity were verified.
+
+The sole main-CI observer633cd8f7 remains registered for run47338434318/a1/e652;
+last validated snapshot17:56:53 UTC was in progress (status read at17:59).
+Leave it and queued prompts untouched through the workspace update. Container
+e652 and simplified selectorcd690 retain their existing staging authority and
+pending main-CI/fresh integration requirements. The new helper503 has no separate
+staging approval. No feature branch push, merge, CI rerun or deployment was
+started. Host/provider/CONFIG scopes remain parked.
+
+- [x] Go replacement, direct32-bit checks and independent final review.
+- [x] One unchanged cgroups-v2 integration:330/330 examples, runner exit0.
+- [ ] Owner6 terminal assertion/cleanup evidence consumption.
+- [ ] Feature publication and existing approved integrations after prerequisites;
+      helper staging requires its own explicit direction.
+- [ ] Resume after the workspace update; inspect this checkpoint before acting.
+
+### Earlier checkpoints (superseded where noted above)
+
+**Runtime progress, 17:53 UTC.** Original session63092 remains active. Owner6's
+bounded startup diagnosis is accepted: the exact QEMU used the prepared kernel,
+initrd and system; Linux and the shell became ready without any restart. Initial
+service readiness waits are superseded by stdout showing 144/330 memory-view
+examples passed at 17:53:27 UTC. Overall integration is still pending, with the
+same 18:03:33 UTC escalation boundary and native cleanup ownership. No helper
+container pass is inferred from individual native examples. Owner6 retains
+terminal evidence consumption; no additional startup diagnosis is needed.
+
+The existing main-CI observer still reports in progress at 17:53:13 UTC. The
+selected workspace package changed to profile321/1acq26 during this run; the
+original native command and policy are retained. The obsolete46dnx CLI refused
+before action; the selected profile's `dev-session current` and live roster54
+were verified, with saved member settings unchanged. No check was relaunched.
+
+**Focused helper integration running, 17:43:33 UTC.** Review is accepted at
+clean5032301. One original cgroups-v2 memory-view JSON was evaluated/costed once
+(session68015 exit0), then its JSON/runner/source outputs realized once
+(session58606 exit0). The64 expected small builds and16 substitutes included
+mdadm and system/image assembly, with no full kernel/compiler build. Normal
+Nix result links retain JSON1n029, runner2324 and snapshot47l6/sourcezq8.
+Alpine stable resolved to vpsadminos/minimal3.24, about10MiB; normal apk python3
+installation is allowed, without a separate bootstrap byte campaign.
+
+Lead launched exact cgv2-run.sh SHA7d521c85438e9c030114a2babfe1191a691c17a1112802d1e895b5c4c193c01e
+once through active-parent fallback. **Owned tool session63092 is RUNNING.**
+Complete output is `/tmp/2026-12-01-vpsadminos-nixpkgs-2611-compat-cgv2-run-1.{stdout,stderr}`;
+fresh state is `/tmp/os-test-compat-sysinfo-cgv2-5032301-0fb1ba`. Public
+`test-json-runner` consumes the exact prepared JSON, one unchanged script and
+normal CI configuration. Source/output hashes and resource preflight passed:
+one VM,8CPU/8GiB RAM/8GiB shm fits the available capacity after reserves. Direct
+JSON entry omits scheduler metadata, so its zero reservation is not presented
+as resource reservation; explicit native ResourcePool preflight and jobs1 bound
+this run. Native failure hook and cleanup are retained.
+
+The20min runtime escalation is18:03:33UTC, followed by native-owned cleanup;
+no blanket process-group kill or hard timeout that would bypass cleanup.
+No other lead check session is active, and owner6 is not duplicating observation.
+On completion, owner6 consumes the exact outcome, ABI/container assertions and
+cleanup once. Current mainCI/its sole observer and all project sources remain
+unchanged. No helper publication/integration is claimed.
+
+**Helper final review accepted: no findings.** Retained reviewer0 completed
+`e6d56423-828f-4f5a-b193-974fe994d477` at exact clean5032301/tree1f15, with
+Blocking0 / Important0 / Advisory0 across all four lanes. Full b4f6 -> e652 ->
+cd690392 -> 5032301 history is coherent; no migrations or repeated pin streams.
+The review independently confirms ABI/arithmetic/staticness, untouched native
+and compat assertions/callers, source-bound dependency removal, and owning
+comment placement. The original partial check failure and suffix-only correction
+remain distinguished. Only the single unchanged cgroups-v2 memory-view native
+check remains before helper acceptance; owner6 prepares exact cost/command,
+with no source correction, broader matrix or extra review requested. No target
+integration or publication has occurred.
+
+**Helper fix committed; final review active.** Owner6 completed clean
+`5032301eb4e801a0bf0e49bfc121c4b52325ace1`, tree
+`1f15f301cd78dfcdb675c1c3f184dff8e5767ca7`, one four-path commit on cd690392.
+The original build/check command remains partial exit1, while its corrected
+remaining read-only suffix passed against the same saved artifact/syscall;
+no successful build or test was repeated. All quick checks and normal hooks
+passed. Reviewer0 (retained Sol/xhigh/read-only, roster54) owns final four-lane
+review `e6d56423-828f-4f5a-b193-974fe994d477`, overall medium test-only ABI risk.
+Complete offered history is b4f6 -> e652 -> cd690392 -> 5032301, no migrations
+or repeated pin streams. Owner6 prepares only the one-script integration cost
+command during review under `76e26572-5bd1-498e-b3bb-04ce6c7901b6`; it remains
+unexecuted. Source/index are frozen. No publication or staging change occurred.
+
+**Go helper implementation and quick verification (2026-12-04).** Owner6's
+four-path replacement is written in registered `vpsadminos-compat-sysinfo` on
+base cd690392. Native and compat test callers/assertions are unchanged.
+Dependency/cost check passed once (parent session3497): exact ordinary Go
+1.26.10 output already present, 1,002 metadata records with no specialized
+i686-musl compiler/binutils chain, and only the helper itself needs building.
+Helper drv is `2lv0370wv0xx39dz5r4y78lnss17cghz`, output
+`fax7hmncwijmg16vlqp6ildyf2agsmzr`. The explicit owned derivation root remains
+`/nix/var/nix/gcroots/per-user/aither/vpsadminos-compat-sysinfo-6289ad30`.
+
+The runtime monitor rejected start7380489c before submitting any action because
+session inventory could not be verified. No operation/watcher was registered.
+The skill's visible active-parent fallback ran the exact prepared cost command
+with180s ceiling, then build/check command70726028 once with300s ceiling.
+Build session39614 joined exit1 after successful helper build, Go386 ABI/integer
+tests, static ELF shell checks, actual syscall116 and injected-EFAULT checks.
+Its final Python verifier incorrectly expected0755 instead of Nix-store0555.
+Owner6 package22528f50 corrects only that checker and reuses the saved output and
+same syscall trace for remaining JSON equality; no rebuild/test replay. Original
+partial failure remains recorded. Evidence prefixes are
+`/tmp/2026-12-01-vpsadminos-nixpkgs-2611-compat-sysinfo-{cost,build}-1` and the
+worktree's `.gems/compat-sysinfo/`. All lead check handles are joined.
+
+- [x] Four-path implementation and dependency removal proof.
+- [x] Actual helper build and Go386 boundary/syscall checks.
+- [x] Corrected final artifact verification, normal-hook commit and independent review.
+- [x] Cost and realize the one unchanged cgroups-v2 memory-view script.
+- [ ] Complete the active runtime and verify its assertions and native cleanup.
+
+Architect's refined runtime scope is one existing cgv2 script (historically
+about10min), not the earlier50min matrix. Preparation and its20min runtime
+ceiling remain unadmitted until the exact closure cost is supplied. The actual
+build and tests so far use no kernel/image/VM production or compiler acquisition.
+Container e652, selector cd690392 and the original mainCI remain untouched.
+
+**Current helper fix scope: retain 32-bit coverage.** The user's latest
+instruction is: "okay let's keep the 32 bit test if it is possible... as it is,
+doing such rebuilds because of it is not acceptable. so find a better way."
+This supersedes the briefly considered compat-only deletion; no application
+source was changed and no implementation was released during that discussion.
+Architect0 owns the final small replacement brief under
+`60e291b4-f25e-4e42-b1eb-98571ae61112`, starting with standard-library Go,
+CGO disabled and Linux/386. Preserve the actual i386 sysinfo call/structure,
+JSON/scaling/errors, executable path and all native+compat assertions. Prove
+the replacement removes the specialized musl GCC/binutils dependency chain and
+uses an available/substitutable normal compiler. The cache-publication proposal
+is deferred. Owner6 will execute the isolated implementation after the sufficient
+brief, followed by final review and faithful affected checks. Existing container,
+selector and running CI sources remain frozen; no new staging approval follows.
+
+**Preparation root-cause investigation accepted (2026-12-04).** Architect0
+completed package `97289f08-c237-4b66-a537-a9cd3596d337`; owner2 completed the
+historical comparison `4ed27b24-78b8-4976-a76c-8a66e9aec514`. All diagnostic
+handles are joined. The exact existing graph ties eleven kernel tests to the
+static i686 sysinfo helper and its compiler chain. Three serial build phases
+took 44m14 in saved producer logs. The exact compiler/binutils/helper outputs
+were absent from both caches despite functioning substitution. Native CI
+publishes the ordinary OS runtime closure, leaving test-specific helper and
+ZFS outputs on individual runners. The all-tests prebuild barrier delays VMs
+until those outputs are ready. See the current diagnosis at the top of
+[design.md](design.md) and owner2's baseline in [K-evidence.md](K-evidence.md).
+
+The previous successful run prepared the same 112 tests with max-jobs 11 in
+35m39. The immediate staging base failed during preparation on a GitHub HTTP
+429; two exact current ZFS producers already appeared there. The automated host
+input update preceded the guest patch. No full timing attribution, old compiler
+identity, guest-patch regression or speculative parallelism defect is claimed.
+The recommendation is an opt-in export of the normal prepared manifest and
+publication of its existing closure before cleanup. It requires a metadata-only
+transfer/storage estimate and an implementation brief; no source change, cache
+copy or new test campaign has been launched. First-new-input builds and
+unmeasured evaluation cost would remain.
+
+The existing main observer `633cd8f7` is still the sole observer, with an
+in-progress snapshot at 16:44:58 UTC. Earlier no-VM observations describe their
+16:11–16:13 inspection, not the current runtime phase. Both staging approvals
+remain valid; container integration comes first after applicable main-CI
+acceptance, then the verified simplified selector. Host/provider/CONFIG work
+remains parked. The requested restart checkpoint is committed as `82cf8424f`;
+subsequent causal findings are retained under the normal tracking cadence.
 
 **Requested checkpoint.** This tracking-only checkpoint preserves the session's
 Markdown evidence and portal manifest after the workspace update. No project
