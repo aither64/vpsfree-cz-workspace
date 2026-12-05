@@ -99,7 +99,7 @@ or deletion of the previous initiative, a new staging merge, or image publicatio
 ## Affected repositories
 
 - vpsadminos: osvm startup/resource ownership and image repository wrapper.
-- Configuration repositories only if bounded diagnosis establishes a required change.
+- Configuration inspected; final source is restored unchanged after user clarified partial-success upload is intentional.
 
 ## Approach
 
@@ -111,11 +111,12 @@ Keep the source session and its retained worktrees read-only.
 ## Decisions
 
 - User reports SSH access resolved; authentication investigation is closed.
-- Failure propagation remains in scope: avoid publishing after a failed build
-  and report an upload failure after an otherwise successful build.
+- User clarified upload after failed builds is intended: publish successful
+  partial output. Preserve unconditional upload and build-status precedence;
+  report upload failure after an otherwise successful build.
 - Preserve live unrelated processes and all original recovery contracts.
 - No production retry, VM launch, evaluation, source acquisition, process kill,
-  lock deletion, publication, deployment or default-branch integration authorized.
+  lock deletion, image publication, deployment or default-branch integration authorized.
 
 ## Compatibility and deployment
 
