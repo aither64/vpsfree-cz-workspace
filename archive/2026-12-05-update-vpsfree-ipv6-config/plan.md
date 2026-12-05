@@ -25,7 +25,11 @@ the system already has the new IPv6. i want you to update it in vpsfree-cz-confi
 
 - Replace configuration references to `2a03:3b40:100::1:95` with
   `2a03:3b40:101:a9::1` where they identify mx2.
-- No deployment or default-branch integration in this request.
+- User corrected the new IPv6 metadata prefix to `/64` in `module.nix` before
+  integration; preserve the IPv4 prefix.
+- Deployment remains user-owned. User later explicitly approved integrating this
+  configuration branch into `master` with "merge it"; follow the short claimed
+  fast-forward merge procedure.
 - Preserve the host's old IPv6 until the user completes deployment and transition.
 
 ## Compatibility and deployment
