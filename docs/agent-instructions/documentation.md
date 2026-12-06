@@ -31,6 +31,40 @@ checklists and temporary branch state in operational/session records, even when
 they contain no dates or revision hashes. Preserve lasting compatibility and
 failure semantics with their owning component; link procedures to them.
 
+Maintained product documentation is a curated interface for its intended
+readers, not an inventory of everything implemented, tested or learned near its
+topic. A fact being correct, related to the page, or useful during review does
+not justify adding it there. Before changing product documentation, identify:
+
+- the page's owning subject and intended reader;
+- the durable supported behavior, contract or task that would otherwise be
+  incomplete or misleading; and
+- why the material belongs to that page rather than to its narrower owner.
+
+If no durable reader need can be named, do not change the product page. In
+particular, keep individual incidents, regressions, test cases, fixture
+topologies, branch decisions, exact verification commands and results, and one
+release's implementation details out of general overview, reference and how-to
+pages. Store them with the narrowest owner that remains useful:
+
+- source comments, test descriptions and registrations own implementation and
+  test-selection rationale;
+- a feature, target-version or release page owns supported behavior and
+  compatibility specific to what that page explicitly covers;
+- maintained operations documentation owns repeatable supported procedures,
+  not the record of one execution; and
+- session records own investigation history, temporary constraints, review
+  evidence and individual execution results.
+
+Link to the narrow owner when a general reader needs a path to it; do not copy
+its details into the general page for visibility. During review, assess every
+product-documentation addition independently of whether the underlying change
+needs documentation. Ask what lasting product question the addition answers.
+Reject or relocate material whose only justification is that it accompanies the
+change, proves the review was thorough, or may be interesting to a future
+developer. Documentation completeness does not mean documenting every special
+case in the broadest related document.
+
 The generic skill owns the [directory and README convention](https://github.com/aither64/dev-workspace/blob/master/skills/dev-session-documentation/SKILL.md#directory-and-readme-convention).
 Use its tree for new material and retain existing subsystem equivalents. The
 README stays an entry point for purpose, basic start and grouped links; keep
