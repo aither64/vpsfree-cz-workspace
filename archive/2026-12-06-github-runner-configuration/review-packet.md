@@ -264,10 +264,104 @@ Existing detached org target remains clean at exact base6b94c05; `merge-org.env`
 and verified hook/dependency setup remain applicable. Lead's ff-merge command
 uses new head `bb4927effc203991822e6672238f004ccddae578` in the same target.
 
-## Final review and integration receipt
+## Runner6 final-review addendum — 2026-12-07
+
+User requested AMD-specific gh-runner6 like runner4, VPS31023/IP172.16.4.42,
+fresh stateVersion26.05 and placement node23.prg. Lead released the six-file
+design addendum and retains both master integrations under the continuing user
+merge direction. No runner6 deployment, live/secret access or API probe occurred.
+
+Exact frozen new ranges (one complete logical commit each):
+
+| Repository | Base | Head / whole series |
+| --- | --- | --- |
+| Org | `a433fd48d27dfad8302c4e1e599c7b7e6891eef7` | `1394157498b94f49a32958fa70c996ca87ef5143` — `cluster: add gh-runner6 for AMD livepatch jobs` |
+| vpsFree | `bd2ddc98cc6062386b37f3b5dcc2e3684b72540e` | `f43022f6dd5045c2843fce53e618d2203c0cc926` — `cluster: add gh-runner6 monitoring and internal DNS` |
+
+Use the existing same-session feature branch/worktrees from the original packet.
+Whole final diffs are `git diff BASE HEAD` in each repository. Org adds only the
+new runner6 config/module (26 lines each) and one generated discovery import:
+53 insertions. vpsFree adds only unmanaged inventory (21 lines), the exact
+node23.prg/id124 VPS mapping (9 lines), and DNS A172.16.4.42 with serial
+2026120601→2026120701:32 insertions/1 deletion. Runner6 disables default labels
+and declares only `amd-livepatch`; org metadata remains managed, site metadata
+unmanaged with node-exporter only. Shared bootstrap fix/all previous hosts
+remain untouched.
+
+Before edits, org feature branch fast-forwarded cleanly from previously merged
+bb4927e to current master a433fd4 (upstream's sole vpsadminos pin update to
+281e8cf0). No prior published/merged history was rewritten. vpsFree base was
+unchanged. No superseded approach, follow-up fix, migration, unused compatibility
+path or repeated dependency/update stream exists in either new range. No input
+change is authored here. Exact complete ranges above are the review boundary;
+earlier runner5 commits are already integrated, not obsolete unmerged work.
+
+Quick checks all passed in declared Nix shells: whitespace, Nixfmt on all five
+changed Nix files, normal Overcommit Nixfmt and commit-message hooks (no warnings),
+`confctl rediscover` (exactly one new import), and rendered zone
+`named-checkzone vpsadminos.org /dev/stdin` (serial2026120701, OK).
+
+Single watcher-owned evaluation exited0 in about15 seconds:
+`nix develop -c nix eval --impure --json --file .../runner6-eval.nix` from the
+vpsFree worktree. It evaluates real org inventory, actual runner6 options with
+locked NixOS/shared module, and real monitor/alerter modules using real metadata,
+following the established existing-test injection approach. Assertions prove
+FQDN/IP/prefix, AMD label restrictions, stateVersion26.05, managed/unmanaged
+roles, VPS31023, node124 and no site tags. Both monitors' infra sets change52→53
+with exactly one `gh-runner6.int.vpsadminos.org:9100` target labeled vps and every
+other infra target equal. Both alerters produce exactly one runner6 inhibition
+rule sourced from node23.prg.vpsfree.cz with unchanged node-down/booting matching.
+Disposable expression/result/log: `runner6-eval.nix`, `runner6-eval.json`,
+`runner6-eval.log`; stdout includes the normal shell banner. Watcher used current
+installed package `/nix/store/00aa05a3784grigcs830phvvka6l95r8-dev-workspace-0.2.0`,
+catalog SHA25621d167b143a8deb5d47120ccecfdd1b8d5010e28bcbc469a20af615d9251635f,
+gpt-6-luna/low/full-access. No operation remains running, no retries or failures.
+No full build, integration tests, unchanged bootstrap behavioral rerun or new
+checked-in test framework. No CI workflow change/dispatch; existing workflows
+remain manual/scheduled and do not run on this branch push.
+
+Locks unchanged relative to their bases: org SHA256
+6e066a45f2d052a12820e23ae32f34aa2c3bc3041b329e57ace4e5d3fcc8f59e;
+site5900b1d4191ee62dfdd2a3b52b19d74bb2d73e6eaa967deb852411324d57cb83.
+
+Review scope/risk remains bounded host configuration: general,
+architecture/repetition, scope/proportionality and risk/compatibility lanes;
+retained reviewer0 settings unchanged. Request explicit whole-history,
+no-migration and no-repeated-stream conclusions. No permanent product docs
+needed: behavior is the existing AMD runner convention; one-host provisioning
+belongs to session evidence. Documentation routing remains unchanged shared
+runner source/reference → maintainer, new inventory/DNS → maintainer/reference,
+this addendum/design → operator/individual implementation. No docs moved or
+recovery prerequisite removed.
+
+Operator handoff reuses the accepted token contract inside VPS31023:
+`/private/gh-runner/token.txt` root:root0600 and parent root:root0700, no newline;
+org self-hosted-runner PAT permissions as documented above. No token state cloned
+or credentials inspected. Runtime AMD/KVM capability, SSH/bootstrap, registration
+and actual jobs remain unverified. User owns activation; DNS and monitoring
+runtime changes need their separate operator rollout. Drain jobs before rollback;
+any later DNS reversal needs a higher SOA serial. No other runner/node changes.
+
+Prepared detached targets are clean at the new bases: existing
+`merge-vpsadminos-org-configuration` at a433fd4 and
+`merge-vpsfree-cz-configuration` at bd2ddc98. Recreated `merge-org.env` and
+`merge-site.env` contain only the prior non-secret tooling whitelist; locked gems
+and normal hook trust checked in both targets. Lead uses the existing separate
+merge/push procedure with NEW heads1394157/f43022f6, fresh target/ref checks and
+one repository claim at a time; implementer0 performs no merge/claim/lifecycle.
+
+Publication receipt: fresh SSH `git ls-remote` feature refs equal exact heads
+1394157498b94f49a32958fa70c996ca87ef5143 and
+f43022f6dd5045c2843fce53e618d2203c0cc926 respectively. Both exact new base/head
+comparisons captured. All preparation commands settled; Git/index ownership is
+handed to lead for reviewed integrations. Runner6 final review/integration is
+pending at this handoff; historical runner5 evidence below makes no runner6 claim.
+
+## Historical runner5 initial review and integration receipt
 
 Independent final reviewer0 (retained gpt-6.1-sol/xhigh, read-only) completed
-all four lanes on the exact ranges above. No findings. Explicit whole-history
+all four lanes on the initial runner5 ranges99f19510..6b94c05a (org) and
+d77c8c6d..bd2ddc98 (vpsFree). No findings. Explicit whole-history
 conclusion: no obsolete/superseded history, no migrations, no repeated update
 streams or consolidation needed. Documentation placement/preservation and token
 bootstrap instructions accepted. No checks were repeated by the reviewer.
@@ -290,3 +384,19 @@ when it became held during the org integration; the fresh final site claim
 preserved sequential integration ownership. No machine claims, deployment,
 secret writes or lifecycle actions occurred. Runtime remains user-owned and
 unverified as described above; branches and session remain open.
+
+## Runner6 final acceptance and integration
+
+Retained reviewer0 (gpt-6.1-sol/xhigh/read-only) reviewed both exact runner6
+ranges above in all four lanes, with no findings. Explicitly accepted complete
+history/no migrations/no repeated updates and documentation placement/preservation.
+Runtime limits remain as documented; no checks repeated by lead or reviewer.
+
+Under the continuing two-repository master merge instruction, lead checked the
+exact reviewed heads, complete final series/diffs, prepared clean targets and
+fresh remote baselines, then fast-forwarded with normal hooks and pushed over SSH.
+Fresh remote defaults equal org `1394157498b94f49a32958fa70c996ca87ef5143`
+and site `f43022f6dd5045c2843fce53e618d2203c0cc926`. Claims ending a56/a57
+were released immediately after proof and authoritative status confirmed both
+released, with no active claims. No build, deployment, secret/live operation,
+workflow dispatch, archive or deletion. Operator owns runner6 rollout.

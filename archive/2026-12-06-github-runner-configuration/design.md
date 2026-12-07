@@ -270,3 +270,76 @@ Application files are only `configs/gh-runner.nix` and
 `cluster/org.vpsadminos/int.gh-runner5/config.nix`. A short explanatory sentence
 in existing `configs/gh-runner/README.md` is allowed if needed; no broader docs,
 new scripts, test framework or fleet audit. Architect owns this addendum only.
+
+## Runner6 addendum — 2026-12-07
+
+Status: settled, ready for lead release to existing owner `implementer0`.
+Session identity and saved roster verified; current workspace/project guidance
+and affected repository conventions checked. No missing input: user supplied
+VPS **31023**, IPv4 **172.16.4.42**, AMD behavior like runner4, and hosting node
+**node23.prg**. No API lookup, application edit or repository mutation performed.
+
+One package, six files, roughly 100 additive lines across the two repositories:
+
+| Repository | File boundary and behavior |
+| --- | --- |
+| `vpsadminos-org-configuration` | Add `cluster/org.vpsadminos/int.gh-runner6/{config,module}.nix`; regenerate `cluster/cluster.nix` with `confctl rediscover` |
+| `vpsfree-cz-configuration` | Add one runner6 block to `cluster/org.vpsadminos/cluster.nix`, one entry to `data/vpsadmin/containers.nix`, and one A record plus serial bump to `configs/internal-dns/zone.vpsadminos.org.` |
+
+Org configuration: copy runner4's imports and runner settings, changing its name
+to `gh-runner6.int.vpsadminos.org`. Retain `noDefaultLabels = true` and
+`extraLabels = [ "amd-livepatch" ]`; this intentionally keeps ordinary generic
+CI jobs from selecting this production-node runner. Set the fresh host's
+`system.stateVersion = "26.05"` (the prior explicit user correction applies).
+Copy runner4 metadata with key `org.vpsadminos/int.gh-runner6`, host name
+`gh-runner6`, domain `int.vpsadminos.org`, and address `172.16.4.42/32`.
+Retain NixOS spin, both existing channels, `nix-serve`/`node-exporter` metadata and
+`target`/`gh-runner` tags. It remains managed in the org repository.
+
+Site configuration: copy runner5's unmanaged block, changing name, IPv4 and
+`container.id = 31023`. Retain `managed = false`, NixOS spin, channels and only
+`services.node-exporter`; no extra tags, custom alert routing or explicit
+monitoring overrides. Existing defaults provide monitored `machineType = "vps"`.
+For `gh-runner6.int.vpsadminos.org`, insert this exact node tuple in the VPS data:
+
+```nix
+node = {
+  domain = "vpsfree.cz";
+  fqdn = "node23.prg.vpsfree.cz";
+  id = 124;
+  location = "prg";
+  name = "node23";
+};
+```
+
+Placement authority is the user's `node23.prg` answer; the tuple is established
+by `cluster/cz.vpsfree/nodes/prg/node23/module.nix`. Add DNS
+`gh-runner6.int IN A 172.16.4.42`. Inspected serial `2026120601` becomes
+`2026120701` if still current; otherwise select the next monotonic serial under
+the existing `YYYYMMDDNN` convention.
+
+Invariants: preserve the shared `+` cgroup-prestart bootstrap repair, all existing
+hosts and labels, token isolation, inputs and shared runner behavior. No workflow
+changes, new secrets mechanism, fleet refresh or unrelated monitoring rollout.
+No schema/API/persisted-state changes or migrations; additive inventory is
+compatible with existing hosts. Unchanged token provisioning is still
+`/private/gh-runner/token.txt` inside VPS31023; reuse the accepted handoff rather
+than re-investigating credentials. No permanent product-doc update is needed.
+
+Quick checks only: formatting/diff and normal hooks; targeted inventory and
+runner-option evaluation proving FQDN/IP, AMD labels, no default labels and
+stateVersion26.05; rendered `named-checkzone`; reuse the existing real
+monitor/alerter evaluation approach to confirm exactly one new infra target per
+monitor and inhibition target runner6/source `node23.prg.vpsfree.cz`. Source diff
+proves the shared repair remains untouched; do not rerun its unchanged behavioral
+checks. No system builds, long tests, new harness or deployment. Owner reports
+exact base/head, bounded diff and check results for required independent review;
+lead owns review, publication coordination and any separately authorized merge.
+
+User deployment remains separate: host prerequisites/AMD/KVM capability and live
+registration are unverified by source work. DNS/monitor/alerter runtime changes
+need their own operator rollout, not implied permission here. Recovery follows
+the accepted runner procedure: drain jobs before rollback, preserve credentials,
+and use a higher SOA serial for any later DNS reversal. No work on another runner
+or node is required. Routine package clarification is with `architect0`;
+scope/ownership and approval changes go through lead.

@@ -165,7 +165,148 @@ recursive operation, token read/rewrite, cached-state change or restart occurred
 All owner commands have completed; no uncertain effects remain. Lead owns fresh
 remote integrated-lineage proof and prompt release of the exact machine claim.
 
-## Lead activation
+## Runner6 deployment preparation — 2026-12-07
+
+User authorized gh-runner6 deployment after confirming DNS deployed. Lead owns
+claim/dry activation/switch/verification/release. Owner preflight/build/copy only;
+no monitor/alerter/other-host deployment.
+
+Reviewed org source `1394157498b94f49a32958fa70c996ca87ef5143`, integrated into
+remote master; site inventory/DNS head `f43022f6dd5045c2843fce53e618d2203c0cc926`
+also integrated per lead proof. Org feature checkout clean/exact. Lock SHA256
+`6e066a45f2d052a12820e23ae32f34aa2c3bc3041b329e57ace4e5d3fcc8f59e`.
+Complete graph: [runner6-locked-inputs.json](runner6-locked-inputs.json);
+actual effective root input paths/revisions/nar hashes:
+[runner6-effective-inputs.json](runner6-effective-inputs.json). Nixpkgs64ac961,
+vpsadminos281e8cf0; no input changes for deployment.
+
+Bounded preflight at **2026-12-07T10:44:10Z**: DNS172.16.4.42, live venet0
+172.16.4.42/32, rootfs tank/ct/31023, AMD EPYC7H12 (AuthenticAMD), /dev/kvm
+character device root:kvm0666. Bootstrap hostname nixos and runner unit
+not-found/inactive are expected before first runner deployment. Original token
+metadata: regular root:root0600 and parent directory root:root0700. No values,
+registration or other host secrets read/copied. First-use SSH key accepted normally.
+Exact selector `org.vpsadminos/int.gh-runner6`, SSH
+`root@gh-runner6.int.vpsadminos.org:22`, VPS31023 on node23.prg.
+
+Both old `/run/current-system` and `/nix/var/nix/profiles/system` resolve to:
+
+```text
+/nix/store/xw6fjs7cibxwjalr34g2aglvav4p6z9x-nixos-system-nixos-26.05.20261202.02c2b5b
+```
+
+System profile symlink is system-1-link. Retain the old generation/closure;
+rollback under lead claim uses its exact `bin/switch-to-configuration switch`
+and `nix-env --profile /nix/var/nix/profiles/system --set OLD_STORE_PATH`.
+
+Build command assigned once: `nix develop -c confctl build -y
+org.vpsadminos/int.gh-runner6`, exact org feature cwd. Initial watcher message
+was opaque/unreadable and no command launched; corrected followup then launched
+one build. Parent inspected process identity before fallback, finding active
+parent390813/nixdevelop390817, so no duplicate fallback was executed. Original
+fresh watcher owns its run/log [runner6-build.log](runner6-build.log).
+Selected package blh64kq…dev-workspace, installed gpt-6-luna/low/full-access policy.
+
+For lead's one dry-activate use a PTY (`exec_command tty=true`) from exact feature
+cwd with prepared merge-org.env, then a separate switch after inspecting output.
+Current confctl supports no dedicated retain-log deploy option: TTY LogView is
+the existing way to show remote output; successful non-TTY logs are removed as
+already established during runner5. No second dry activation requested.
+
+Single build passed exit0 in78 seconds, generation `2026-12-07--11-47-17`;
+watcher command session21160 finished and no owned work remains. The delayed
+corrected assignment was the only actual build launch; no fallback build ran.
+No unexpected kernel compilation reported. Runner6 artifacts:
+
+- drv `/nix/store/yzfhlh5468ad4q912bmgvzabyj5dmzbk-nixos-system-gh-runner6-26.05.20261204.64ac961.drv`;
+- system `/nix/store/3ih0v2kdfhzxx241mls8jl0hw0svb3a5-nixos-system-gh-runner6-26.05.20261204.64ac961`;
+- auto rollback `/nix/store/qd7nrf1yx0j8b4xgkw395bd8djrdbg61-auto-rollback.rb`.
+
+Generation actual input symlinks match the effective receipt (nixpkgs64ac961,
+vpsadminos281e8cf0). Descriptive inputs_info retains the same old nested-tool
+revision discrepancy already recorded for runner5; no metadata/source fix.
+
+Copy command launched once in exact feature cwd using visible active-parent
+monitor fallback after the unreliable fresh instruction transport. No copy
+watcher or uncertain prior copy existed:
+
+```sh
+nix develop -c confctl deploy --copy-only --generation 2026-12-07--11-47-17 -y org.vpsadminos/int.gh-runner6 switch
+```
+
+Copy log [runner6-copy.log](runner6-copy.log); **exit0**, all150 paths copied,
+including exact3ih0v2… system at150/150. Parent command session36705 terminal;
+build watcher session21160 terminal. All owner command effects settled, no
+duplicate build/copy or activation. Lead can fresh-claim/verify this selector,
+run one TTY dry-activate, inspect its normal output and then separate switch:
+
+```sh
+confctl deploy --generation 2026-12-07--11-47-17 -y org.vpsadminos/int.gh-runner6 dry-activate
+confctl deploy --generation 2026-12-07--11-47-17 -y org.vpsadminos/int.gh-runner6 switch
+```
+
+Rollback: under held claim run the exact old xw6fjs… system's
+`bin/switch-to-configuration switch` and restore `/nix/var/nix/profiles/system`
+via `nix-env --profile /nix/var/nix/profiles/system --set` with the full old
+store path recorded above. Do not copy/create token or registration state.
+Preflight is unblocked; post-switch path equality, connected/listening runner,
+restricted labels and metadata remain for lead-owned activation/verification.
+
+## Runner6 post-switch verification — 2026-12-07
+
+Lead reported exact verified machine claim
+`ed7c8e8d-8030-43d2-8e15-03f2f4133a58`, one PTY dry-activate0 followed by
+one switch0 on generation2026-12-07--11-47-17, confirmed auto rollback/profile
+update and health SystemState=running1/1. Switch log in org feature checkout:
+`.confctl/logs/2026-12-07--11-53-21-confctl-deploy.log`. Lead tool sessions
+29218/91950 terminal before owner reads. No second activation or owner mutation.
+
+Bounded SSH at **2026-12-07T10:54:26Z** verifies both `/run/current-system`
+and `/nix/var/nix/profiles/system` equal the built/copied expected path:
+
+```text
+/nix/store/3ih0v2kdfhzxx241mls8jl0hw0svb3a5-nixos-system-gh-runner6-26.05.20261204.64ac961
+```
+
+Runner active/running, Result=success, MainPID/ExecMainPID1304,
+NRestarts0 since11:53:36 CET. All four prestart commands exited0; listener
+process runs github-runner:github-runner. Sanitized journal since this activation:
+
+```text
+10:53:32 UTC Configuring GitHub Actions Runner
+10:53:35 UTC Connected to GitHub
+10:53:36 UTC Started GitHub Actions runner
+10:53:39 UTC Connected to GitHub
+10:53:39 UTC Listening for Jobs
+```
+
+No namespace failure or restart in the new bounded journal. Original token and
+new cached `.current-token` are regular root:root0600 files; parent directory
+root:root0700. No permission drift or repair needed. `/dev/kvm` is root:kvm0666,
+and `runuser -u github-runner` confirms read/write access. Installed exact-system
+configure script's bounded non-secret argument metadata confirms
+`--labels amd-livepatch`, `--no-default-labels`,
+`--name gh-runner6.int.vpsadminos.org`, `--runnergroup 'vpsAdminOS runners'`.
+No token/credential contents, API, workflow/job or monitoring query.
+
+Result reported promptly to lead before this record. All owner read commands
+terminal; no uncertain effects. Lead owns acceptance, fresh complete remote
+lineage proof and prompt release of exact claim58. Actual executed job remains
+untested; no monitoring runtime claim is made. Historical runner5 receipts below
+do not apply to runner6 or its claim.
+
+Lead accepted this verification and supplied fresh integrated-lineage proof:
+org remote master exactly `1394157498b94f49a32958fa70c996ca87ef5143`; site remote
+master advanced to `4596d6edf82b07ebbb6f84fbbdbbb79d25b1718a`, with fresh fetch
+and merge-base establishing the reviewed inventory/DNS head
+`f43022f6dd5045c2843fce53e618d2203c0cc926` is its ancestor. Complete deployed
+org source and recorded locked/effective inputs are integrated; no equivalence
+or rewritten-history claim is needed. Lead inspected exact held claim58,
+released it and verified authoritative state `released` at
+**2026-12-07T10:54:59Z**. No command remains uncertain. Later deployment requires
+fresh ownership; no session lifecycle/cleanup was requested or performed.
+
+## Historical runner5 lead activation
 
 Held machine claim `ed7c8e8d-8030-43d2-8e15-03f2f4133a55` for exact registered
 org selector; `verify-machine` returned the matching identity at source
@@ -184,7 +325,7 @@ Result: `systemd: SystemState=running`, `1 checks passed, 0 failed`. The command
 and all owned tool sessions completed. Claim stays held pending focused live
 runner/system/profile verification and fresh integrated-lineage proof.
 
-## Integrated lineage and machine release
+## Historical runner5 integrated lineage and machine release
 
 Lead accepted focused post-switch evidence and exact-path credential-permission
 repair; all commands completed with no uncertain effects. Final expected system

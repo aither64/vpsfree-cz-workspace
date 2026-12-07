@@ -2,6 +2,11 @@
 
 ## Goal
 
+Current continuation (2026-12-07): add AMD-specific `gh-runner6`, VPS `31023`,
+IPv4 `172.16.4.42`, hosted on user-confirmed `node23.prg`. Follow runner4's AMD
+labels, use fresh-install stateVersion `26.05`, and add internal DNS and existing
+unmanaged monitoring inventory. Preserve the completed runner5 changes below.
+
 add gh-runner5 to vpsadminos-org-configuration. vps id 31016, ipv4 172.16.4.41. add it also to dns. use config liek for other runners. I will deploy it myself. tell me what secrets to upload/where.
 
 ## Affected repositories
@@ -22,6 +27,13 @@ Run independent final review after intended commits and quick checks.
 
 ## Decisions
 
+- Runner6 continues the same two-repository runner-addition task and prior
+  instruction to merge when done with quick verification. Keep the existing
+  master integration scope. Later user instruction "dns deployed. you can deploy
+  the runner yourself" authorizes runner6 deployment and focused verification;
+  monitoring/alerter activation remains outside scope.
+- Architect0 owns the runner6 brief; implementer0 owns the complete additive
+  two-repository package. User supplied `node23.prg` for VPS 31023.
 - User deploys personally. No deployment or secret upload is authorized.
 - User later directed "merge it when done, just quick verification": integrate
   both affected configuration repositories into master after quick checks and
