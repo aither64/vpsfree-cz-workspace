@@ -205,6 +205,9 @@ Development is generally Nix-based. Prefer each repository's `nix develop`,
 language-specific tools. Deployment is usually to NixOS or vpsAdminOS systems,
 often through `confctl` and the configuration repositories.
 
+Before build/test preparation, follow [active build and test data](../operations/workspace-storage-retention.md#active-build-and-test-data)
+to root needed outputs and account for temporary data.
+
 Treat an unexpected local Linux kernel build in vpsAdminOS development or test
 workflows as a bug unless the current work intentionally changes kernel sources
 or configuration. vpsAdminOS kernels should normally be substituted from the
@@ -290,11 +293,11 @@ refactor.
 
 ## Disposable test data
 
-Record temporary test and benchmark directories in the owning initiative. Stop
-owned runners and guests through their native tools, then remove disposable
-data when verification ends. Keep only compact evidence needed for review or
-recovery. A dated pathname alone does not prove that another initiative has
-retired its data.
+Follow [active build and test data](../operations/workspace-storage-retention.md#active-build-and-test-data)
+for the inventory, retention and safe cleanup of temporary test/benchmark data
+and roots, including failed or superseded attempts. Keep compact review/recovery
+evidence and retain data only for its recorded remaining purpose. A dated pathname
+alone does not prove that another initiative has retired its data.
 
 Aitherdev's configuration-managed cleanup retains recognized completed
 `/tmp/**/os-test-*` runs for seven inactive days. Active run locks, process

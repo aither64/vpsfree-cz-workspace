@@ -15,6 +15,9 @@ profile activation. Deployment and release supply no merge or lifecycle approval
 Legacy jobs and reservations retain their original approval, integration-proof
 and recovery requirements through the runtime's operations guide.
 
+Keep prepared outputs and rollback outputs rooted through their actual consumers
+and recovery obligations; follow [active build and test data](../operations/workspace-storage-retention.md#active-build-and-test-data).
+
 For new or changed shared machine references in confctl configuration, use
 existing authoritative machine module fields through the established
 `confLib.findMetaConfig` lookup (`cluster = config.cluster`, machine `name`),

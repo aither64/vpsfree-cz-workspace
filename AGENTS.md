@@ -230,5 +230,6 @@ rules or commands.
 Archive preserves committed Git heads and discards all uncommitted checkout
 contents. Keep tracking explanations in Markdown and portal.yml; raw supporting
 artifacts are untracked and disposable. Additional workspace checkouts omit
-work/ and archive/; use shared tracking for initiative records. See
-[storage retention](docs/operations/workspace-storage-retention.md).
+work/ and archive/; use shared tracking for initiative records. Protect needed Nix
+outputs and remove unneeded session-owned data at safe task boundaries; see
+[storage retention](docs/operations/workspace-storage-retention.md#active-build-and-test-data).
