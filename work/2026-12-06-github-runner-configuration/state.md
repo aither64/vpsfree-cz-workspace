@@ -1,5 +1,5 @@
 ---
-lifecycle: archived
+lifecycle: active
 ---
 
 # gh-runner5 configuration and startup repair
