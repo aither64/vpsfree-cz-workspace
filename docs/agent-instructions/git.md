@@ -75,10 +75,11 @@ commits locally or through GitHub.
 Approval covers the named repository/target set, not exact commit IDs. Record
 its source and scope in the initiative state before integration. A clean rebase
 that preserves the reviewed patch may keep that approval: verify patch
-equivalence with `git range-diff` or patch IDs, re-run checks and CI for the new
-head as appropriate, and record the new final head. If conflict resolution or
-another edit materially changes the patch, scope, repository set, or target,
-obtain renewed approval. Do not silently expand a multi-repository approval.
+equivalence with `git range-diff` or patch IDs, apply the verification procedure's
+[case-by-case rebase evidence policy](verification.md#keep-verification-proportional),
+including quick checks on the new head, and record the new final head. If conflict
+resolution or another edit materially changes the patch, scope, repository set,
+or target, obtain renewed approval. Do not silently expand a multi-repository approval.
 This gate does not apply to tracking-only coordination commits on the shared
 workspace `master`; stage only owned tracking paths and never include feature
 content in that exception.

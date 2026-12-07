@@ -101,6 +101,28 @@ entries and flags are unchanged; investigate raw bytes only when their format
 matters to the correctness question. Continue to protect owned paths, actual
 source/input identity, concurrent edits and uncertain mutations.
 
+After a rebase, the lead may accept successful earlier costly integration tests
+as evidence for the rebased branch when intervening changes do not affect what
+they establish. Assess this case by case: inspect feature-patch equivalence and
+baseline changes, including dependencies, shared code, build/runtime
+configuration, fixtures and test workflows. A clean rebase or disjoint file
+paths alone does not establish that the changes are unrelated.
+
+Run applicable quick checks on the final head and rerun coverage of changed or
+uncertain behavior. Repeat a long suite where needed to resolve that risk or
+satisfy an explicit requirement, rather than solely because the SHA changed.
+Failed, incomplete or missing results cannot count as passing evidence. In the
+existing verification record, briefly identify old/new bases and heads, the
+reused run/attempt or command and result, why it still applies, final-head checks
+and remaining gaps. This assessment needs no separate certificate or approval.
+
+Keep earlier results attributed to their tested SHA; accepting them as evidence
+does not make CI green on the current SHA. Required current-head checks,
+repository rules and hooks still apply; do not bypass or fabricate their status.
+Exact cached Nix verification and retained automated recovery workflows keep
+their required derivation/input receipts. Test-evidence reuse does not grant
+review reuse, integration approval or lifecycle completion.
+
 When a batch exceeds its expected effort, reassess the shortest valid delivery
 path before adding more verification. Time alone proves neither success nor
 failure and does not waive required checks. Distinguish a product defect from a
@@ -214,10 +236,33 @@ conclusions on obsolete history and migration lineage, including "no migrations"
 when applicable.
 Record findings and remaining deployment limits in the initiative state.
 
-After a force-push or a follow-up fix push, cancel superseded queued or
-in-progress GitHub Actions workflow runs for the same branch. Only cancel runs
-whose `headSha` no longer matches the current branch head; do not cancel
-workflows for other branches or workflows already running on the current head.
+Let fresh GitHub-hosted checks run as usual. Before rebasing or pushing into
+costly self-hosted integration workflows, assess needed coverage, existing runs,
+remaining work and runner pressure. Batch or defer unnecessary mechanical
+refresh pushes only where this avoids costly integration duplication, while
+keeping substantive changes published at the required cadence and honoring
+requested publication. Do not hide changes or use CI-skip markers or other gate
+bypasses. Final integration still needs a current target and applicable
+final-head checks.
+
+Select sufficient self-hosted integration runs/jobs; do not keep duplicate costly
+rounds by default. Preserve an applicable nearly finished older run and cancel
+redundant newly triggered work, including on the current feature-branch head,
+when justified reuse covers its purpose and no required current-head coverage
+is lost. Prefer new runs for changed inputs or required current-head coverage;
+cancel redundant old work as appropriate. Decide case by case using coverage,
+remaining cost and runner pressure. Elapsed investment alone does not justify
+keeping a run; distinct useful diagnostic work may justify its capacity.
+
+This cancellation permission covers only authorized costly integration runs for
+the session's feature branch. Leave other branches and default-branch push CI
+alone. Job-level cancellation depends on provider support. If a redundant long
+suite shares a run with needed checks, preserve the run or first secure those
+checks through another permitted path; required status contexts must still be
+satisfied. Retain useful results and briefly record the selection/cancellation
+reason in existing evidence. Keep each retained run's exact run/attempt/SHA
+observation and assess reuse on actual results. Monitor cancellation and remote
+workflow cancellation are separate.
 
 When creating or editing GitHub workflows, verify the latest upstream version of
 each imported action from its official repository before choosing the `uses:`
