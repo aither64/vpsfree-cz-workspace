@@ -67,7 +67,7 @@ Follow repository `skills/update-kernel/SKILL.md`, kernel update process and pat
 
 ## Decisions
 
-- No default-branch integration, production deployment/activation, livepatch retirement, or session lifecycle actions are authorized.
+- Later conditional approval authorizes vpsAdminOS→staging after corrected tests/workflows pass. No Linux default/series integration, production deployment/activation, livepatch retirement or session lifecycle action is authorized.
 - Reference material remains read-only. Sensitive reference content stays in chat or verified ignored, untracked local files; tracked deliverables use the user requirements and independently inspected public sources.
 
 ## Compatibility and deployment
@@ -81,3 +81,13 @@ Design, checks, revisions and qualification limits belong in session records. Te
 ## Testing plan
 
 Design brief will select bounded checks for native and compat affinity, virtual topology/quota, ordinary-host behavior, identity and modules/ZFS. Unexpected or unexplained producer/kernel builds must stop for diagnosis. Preserve exact evaluated derivations, inputs and cache identities.
+
+## User correction after initial publication
+
+The user explicitly superseded the earlier .121 version-owned selection: native short-affinity success must be a general stable-kernel contract in normal CI, following stable updates. Preserve older version-owned failure/livepatch-pass behavior with unambiguous legacy selectors. Remove the .121-specific native test. The user also requested proof that the published Linux branch actually contains the affinity fix; perform a bounded fresh public-source/ref verification and explain its folded logical-owner location. No other authorization changes.
+
+Further user clarification: no standalone test. Integrate native short-buffer assertions into existing CPU-view testing in normal stable CI; remove the separate .121 test and do not replace it with a new standalone generic selector. Preserve existing legacy failure/pass tests.
+
+## Conditional integration approval
+
+Current user instruction: “yup, ok. so, after you fix the test... and workflows are passing, this can be merged. if you're going to have to rebase, then do just targetted verification, not the whole run again.” This authorizes vpsAdminOS integration into its default `staging` after corrected existing CPU-view coverage and successful workflows. It does not authorize deployment, production activation, old-livepatch retirement, Linux default/series merge or session lifecycle actions. A needed patch-equivalent rebase uses targeted affected verification and retained applicable review/CI evidence, not another full run. Material source/scope changes retain affected-review requirements.
