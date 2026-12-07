@@ -4,14 +4,14 @@
 
 vpsadminos test suite used to take a little over an hour, now it takes two hours. can you check what made it to take so much longer? suggest ways we could make it faster.
 
-Current follow-up: focus on optimization and defer affected-test selection. Use arbitrary per-test cost ranks with a default, process higher-cost groups first and randomize within each equal-cost group. Keep the kernel/NFS assessments and shared vpsAdmin scheduler adoption in scope as planning; implementation has not started.
+Current scope: focus on optimization and defer affected-test selection. Use per-test cost ranks with a default, process higher-cost groups first and randomize within each equal-cost group. Implement the shared scheduler, calibrated costs, kernel deduplication and author guidance; NFS profile changes remain a separate proposal.
 
 User has now authorized implementation and measured CI results/savings. Implement the current design: shared scheduler, calibrated test costs in both projects, kernel deduplication and author-maintenance guidance. Affected selection and NFS profile changes remain deferred. No default-branch integration was authorized.
 
 ## Affected repositories
 
-- `vpsfreecz/vpsadminos`, specifically `.github/workflows/ci.yml` and the test runner it invokes. Investigation only; no project edits or deployments.
-- `vpsfreecz/vpsadmin`: reference its existing changed-part selection and plan compatible adoption of randomized long-test priority. No implementation authorized.
+- `vpsfreecz/vpsadminos`: shared test runner, test costs, kernel selection and author documentation; measure its existing `ci.yml` workflow. No production deployment.
+- `vpsfreecz/vpsadmin`: compatible provider adoption, calibrated test costs and author documentation, preserving existing changed-part selection; measure full CI.
 
 ## Approach
 
@@ -45,6 +45,7 @@ Compare historical successful default-branch GitHub Actions runs, locate growth 
 - Shared authoring guide: ranks 1/5/10/20/50 for typical successful parent execution ≤2 / >2–5 / >5–15 / >15–30 / >30 minutes; default 10 for ordinary or unknown work. These are calibration guides rather than duration limits. Maintain rank with runtime-relevant test edits; add AGENTS.md pointers and owning testing-documentation instructions in both repositories during implementation.
 - Keep a uniform-random ordering option. Shared runner change serves vpsAdminOS and vpsAdmin after compatible provider adoption. Avoid per-script cost inheritance, timing services and seed subsystems.
 - Current source evidence (OS staging `f2b3b9820d7b4d59a28d2b11a506b3ab098bba70`) shows supported persistence guest adoption/rollback paths; retain the suite in ordinary CI. Current kernel overlap is eight scripts, not the historical fourteen; keep combined two-VM case and remove CI tags from four duplicate wrappers while preserving unique standalone cases.
+- User explicitly retires the two host upgrade cases `upgrade/impermanence-from-2abbe…@v1/@v2`: “the upgrade is done and we no longer need to test it.” Implementer1 removes their registration/definition and exclusive helpers/docs, preserving general impermanence behavior and the separate guest persistence suite. This supersedes the earlier legacy default-cost exception. Report removed upgrade coverage separately from kernel duplication and scheduling savings.
 - NFS quick/full repetition remains a separate optional coverage-depth proposal, without any affected-path classifier dependency. Scheduling and kernel deduplication can proceed with current full NFS coverage; no shared-fixture concurrency or unmeasured speedup promise.
 - User previously selected nightly full coverage and clarified there are no formal releases, only pushes/merges. Preserve that preference for any later coverage-frequency change; no release gate or active affected-selection package.
 
