@@ -1,0 +1,43 @@
+# Unbound-session provider overview final review
+
+**PASS — no Blocking, Important or Advisory findings.** HIGH classification; general, architecture/repetition, scope/proportionality and risk/compatibility lanes reviewed directly.
+
+## Scope and evidence
+
+Complete DW range `ced7f41c44f607e51f294db3cdbc355a06ab6e6c..099f78937a18f3f47f4e2358912960b8f37ef4af`, tree `e379cadcbf88b424f9d5e6afd140db0ff4655fa1`, branch `2026-12-06-provider-overview-unbound`. Local HEAD/branch, clean worktree/index, direct parent and one-commit series independently matched. Complete binary patch SHA-256 matched `c4c4c06d30bfa6ce4efe531cc0f5bebb48b96bd1e1536ed9b2dfe22614886640`; all eight changed-file hashes matched the ready receipt. Receipt SHA-256 matched `55516b99aa4a25fad00a46aad872f70a90721d5d20e3501ab34dd18b0742c349`.
+
+Read the sufficient design at `design.md:8463`, complete source/test/documentation diff and relevant existing route, authority, strict state, roster, cache, HTTP and seed consumers. Mandatory-review skill and every selected lane reference were read. Applicable workspace routing and repository instructions were applied; unchanged prior procedure reads were reused where applicable. Retained independent reviewer0, saved `gpt-6.1-sol/xhigh/read_only`, thread `01a23733-d37f-74d2-9243-b19659110cb5`; no override, substantive authorship or nested agent.
+
+## Four-lane conclusions
+
+**General/correctness, security and data integrity.** The count path now admits the supported schema1/unbound shape using committed strict provider state plus matching ready runtime authority. It reuses `ResolveCodexBinding`, including exact origin/workspace/socket, schema, partial-binding and eligibility checks. Missing state is not converted into an initial-provider guess. Legacy authority must have a valid nonempty incarnation. Applicable exact-root session selection or validated workspace inheritance determines the provider; model/UI defaults do not. Lead is counted once, and every eligible member is resolved from the same validated roster/context with duplicate original/destination and consistency checks. Missing legacy roster refuses; an explicitly empty validated roster can prove lead-only. Existing bound solo exception and current-child behavior remain.
+
+**Architecture/repetition.** The small `codexProviderState` extraction keeps locator/catalog/strict-reader validation under its existing owner. The new context is count-only. Generic `codexBindingContext` still returns no provider state for unmarked manifests, and generic ready/current/explicit-original execution resolution retains its previous semantics. No new backend framework, generalized proof facility or alternative authority source was introduced. Bound count resolution uses the same strict state/authority/resolver sequence as before.
+
+**Scope/proportionality.** The implementation addresses the proved schema gate rather than adding frontend fallback, retry changes, migration or a guessed provider. Changes are confined to count context/freshness, the two web eligibility gates, direct fixtures and the owning reference paragraph. Browser implementation and asset bytes are unchanged, so no asset-version bump is required. The private deterministic token is proportionate to revision-zero cache validation and has no persisted or public contract.
+
+**Risk/compatibility, cache and recovery.** The legacy token hashes a fixed semantic tuple: route kind, manifest binding requirement, full validated runtime authority, applicable exact selection versus inheritance, and effective provider. Fresh validation recomputes it alongside incarnation and roster revision. This rejects relevant same-revision-zero route/authority changes and legacy-to-bound or partial projection changes. It does not depend on unrelated global revision churn. The private string survives whole-value cache copies; maps and provider ID slices remain detached. It is not serialized into the public count view, whose `bindingRevision` remains `"0"`.
+
+The existing bounded 64-entry process cache, mutex, invocation-token publication fence, transition/runtime/team admission, cancellation, final manifest/observation/host/catalog/current-route checks and hard invalidation remain. Warm validation can reuse a proven aggregate without cold team admission; a hard change clears it before a busy rebuild, and old publication tokens cannot revive it. Page seed remains optional and warm-only. No native/history/provider request, queue/receipt effect, display/recovery write, settings mutation or new persistence is added. Reset/effect authorization remains independent. The former schema3 bound/current-child path and retained operator/composer/sealed-parent/timing/cache repairs are preserved by the narrow diff.
+
+## Tests and preparation
+
+Supplied results accepted at their stated scope: focused teamruntime 0.314s; web count/cache/seed 0.641s; provider Node 71/71, 815.237ms; teamruntime race 1.337s and web race 2.612s; diff check PASS. Inspected fixtures cover the faithful eight-worker explicit route differing from the workspace default, inherited route, present empty and missing roster, missing/malformed/mismatched state, wrong authority origin, partial binding, revision-zero provider/authority drift, warm-only reload seed and invalidation/recovery. Existing bound provider/current-child tests, cache detachment/late-publication tests and hard invalidation/cancellation checks remain. One- and 47-worker full-caller cases check constant relevant file reads and zero native/history/display/recovery effects. The browser addition explicitly accepts known revision zero and preserves hard unsupported clearing. Existing benchmarks are historical references only, not new performance or live acceptance.
+
+Inspected the unrun app recipe, sourced guard and launcher; all three hashes matched the receipt. The recipe selects exact DW099f and CW2cd through the inherited profile341 factory, explicitly retaining the CW pseudo-version and vendor override. It asserts the inherited `z391…` derivation, and its guards bind final source/tree/parent, operator ancestry, CW source/NAR/version/vendor and unchanged source composition. The sourced guard finishes normally; build invocation is structurally reachable after success. No build was executed. `build-only.log`, `build-only-result.json` and `app-root` were all absent.
+
+DW `flake.nix`, `flake.lock`, `portal/go.mod`, `portal/go.sum` and `nix/workspace-portal.nix` are byte-identical to ced7. Thus this package preserves CW `2cd41c4f32b71179eae80ff1f6c2fc749195cb39`, version `v0.0.0-20261205164710-2cd41c4f32b7`, source NAR `sha256-KRKuBox7ePj4/yw7OsqddxBzJMCFos+KIGdeVax2CJU=` and vendor `sha256-KLE3CVGYWHUry24aolViFamEBalrFGcEy8gqD4d+udY=`. It introduces no native override or Codex0.174 input.
+
+## History, migrations and documentation
+
+The complete final series is one logical authored commit with its supporting tests/docs. No obsolete/follow-up approach, fixup chain, repeated dependency/pin/generated stream or migration exists. No API/wire/schema/native/CW/configuration change was introduced. Older packages read the same state; this correction requires no data conversion, rollback transformation or journal rewrite.
+
+`docs/worker-provider-settings.md` is the appropriate current reference for portal users/developers. It is reachable through README → Codex provider guide → Worker provider settings. Its short addition explains the lasting supported pre-fork provider-count behavior and keeps the nonauthorizing cache distinction. Existing hard/soft failure, warm-seed, selected-route, reset and recovery explanations are preserved. Execution/diagnostic/design evidence stays in this session. No public KB change is applicable.
+
+## Residual gates
+
+The app build, browser/live acceptance and ordinary native-preserving package selection are unrun; this source review makes no deployed-success claim. The accepted profile341/DWced7/CW2cd/native0.172 baseline remains selected according to retained evidence; no fresh live read was made. Root owns later build/output/comparison/activation acceptance. The separately reviewed Codex0.174 DW/config/workspace package must consume this correction or a reviewed equivalent before its stopped long acceptance/build/deployment resumes. No new managed attempt, helper/native refresh, default integration, release, lifecycle or cleanup is authorized by this report.
+
+Reviewer performed only read-only source/Git/file/hash inspection and this report write. No tests/checks/build/eval/browser/CI/native/provider/live actions were run.
+
+Session: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-02-codex-provider-fallback/
