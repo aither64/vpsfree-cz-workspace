@@ -1,10 +1,10 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
-# Linux6.12.121 — integrated, observing default automation
+# Linux6.12.121 — complete
 
-Delivered: corrected existing CPU-view coverage, exact-head qualification, final Linux source publication and approved vpsAdminOS staging integration. No rebase or repeated manual test run was needed. Session remains active/open to observe automatic staging workflows; no deployment/activation, old-livepatch retirement, Linux default/series merge or session lifecycle actions occurred.
+Delivered: corrected existing CPU-view coverage, exact-head qualification, final Linux source publication and approved vpsAdminOS staging integration. No rebase or repeated manual test run was needed. All automatic staging workflows passed; session remains open; no deployment/activation, old-livepatch retirement, Linux default/series merge or session lifecycle actions occurred.
 
 ## Phase checklist
 
@@ -15,7 +15,7 @@ Delivered: corrected existing CPU-view coverage, exact-head qualification, final
 - [x] Exact-head ordinary CI, actual generated config/module/ZFS output qualification
 - [x] Final Linux version-branch publication, fresh remote equality
 - [x] Approved OS staging fast-forward, fresh remote equality, claim released
-- [ ] Observe existing automatic post-merge staging workflows
+- [x] Observe existing automatic post-merge staging workflows — all passed
 - Deployment/usability: out of scope
 
 ## Exact delivered revisions
@@ -73,18 +73,18 @@ First acquire attempt inside project Nix shell failed before admission because r
 
 Owners all accepted/quiescent with capacity confirmed: architect0 design; i0 source/final publication; i1 tests/runtime evidence; i2 inputs/config/cache/module/ZFS evidence; i3 packet assembly; i4 integration target prep; reviewer0 independent review. Retain owners for any newly observed workflow failure; no automatic fix/retry/role change.
 
-## Remaining automatic observation and limits
+## Completed automatic workflows and remaining qualification limits
 
 GitHub automatically started normal staging-push automation on the SAME integrated5464ed3b; no manually dispatched repeats. Durable runtime-ci observers/status verified, all attempt1:
 
 | Existing run | Workflow | Monitor ID |
 | --- | --- | --- |
-|47744728293|ordinaryCI162100852|9c7d91bf34f84154a49c411fbde88e61|
+|47744728293 — passed|ordinaryCI162100852|9c7d91bf34f84154a49c411fbde88e61|
 |47744728179 — passed|all-kernel cache166670010|cd9553cd4f9841cb96c87799ca26ca57|
-|47744728257|staging livepatch qualification418457006|930bc8e0db3141be9d26a6e050b234a1|
+|47744728257 — passed|staging livepatch qualification418457006|930bc8e0db3141be9d26a6e050b234a1|
 
-Automatic all-kernel cache workflow47744728179/attempt1/exact integrated5464ed3b completed success (runtime terminal2026-12-07T03:51UTC). Remaining runtime outcomes continue this lead. Do not rerun accepted qualification for confidence; diagnose any actual new failure with its owner. Earlier qualification monitor a3d2345fca9b4eaf862fe34a480b4636 terminal passed/accepted. Earlier queued run47707974382 intentionally canceled at placement correction before runner/steps, no product failure. Feature-branch unrelated auto livepatch runs47707974385/47710950741 canceled before older producer work; normal default automation above is separately observed.
+Automatic all-kernel cache workflow47744728179/attempt1/exact integrated5464ed3b completed success (runtime terminal2026-12-07T03:51UTC). Automatic staging ordinaryCI47744728293/attempt1 at the same exact head also completed success; runtime terminal and fresh GitHub API verified2026-12-07T06:25UTC. Staging livepatch qualification47744728257/attempt1 at exact5464ed3b completed success; runtime terminal and fresh GitHub API verified2026-12-07T08:12UTC. All automatic observations are terminal; no work or further rerun remains. Exact OS dated/staging remote equality and released merge claim freshly reverified. Fresh Linux dated/version refs both equal06c6191d104083b0d667f12bc3b7e9df20f2c397; read command joined exit0. Linux delivery retains its prescribed version-branch publication proof under the repository exception. Do not rerun accepted qualification for confidence; diagnose any actual new failure with its owner. Earlier qualification monitor a3d2345fca9b4eaf862fe34a480b4636 terminal passed/accepted. Earlier queued run47707974382 intentionally canceled at placement correction before runner/steps, no product failure. Feature-branch unrelated auto livepatch runs47707974385/47710950741 canceled before older producer work; normal default automation above is separately observed.
 
 Successful ordinaryCI did not retain raw guest logs (upload skipped/test state removed). Accepted job logs prove executed passing assertions at exact reviewed source; no independent raw guest/loaded-module byte attestation claimed. Some intermediate config/ZFS preparation outputs not cache-published; actual signed dev configs and V1 runtime prove required facts, no rebuild warranted. Sparse/empty stored masks, LSM denial, invalid PID/allocation failure source-only; dense65 not sparse-mask proof; NULL EFAULT not every partial-copy effect. Upstream tag cryptographic signatures not verified. No new old-livepatch release qualification/fullZTS/deployment claim, no pool feature changes.
 
-Session stays open. Do not archive/delete/stop/clean session or remove worktrees/branches on completion. Stable portal: <https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-06-vpsadminos-kernel-6-12-121/>.
+Work is complete under exact-final-head OS integration and Linux source-publication exception, with all checks/reviews/observations finished. Session stays open. Do not archive/delete/stop/clean session or remove worktrees/branches on completion. Stable portal: <https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-06-vpsadminos-kernel-6-12-121/>.
