@@ -33,3 +33,14 @@ should preserve live native conversations. Recovery remains forward-only with
 retained profile generations. Review complete final histories after quick checks;
 run appropriate longer checks, build, acquire a new machine claim, deploy, verify
 health/native/naming and compare several CPU windows. Publish feature branches.
+
+Chosen scope is bounded reuse of maintenance operation wire validation, plus
+contributor guidance and deterministic allocation/correctness gates. Review
+passed. Further scheduler/reconciliation work remains a separate measured
+follow-up; do not broaden this batch while awaiting package/CI evidence.
+The existing CI package target supplies the full source-suite result; do not
+repeat that same long suite locally if the exact CI head passes. The local
+composed build establishes the selected site package, with unchanged host/native
+contracts. Deployment uses two180s process CPU windows, a20s99Hz perf capture,
+and health/native/naming probes. Report variability and avoid attributing the
+whole change in CPU to this one optimization.
