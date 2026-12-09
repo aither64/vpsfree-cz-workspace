@@ -1,10 +1,19 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # 2026-12-02-kernel-livepatch-investigation
 
 ## Status
+
+2026-12-09 archive preparation: normal development is paused at the user's
+request. The portal's only reported blocker was `archive preparation ready
+authority changed`: this session's manifest recorded Codex `0.172.0`, while
+its ready runtime authority and running App Server use `0.174.0`. Corrected
+only `portal.yml`'s client version after verifying the same workspace, session,
+root thread and socket. The portal owns the independent readiness recheck and
+archive retry. No lifecycle command, shared infrastructure change, or
+journal/receipt edit was performed; the lead remains available.
 
 Follow-up design is complete for the requested single logical target plus
 registered coverage variants and the user's accepted break-glass force risk.
