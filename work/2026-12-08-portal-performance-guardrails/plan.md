@@ -1,46 +1,47 @@
 # Portal performance and regression guardrails
 
-Continue the prior deployed portal CPU improvements, and add durable developer
-instructions and repeatable checks so future features preserve performance.
-User retains authorization to trace aitherdev over root SSH, implement fixes and
-deploy through the workspace/configuration workflow. Prior merge authorization
-covered the completed batch only; new feature integration requires direction.
+Continue the portal CPU optimizations and add contributor instructions/checks so
+future features preserve performance. The user authorized tracing aitherdev over
+root SSH, implementation, publication and deployment. The later target is sustained
+portal process CPU below 100% of one logical core, with peaks reported separately.
+Architecture, background requests and redundant checks take priority over changing
+the JSON implementation. No merge or lifecycle authorization covers this batch.
 
-Scope: dev-workspace runtime, tests, developer documentation and instructions;
-codex-web only if the measured owning hot path belongs there. Workspace and
-vpsfree-cz-configuration select the final runtime for authorized deployment.
-Use a new initiative/feature branch because the preceding one is integrated.
-The current conversation created this threadless initiative; no retained roster.
+Scope is the generic dev-workspace runtime, tests, developer guide and instructions.
+Workspace and vpsfree-cz-configuration select the same published runtime; native
+Codex, codex-web and extension remain unchanged. This conversation created the
+threadless initiative; no retained team roster. Lead owns investigation/design/
+implementation, independent retained reviewer owns final review, fresh installed
+verification utilities own transferable long checks. Parent monitors unavailable
+handoffs visibly and retains authority-sensitive deployment commands.
 
-First take fresh process CPU/profile evidence, then identify a bounded improvement
-in recurring background reads/reconciliation. Preserve current admission,
-permissions, cancellation, receipt identity, recovery and package-transition
-semantics. Avoid fixed sleeps or stale authority caches as substitutes for work
-reduction. Record a focused design before edits. Prefer deterministic operation,
-allocation or scaling checks over flaky wall-clock limits in CI. Reuse existing
-benchmark fixtures and test entry points; do not build a parallel benchmark
-framework or add the long opt-in CPU experiment to ordinary CI.
+Delivered six measured passes: maintenance wire-validation reuse, contributor
+regression guidance, busy-lead preflight, bounded roster decoding reuse, default
+parallelism cap of 8, target-only instruction reconciliation and metadata-only passive
+retry reads. The JSON experiment is parked and undeployed. Two-worker parallelism
+was rejected and restored because it missed the target and increased index latency.
+The selected package keeps the original JSON implementation and no service override.
 
-Documentation readers are runtime/library contributors and reviewers. Place
-performance invariants/check-selection guidance in owning repository docs with
-short AGENTS/README routing links. Keep exact live measurements and deployment
-receipts in session records. No UI/KB writing is planned.
+Persisted formats, native protocols, receipt identities, permissions, cancellation,
+recovery and package-transition contracts remain unchanged. Passive checks confer
+no action authority; changed, due and uncertain work retains full fresh admission.
+Design/rationale is in design.md, individual revisions/results in rollout.md and
+state.md. Documentation readers are contributors/reviewers; runtime performance
+guide owns reusable cost/scaling rules, source comments own narrow invariants.
+No UI or KB change is needed. Complete final histories and consolidated consumer
+pins were reviewed after quick checks; exact CI and composed build then passed.
 
-Compatibility: preserve wire and persisted formats, backend-neutral interfaces,
-old receipt/journal support, native Codex package and extension selection unless
-measured evidence requires an explicit reviewed change. Application-only switch
-should preserve live native conversations. Recovery remains forward-only with
-retained profile generations. Review complete final histories after quick checks;
-run appropriate longer checks, build, acquire a new machine claim, deploy, verify
-health/native/naming and compare several CPU windows. Publish feature branches.
+The deployed result meets the measured average target: 96.15% over 180 seconds and
+96.27% over 300 seconds in separate windows, with profiling/latency work between
+them, after an initial 114.70% post-deployment window. Peaks still reach 184.77%. Live workload is uncontrolled; no hard ceiling or causal percentage
+saving is claimed. Preserve those limits and the latency measurements in the handoff.
+Regression checks use deterministic operation/allocation bounds, not wall-clock CI
+thresholds. No polling slowdown, CPU quota or cached execution authority was added.
 
-Chosen scope is bounded reuse of maintenance operation wire validation, plus
-contributor guidance and deterministic allocation/correctness gates. Review
-passed. Further scheduler/reconciliation work remains a separate measured
-follow-up; do not broaden this batch while awaiting package/CI evidence.
-The existing CI package target supplies the full source-suite result; do not
-repeat that same long suite locally if the exact CI head passes. The local
-composed build establishes the selected site package, with unchanged host/native
-contracts. Deployment uses two180s process CPU windows, a20s99Hz perf capture,
-and health/native/naming probes. Report variability and avoid attributing the
-whole change in CPU to this one optimization.
+Remaining required work is explicit integration approval for dev-workspace,
+workspace and vpsfree-cz-configuration into master, fresh pre-merge checks, integration
+and held-machine release under the deployed-lineage policy. No further source work
+is selected. Optional future candidate: recovery's runtime-presence check computes
+an unused execution-hold result; inspect its actual consumers before changing it.
+Do not reopen the parser experiment or expand into event-driven scheduling solely
+because that candidate remains. Session stays active pending integration.
