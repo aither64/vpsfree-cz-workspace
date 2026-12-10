@@ -19,6 +19,9 @@ Milestones: settled design and package boundaries; implemented themes and contro
 ## Decisions
 
 - Theme selection is a WebUI concern; no API, daemon or OS changes are intended.
+- User explicitly confirmed Auto by default: follow the device setting, with explicit Light/Dark choices saved in the browser.
+- Existing KB screenshots and pins remain unchanged/light, per user direction; new verification PNGs stay separate.
+- Show actual implementation screenshots. Ten local and ten final CI captures were retained and viewed; links and exact source provenance are in package-d.md.
 - Integration and production deployment require their own explicit approval. Keep the session open.
 
 ## Compatibility and deployment
@@ -27,7 +30,7 @@ Preserve API and database contracts, authentication and authorization behavior, 
 
 ## Documentation
 
-Developers maintaining WebUI colors and controls are the likely lasting readers. Assess a concise explanation in the WebUI's existing documentation after the design settles. Session design, check results, review and rollout status stay here. Apply the user-facing writing skill to new interface labels before commit. Assess KB screenshot/contracts impact without publishing KB changes.
+Developers maintaining WebUI colors and controls are the lasting readers. The settled explanation lives in near-source JS/CSS comments for preference semantics, palette/fallback/print and external-image boundaries; independent review accepted this placement without a new general product page. Session design, check results, review and rollout status stay here. Apply the user-facing writing skill to new interface labels before commit. Assess KB screenshot/contracts impact without publishing KB changes.
 
 ## Testing plan
 
