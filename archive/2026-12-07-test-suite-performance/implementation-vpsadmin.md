@@ -224,3 +224,412 @@ The lead owns dispatch/cancellation/observation. Verify fresh remote exact candi
 - No user-visible WebUI/API behavior change; fixture/selection/recovery contracts preserved. No KB or application screenshot work is useful for annotation-only changes; whole provider delta remains subject to compatibility verification.
 
 Session portal: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-07-test-suite-performance/
+
+## Integration preparation, 2026-12-09
+
+User integration authorization is retained by the lead; this owner prepares the
+consumer only. No default merge, claim, push, CI dispatch or lifecycle action is
+part of this package.
+
+Fresh SSH fetch found target master
+`d0d4d39c0a9e101a65b004521e778ada964ed53f`, two dependency-only commits after
+original base `c45b205fc75ce7705d78454f7af90209bb8b7cf3` (14 files, 80+/80−).
+The drift updates packaged DRb 2.2.3→2.3.0, Prism 2.1.0→2.2.0 and REXML
+3.4.5→3.4.6 plus two WebUI development packages (PHPUnit and code coverage).
+REXML is consumed by node DNS XML parsing; DRb by remote-pry. Prism is transitive
+tooling. These are changed inputs, despite no overlap with feature files or the
+provider lock. One bounded exact-target GitHub query found no check-runs or
+workflow runs, so there is no target CI success to reuse.
+
+Preserved original published branch/head `72d2eb754abfcde250739dd9fa2a2d03d187edb7`
+and created branch `2026-12-09-test-suite-performance-admin-integration` in
+additional checkout `worktrees/2026-12-07-test-suite-performance/vpsadmin-integration`.
+Created a separate clean detached target checkout at the exact fresh target:
+`worktrees/2026-12-07-test-suite-performance/vpsadmin-target`.
+Both initial checkouts completed before expected missing Overcommit-signature
+failures; reconciled actual heads and trusted the unchanged config/plugins
+through the normal Nix environment, without repeating creation or bypassing hooks.
+
+Executed owned preparation once with
+`bash /tmp/2026-12-09-test-suite-performance-vpsadmin-rebase.sh`; exit 0,
+command session 35186 fully joined. Rebase had no conflicts:
+
+| Item | Exact identity |
+| --- | --- |
+| New base | `d0d4d39c0a9e101a65b004521e778ada964ed53f` |
+| Rebased annotation commit | `513a47bcf8e0a24ce7d7379c22237742f9268279` |
+| Rebased provider commit/head | `e2695108ef76208eb40a149d742ef1e07a5840f0` |
+| Rebased tree | `e905e2da0081d0f1774f0a4babec971dbafbe195` |
+| Annotation stable patch ID, old and new | `9ffbea0b79efb711dd90e6998ded8cb83dee49a2` |
+| Provider stable patch ID, old and new | `db39a13cbaf7e9b6db8b296f6f53ba34ba8905ec` |
+
+Both `git range-diff` rows are `=`. Old-to-new head changes are exactly the
+14 baseline dependency files. Lock bytes/SHA256 and provider `d1ef52...` above are
+unchanged. Complete final history remains two coherent commits, one provider
+update stream, no obsolete approach, migrations, API/client synchronization or
+additional runtime-source changes. Raw proof:
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-range-diff.txt` and
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-equivalence.json`.
+
+Earlier successful full run `47937241020`, attempt 1, proves the original
+`72d2...` feature with 125 parents/145 scripts and all 250 input hashes/native
+qualification; the realized prepared isolation proof above remains attributed
+to that source. It does not claim CI success or identical dependency inputs at
+`e269...`. Lead/architect own case-by-case reuse and review conclusions.
+
+### Frozen focused-check handoff
+
+Prepared, syntax-checked, **not launched by this owner**:
+
+```sh
+# cwd: .../worktrees/2026-12-07-test-suite-performance/vpsadmin-integration
+bash /tmp/2026-12-09-test-suite-performance-vpsadmin-quick.sh
+```
+
+Exact script SHA256:
+`9e90a6fe58bf0ce55aae88ed707c6077d567d67c9d94d712ec674f1ff86b2736`;
+companion `/tmp/2026-12-09-test-suite-performance-vpsadmin-context.nix` SHA256
+`7bf04ce5a85b3c0c72dcb0767ed5a2f255779ccf1ab345bf93afcf9e2a2d0d7f`.
+It guards clean exact `e269...`, compares complete metadata/14 costs to the
+qualified prior receipt, checks inventory, runner order help/capture preload,
+evaluated WebUI `noDev` and unchanged production Composer packages, then inspects
+the refreshed userspace API/node package dry graphs before realization.
+Actual runtime loads assert DRb 2.3.0, REXML 3.4.6, Prism 2.2.0, remote-pry and
+native dependencies; actual nodectl/nodectld help, existing six-example DNS
+status spec with explicit loaded-version guards and normal hooks follow.
+No selector/qualification reruns, VM, interactive DRb service or new test harness.
+Version mismatch is a gap/failure, never replaced with an old dev-bundle pass.
+
+Expected seconds–few minutes plus uncertain userspace/environment dependency
+setup; lead registers one native watcher after the current utility slot clears.
+Reject kernel/livepatch producers before realizing. Artifact prefix
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-`; watcher retains combined
+stdout/stderr. Four build out-links protect immediate consumers on the local
+store under ignored `work/2026-12-07-test-suite-performance/gcroots/` as
+`admin-integration-e269-{nodeRuntime,apiRuntime,nodectl,nodectld}`. Retain through
+result inspection; remove only these owned roots after acceptance/quiescence.
+
+Both new checkouts have trusted normal hooks. Ignored `api/.gems` symlinks reuse
+the unchanged original API development bundle only for normal hooks, after
+verifying unchanged Gemfile/hook config; they are not refreshed package evidence.
+Root hooks use `nix develop <original-vpsadmin> --command bash -c 'cd <target>;
+...'`, with the exact absolute paths above. Original checkout stays at clean
+`72d2...` while the batch uses this environment. After terminal result, detach
+the additional integration checkout at `e269...` and normally switch the
+registered primary `vpsadmin` checkout to the integration branch, preserving
+the old branch/ref. Lead can then capture comparison. Target checkout remains
+clean detached `d0d4...` for the lead's fresh-target/FF/hook/SSH-push claim window.
+
+Remaining: actual focused-batch receipt/owner inspection, primary checkout
+handoff, lead review/verification reuse and integration. No final-head check
+pass, default mutation or new full VM result is inferred here.
+
+### Bounded check-interface correction
+
+Lead-owned parent-fallback command session **15066** ended exit 1 and was joined.
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-quick-stdout.log` identifies
+only an un-applied package interface in the prepared check: `webui.drvPath`
+missing. `packages/webui/default.nix` returns a function of `pkgs`; production
+`nixos/modules/vpsadmin/webui.nix:45` applies it as `pkgs.vpsadmin-webui pkgs`.
+The source is correct. Fixed only that missing application in a new companion
+context, preserving the original failed script/context and log.
+
+The completed metadata evaluation artifact (95,037 bytes) was parsed and
+compared without repeating Nix evaluation: exact prior metadata equality,
+125 parents/145 scripts, costs 111×10/11×5/2×20/1×50. Metadata SHA256
+`3ed3362a5a7125383713e791ed636b7507c0eeff30c79500c2d7470c586ab615`.
+No later check stage ran, and no product failure was established.
+
+Prepared **unlaunched** continuation of unfinished stages only, same cwd/frozen
+source/provider: `bash /tmp/2026-12-09-test-suite-performance-vpsadmin-continue.sh`.
+Script SHA256 `3d310ea51062c511053cf1556e4267d8948bd1d02267bf5b1824fc4e6e598a5f`;
+`...-continued-context.nix` SHA256
+`fd3b0934bad8a70982f3ad2cc995fb17cd333a1daf610fc7c2ca814793973115`.
+`bash -n` passed. It starts at the unfinished WebUI noDev evaluation and keeps
+the previously scoped remaining checks/stop conditions. Complete metadata
+evaluation/comparison are omitted because their retained proof passed.
+No source/dependency edits or primary checkout handoff have occurred.
+
+### Context audit and endpoint preflight
+
+Continuation session **79458** ended exit 1 and was joined before any later
+checks: the local path flake lacked `rev`, which the handwritten context had
+assumed. This was a second prepared-context error, not a source/test failure.
+Stopped serial batch attempts and audited the context against the repository's
+actual production interfaces. The corrected context loads immutable
+`git+file://.../vpsadmin-integration?rev=e2695108ef76208eb40a149d742ef1e07a5840f0`
+and uses the flake's exported `overlays.default`; it does not invent revision
+metadata or duplicate the production revision-selection logic. The WebUI
+function is applied to `pkgs`, API Ruby is the first production build input's
+wrapped Ruby, and node Ruby is the bundlerApp's exported basic environment.
+Declared DNS shell and both actual CLI derivations were also forced by preflight.
+
+Actual immutable source receipt: `rev=e2695108...`, NAR hash
+`sha256-HNZIQHLO9nQgFYHhbdg0/ICXUlJOxYLd7FLLWroucas=`, source
+`/nix/store/95s1xirhb9j3l4xw51rjw76la03cw7da-source`, exact provider `d1ef52...`,
+nixpkgs `3c1b4aef12b6d7161428c0a4caf721a9ebc69277`, `x86_64-linux`.
+
+The initial audited evaluation unexpectedly materialized only the production
+source-staging derivation
+`/nix/store/9x1j7iy94mcg6lbcs2h0392k3jvgr9sl-vpsadmin-source-e2695108ef76208eb40a149d742ef1e07a5840f0.drv`
+because production WebUI imports its generated source. This was a source copy
+with revision markers, not runtime package realization. An explicit
+`allow-import-from-derivation=false` evaluation refused that interface even
+after staging. Final endpoint preflight passed with local builds, remote
+builders and substitution disabled (`max-jobs=0`, `builders=""`,
+`substitute=false`); no further build ran. All inline command sessions
+88585/17104/8575 were terminal and joined. Do not describe the initial eval as
+strictly build-free.
+
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-preflight.json` contains actual
+DRV/output pairs for node/API Ruby, nodectl/nodectld, the runner and DNS shell,
+plus real source provenance and evaluated production WebUI noDev proof.
+All endpoint assertions passed. Cached metadata proof is retained unchanged;
+production Composer package equality and the exactly two changed development
+packages were also asserted successfully. Remaining actual runtime loads,
+CLI/capture/inventory, DNS spec and hooks are still unrun.
+
+Prepared **unlaunched** remaining-only script, same frozen checkout/provider:
+
+```sh
+bash /tmp/2026-12-09-test-suite-performance-vpsadmin-remaining.sh
+```
+
+| Artifact | SHA256 |
+| --- | --- |
+| `...-remaining.sh` | `1392b4542f0d8e215c7b84fc77078b86fb0453c4edc914166cf9d3cf7bb4ea56` |
+| `...-audited-context.nix` | `6cb6df3a68741754827e95163cbddd0dec3f722edac1df82161514a023786451` |
+| `...-preflight.json` | `76d66e3a6c2c58895f8e8ea7f594f723af28ff4cfb149586c37ec999236267f4` |
+
+`bash -n` passed. No completed metadata/noDev evaluation is repeated. The
+remaining batch uses the audited production context and previously scoped
+userspace graph guards, version assertions and normal hooks. Original failed
+scripts/contexts/logs remain intact. No source change, primary handoff, new
+full-suite claim or default mutation occurred.
+
+### Final bridge boundary and consumed-dependency readiness
+
+Native operation **`6cc80b197c664d59b603a1dc1d41e072`** ended exit 127 immediately
+and all command work joined: the previously recorded shared runner output
+`cdn99...` had been collected. The derivation remained valid; no runtime check
+ran. Architect/lead accepted reuse of prior shared-runner CLI/capture/inventory
+proof at its original 72d2/input scope: provider/lock bytes, feature patches and
+14-cost metadata are unchanged. Restoring an unused runner would add no
+changed-input proof. The final bridge therefore omits shared-runner/capture,
+inventory, metadata and noDev repetitions.
+
+Bounded path audit found missing node/API wrapped-Ruby outputs and DNS shell
+output, existing actual nodectl/nodectld outputs, all required spec/Gemfile/hook
+files, original root Overcommit/Bundler executables and valid API bundle links.
+All three source checkouts remain clean at their frozen heads. Missing outputs
+are explicitly realized/rooted by the next monitored command before use.
+Known-quick DNS and root-hook shell endpoint evaluation passed with builds,
+builders and substitution disabled; session 74180 terminal/joined, receipt
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-shell-preflight.json`.
+
+Prepared **unlaunched** exact command, same integration cwd:
+
+```sh
+bash /tmp/2026-12-09-test-suite-performance-vpsadmin-runtime-only.sh
+```
+
+Script SHA256 `f1a0e37c5ece836611417b46c81e5b762fda9d69133902ef12de64f6acdbf021`;
+`...-runtime-context.nix` SHA256
+`8998d8862a67f2c00b3432c19178e1959003e1d594f03ac74ddb597dd083fd76`.
+`bash -n` passed. This is the existing bounded bridge: dry-inspect all consumed
+userspace package/shell graphs; realize and root the four actual node/API Ruby
+and application CLI outputs; assert real executables and registered root paths;
+then run version/native/pry/Prism loads, actual application CLI help, the existing
+six-example version-bound DNS spec and normal hooks. DNS/hook shell environments
+use unique `--profile` roots. Hook setup starts in the original checkout before
+entering its shell and CDs to the final checkout for hooks, so cached original
+development gems are used only for hooks. No full-application/VM campaign.
+
+Roots remain under `gcroots/admin-integration-e269-*`; enumerate the four output
+links and DNS/hook profile generations at inspection. Retain only through this
+verification/acceptance while consumers are active. All earlier failed commands,
+scripts and logs remain preserved. The next batch is lead-monitored; primary
+handoff still waits for actual PASS.
+
+### Packaged-runtime bridge passed; exact DNS binding prepared
+
+Native operation **`6cc80b197c664d59b603a1dc1d41e073`** ended exit 1, command
+session **67804** and all owned work joined. Owner inspected completed artifacts:
+packaged node DRb **2.3.0**, REXML **3.4.6**, remote-pry **0.1.8** and native loads
+passed; packaged API DRb **2.3.0**, Prism **2.2.0**, ActiveSupport **8.1.4.1**
+and parser/load passed. Actual nodectl/nodectld help passed. No passing stage is
+repeated. Saved `...-node-load.json`, `...-api-load.json`, both CLI help files,
+four `...-*-path.txt` and root receipts retain evidence.
+
+Four actual outputs remain protected by this session's roots:
+
+| Root suffix under `gcroots/admin-integration-e269-` | Actual output |
+| --- | --- |
+| `nodeRuntime` | `/nix/store/zfdqhbw1f4j6cqx7ffbb1mayzjk261qq-wrapped-ruby-nodectld` |
+| `apiRuntime` | `/nix/store/y9351rbg6190h5ssqm8rxp74j3gqk7xf-wrapped-ruby-vpsadmin-api-env-e2695108ef76208eb40a149d742ef1e07a5840f0` |
+| `nodectl` | `/nix/store/3qqy90aijq4w7fb8lgj5jrvxsvf5hp9s-nodectl-4.2.1` |
+| `nodectld` | `/nix/store/jzlv4ayicabki7vi9j4dqqshxda4mz8p-nodectld-4.2.1` |
+
+The DNS environment profile and its `-1-link` protect
+`/nix/store/3ihg702i48snlqmr8v5ii4y5dwba4jyc-libnodectld-env`. Keep these roots
+through the remaining check/inspection and acceptance; foreign root references
+are neither owned nor changed.
+
+The version guard correctly refused the ordinary component development bundle,
+which independently resolved REXML **3.4.7** through `~>3.4`. This was a test
+environment mismatch; the six DNS examples and normal hooks did not run.
+Bound the existing owning spec using standard Bundler facilities: an external
+Gemfile evaluates the unchanged original component Gemfile and adds exact
+REXML 3.4.6/DRb 2.3.0 constraints. A local-only lock resolution (0.7 seconds,
+no downloads) combines the real protected packaged gem directory with existing
+local RSpec/database test dependencies. Version/load preflight (0.6 seconds)
+passed and proves **both** gems come from the actual packaged
+`/nix/store/jwnp340rg06irz9b0ap7m9fyhw6hd4s2-nodectld-4.2.1` bundle;
+existing RSpec **3.13.7** is available. No test/source copy, package rebuild,
+version loosening or new test framework.
+
+Prepared **unlaunched** remainder, same exact e269 cwd/source/provider:
+
+```sh
+bash /tmp/2026-12-09-test-suite-performance-vpsadmin-dns-hooks.sh
+```
+
+| Input/artifact | SHA256 |
+| --- | --- |
+| `...-dns-hooks.sh` | `f5553a7a773ee04f9d775a56cd04bf7912c14376779b77d1b7e818f7f82440b9` |
+| `...-dns-pinned.Gemfile` | `1d2c8d73a520a3a99838f30fdec39145d47e94407d581ae94eb2b6050d1ca1f6` |
+| Its `.lock` | `369929028379297a40a45ef6efb99b3f974bd750a3fce642c5090c0692f8c7bf` |
+| `...-dns-version-preflight.json` | `fdafb7258d7f2f2a84317965067b83dba31775ff54ad9c5ae1cc67023a0d6b51` |
+
+`bash -n` passed. The remainder asserts the exact lock, then in the declared
+rooted DNS environment runs the existing six-example RSpec executable with
+same-process version/source guards. Normal hooks, final diff/clean follow.
+Only the unrun hook environment still has uncertain setup (retained dry graph:
+three userspace derivations/17 substitutions); consequently the one remainder
+is sent for monitoring rather than claiming sub-minute complete setup.
+All local preparation/preflight work joined, sources stayed clean/frozen, and
+primary handoff remains gated on actual PASS.
+
+### Existing DNS spec passed at actual packaged versions
+
+Native **078** stopped before examples on an external-lock policy mismatch:
+Bundler **4.1.1** writes empty CHECKSUMS entries for Nix-installed gems without
+downloaded `.gem` archives, and frozen mode refuses those entries. Its installed
+`definition.rb` explicitly states local resolution cannot populate them.
+Preserved the failed external lock as `.lock.failed-078`; regenerated only that
+temporary lock locally with `BUNDLE_LOCKFILE_CHECKSUMS=false`, then retained
+`BUNDLE_FROZEN=true`. Repository locks/dependencies were untouched; exact
+version and actual Nix-store source guards remained enforced. No downloads.
+
+The first inline invocation then exposed a partial `/tmp` ActiveRecord
+installation (146 entries, `lib/active_record/base.rb` missing) despite its
+installed gemspec. Reused the complete same-version **8.1.4.1** test dependency
+from the persistent original API development bundle, behind actual packaged
+gems in GEM_PATH. An unnecessary eager ActiveRecord probe used the wrong load
+order; removed it so the unchanged owning spec helper initializes normally.
+Retained failed logs `...-dns-spec-stdout.log` and `...-dns-spec-final.log`.
+
+The six-example owning spec next ran: five passed and one failed before its
+assertion because `runtime_helpers.rb` refers to `NodeCtld::Queues::QUEUES` and
+the isolated DNS spec does not require that production module. Neighboring
+`dns_transfer_log_spec.rb` explicitly requires `nodectld/queues`; full-suite
+execution loads it incidentally. Used the normal RSpec
+`--require nodectld/queues` prerequisite, without editing/copying tests or
+changing assertions. That failed invocation remains at `...-dns-owning-spec.log`.
+
+**Final exact DNS result: PASS, six examples / zero failures**, seed **833**,
+**0.09893 seconds** examples and **10.59 seconds** load. Inline command session
+**28340** ended exit 0 and joined; prior inline sessions 33100/55280/38276 also
+ended and joined. Authoritative full log:
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-dns-required-spec.log`.
+It records Bundler **4.1.1**, frozen **true**, REXML **3.4.6** and DRb **2.3.0**
+loaded from the actual protected packaged bundle `jwnp340...`, plus the intact
+same-version ActiveRecord dependency source. MariaDB **11.4.13**,
+REPEATABLE-READ, snapshot isolation **0** match the ordinary isolated spec setup.
+Final external lock SHA256:
+`3110a3c55e249b7fd65e7af82d10d250153f1206c34b6be02013338552f2e81a`.
+This verifies the unchanged owning DNS assertions against the actual changed
+package versions; it does not claim a new full VM suite.
+
+Only normal hooks remain. Prepared **unlaunched** exact command:
+`bash /tmp/2026-12-09-test-suite-performance-vpsadmin-hooks-only.sh`, same
+integration cwd. Script SHA256
+`507b11545d9b1f4fa5790fb02293a1d2f81289347d9bfd7bc37a4b9440a1e44d`;
+`bash -n` passed. It enters the declared original root environment from the
+original checkout, runs normal Overcommit against final e269, then diff/clean.
+No accepted stage repeats. Its small unrun userspace environment setup remains
+monitored. Source checkouts are still clean/frozen; primary handoff follows
+actual hooks PASS under the existing package authorization.
+
+### Final integration preparation complete
+
+Lead-authoritative native operation
+**`6cc80b197c664d59b603a1dc1d41e079`** passed exit 0; command session **43304**
+and all owned work joined. All normal pre-commit hooks passed, as did final
+diff/clean. Together with the split receipts above, the required final-head
+quick scope is complete: exact metadata/costs/noDev, actual changed packaged
+node/API runtime loads/application CLIs, six DNS examples against actual
+packaged versions, and normal hooks. Prior shared-runner/capture/inventory and
+full-suite evidence remains attributed to its original tested source/inputs.
+No new full VM result at e269 is claimed.
+
+Executed the normal primary checkout handoff once, directly under the released
+package: `bash /tmp/2026-12-09-test-suite-performance-vpsadmin-primary-handoff.sh`.
+Command session **23761**, exit **0**, joined. The declared environment performed
+its normal development-gem setup (including installing Bundler 4.1.2); no
+tracked files changed. Both ordinary branch switches passed with hooks enabled.
+Actual inspected final worktrees:
+
+| Worktree under `worktrees/2026-12-07-test-suite-performance/` | Branch / head / tree | State |
+| --- | --- | --- |
+| Registered primary `vpsadmin` | `2026-12-09-test-suite-performance-admin-integration`; `e2695108ef76208eb40a149d742ef1e07a5840f0`; `e905e2da0081d0f1774f0a4babec971dbafbe195` | Clean |
+| Additional `vpsadmin-integration` | Detached; same e269 head/e905 tree | Clean |
+| Prepared target `vpsadmin-target` | Detached `d0d4d39c0a9e101a65b004521e778ada964ed53f`; tree `bf6c6e6967bac845dbd5732f2012bb6eb99d6b49` | Clean |
+
+All three active post-checkout hooks are executable. Original branch
+`refs/heads/2026-12-07-test-suite-performance` remains at exact
+`72d2eb754abfcde250739dd9fa2a2d03d187edb7`. No ref deletion, reset, default
+advance, claim, push, source/pin update or lifecycle action occurred here.
+The registered primary now matches the integration branch for lead-owned
+comparison capture.
+
+Complete final feature history is exactly annotation/maintenance commit
+`513a47bcf8e0a24ce7d7379c22237742f9268279` plus provider commit `e2695108...`.
+The two `=` range-diff rows and identical ordered patch IDs above remain
+applicable; no patch changed after those receipts. One coherent provider stream,
+same tested d1 input/lock bytes, no obsolete approach, data/database migrations,
+API/client synchronization or new runtime source changes. The intervening
+baseline dependencies remain changed inputs, covered by the focused bridge
+rather than a claim of identical full-suite inputs.
+
+Final raw receipts:
+`/tmp/2026-12-09-test-suite-performance-vpsadmin-primary-handoff.log` and
+`...-final-preparation.json`. Protected merge environment:
+
+```text
+/home/aither/workspace/ai/vpsfree.cz/work/2026-12-07-test-suite-performance/gcroots/admin-integration-e269-hookEnv
+  -> /nix/store/55djvd66gwz982sm9mqdn2bwgdvhx3b9-vpsadmin-env
+```
+
+Lead should initialize this normal environment **outside the repository claim**,
+starting in the registered primary checkout so its declared hook uses the
+existing root/API development bundles:
+
+```sh
+cd /home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-07-test-suite-performance/vpsadmin
+nix develop /home/aither/workspace/ai/vpsfree.cz/work/2026-12-07-test-suite-performance/gcroots/admin-integration-e269-hookEnv --command bash <lead-owned-driver>
+```
+
+The lead's driver starts after normal environment setup. It owns the claim,
+fresh remote/target check, ordinary `git merge --ff-only e2695108...` in the
+absolute prepared target, SSH push/remote proof and release. A changed target
+returns to the normal proportionality assessment. This receipt authorizes no
+merge by implementer0 and does not assert that the prepared target is still
+the latest remote after its recorded fetch.
+
+Retain the four runtime roots plus DNS/hook profile generations through the
+lead's review/integration consumer; no root/checkout cleanup is performed here.
+All implementer-owned commands are terminal/joined. Integration preparation is
+complete; lead-owned comparison, affected-review acceptance and short integration
+remain. Capacity is available while retaining ownership of concrete consumer
+review/integration findings.
