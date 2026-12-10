@@ -8,7 +8,7 @@ reviewer in the file's `let` block:
 
 ```nix
 security = mkRole {
-  model = "gpt-6.1-sol";
+  model = "gpt-6.2-sol";
   effort = "xhigh";
   behavior = "reviewer";
   lifetime = "session";
@@ -34,9 +34,9 @@ execution under this package policy. Reviewers follow read-only review
 instructions despite having full execution access.
 
 New teams default to Full team with two implementers (`delegated`). Full-team
-variants offer two through six implementers. Leads and implementers use GPT-6.1
-Sol (`gpt-6.1-sol`); Full-team leads use high effort, implementers use xhigh,
-architects use GPT-6 Astra/xhigh and reviewers use Sol/xhigh. The selectable
+variants offer two through six implementers. Leads and implementers use GPT-6.2
+Sol (`gpt-6.2-sol`); Full-team leads use high effort, implementers use xhigh,
+architects use GPT-6.2 Astra/xhigh and reviewers use Sol/xhigh. The selectable
 Lead and reviewer preset retains its Sol/xhigh lead and Astra/xhigh reviewer.
 A separate GPT-6 Luna/low utility watches native-owned long checks. Existing CI
 runs use the monitor tool's acknowledged runtime observer when supported; that
@@ -312,7 +312,7 @@ remain unchanged.
 ## Independent progress observation
 
 New multi-member teams include `observer0`, a read-only general-purpose member
-using GPT-6.1 Sol/xhigh. It is separate from final change review and the long-check
+using GPT-6.2 Sol/xhigh. It is separate from final change review and the long-check
 utility. Existing teams and Solo opt in by explicitly adding the `observer` role;
 retained members and instructions stay unchanged. Removing the member stops
 observation. Settings can pause automatic checks, choose their interval, or request a check

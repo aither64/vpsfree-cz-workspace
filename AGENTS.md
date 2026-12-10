@@ -102,7 +102,7 @@ identification still apply.
   the bridge is unavailable, recording why. Stop unexpected local kernel builds
   and investigate under the verification procedure's documented exceptions.
 - Direct teams retain member settings; use the installed catalog for new presets.
-  New architects: GPT-6 Astra/xhigh. Leads and implementers: `gpt-6.1-sol`.
+  New architects: GPT-6.2 Astra/xhigh. Leads and implementers: `gpt-6.2-sol`.
   Full team with two implementers (`delegated`) is the default.
   `lead_reviewed` preset: Sol/xhigh and Astra/xhigh.
   Other reviewers: catalog settings. Verification watchers: GPT-6 Luna/low.

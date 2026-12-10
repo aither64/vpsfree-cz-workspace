@@ -254,7 +254,7 @@
                 .teams.solo.roles.team_lead.access == "workspace_write" and
                 .teams.solo.roles.team_lead.effort == "high" and
                 .teams.solo.roles.team_lead.allowed_efforts == ["high", "xhigh"] and
-                .teams.solo.roles.team_lead.model == "gpt-6.1-sol" and
+                .teams.solo.roles.team_lead.model == "gpt-6.2-sol" and
                 .teams.solo.roles.team_lead.purpose == "lead" and
                 (.teams.solo.roles.team_lead.instructions | contains("Investigate, design and edit application code yourself without automatic specialists")) and
                 (.teams.solo.roles.team_lead.instructions | contains("End each turn with a compact checklist")) and
@@ -264,13 +264,13 @@
                 (.teams.delegated.roles | keys | sort) == (["designer", "implementer", "observer", "reviewer", "team_lead"] | sort) and
                 .teams.delegated.roles.team_lead.access == "workspace_write" and
                 .teams.delegated.roles.team_lead.allowed_efforts == ["high", "xhigh"] and
-                .teams.delegated.roles.team_lead.model == "gpt-6.1-sol" and
+                .teams.delegated.roles.team_lead.model == "gpt-6.2-sol" and
                 .teams.delegated.roles.team_lead.effort == "high" and
                 (.teams.delegated.roles.team_lead.instructions | contains("End each turn with a compact checklist")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("Use available implementers for independent work")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("do not take over delegated application edits")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("full base-to-head series")) and
-                .teams.delegated.roles.designer.model == "gpt-6-astra" and
+                .teams.delegated.roles.designer.model == "gpt-6.2-astra" and
                 .teams.delegated.roles.designer.purpose == "design" and
                 .teams.delegated.roles.designer.access == "workspace_write" and
                 .teams.delegated.roles.designer.effort == "xhigh" and
@@ -278,13 +278,13 @@
                 .teams.delegated.roles.designer.lifetime == "session" and
                 (.teams.delegated.roles.designer.instructions | contains("work/<slug>/design.md")) and
                 (.teams.delegated.roles.designer.instructions | contains("application implementation belongs to implementers")) and
-                .teams.delegated.roles.implementer.model == "gpt-6.1-sol" and
+                .teams.delegated.roles.implementer.model == "gpt-6.2-sol" and
                 .teams.delegated.roles.implementer.access == "workspace_write" and
                 .teams.delegated.roles.implementer.effort == "xhigh" and
                 .teams.delegated.roles.implementer.allowed_efforts == ["high", "xhigh"] and
                 .teams.delegated.roles.implementer.lifetime == "session" and
                 (.teams.delegated.roles.implementer.instructions | contains("Refer consequential design deviations through the lead")) and
-                .teams.delegated.roles.reviewer.model == "gpt-6.1-sol" and
+                .teams.delegated.roles.reviewer.model == "gpt-6.2-sol" and
                 .teams.delegated.roles.reviewer.access == "read_only" and
                 .teams.delegated.roles.reviewer.effort == "xhigh" and
                 .teams.delegated.roles.reviewer.allowed_efforts == ["xhigh"] and
@@ -293,7 +293,7 @@
                 (.teams.delegated.roles.reviewer.instructions | contains("complete base-to-head history")) and
                 (.teams.delegated.roles.reviewer.instructions | contains("Earlier review is allowed only on an explicit user request")) and
                 (.teams.delegated.roles.reviewer.instructions | contains("after all intended changes are committed and quick checks pass")) and
-                .teams.lead_designed.roles.team_lead.model == "gpt-6.1-sol" and
+                .teams.lead_designed.roles.team_lead.model == "gpt-6.2-sol" and
                 .teams.lead_designed.roles.team_lead.effort == "xhigh" and
                 .teams.lead_designed.design_owner == "team_lead" and
                 .teams.lead_designed.max_open_agents == 3 and
@@ -301,19 +301,19 @@
                 .teams.lead_designed.roles.team_lead.access == "workspace_write" and
                 .teams.lead_designed.roles.team_lead.allowed_efforts == ["high", "xhigh"] and
                 (.teams.lead_designed.roles.team_lead.instructions | contains("Own substantive technical design and write work/<slug>/design.md")) and
-                .teams.lead_designed.roles.implementer.model == "gpt-6.1-sol" and
-                .teams.lead_designed.roles.reviewer.model == "gpt-6.1-sol" and
+                .teams.lead_designed.roles.implementer.model == "gpt-6.2-sol" and
+                .teams.lead_designed.roles.reviewer.model == "gpt-6.2-sol" and
                 .teams.lead_reviewed.mode == "development" and
                 .teams.lead_reviewed.design_owner == "team_lead" and
                 .teams.lead_reviewed.max_open_agents == 2 and
                 (.teams.lead_reviewed.roles | keys) == ["observer", "reviewer", "team_lead"] and
-                .teams.lead_reviewed.roles.team_lead.model == "gpt-6.1-sol" and
+                .teams.lead_reviewed.roles.team_lead.model == "gpt-6.2-sol" and
                 .teams.lead_reviewed.roles.team_lead.effort == "xhigh" and
                 .teams.lead_reviewed.roles.team_lead.allowed_efforts == ["high", "xhigh"] and
                 .teams.lead_reviewed.roles.team_lead.access == "workspace_write" and
                 (.teams.lead_reviewed.roles.team_lead.instructions | contains("Investigate, design and edit application code yourself")) and
                 (.teams.lead_reviewed.roles.team_lead.instructions | contains("ready retained review-purpose member")) and
-                .teams.lead_reviewed.roles.reviewer.model == "gpt-6-astra" and
+                .teams.lead_reviewed.roles.reviewer.model == "gpt-6.2-astra" and
                 .teams.lead_reviewed.roles.reviewer.effort == "xhigh" and
                 .teams.lead_reviewed.roles.reviewer.allowed_efforts == ["xhigh"] and
                 .teams.lead_reviewed.roles.reviewer.access == "read_only" and
@@ -333,7 +333,7 @@
                 )) and
                 .teams.delegated.roles.observer.purpose == "general" and
                 .teams.delegated.roles.observer.access == "read_only" and
-                .teams.delegated.roles.observer.model == "gpt-6.1-sol" and
+                .teams.delegated.roles.observer.model == "gpt-6.2-sol" and
                 .teams.delegated.roles.observer.effort == "xhigh" and
                 .teams.lead_reviewed.roles.observer == .teams.delegated.roles.observer and
                 .teams.lead_designed.roles.observer == .teams.delegated.roles.observer and
@@ -346,7 +346,7 @@
                   "long_check", "uncertain_check", "workflow_wait", "ci_wait", "deployment_wait"
                 ] and
                 ([.teams[].roles | keys[]] | index("verification_watcher") | not) and
-                ([.teams[].roles[].model] | all(. == "gpt-6.1-sol" or . == "gpt-6-astra")) and
+                ([.teams[].roles[].model] | all(. == "gpt-6.2-sol" or . == "gpt-6.2-astra")) and
                 ([.. | strings] | all(contains("gpt-5.6-") | not))
               ' "$catalog" >/dev/null
               ${pkgs.jq}/bin/jq -e '
