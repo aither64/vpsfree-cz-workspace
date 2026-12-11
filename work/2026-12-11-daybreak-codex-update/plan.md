@@ -1,5 +1,7 @@
 # Daybreak model migration and Codex update
 
+**Current implementation scope.** The user authorized the Codex upgrade and manual Daybreak selection. Automatic policy-refusal fallback migration is excluded. The initial proposal below is historical where it differs from [design.md](design.md).
+
 ## Requested outcome and scope
 
 Prepare an implementation plan for replacing the retired Daybreak aliases in
@@ -8,8 +10,10 @@ and updating Codex for both the portal and aitherdev. The aliases
 `gpt-daybreak-blue-latest` and `gpt-daybreak-red-latest` stop working on
 December 14, 2026, according to the user's OpenAI email.
 
-This delivery is planning only. Implementation, native verification and rollout
-are subsequent phases. No default-branch integration is authorized.
+Implementation is authorized by the user after planning. The user requires
+fallback to preserve the same model and reasoning effort and enable Daybreak,
+retaining the provider transition to subscription OpenAI where needed.
+No default-branch integration is authorized.
 
 The user's later instruction, "use whatever is latest at numtide", selects
 **Codex 0.175.0** at Numtide `llm-agents.nix` revision
@@ -90,9 +94,9 @@ and model fields; codex-web settings and turn options lack Daybreak fields.
 - Generate the 0.175.0 experimental App Server schemas and inspect its exact
   config and model catalogs. Validate the public and runtime protocol corpora.
 - Query the destination provider's actual model/program/effort availability.
-  Recommend `gpt-6-sol` plus Daybreak for the current Blue fallback, subject to
-  that validation. This is a replacement recommendation, not a claim that the
-  former moving alias always resolved to that model. Inventory Red alias use
+  Preserve the exact failing model and reasoning effort in automatic fallback;
+  select Daybreak only when that unchanged combination is available. Legacy
+  alias migration is separate and must establish the explicit underlying model. Inventory Red alias use
   separately; do not silently map it to Blue or an arbitrary model.
 - Record the final design and verification brief in `design.md`, including
   queues, native helper/goal propagation, persistence and compatibility gates.
@@ -138,8 +142,8 @@ and model fields; codex-web settings and turn options lack Daybreak fields.
 ### 4. Preserve automatic cybersecurity fallback
 
 - Extend the policy target and durable switch intent with Daybreak selection.
-  Update the site rule to the validated explicit model and Daybreak on. Keep
-  subscription provider `openai`, original effort and the existing continuation.
+  Update the site rule to inherit the exact failed model and enable Daybreak.
+  Keep subscription provider `openai`, original effort and the existing continuation.
 - Include Daybreak in route equality. Same provider and model with Daybreak off
   must still be able to transition to on; an already identical enabled target
   must not consume another transition or loop.
