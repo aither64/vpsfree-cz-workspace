@@ -24,3 +24,10 @@ team roster. The lead owns implementation. Worktree registration installed the
 configuration hooks using its Nix development environment. The stable [session
 page](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-11-daybreak-codex-update/)
 lists the repositories. No product deployment or merge has been performed.
+
+## Candidate verification
+
+Published the client and runtime feature branches and generated both consumer
+pins. The [review packet](review-packet.md) lists the commits and focused
+verification. Combined deployment-contract validation passed. Independent
+review precedes packaged and native acceptance.
