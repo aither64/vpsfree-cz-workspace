@@ -15,7 +15,8 @@ this implementation. See [design.md](design.md) and [plan.md](plan.md).
   Evidence and temporary roots are under native-cache/ and gcroots/.
 - [x] Verified the generated protocol schemas against both clients, the utility
   config restrictions and the identical derived Luna catalog.
-- [ ] Implementation, focused checks, publication of dependency branches.
+- [x] Implemented explicit Daybreak for existing workers, passed focused checks,
+  and published all four candidate branches.
 - [ ] Independent final review and native integration.
 - [ ] Rollout and live worker acceptance.
 
@@ -31,3 +32,14 @@ Published the client and runtime feature branches and generated both consumer
 pins. The [review packet](review-packet.md) lists the commits and focused
 verification. Combined deployment-contract validation passed. Independent
 review precedes packaged and native acceptance.
+
+## Independent review and fixes
+
+Standalone reviewer final_review used the installed review role, gpt-6.1-sol
+at xhigh. The initial general, architecture, scope and risk review confirmed
+the series, catalog hashes and matching pins. It identified two Important
+issues on db2c7c5 and eab9893. A transient-error continuation could lose
+an explicit access program, and a queue refusal looked like a service failure
+and stranded the browser's draft. The [updated packet](review-packet.md)
+records the fixes and final consolidated branches. Validation of the full
+managed DeepSeek profile against the selected native schema also passed.
