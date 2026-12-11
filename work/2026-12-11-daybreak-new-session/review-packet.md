@@ -11,9 +11,9 @@ provide the operator's per-worker control afterwards.
 
 | Repository | Base | Final head |
 | --- | --- | --- |
-| dev-workspace | c360567db432eb33fc7633094ec1f0e0489f7039 | e4223af57af6ede771eb02158b20f5e4b08c51bc |
-| workspace | 09129a4c7da909081a505552cef0467583ad03fa | ec09d7f0236ac49d5f3c95b1d70bdd3eb37de4d8 |
-| vpsfree-cz-configuration | 904b1953087aaa8ac501277338d94da7e35a5ede | f67cecbdebdb1ced18ea00ff40c17316b24bdcdb |
+| dev-workspace | c360567db432eb33fc7633094ec1f0e0489f7039 | 546e513e0555e9d5688f63866cc873c72abb5913 |
+| workspace | 09129a4c7da909081a505552cef0467583ad03fa | a17fa69b1c5ebd3f90dbe2c17062d0f27eefea7e |
+| vpsfree-cz-configuration | 904b1953087aaa8ac501277338d94da7e35a5ede | 921745489ecc444c0e7050af6dfb8500b9f5c3bc |
 
 All three trees are under worktrees/2026-12-11-daybreak-new-session/.
 The runtime series comprises Numtide Codex 0.175.0, manual worker selection
@@ -45,7 +45,7 @@ branch integration are outside this checkbox delivery.
 ## Revised review
 
 The complete runtime series is 144638e0 (package), 3ff50d7f (per-worker
-setting) and e4223af5 (creation). The first two commits are also consumed by
+setting) and 546e513e (creation). The first two commits are also consumed by
 the published per-worker candidate. The original creation implementation was
 amended before release and both consumers have a single final pin commit.
 Compare the table's entire base-to-head ranges with git diff and git log.
@@ -66,3 +66,17 @@ The same standalone independent reviewer (gpt-6.2-sol, xhigh) owns the
 re-review. The session has no retained lead or reviewer. Focus on the host
 reader, transition compatibility, pre-reservation validation, retry behavior,
 two RPC fixtures and the whole-branch history and migration inventory.
+
+## Concurrent discovery correction
+
+The review of e4223af5 confirmed the preceding three fixes. It found that
+provider lookup held the global upload/creation lock in both HTTP POST
+paths. Compare e4223af5 to 546e513e for the correction. The preparation
+handler looks up models outside both locks, then checks current identity,
+capacity, frozen settings and discovery results under lock. Plain POST
+rechecks the slug after discovery, including when discovery failed.
+Accepted requests still follow their original replay rules. The Go regression
+holds the catalog response open while an ordinary submission claims the same
+identity. Both POST paths return the correct conflict after discovery fails.
+The admission, recovery and capacity checks and the Playwright creation form
+passed again. The final consumer deployment contract passed.

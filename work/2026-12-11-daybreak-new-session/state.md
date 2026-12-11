@@ -38,3 +38,13 @@ browser rejection and corrected submission passed locally. The revised
 application ec09d7f0 and configuration f67cecbd passed the deployment
 contract. The revised feature heads are published. Independent re-review,
 CI run 48802182957 and the final Nix outputs are pending.
+
+## Concurrency review
+
+Review accepted the previous fixes and identified contention between provider
+discovery and unrelated submissions, status and upload operations. Both POST
+handlers release creation locks during provider discovery and honor a receipt
+accepted meanwhile. A deterministic two-handler Go regression, the browser
+suite, admission/replay/capacity tests and the deployment contract pass.
+Published revisions are 546e513e (runtime), a17fa69b (application) and
+92174548 (configuration). Final review and builds are pending.
