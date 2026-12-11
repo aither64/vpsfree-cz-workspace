@@ -2,23 +2,26 @@
 
 ## Current checkpoint
 
-Feature is deployed and accepted on aitherdev through the user-profile
-application. Lead switch 70996 exited 0 and selected
-`/nix/store/s127w4k6k3mdfcfhjvy28x1jdlzmviyh-dev-workspace-0.2.0`.
-Both system paths remain on the preceding vgg27nhz system; the host-output
-provenance-only difference did not require a NixOS activation. Native process
-and ELF are unchanged. Installed authenticated browser asset hashes match the
-reviewed runtime; live interaction was unavailable because this session's loaded
-chat contains no image. Existing local Chromium/Firefox results remain the
-interaction evidence within their proven scope.
+Feature is deployed and all three repositories are integrated into approved
+remote master targets. Runtime final head is c360567d; configuration is
+ffbe893b; workspace final successor is 09129a4c. Original deployed workspace
+14f4f711 is retained in its exact recovery ref/receipt and integrated through the
+independently proven equivalent successor, not literally as an ancestor.
+Selected application remains s127, same native PID/start/ELF and live vgg system.
 
-All three feature branches are published and clean at the exact heads below.
-Machine claim `5128a2c3-b7d5-4e16-a3bf-af85d9d215f7` is authoritatively **held**
-for the exact configured aitherdev mapping and ffbe893b source. No integration
-approval exists, so deployed lineage remains unmerged and the machine stays held.
-Lead owns final tracking/handoff and any later approved integration/release.
-No source, test, service or session lifecycle action remains in this preparation
-package; necessary recovery/source/output roots and confctl metadata are retained.
+Lead completed/joined all integration mutations, proved fresh remote ancestry
+and released its repository claims. Exact machine claim
+`5128a2c3-b7d5-4e16-a3bf-af85d9d215f7` is authoritatively **released**.
+Runtime master CI observer `34a36c415bbd47179f449e305d747828` remains with lead;
+its runtime inputs, source checkout and selected closures were not disturbed.
+
+Accepted bounded retention cleanup is complete. Removed only three redundant
+session roots after persistent profile protection proof, the exact unused local
+confctl generation through native `generation rm --local --no-remote --no-gc`,
+and two clean detached integration targets. All three source worktrees and all
+feature/recovery refs remain. Existing profile 362/361 and system 365 protect
+selected/previous/current closures. Compact graph/output/root/equivalence receipts
+remain. Session stays open; no service or lifecycle action was performed.
 
 ## Exact source and history
 
@@ -26,7 +29,7 @@ package; necessary recovery/source/output roots and confctl metadata are retaine
 | --- | --- | --- | --- |
 | dev-workspace / `git@github.com:aither64/dev-workspace.git` | `eee5aab473ed08c86a7e6e27d9556b85da5ca816` | `c360567db432eb33fc7633094ec1f0e0489f7039` | Previously accepted image UI and tests; unchanged in B |
 | configuration / `git@github.com:vpsfreecz/vpsfree-cz-configuration.git` | `8fa3f4eadb87be5a6a011d2ac14fb002b7ee991d` | `ffbe893b6e74537d265bb646ad036d567259d6a0` | `flake.lock` |
-| workspace / `git@github.com:aither64/vpsfree-cz-workspace.git` | `243ad7910b6276bd56775b4ab130923b9cea75ba` | `14f4f711873d7e53aad4491ba35b6f3b3a9d3c82` | `flake.nix`, `flake.lock` |
+| workspace / `git@github.com:aither64/vpsfree-cz-workspace.git` | `243ad7910b6276bd56775b4ab130923b9cea75ba` | `09129a4c7da909081a505552cef0467583ad03fa` (equivalent successor; original deployment `14f4f711`) | `flake.nix`, `flake.lock` |
 
 All use branch `2026-12-10-chat-image-display` in their corresponding own
 `worktrees/2026-12-10-chat-image-display/` directories. Configuration and
@@ -450,3 +453,190 @@ configuration ffbe893b6e74537d265bb646ad036d567259d6a0;
 workspace 14f4f711873d7e53aad4491ba35b6f3b3a9d3c82. Their graph/history and
 no-migration conclusions remain unchanged. Lead owns daily tracking commit and
 handoff; deployment/acceptance does not authorize session closure.
+
+## Approved integration preparation and workspace successor
+
+User's later `nice, merge it` was interpreted and recorded by lead as approval
+for runtime, configuration and workspace feature integration into their named
+`master` targets. Lead owns the short merge drivers/claims, shared tracking lock
+and machine release. Implementer0 performed only unlocked preparation.
+
+Fresh fetches show runtime origin/master remains
+`eee5aab473ed08c86a7e6e27d9556b85da5ca816` and configuration origin/master
+remains `8fa3f4eadb87be5a6a011d2ac14fb002b7ee991d`. Their exact deployed/reviewed
+features remain c360567d and ffbe893b, clean, one logical commit each. Whole-series
+history is unchanged; no obsolete commits or migrations. Prepared clean detached
+targets at those respective defaults:
+
+- `worktrees/2026-12-10-chat-image-display/integration-dev-workspace`
+- `worktrees/2026-12-10-chat-image-display/integration-vpsfree-cz-configuration`
+
+Runtime declares no hook framework or active hooks. Configuration target creation
+ran in its feature worktree's declared Nix shell; required post-checkout passed.
+In that shell, `cd` to the detached configuration target, `bundle check` and
+`git hook run post-merge -- 0` passed. No missing gems, trust mismatch, hook bypass
+or post-merge failure remains. Enter `nix develop --command bash` from the own
+configuration feature before acquiring its merge claim, then use that prepared
+shell for exact ff-only merge/push/hook execution in the detached target.
+
+Workspace remote master still points to original 243ad7910, while shared local
+master is `8be0ca65cf475220bdb5ac9bfb9b05042540ac37`. It added exactly three
+tracking-only commits, including this session's initial/daily records; all 11
+changed files are `work/` Markdown/portal tracking. Product/composition/dependency
+inputs and instructions are unchanged. Shared index is empty, with 228 tracked
+dirty paths under archive/notes/work and no flake.nix/flake.lock overlap. No shared
+file/index/branch was changed by implementer0.
+
+Lead explicitly authorized the necessary patch-equivalent workspace rebase.
+Original deployed workspace head is preserved locally at
+`refs/heads/recovery/2026-12-10-chat-image-display-deployed-workspace`, exact
+`14f4f711873d7e53aad4491ba35b6f3b3a9d3c82`, and in the original rollout receipt.
+Rebase used `rebase.updateRefs=false` to keep that provenance ref unchanged.
+
+| Reviewed/deployed range | Equivalent successor range |
+| --- | --- |
+| `243ad7910b6276bd56775b4ab130923b9cea75ba..14f4f711873d7e53aad4491ba35b6f3b3a9d3c82` | `8be0ca65cf475220bdb5ac9bfb9b05042540ac37..09129a4c7da909081a505552cef0467583ad03fa` |
+
+`git range-diff` reports the sole pin commit as `=`. Stable ordered patch ID is
+`169cd24e8568a3182894a6be4a7596eca746906b` for both ranges. Exact blobs remain:
+flake.nix `2d4c22131f70462ed8d9f1152f6c729fb34e86d3`; flake.lock
+`331f6a64c4c83a616949abe7114fc1883b1fc0ec`. Complete old-to-new product tree
+diff excluding work/archive is empty, so site config, package definitions,
+extension/runtime graph and full dependency inputs are identical. Configuration
+head/graph is unchanged. Existing deployment checker passed on the new head;
+`git diff --check` passed and worktree is clean. No product build/browser repeat
+is justified by these tracking-only baseline changes. Retained successful runs
+remain attributed to their original exact heads.
+
+The successor is one logical update with no superseded pin commits or migrations;
+no history that was merged into master was rewritten. The old deployed 14f head
+is not an ancestor of the successor and must not be described as literally
+merged. Lead requests retained reviewer's independent equivalence/history/no-
+migration conclusion before using successor integration as deployed-lineage
+proof. Comparison capture currently reports origin's old merge base 243ad7910;
+final acceptance uses the exact successor range above, and can refresh the saved
+comparison once target tracking reaches the shared snapshot.
+
+Lead critical section for each detached project target: fresh exact clean target
+and remote-default check, `git merge --ff-only EXACT_FEATURE_HEAD`, required
+hooks, `git push origin HEAD:refs/heads/master`, fresh remote proof, explicit claim
+release before records/CI. Shared workspace master uses its own repository claim
+then nonwaiting tracking lock, preserves all unrelated dirt/index, and merges only
+a confirmed descendant of current master. No implementer merge, default push,
+resource claim or lifecycle action has occurred.
+
+## Approved integration (2026-12-11)
+
+User wording "nice, merge it" after the deployed handoff authorizes all three
+named master targets. Runtime base/head unchanged; lead checked complete final
+one-commit series9files330/-12 against accepted review/remediation, no obsolete
+history/pin streams/migrations. Runtime merge claim394e6615-45db-4eb6-910c-9a9fc33360d2
+held just for fresh target check/FF merge/SSH push/remote exact proof, then released.
+Command25663 exited0; remote master exactc360567db432eb33fc7633094ec1f0e0489f7039.
+Default Check run48760575407 attempt1 samec360 registered runtime-ci observer
+34a36c415bbd47179f449e305d747828; no repository claim retained during CI.
+
+Configuration final one-commit lock-only series matches reviewed/deployedffbe,
+no superseded pin/migrations; target unchanged8fa3f4ea. Prepared detached target
+and required Nix/Bundler hooks passed before claim. Lead claim
+8940cc02-736a-4387-835e-78fc1009d708 covered only fresh checks/ordinary FF+post-merge
+hook/SSH push/remote exact proof, then released. Prepared shell50802 exited0;
+remote master exactffbe893b6e74537d265bb646ad036d567259d6a0.
+
+Workspace shared target advanced only three tracking commits; owner refreshed
+own feature from deployed14f4f711 onto fixed8be0ca65 with range/patch/graph equality.
+Retained reviewer0 is independently checking equivalent-successor lineage before
+lead integration; do not call original nonancestor14f literally merged.
+
+Workspace successor09129 accepted by independent reviewer0; retained exact
+old/new ranges and report in review-composition.md. Lead compared final one-pin
+series5/-5/no migrations against that review. Expected-old14f feature lease push
+published09129. Shared master fresh target8be0ca65/index empty/no flake overlap.
+Workspace claim5543ef5b-fb56-4f34-871e-0b0c7dccb6f0 acquired, then nonwaiting
+tracking lock covered fresh checks/ordinary FF merge/SSH push/remote exact proof.
+Command69117 exited0; remote master exact09129a4c7da909081a505552cef0467583ad03fa.
+Claim explicitly released before records/CI. Saved comparison for09129 already
+exists with old remote merge-base243ad; tool refuses a different base for same
+head, so exact accepted final8be..09129 range is bound here and independent report;
+existing portal comparison retained, no metadata rewrite.
+
+Fresh SSH remote proofs and ancestry checks confirm runtime masterc360 and
+config masterffbe; workspace master09129. Deployed14f lineage is integrated through
+independently proven equivalent successor09129, not literal14f merge. Full
+source/input/runtime/extension graph remains as deployed and verified above.
+Installed apps127 and portal/router active; native PID2771111/start unchanged,
+both system identitiesvgg unchanged. All activation/integration command effects
+joined with no uncertainty. Exact owned machine claim5128a2c3-b7d5-4e16-a3bf-af85d9d215f7
+was reread held with its original typed mapping; release returned released at
+2026-12-11T10:12:20Z, subsequent authoritative claim-status confirms released.
+No merge claim remains held. No separate UI/release direction waited for.
+Session remains open; no archive/delete/stop or background lifecycle cleanup.
+Owner now retires only redundant owned roots/local unused generation and clean
+detached integration scratch, preserving source worktrees, feature/recovery refs,
+selected/native/system closures and compact recovery/equivalence records.
+
+
+## Final integration and bounded retention result
+
+Lead reports runtime remote master exact c360567d (merge claim 394e6615 released),
+configuration remote master exact ffbe893b (claim 8940cc02 released), workspace
+remote master exact 09129a4c after shared FF command 69117 exited 0 (claim
+`5543ef5b-fb56-4f34-871e-0b0c7dccb6f0` released). Fresh remote ancestry/equality
+was proven by lead. Reviewer0 independently confirmed equal ordered patch IDs,
+all 666 product-tree entries and complete 37-node workspace graph between the
+old deployed range and successor, with no findings, obsolete streams or migrations.
+This proves equivalent deployed lineage; it does not claim old 14f is literally
+merged. Lead accepted unchanged deployed effects and successfully released machine
+claim 5128a2c3; implementer0's exact claim-status read confirms state `released`.
+
+Persistent external protection was verified before removing own session links:
+
+| Retired own session link | Output still protected by |
+| --- | --- |
+| gcroots/package-b-1/application (s127) | `/home/aither/.local/state/dev-workspaces/profile-362-link` |
+| gcroots/package-b-1/previous-application (hr9) | `/home/aither/.local/state/dev-workspaces/profile-361-link` |
+| gcroots/package-b-1/previous-system (vgg) | `/nix/var/nix/profiles/system-365-link` and still-live system |
+
+Only those exact three links and empty own root directories were unlinked;
+selected/historical profile/system/native references were preserved. Exact
+registered-root proof is retained in `build-package-b-result.json`.
+
+Candidate zg4 was never selected and had no remaining recovery consumer after
+lead integration/effects/release acceptance. The complete original generation
+metadata and graph remain in the receipt. Installed confctl help identifies its
+native command as `generation rm` (not `remove`). Executed exactly:
+
+```sh
+nix develop --command confctl generation rm --local --no-remote --no-gc --yes cz.vpsfree/machines/aitherdev 2026-12-11--09-48-35
+```
+
+It exited 0 and removed only the exact own local build generation. Confirmed the
+generation directory and all six exact registered generation-root links are absent.
+No store path, remote generation, garbage collection or peer metadata was removed.
+
+Both integration target worktrees were verified clean at their integrated heads
+and removed with ordinary `git worktree remove`, without force. Source worktrees
+remain clean at runtime c360567db432eb33fc7633094ec1f0e0489f7039,
+configuration ffbe893b6e74537d265bb646ad036d567259d6a0 and
+workspace 09129a4c7da909081a505552cef0467583ad03fa. Feature refs and the exact
+14f recovery ref remain. Removed only two own completed-operation scripts and
+the selected-guide scratch file after all consumers joined; original argv,
+results, sources, output and equivalence evidence remain in this record/receipts.
+No source/test/live/service/lifecycle operation was performed during cleanup.
+
+Remaining consumer: runtime master CI under lead's observer, plus the ordinary
+selected application/native/current system and retained profile history. No
+session-owned build root or disposable integration target remains. Any later
+root/profile/generation retirement requires its own normal consumer checks;
+this cleanup does not authorize session stop, archive or deletion.
+
+## Final result
+
+All approved merges are proven on remote master; deployed workspace14f lineage
+is integrated through independently verified equivalent successor09129, with
+unchanged composed product graph and original recovery ref preserved. Machine
+and repository claims released/verified. Post-merge runtime Check48760575407
+attempt1 exactc360 passed via registered runtime-ci observer34a36c415bbd47179f449e305d747828.
+All activation/integration/verification/retention commands joined and settled.
+No remaining resource or work obligation. Session left open, all feature and
+recovery refs retained, no lifecycle closure or background cleanup scheduled.

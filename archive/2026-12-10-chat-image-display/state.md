@@ -1,30 +1,25 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # Chat image display
 
 ## Status
 
-**Deployed to aitherdev; ready, awaiting merge approval for all three repositories.**
+**Complete: deployed, approved merges integrated, post-merge CI passed.**
 
-Selected application `/nix/store/s127w4k6k3mdfcfhjvy28x1jdlzmviyh-dev-workspace-0.2.0`
-contains reviewed runtimec360567db432eb33fc7633094ec1f0e0489f7039. Configuration
-ffbe893b and workspace14f4f711 matching pins are committed, reviewed and published.
-Ordinary profile switch succeeded; portal/router healthy, native Codex process,
-executable and start time unchanged. NixOS remains vgg27 because exact host
-difference was confined to confctl provenance metadata.
+Remote master heads: runtimec360567db432eb33fc7633094ec1f0e0489f7039,
+configurationffbe893b6e74537d265bb646ad036d567259d6a0,
+workspace09129a4c7da909081a505552cef0467583ad03fa. Workspace deployed14f lineage
+is integrated through independently verified equivalent successor09129; the
+original14f is preserved and is not described as literally merged.
 
-Authenticated browser confirms served versioned JS/CSS hashes exactly match
-reviewed runtime and this existing conversation loads. No loaded image is present
-in this chat, so live image interaction was not exercised; prior Chromium/Firefox
-shipped-asset tests establish those interactions. No model request/fixture created.
-
-Machine claim `5128a2c3-b7d5-4e16-a3bf-af85d9d215f7` is held for unmerged deployed
-lineage. No default integration approval, release, or session lifecycle action.
-All activation/verification commands ended without uncertain effects. Session active.
-[Rollout](rollout.md) · [Composition review](review-composition.md) ·
-[Application evidence](review.md) · [Original review](review-final.md).
+Deployed apps127 is healthy; native process and system unchanged. All repository
+merge claims and aitherdev claim5128a2c3 released and verified. Post-merge Check
+run48760575407 attempt1 samec360 passed. Redundant own roots/generation/targets
+retired; selected/native/system profiles and feature/recovery refs retained.
+No work remains. Session remains open; no archive/delete/stop or delayed cleanup.
+[Rollout](rollout.md) · [Independent equivalence/composition](review-composition.md).
 
 ## Phases
 
@@ -33,8 +28,8 @@ All activation/verification commands ended without uncertain effects. Session ac
 - [x] Independent final review
 - [x] Browser/integration verification (focused Chromium/Firefox + current-head CI)
 - [x] Deployment (authorized; application profile verified)
-- [ ] Merge into approved remote defaults (separate approval)
-- [ ] User usability confirmation (optional; no loaded image in own chat)
+- [x] Merge into approved remote defaults (all3 proven, workspace equivalent successor)
+- [x] User usability accepted ("nice, merge it"); live action-test limit retained
 
 ## Packages
 
@@ -306,3 +301,41 @@ All three deployed/pinned feature heads remain unmerged. No release allowed yet;
 exact held machine claim and complete source graph/output/recovery references
 remain in rollout.md. Integrate only after explicit repository/target approval,
 then reconcile current effects and verify remote lineage before prompt release.
+
+## Integration approval
+
+User wording: "nice, merge it" (current conversation after verified deployment
+handoff). Named scope from that handoff: all three feature branches into their
+master targets; no additional repository or deployment change. Retain feature
+refs. Any patch-equivalent refresh retains scope only with required evidence;
+material patch/target changes need renewed approval. No merge claim acquired
+until target/hook preparation and current-series comparison complete.
+
+Fresh complete-range review accepted runtime/config unchanged series and refreshed
+workspace final8be..09129 with independent equivalence/history/no-migration proof.
+Runtime claim394e6615, config8940cc02, workspace5543ef5b all released immediately
+after their remote proofs. Machine5128a2c3 released10:12:20Z after exact held-state,
+settled-effects, installed-state and complete integrated-lineage proof, reread
+released. Details in rollout.md. CI48760575407 attempt1 samec360 via runtime
+observer34a36c415bbd47179f449e305d747828; no machine ownership held for CI.
+
+Post-release bounded retention complete by owner: actual persistent registered
+roots protects127(profile362),hr9(profile361),vgg(system365/live); only3 redundant
+session links removed. Native confctl generation rm --local --no-remote --no-gc
+--yes exact aitherdev/2026-12-11--09-48-35 exited0; never-selected zg4 and its6
+local generation root links retired, complete metadata/graph receipt retained.
+Two clean detached integration worktrees removed normally; source worktrees,
+feature refs and original14f recovery ref retained. No service/session/native/
+profile/store/peer changes or GC. Final owner source heads clean c360/ffbe/09129,
+no owner command remains. Post-merge smoke passed; essential contract job still
+observed. No configuration/workspace exact-head workflow runs exist.
+
+## Completion
+
+Runtime-ci observer34a36c415bbd47179f449e305d747828 terminalpassed/success for
+https://github.com/aither64/dev-workspace/actions/runs/48760575407/attempts/1,
+exactc360. All required checks complete; no retry or extra test. Exact registered
+final heads integrated, complete deployed lineage independently proven, all
+commands/cleanup settled and claims released. Lifecycle field records work
+completion only; session remains open. Working tracking updates follow ordinary
+single-daily-checkpoint cadence; no extra per-result commit.
