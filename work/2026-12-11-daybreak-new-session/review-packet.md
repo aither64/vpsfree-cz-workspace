@@ -11,9 +11,9 @@ provide the operator's per-worker control afterwards.
 
 | Repository | Base | Final head |
 | --- | --- | --- |
-| dev-workspace | c360567db432eb33fc7633094ec1f0e0489f7039 | f9f9fbe542e4df7fa705e7ea03ffb1619292bf0b |
-| workspace | 09129a4c7da909081a505552cef0467583ad03fa | 28f10018751691b383a2a2271cc08a8b5e4b7c81 |
-| vpsfree-cz-configuration | 904b1953087aaa8ac501277338d94da7e35a5ede | 62e66d3e7d142e90ec5695be25f35b17001035b6 |
+| dev-workspace | c360567db432eb33fc7633094ec1f0e0489f7039 | e4223af57af6ede771eb02158b20f5e4b08c51bc |
+| workspace | 09129a4c7da909081a505552cef0467583ad03fa | ec09d7f0236ac49d5f3c95b1d70bdd3eb37de4d8 |
+| vpsfree-cz-configuration | 904b1953087aaa8ac501277338d94da7e35a5ede | f67cecbdebdb1ced18ea00ff40c17316b24bdcdb |
 
 All three trees are under worktrees/2026-12-11-daybreak-new-session/.
 The runtime series comprises Numtide Codex 0.175.0, manual worker selection
@@ -41,3 +41,28 @@ advertises its projected Solo model so the upload regression can submit.
 The operator how-to is dev-workspace/docs/codex-providers.md.
 Changes to automatic refusal handling, production activation and default
 branch integration are outside this checkbox delivery.
+
+## Revised review
+
+The complete runtime series is 144638e0 (package), 3ff50d7f (per-worker
+setting) and e4223af5 (creation). The first two commits are also consumed by
+the published per-worker candidate. The original creation implementation was
+amended before release and both consumers have a single final pin commit.
+Compare the table's entire base-to-head ranges with git diff and git log.
+
+The first review of f9f9fbe5 found three issues. The revised host understands
+the new retained creation fields and requires codexDaybreakCreationPolicy 1
+on transition targets whenever an opted-in preparation, receipt or active or
+ready journal needs it. Preparation validation precedes durable reservation
+and attachment ownership. A definitive model rejection unlocks the draft.
+CLI checks precede journal creation and its example specifies a usable team.
+The protocol reference for maintainers is docs/session-preparations.md.
+The native, host, Go, Ruby and browser regression checks passed, including a
+real rejected submission and a corrected retry. Two stale RPC doubles from
+initial CI run 48799065155 were fixed and both affected tests passed locally.
+The deployment contract passed for both revised consumer heads.
+
+The same standalone independent reviewer (gpt-6.2-sol, xhigh) owns the
+re-review. The session has no retained lead or reviewer. Focus on the host
+reader, transition compatibility, pre-reservation validation, retry behavior,
+two RPC fixtures and the whole-branch history and migration inventory.
