@@ -8,8 +8,8 @@ screenshot remains outside version control.
 
 ## Affected repositories
 
-The architect is identifying the owning renderer and portal integration in
-codex-web and/or dev-workspace. Register only repositories needing changes.
+dev-workspace owns the rich Markdown chat renderer and portal styles. No
+codex-web change or downstream dependency pin is expected.
 
 ## Approach and decisions
 
@@ -36,3 +36,21 @@ Run repository quick checks and focused regression coverage, then mandatory
 independent final review of committed changes. Use an existing browser check
 for large images, narrow chats, expansion/close, download and raw-image links.
 Bound any longer check under the monitoring skill after final review.
+
+## Authorized deployment milestone
+
+Deploy the reviewed image feature to local aitherdev through configuration
+channel selection and matching workspace nested runtime/user-profile composition.
+Architect0 supplies settled rollout brief; implementer0 owns sequential source,
+hooks, checks, review/build preparation and failure diagnosis; lead owns claims
+and activation. Preserve extension and unrelated inputs and current live lineage.
+Do not integrate defaults without separate approval; deployed machine remains
+held until verified and complete deployed lineage is integrated.
+
+Deployment completed2026-12-11 by matching reviewed configuration/workspace pins
+and ordinary application profile switch. Host build proved provenance-only
+system difference; no NixOS activation necessary. Portal/router and native
+continuity plus served assets verified. Full live image interaction remains
+unobserved in this chat (no loaded image), with passing exact shipped-asset
+Chromium/Firefox evidence retained. Integration still requires separate approval;
+keep machine held for unmerged deployed lineage, no session closure authorized.
