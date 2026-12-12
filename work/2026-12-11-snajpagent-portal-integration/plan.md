@@ -2,7 +2,7 @@
 
 ## Goal
 
-Plan full integration of [snajpagent](https://github.com/snajpa/snajpagent)
+Integrate [snajpagent](https://github.com/snajpa/snajpagent)
 as a workspace portal backend. The completed integration includes the shared
 portal workflows, CLI attachment to the same managed sessions, team IRC,
 provider switching, native subscription fallback with Daybreak, custom
@@ -10,12 +10,12 @@ codex-lb, shared goals, and per-session process and scratch accounting.
 
 ## Affected repositories
 
-- [snajpagent](https://github.com/snajpa/snajpagent) for its managed worker
-  contract and any upstream changes required to expose it.
+- A [temporary snajpagent fork](https://github.com/vpsfreecz/snajpagent)
+  for changes intended for [upstream](https://github.com/snajpa/snajpagent).
 - [dev-workspace](https://github.com/aither64/dev-workspace) for the portal,
   session runtime, adapter registration, and lifecycle integration.
-- [codex-web](https://github.com/aither64/codex-web) if shared conversation or
-  goals contracts need extension. Confirm the boundary against the goals work.
+- [codex-web](https://github.com/aither64/codex-web) for shared conversation
+  rendering, optional previews and the shared goals interface.
 - The site workspace for package selection and local provider and IRC profile
   configuration. Add the snajpagent host prerequisite to the site configuration
   if the installed host module needs an update.
@@ -30,9 +30,25 @@ checkpoint if a required behavior has no viable implementation within scope.
 
 ## Decisions
 
+- Base snajpagent on upstream `master`. Pin an exact tested revision for
+  packaging, including any required integration patches.
+- On December 12 the user clarified that every native change must be
+  suitable for later upstream submission. Apply this to the existing
+  series as well as future work. For each change, explain the native
+  problem, why the existing interface falls short and how to verify the
+  fix without our portal. Keep workspace policy, configuration and UI
+  in the consumers. Drop unnecessary patches and group the rest into
+  independently reviewable changes with their tests and documentation.
+  Once upstream provides the required behavior, verify that build and
+  remove the temporary source override. Upstream submission is separate.
 - Portal and CLI access to the same managed conversation are both required.
   Preserve one native owner, transcript and input controller. Provider switching
   stays within that conversation.
+- For plan handoff, the native owner has no plan mode. Require the operator
+  to select and approve a verified final answer as the proposal. Bind the
+  action to that exact text, source turn and history boundary. A preview or
+  a reply that merely reads like a plan cannot authorize implementation.
+  Fork separately requires a fresh native session with inherited context.
 - Run all snajpagent workers and their local subprocesses for a workspace
   session in one dedicated cgroup and mount namespace. Show per-session
   resource use and temporary disk usage in the portal.
@@ -48,8 +64,21 @@ checkpoint if a required behavior has no viable implementation within scope.
 - Managed fallback covers eligible provider availability failures. Provider
   safety decisions stay terminal. Account and model entitlements are verified
   during an authorized pilot.
-- This initiative currently requests planning. Forking, package changes,
-  provider account use, and IRC traffic belong to implementation and validation.
+- A custom gateway owns its model names. Require the exact authorized
+  source, model and effort when selecting a primary. A name alone grants
+  no access program. Use an ordinary subscription model and explicit
+  consent for Daybreak fallback. Preserve the existing vocabulary for
+  New and its saved receipts until compatible readers are available.
+- For the managed multi-goal implementation, count each lead turn's usage
+  and active time once in the session total. Apply that full usage to the
+  budget of each goal participating at the start of the turn, consistent
+  with native turn counts. A wording edit carries the existing budget and
+  usage forward even if the native operation replaces the goal ID. This is
+  the lead's implementation choice. The per-goal counts overlap and must
+  never be summed for billing. Separate worker usage stays separate.
+- The finalized scope is in implementation. Start with disposable fixtures.
+  Keep deployment and default-branch integration under their explicit
+  approval gates.
 
 ## Compatibility and deployment
 
