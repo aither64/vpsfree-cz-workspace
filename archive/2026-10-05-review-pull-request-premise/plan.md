@@ -20,8 +20,10 @@ installed catalog; Solo lead owns investigation and evidence.
 
 ## Decisions
 
-- Scope is assessment, not implementation, publishing a GitHub review, merging,
-  or deployment. Do not rewrite the submitted branch.
+- Original scope was assessment. The user subsequently explicitly authorized
+  fast-forward integration of the reviewed commit into the default branch,
+  without using GitHub PR merging. Default branch verified as `staging`.
+  Preserve the reviewed SHA and submitted branch. Deployment is not requested.
 - Review general, architecture, scope, and risk/compatibility lanes because this
   code controls host-side QEMU waits and kernel-failure propagation.
 - No substantive implementation is planned, so no separate design is needed.
