@@ -1,0 +1,3 @@
+Observed both deployments complete with exit status 0 and recorded bounded evidence in [followup-system-result.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-30-reboot-recovery-fix/followup-system-result.md) and [followup-profile-result.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-30-reboot-recovery-fix/followup-profile-result.md).
+
+The profile candidate is `/nix/store/sj07yk7l85j01h2z2qr3nqi2rdljnlds-dev-workspace-0.2.0`. Parent retains deployment ownership and acceptance decisions.

@@ -25,3 +25,25 @@ Documentation: keep investigation and rollout evidence here; explain lasting
 recovery invariants in dev-workspace's existing session/recovery documentation.
 This external conversation uses a newly created threadless maintenance session;
 there is no retained roster, so the lead owns investigation and implementation.
+
+## Complete recovery follow-up
+
+User clarified that all broken sessions must be fixed; helper archival is not
+the requested product behavior. Audit all 113 active tracking manifests and
+repair restoration failures without retiring conversations. The installed portal
+reports 15 failed, 44 idle, two active and 52 stopped. Twelve failures occur at
+whole-directory discovery (extra exec/subagent conversations or cold members not
+in saved discovery); three roots have unresolved send receipts.
+
+Restore terminal access using retained identity/creation/operation/authority
+proofs, independent of inactivity, unknown neighboring conversations and send
+resolution. Preserve queued work and receipts, and keep execution held. Only
+the three explicitly requested leads are to continue automatically. Archive
+and auto-archive retain their existing strict discovery and submission gates.
+No helper archival, history edits, new identities or implicit native resume.
+
+## Outcome
+
+Completed: both causes fixed, all 15 failed sessions restored, all 113 audited
+without recovery failure, the requested continuations delivered, exact final heads
+merged and claims released. See state.md and followup-rollout.md. No archival.

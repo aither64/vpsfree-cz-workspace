@@ -1,3 +1,7 @@
+> Superseded: the user requested a recovery fix for all broken sessions. No
+> auxiliary-history archival is planned or required. See followup-review.md and
+> followup-rollout.md. This file retains the earlier read-only investigation.
+
 # OOMD recovery obstruction
 
 The provider fix verifies the first two requested sessions, but OOMD has twelve

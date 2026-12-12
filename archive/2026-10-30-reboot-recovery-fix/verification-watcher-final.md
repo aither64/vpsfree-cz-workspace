@@ -1,0 +1,3 @@
+Result: all four commands exited 0. CI run `41137347714` completed successfully on the required runtime head, `f05f50eed6dbfa2794502653176f0bbbbf20f1fa`.
+
+The boot check log contains assertion traces and a provider `403`, despite exiting 0. I recorded that evidence and each command’s status and elapsed time in [verification-result.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-30-reboot-recovery-fix/verification-result.md), with complete outputs in `verify-1.log` through `verify-4.log`. No kernel compilation was observed.

@@ -63,5 +63,6 @@ Each short repository claim was released after its remote proof. Machine claim
 
 HaveAPI and Linux CVE were ordinarily resumed and explicitly continued through
 the portal's durable requests. Both now report active execution, with native lead
-turns inProgress (IDs in state.md). OOMD remains held for the separately recorded
-helper archival approval. No archival or manual identity repair was performed.
+turns inProgress (IDs in state.md). At this initial rollout OOMD remained held. The proposed helper archival was
+superseded by the user clarification and the subsequent identity-only terminal
+restoration fix. No archival or manual identity repair was performed.
