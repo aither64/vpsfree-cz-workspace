@@ -1,0 +1,3 @@
+Observer completed with exit 0. Integration run `c294c3fe-cd90-4b37-8494-9ea802fc4fa6` succeeded, and exact-SHA master Check run `39177150845` passed for `8385699aabcc2cfc74b585ca653a4658ff3eef75`; all three CI jobs succeeded.
+
+Recorded the result and artifact paths in [http-host-vm-merge-ci-result.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-18-provider-switch-redesign/http-host-vm-merge-ci-result.md). Observer elapsed time: 629.133 seconds.

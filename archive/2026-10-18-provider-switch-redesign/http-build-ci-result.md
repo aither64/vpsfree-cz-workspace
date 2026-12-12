@@ -1,0 +1,7 @@
+# HTTP build and CI results
+
+- System preparation: **passed**, exit 0. Source revision `95a8b88d383c177fc65bf67d51c901a69c0b2847`; selected runtime `5c799c1783db2904300d2596de23deda96e5d7ef`. Parent-launched command was observed through `http-system-prepare.exit` and `.log`; prepared snapshot `http-system-prepared.json` confirms configuration head and dev-workspace runtime revision. Completion observed 2026-10-18 23:05 Europe/Amsterdam (UTC 21:05).
+- Profile preparation: **passed**, exit 0. Source revision `905c2fcca7d539074d576b4c00ff6df1e682c0b2`; selected runtime `5c799c1783db2904300d2596de23deda96e5d7ef`. Parent-launched command was observed through `http-profile-prepare.exit` and `.log`; prepared snapshot `http-profile-prepared.json` confirms workspace source and selected runtime revision. Completion observed 2026-10-18 23:05 Europe/Amsterdam (UTC 21:05).
+- GitHub Actions: **passed**, run `39165419057` in `aither64/dev-workspace`, head `5c799c1783db2904300d2596de23deda96e5d7ef`. Command: `gh run watch 39165419057 --repo aither64/dev-workspace --exit-status`. Run started 2026-10-18 20:54:10 UTC and completed 21:04:57 UTC (10m47s). Complete JSON: `http-ci.json`; full job logs: `http-ci.log`. No failure logs were needed.
+
+Playwright already passed separately in `http-browser-result.md`; native proof was also completed separately. Neither was rerun here. Parent retains acceptance and activation decisions.

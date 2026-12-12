@@ -1,0 +1,5 @@
+- **Result:** Passed; watcher exit status `0`. CI conclusion: `success`.
+- **Run:** `39143904845`, branch `2026-10-18-provider-switch-redesign`, revision `2b96a3f44569fd9f5e5bba01e1c2c94a3f2a8fe8`.
+- **Elapsed:** About 10 minutes 6 seconds for the longest job (`archive`); the watcher ran for about 11 minutes.
+- **Artifacts preserved:** [ci-stock-final.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-18-provider-switch-redesign/ci-stock-final.log), [ci-stock-final.exit](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-18-provider-switch-redesign/ci-stock-final.exit), [ci-stock-final.json](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-18-provider-switch-redesign/ci-stock-final.json). No failure log was created.
+- **Job outcomes:** `fast` and `archive` succeeded; `host` was skipped. No operation remains running.

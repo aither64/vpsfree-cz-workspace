@@ -1,0 +1,35 @@
+# Provider draft persistence review
+
+## Findings
+
+**Important — rollback can silently submit an explicit editable draft to the workspace default.** `portal/internal/web/static/preparation.js:36`, `:43`, `:95` and `:143` retain schema 2 while adding provider-bearing editable records. At the supported preceding runtime `8054ac27603b27608dd2a7a3a48a797d5b254451`, the same file's `normalizeDraft` (`:39–65`) accepts these records when `body === null`: it checks only the old fields and returns the entire object, including the unfamiliar provider. Its update path also preserves that property through the object spread (`:142`). The unchanged `app.js:2290` restoration path therefore displays the explicit saved provider. However, that predecessor's `submit` (`preparation.js:155–166`) omits provider from the POST and validates the body without comparing provider.
+
+Concrete scenario: select Pool in the corrected package, leave the editable draft unsubmitted, roll back to 8054, reload the same tab, then submit while the workspace default is Subscription. The form displays Pool, but the request inherits Subscription. An explicit selection equal to the default also silently loses its future pinning semantics. This requires ordinary rollback and retained tab storage, not hostile local manipulation. The current package capability contract does not distinguish these two browser generations.
+
+The old reader **does** reject a frozen body containing `provider`, because its body allowlist excludes that key. That protection does not cover editable drafts, including a draft made editable after an exact catalog rejection. The compatibility statement must distinguish these cases. Make provider-bearing editable records safely rejectable by the predecessor while retaining new-reader support for old records, or explicitly accept and document the rollback restriction and required operator action. Cover both editable and frozen records with the actual predecessor reader. Resolve this finding or record an explicit acceptance before the next verification stage.
+
+No Blocking findings. No separate Advisory findings.
+
+## Reviewed scope and evidence
+
+Direct read-only review of the complete eight-file delta `8054ac27603b27608dd2a7a3a48a797d5b254451..cac455d2c10c6febbd8cf99934a396beced42d08`, its consumers, tests, documentation and full commit inventory from `705301228f726bcc9c5e0b516abc03f6f6c995cf`. The worktree was clean. Applied the mandatory-change-review skill and all four references: general, architecture, scope, and risk/compatibility. Prior application and mechanical review conclusions remain retained except for the concrete draft compatibility qualification above. No tests, builds, agents, deployments or lifecycle operations were performed; this report is the only write.
+
+The current-version correction addresses the reported reset path. `app.js:1949` supplies provider intent; the helper now includes it in construction, updates, restoration and frozen-body equality. `app.js:2290` therefore receives the saved value after asynchronous model loading instead of restoring inheritance. Submission emits an explicit ID, including one equal to the current default, and omits the field for inheritance. Recovery reuses the saved body bytes rather than rebuilding them from current form or catalog values.
+
+The new normalizer defaults a missing provider to inheritance, rejects invalid ID syntax, rejects duplicate provider body fields, and requires agreement between body and draft metadata. Existing unknown-body-field rejection remains. Older provider-less frozen bodies retain their original request identity and bytes. Catalog rejection retains the provider when unlocking the request. These are source-inspection conclusions; no test was executed by this reviewer.
+
+Architecture and scope are appropriate: the change repairs the existing tab-local preparation owner without adding a second persistence mechanism or changing native/server routing. Inspected the index consumer, asynchronous model restoration, and creation recovery controller. The latter uses the same helper's identity/status functions, whose contracts are unchanged. Both preparation asset references advance to v5; index/session app references advance to v44. The provider guide now explicitly describes draft retention. The Sensitive/notifications test adjustment matches the already deployed template order and introduces no layout change.
+
+## History, compatibility and migration conclusion
+
+The complete runtime series contains the previously reviewed nine commits through 8054 plus one focused bugfix, `cac455d portal: retain creation providers in saved requests`. Its implementation, regression coverage, cache references and documentation serve the same correction. Retaining this follow-up separately is appropriate for the actual deployed behavior it repairs. No abandoned native implementation, temporary migration engine or obsolete unconsumed approach is introduced by this delta; the earlier whole-series conclusions remain valid.
+
+There is still one codex-web dependency stream, owned by `6261dc0`, selecting unchanged `c064ce09cfcea8d8af6bf676635a53cd823f772c`. This commit changes no dependency, generated lock or channel pin. **No repeated update streams or further consolidation are required in this runtime delta.** The current downstream pins `1d63ff5d`/`8f19162f` still select 8054; this report does not certify future replacement pin compositions.
+
+**No database, native or provider-state migrations.** This is an optional-field browser draft contract change within schema 2, with the reverse-compatibility defect described above. Server HTTP/receipt contracts, fork capability admission, shared-client interfaces, native settings and stock Codex 0.163.0 remain unchanged. No native patch or rebuild is introduced. Prior stock-native evidence remains applicable to those unchanged inputs; it does not establish browser acceptance.
+
+## Remaining verification
+
+The packet reports preparation contracts 28/28, provider contracts 18/18, focused Go checks and syntax/whitespace checks passing. The new helper case covers edit, reload and exact replay after a lost response. It does not exercise an old reader against the new editable record, which is the missing compatibility case above.
+
+The actual Playwright creation-settings test has been inspected but **has not run**. It must execute after the finding is resolved or explicitly accepted: the reported failure crossed the real DOM, draft store and asynchronous model loader, which synthetic provider wiring alone did not prove. The extended test checks selection/storage, provider-specific models, reload, explicit-equals-default versus inheritance, and provider transport after catalog rejection. Package/CI and the corrected successor's mechanical pin verification also remain pending. Overall acceptance is unfinished; this report does not authorize interruption or replay of the already claimed 8054 rollout, nor any merge, release or live failed-switch retry.
