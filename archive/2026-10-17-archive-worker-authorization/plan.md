@@ -28,8 +28,9 @@ and pull request and before deployment.
 ## Decisions
 
 User selected the focused fix plus release gate over a broad lifecycle redesign.
-Lead owns design and code in this threadless initiative; no persistent roster
-exists. Fresh independent review and verification utility follow installed site
+External lead owned design and code; an ordinary retained native owner was
+created for coordinator admission. Its existing managed lead now owns queued
+rollout continuation. No persistent roster exists. Fresh independent review and verification utility follow installed site
 policy. Preserve reported session receipts; never repair them by hand.
 
 ## Compatibility and deployment
@@ -55,3 +56,10 @@ Quick syntax and focused checks precede committed mandatory independent review.
 Then run real packaged browser archive/revive, restart, interruption/retry and
 pending-tracking scenarios in the VM plus package/CI checks under fresh watchers.
 Finally run disposable deployed acceptance before retrying the reported archive.
+
+The new gate additionally demonstrated queued-systemd-start false failures and
+completed recovered receipts blocking new confirmations. Both bounded production
+repairs retain existing formats, authority and incomplete-journal fences; final
+complete runtime review and exact acceptance passed. Detailed design/evidence
+stay in design.md and verification.md. Deployment is queued under ordinary
+coordinator ownership, with live acceptance and Ubuntu Retry still pending.

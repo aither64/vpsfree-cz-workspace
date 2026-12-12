@@ -1,0 +1,5 @@
+- **Result:** Failed, exit status 1.
+- **Tested package:** `dev-workspace` runtime `9e66eb84`, using the installed portal binary specified in the handoff.
+- **Command:** Ran the prepared `live-roundtrip.py` command once. It took about 4 minutes 23 seconds.
+- **Evidence:** [live-roundtrip.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-17-archive-worker-authorization/live-roundtrip.log), [live-roundtrip.exit](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-17-archive-worker-authorization/live-roundtrip.exit), and parent summary [live-acceptance-summary.json](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-17-archive-worker-authorization/live-acceptance-summary.json). The driver reported `RuntimeError`; detailed fixture diagnostics remain private.
+- **Operation:** Finished; no process remains running.
