@@ -1,0 +1,6 @@
+- **Result:** Passed; observer exit status `0`. Both exact jobs succeeded:
+  - System `43207b3a-d195-4358-83c3-cc639aa8316b` — `applied`, phase `machine_intent`.
+  - Profile `f8b9ad9e-8e21-4ef6-9187-89b81918fc1c` — `applied`, phase `verified`.
+- **Elapsed:** About 4 minutes 25 seconds from first recorded transition to final success.
+- **Evidence:** [outer observation log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-deployment-observation.log), [exit status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-deployment-observation.status), and [job transition history](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-deployment-watch-transitions.jsonl).
+- **Bounded note:** An earlier transition included `baseline_changed` (“prepared catalog changed; prepare again”); subsequent observed attempts completed successfully. Parent retains live acceptance and integration ownership.

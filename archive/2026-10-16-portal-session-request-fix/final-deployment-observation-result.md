@@ -1,0 +1,3 @@
+**Result: incomplete.** The specified observation command (session `88787`) exited with status **143**. Its initial output at `2026-10-16T17:52:26Z` showed coordinator revision 1093: machine job revision 3 `waiting_resource` (`machine_owned`) and profile job revision 2 `waiting_dependency`.
+
+The requested evidence files were not found at the assigned paths: `final-deployment-observation.status` is absent, so I cannot confirm whether the log was written. No deployment action was taken.

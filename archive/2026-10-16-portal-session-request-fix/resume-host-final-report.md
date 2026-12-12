@@ -1,0 +1,5 @@
+- Result: **Passed**, exit status `0`.
+- Command: `python3 /home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/verify-resume-host-final.py` from the workspace root.
+- Tested revision: configuration `affc668f32f78ab94b4772aec00b5eefd57a2edd`.
+- Elapsed: **85 seconds**. The utility reported `host-final exit 0 elapsed 85.0` and built generation `2026-10-17--09-38-29` for `cz.vpsfree/machines/aitherdev`.
+- Evidence: [outer log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-host-final-batch.log), [outer status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-host-final-batch.status), and [phase log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-retry-host-final.log) with [phase status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/resume-retry-host-final.status). Both status files contain `0`.

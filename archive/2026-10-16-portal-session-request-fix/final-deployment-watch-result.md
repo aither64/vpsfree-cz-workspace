@@ -1,0 +1,3 @@
+Observation is still active: machine job `6109ea54-0dc6-45e1-b6e5-fc58c30ab4cc` remains `waiting_resource` at revision 3, and profile job `5601d037-1516-47fe-9b98-696d08a9f1a6` remains `waiting_dependency` at revision 2. The reservation is still requested and held by `2026-10-16-reservations-menu-refresh`.
+
+I could not retain the requested evidence files: my only write attempt combined an unauthorized directory creation with the status read, which failed. The status reads themselves succeeded and returned revision 1093. No deployment action was taken.

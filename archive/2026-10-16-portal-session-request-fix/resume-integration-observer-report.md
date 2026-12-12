@@ -1,0 +1,4 @@
+- **Result:** Failed, exit status 3.
+- **Operation:** `python3 /home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/monitor-resume-integration.py`; elapsed about 60 seconds.
+- **Evidence:** The observer’s final snapshot reports phase `prepare`, no jobs, and reason code 3: “local default branch has unpublished changes; reconcile it before preparation.” The driver exited 3.
+- **Retained evidence:** `resume-integration-observation.log` and `resume-integration-observation.status`, as recorded by the observer script. Bounded log excerpt: `error: local default branch has unpublished changes; reconcile it before preparation`.

@@ -1,0 +1,5 @@
+Result: **failed**, observer exit status `3` after **641.5 seconds**. Evidence is in [the observer log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/handoff-merge-convergence-observation.log) and [status file](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/handoff-merge-convergence-observation.status).
+
+All three merge jobs succeeded for the observed heads: dev-workspace `27ffc685e2c8de02ebb689f6cecc2e7137f28e49`, configuration `3ae43f560ec7c0e6400322a5777118232dcdb26b`, and workspace `fe800b84a313abe731cbbdb1ae0560d9672ca801`. The integration reached `deploying`; system activation job `61f182f7-6f57-400a-a51d-2e82e580e458` succeeded. Profile activation job `098d2aad-1cf8-470b-8c61-7b70eaa89e5b` was `running` in the last recorded status. The observer then reported: `coordinator belongs to a superseded package generation; rerun the stable command`. The parent driver also reported repeated driver-lock contention.
+
+I did not retry or cancel anything. The final recorded phase is `deploying`; the parent owns acceptance and reservation completion.

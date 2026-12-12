@@ -1,0 +1,5 @@
+- **Result:** Passed, exit code 0.
+- **Elapsed:** 25 seconds, from 2026-10-16 16:36:00 UTC to 16:36:25 UTC.
+- **Revisions:** runtime `053c0ad2aeba92e94643c4e72de00096d21b8c41`; workspace `6de013ab3527d60ce9e92c1cd7645d48c16bdcf7`; configuration `4551621af6d41b6e9338d823c1e5b2f6a1b4e6ff`.
+- **Evidence:** [batch log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/refreshed-browser-batch.log) and [status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/refreshed-browser-batch.status). The focused browser acceptance reported exit status 0.
+- **Running operation:** None.

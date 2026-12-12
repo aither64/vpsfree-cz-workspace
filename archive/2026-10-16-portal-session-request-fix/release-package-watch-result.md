@@ -1,0 +1,5 @@
+- **Result:** Passed, exit status `0`.
+- **Command:** `python3 /home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/verify-release-package.py`
+- **Revisions:** Runtime `2483b4eba6d3388bcbed0659f089f0e6edbe11bf`; configuration `29a9589f724829b2b1717a1a26b4d2c3f14165b3`; workspace `37551dcca2fe91c38815782bdbceaa34b9d69dd4`.
+- **Elapsed:** About 88 seconds. The run completed; no handle remains active.
+- **Evidence:** [Log](</home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/release-package-batch.log>) and [status](</home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/release-package-batch.status>). Log excerpt: “package-build passed” and “Exact release workspace package and deployment contract passed.”

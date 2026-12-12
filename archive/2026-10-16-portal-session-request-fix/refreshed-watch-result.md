@@ -1,0 +1,5 @@
+- **Result:** Failed; exact outer exit status `1`. The batch stopped during `package-build`; later builds and browser acceptance did not run.
+- **Revisions:** runtime `053c0ad2aeba92e94643c4e72de00096d21b8c41`; configuration `4551621af6d41b6e9338d823c1e5b2f6a1b4e6ff`; workspace `6de013ab3527d60ce9e92c1cd7645d48c16bdcf7`.
+- **Command:** The authorized verification script completed; no process remains running. It ran from `/home/aither/workspace/ai/vpsfree.cz`. Captured duration was under one second (tool reported 1.2 seconds).
+- **Outer evidence:** [refreshed-verification-batch.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/refreshed-verification-batch.log) and [refreshed-verification-batch.status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/refreshed-verification-batch.status).
+- **Failure excerpt:** The outer log contains only `package-build`; no failure detail was emitted to outer stdout/stderr. The script’s package phase log/status may contain further evidence.

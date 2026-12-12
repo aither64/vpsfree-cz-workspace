@@ -1,0 +1,6 @@
+- **Result:** Passed; status file reports exit status `0`.
+- **Elapsed observation time:** 112 seconds.
+- **Exact sources:** runtime `053c0ad2aeba92e94643c4e72de00096d21b8c41`; configuration `4551621af6d41b6e9338d823c1e5b2f6a1b4e6ff`; workspace `6de013ab3527d60ce9e92c1cd7645d48c16bdcf7`.
+- **Evidence:** [status](</home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/prepare-refreshed-deployment.status>), [log](</home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/prepare-refreshed-deployment.log>). Both snapshots were prepared; the log says no activation was submitted. Machine snapshot: `99cb8c67…bfc05`; profile snapshot: `4d7a4d12…24f33`.
+- **Diagnostics:** No failure excerpts. Machine stderr was empty; profile stderr contained successful protocol compatibility messages.
+- **Running operation:** Complete; the parent-owned command is no longer running.

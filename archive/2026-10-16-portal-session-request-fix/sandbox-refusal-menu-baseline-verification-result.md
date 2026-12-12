@@ -1,0 +1,1 @@
+I couldn’t start the verification. The command environment failed before running `cat`, with `bwrap: Can't create file /nix/var/nix/daemon-socket/.git: Permission denied`. I therefore could not read the required procedures or run the assigned script. No verification process was started, and no logs or status file were created.

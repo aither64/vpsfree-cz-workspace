@@ -1,0 +1,5 @@
+**Incomplete.** Observation command exited **75** after **128.8 seconds**. The exact exit is saved in [handoff-merge-observation.status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/handoff-merge-observation.status), with raw output in [handoff-merge-observation.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/handoff-merge-observation.log).
+
+The authoritative run `390307a8-fade-4f14-b604-eecaedd9e386` remained in phase `prepare`, with no jobs reported. Its reported heads were dev-workspace `27ffc685e2c8de02ebb689f6cecc2e7137f28e49`, configuration `3ae43f560ec7c0e6400322a5777118232dcdb26b`, and workspace `null`. The bounded error was: `workspace-integration-recipe failed: workspace-integration-recipe: pin refresh changes unrelated files`.
+
+The observer reported driver exit 75. No running operation was reported. I did not retry or diagnose; the parent retains ownership of acceptance and reservation finish.

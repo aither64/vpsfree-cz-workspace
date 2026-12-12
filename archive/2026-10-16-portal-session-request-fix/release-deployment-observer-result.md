@@ -1,0 +1,3 @@
+- **Result:** Passed; observer exit code **0**. Elapsed time was approximately **12 minutes**.
+- **Operation:** The specified deployment observer ran to completion. Its only output was `Deployment observation exit: 0`.
+- **Evidence:** No job state or revision details, timing breakdown, or log paths were emitted, so I can’t report those from this run.

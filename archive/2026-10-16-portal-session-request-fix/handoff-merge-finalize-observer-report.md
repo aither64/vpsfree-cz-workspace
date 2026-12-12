@@ -1,0 +1,5 @@
+**Result:** Observer completed successfully, exit status `0`, elapsed `308.1` seconds.
+
+The same integration `390307a8-fade-4f14-b604-eecaedd9e386` reached `complete` with no reported error. All three merge jobs succeeded at heads `dev-workspace` `27ffc685e2c8de02ebb689f6cecc2e7137f28e49`, `vpsfree-cz-configuration` `3ae43f560ec7c0e6400322a5777118232dcdb26b`, and `workspace` `fe800b84a313abe731cbbdb1ae0560d9672ca801`. System activation succeeded; profile activation moved from running to succeeded. No operation remains running in the final observation.
+
+Evidence is retained in [the observer log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/handoff-merge-finalize-observation.log) and [the exact exit status](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/handoff-merge-finalize-observation.status).

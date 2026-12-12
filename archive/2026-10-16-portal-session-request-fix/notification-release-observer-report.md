@@ -1,0 +1,5 @@
+- **Result:** Passed; observer exit status `0`.
+- **Run:** `SAME integration08da9e42-69ad-4657-b80a-5b5fbeeb64fc`; exact observer command ran once and completed in **38.5 seconds**.
+- **Observed status:** `complete`, reason `null`; all six jobs succeeded. The driver exit status was `0`.
+- **Evidence:** `work/2026-10-16-portal-session-request-fix/notification-release-observation.log` and `notification-release-observation.status`, captured from `notification-release-driver.log` and `notification-release-driver.status` plus run status.
+- **Failure excerpt:** None reported.

@@ -1,0 +1,19 @@
+**Two Advisory findings; no Blocking or Important findings in the proposed bounded recovery.**
+
+1. **Correct the idle failure citation.** [failed-initial-request-evidence.json:33](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-portal-session-request-fix/failed-initial-request-evidence.json:33) names a source-search call, not the failed execution. The actual poll is `call_dde24736f8394c4fb69aa80dab1642ce`, polling process `45007`; its [result at line 256](/home/aither/.codex/sessions/2026/10/16/rollout-2026-10-16T21-10-51-01a1461f-cd86-7ec3-a0cb-ab5d081894ca.jsonl:256) records exit 1, the exact `52w0` helper, retained thread and pre-submission error. Bind this corrected reference in the recovery receipt/report while preserving frozen evidence.
+
+2. **Completion means no unfinished creation journals.** Normal recovery retains the journal with `state: ready` and removes its temporary tmux identity; it does not delete the journal. See [dev-session:3703](/home/aither/workspace/ai/vpsfree.cz/worktrees/2026-10-16-portal-session-request-fix/dev-workspace/libexec/dev-session:3703). Accept ready manifests, authorities and journals with the original identities; do not remove journals manually.
+
+The **no-submit proof holds for both recorded original attempts**. Ubuntu’s exact attempt-1 receipt and idle’s corrected execution trace bind the failure to the original helper and retained roots. In library `a0561fad`, this exact error occurs on the materialized-history branch without reaching `turn/start`; `waitForInitialMessage` does not emit it. The unchanged metadata-only rollouts corroborate that proof rather than supplying it alone. Both saved goals match their journal digests after normal input trimming.
+
+The proposed lock sequence matches ordinary creation: shared transition lock, exclusive creation lock, then slug lock for preflight. Releasing the slug lock before delivery allows initial-agent helpers to run while creation and transition locks retain the relevant exclusions. All identity, selected-package and frozen-evidence checks must succeed under those locks.
+
+The **one-time grant is compatible with the reviewed helper**, provided its receipt is created once and durably published before invocation, including directory fsync. It must bind the exact target, thread, canonical goal digest, candidate and evidence. Any existing submitting receipt or uncertain outcome consumes that grant: reconciliation must omit `--start-unmaterialized`, and absent matching history must remain refused. No model, effort or policy override is introduced; instruction preservation remains enabled.
+
+The observation helper’s refusal is **not passed idleness evidence**, but is not itself a recovery blocker. Its archive/discovery proof differs from the initial-message contract. Delivery still depends on the candidate’s successful exact identity, complete empty history, idle, non-ephemeral and unforked-root checks.
+
+Using the exact `aqai5…` public helper while `52w0` remains selected does not select a package or waive the package-transition guard. After confirmed persistence, ordinary portal/CLI recovery can reconcile matching history with `initial_goal_attempted` still true, preventing another submission.
+
+**No migrations, state-format changes, history rewrites or dependency-update streams are introduced by this operation.** Earlier accepted implementation and branch-history conclusions remain applicable.
+
+I performed no mutations or tests. Live tmux inspection was denied by the sandbox, so live identity verification remains an execution-time prerequisite. Recovery success, ready-state reconciliation, deployment and merges remain pending.
