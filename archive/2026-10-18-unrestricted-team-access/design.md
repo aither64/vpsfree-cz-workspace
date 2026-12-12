@@ -57,3 +57,25 @@ watcher contexts. Test peer messages and replies, busy delivery, retry and resum
 without duplicates. Repeat on the deployed package. Only after deployed success
 merge all four approved master targets, verify exact deployed revisions integrated
 and finish the machine reservation. Keep the session and feature refs.
+
+## Native permission application
+
+Native 0.163.0 warm thread/resume keeps its current permission profile despite
+the sandbox override. The client owns one policy-bearing resume helper shared
+by direct sends, queued starts, explicit resume and explicit recovery activation.
+A passive thread/read distinguishes loaded from notLoaded. Loaded threads get
+thread/settings/update before resume can release saved queues/goals; cold loads
+receive the policy in the lifecycle request, then the absolute settings update.
+Native settings apply to subsequent turns and preserve an active turn's captured
+permissions. Legacy empty/sandbox-only callers retain their previous operations.
+An uncertain settings reply can leave policy applied without a direct message;
+repeat the absolute setting safely, but retain/reconcile all existing prepared
+or queued message identities before any resend. This is not settings rollback.
+
+Loaded native queue/add can start its turn immediately. QueueWithPolicy shares
+the loaded-only settings preparation with resume and applies it before new
+enqueue submission; it never loads a cold thread. Existing queued attempt
+reconciliation runs first, preserving accepted and uncertain identities. Both
+recovery assignments and ordinary browser member enqueueing must use it.
+Cold recovery keeps durable queue-before-load ordering and applies the full
+policy during explicit activation.
