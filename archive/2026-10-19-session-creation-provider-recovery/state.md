@@ -1,6 +1,77 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
+
+# Session creation provider handoff recovery
+
+Current phase: rollout complete. The fix is deployed and live-verified, all three
+exact final feature heads are merged into remote master, final master CI passed,
+and normal coordinator finish released aitherdev. No rollout work remains.
+This conversation, source worktrees, feature refs and original evidence remain.
+No session archive, deletion, stop or cleanup was performed.
+
+| Repository | Exact final merged feature head |
+| --- | --- |
+| dev-workspace | f27925c43460066424dd8d6c4ab8ad93a267d60b |
+| workspace | 441e648ac973b1b38690ee0934d0173b799ea087 |
+| vpsfree-cz-configuration | 6a509e8719cf537a6104842fa14e908ae42475a0 |
+
+- Deployed system: `/nix/store/l08g7gr0fk0m7f78vgbk7xq4nshysy5f-nixos-system-aitherdev-26.05.20261015.26f4107`.
+- Deployed application: `/nix/store/nqhmww60mfi5c49zqbm6js5iigyh02gd-dev-workspace-0.2.0`.
+- Implementation and original/refreshed independent reviews accepted without
+  findings; no migrations or repeated final pin streams. The other rollout's
+  integrated/deployed changes were preserved.
+- Refreshed feature CI, actual browser check and exact preparations passed.
+  Live acceptance passed 32 read-only checks in 2.472s. Runtime master CI
+  `39225389238` passed at the exact final head; its fresh utility ended normally.
+- Stock Codex binary/hash and daemon PID 3387667 were preserved. Provider
+  defaults/override, reviewed assets and incoming app.js matched acceptance.
+- Integration `a4bea87f-7f88-4769-90b2-d8f59ddb52b0` completed successfully;
+  tracking publication is `1928dfb9`. All five activation/merge jobs succeeded.
+- Reservation `81800edb-c773-46e6-9af4-4c92c36debad` was normally released at
+  revision 5 after exact owned/unowned integration and unchanged live proofs.
+  Corrected finish receipt is `takeover-finish-2.json`. Original failed request
+  and error remain; its evidence field type correction waived no guard.
+- Repeated integration completion notices were read and acknowledged for exact
+  event `2fb1c068-77e6-db00-5b9b-79fa71041aa9`, generation 0. Final notice
+  handling reconfirmed completion and release; no operations were replayed.
+
+Limitation: both original Ruby creation receipts were absent before activation.
+Their retained preparation records are unchanged and reported identity conflicts.
+Installed reader acceptance used their exact saved handoff/preset in reconstructed
+outer envelopes. Original request recovery is unverified. Neither user request
+was retried, repaired or recreated. Further request mutation is outside the
+completed rollout's authorized work.
+
+- [x] Implementation and committed independent reviews.
+- [x] Refreshed baseline, verification and exact preparations.
+- [x] Coordinated system/profile deployment and read-only live acceptance.
+- [x] Authorized exact default integrations and fresh remote proofs.
+- [x] Master CI acceptance and normal aitherdev reservation release.
+- [x] Final records; session stays open and sources/refs/worktrees are retained.
+
+No blockers or remaining actions for this rollout. Further user-request recovery
+requires a separately scoped follow-up. Retained lead remains
+`01a15312-d015-7a53-a054-738dc7e00458`; roster is null and no team was added.
+
+Evidence: [completion](takeover-complete.md), [rollout](takeover-rollout.md),
+[review](takeover-delta-review.md), [verification](takeover-verification-report.md),
+[live acceptance](takeover-live-verification.json),
+[final acceptance](takeover-final-acceptance.json),
+[remote proofs](takeover-final-remote-proof.json),
+[final CI](takeover-master-ci-report.md), [release proofs](takeover-final-status.json).
+The reusable finish-field finding is in
+[workspace notes](../../notes/dev-workspace/2026-10-19-coordination-finish-evidence-string.md).
+Feature contracts remain in runtime `docs/session-preparations.md`; configuration
+operations remain in `docs/operations/workspace-coordination-aitherdev.md`.
+No additional project documentation was needed for this source refresh/rollout.
+Final local records follow the normal tracking cadence; no extra tracking commit
+or session lifecycle action was needed after the integration publication.
+
+Portal: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-10-19-session-creation-provider-recovery/
+
+## Superseded takeover checkpoints
+
 
 # Session creation provider handoff recovery
 
@@ -9,7 +80,7 @@ takeover-acknowledged.md. Implementation and original reviews/tests are complete
 and the fix is now deployed with successful read-only live acceptance. Fresh default fetches include the other rollout's
 integrated changes. Runtime rebased cleanly with all three patches unchanged;
 consumer pins were regenerated using the installed immutable recipe. Refreshed
-baseline review, verification and artifact preparation passed; system/profile activation and live acceptance passed; authorized integration is next.
+baseline review, verification and artifact preparation passed; system/profile activation and live acceptance passed; all three authorized default merges succeeded; final master CI feedback remains.
 The other initiative released normally; this initiative now holds its own
 reservation and ordered activation jobs. No foreign ownership was changed. Use individual deployment jobs so actual merge
 admission waits for live acceptance.
@@ -68,7 +139,8 @@ admission waits for live acceptance.
 - [x] Own reservation and ordered background activation jobs submitted.
 - [x] Coordinated system activation succeeded: exact l08g7gr0 system/profile.
 - [x] Application profile activation and read-only live acceptance passed (32 checks).
-- [ ] Authorized merges, final remote proofs, reservation release and final records.
+- [x] Authorized exact default merges and final remote ancestry proofs.
+- [ ] Master CI feedback, normal reservation release and final records.
 
 Current integration gate: all three refreshed branches are published and clean;
 review/check acceptance on the incoming baseline and live deployment acceptance
@@ -79,6 +151,7 @@ the current ownership-handoff message: deployment to aitherdev, then the three
 default master merges and reservation release after successful live verification.
 
 Portal: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-10-19-session-creation-provider-recovery/
+
 
 ## Earlier checkpoints
 
@@ -182,3 +255,15 @@ sources and refs open/intact.
 
 Requested exact feature heads are integrated. See integration/a4bea87f-7f88-4769-90b2-d8f59ddb52b0/summary.md
 and integration/a4bea87f-7f88-4769-90b2-d8f59ddb52b0/result.json for operation receipts. Feature refs and session retained.
+
+Background integration a4bea87f-7f88-4769-90b2-d8f59ddb52b0 completed all
+three merges successfully and published tracking commit 1928dfb9. Exact action
+event 2fb1c068-77e6-db00-5b9b-79fa71041aa9 / generation 0 was acknowledged
+in this retained root; renew while handling it. All five activation/merge jobs
+succeeded. Final fresh remote proofs confirm every exact final feature head
+in origin/master, published feature refs intact, all original backup heads
+retained, and clean owned worktrees. No deployed replacement mapping is needed.
+Master runtime CI 39225389238 (same exact f27925c head) is in progress under a
+fresh Luna/low watcher. Workspace has no Actions runs; configuration has no
+new run for this pin-only change. Reservation remains deployed_review until
+final CI/acceptance and normal finish.
