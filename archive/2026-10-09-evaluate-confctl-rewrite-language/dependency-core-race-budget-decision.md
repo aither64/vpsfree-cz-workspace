@@ -1,0 +1,11 @@
+# Explicit budget for the complete race suite
+
+The completed all-four/High review of7dfb9420 remains NO FINDINGS and D-H1 closed. The subsequent first complete race run failed native1/679.744s: Go stopped internal/core at its default10-minute package budget (600.598s), while a CLI fixture cell was waiting for an ordinary child command.873 core test/subtest pass events and continuous recent progress preceded the timeout; there was no individual assertion failure or DATA RACE diagnostic. The ordinary complete run passed0/114.404s and vet0/.936s. No owned temporary-root process remained afterward. This is a failed verification run, not a product pass.
+
+Lead selects only an explicit30-minute package budget for the same complete race selection. Keep race detector defaults, every test and native fixture behavior. Local verification uses Go's -timeout=30m; the existing CI race line gains exactly that flag, within its existing60-minute job budget. No application/SDK/terminal/provider/module/Nix behavior changes. This is a bounded verification correction, not an architectural deviation.
+
+Fold the single workflow literal into owning capability17 and replay unchanged18 in the existing assembly worktree using ordinary interactive rebase. Preserve reviewed7df on2026-10-09-evaluate-confctl-rewrite-language-go-dependencies-reviewed-7dfb9420, the original573/406 source/report and all protected old refs/worktrees. Final series remains18; no tail/fixup or extra worktree/framework. The preservation target is now corrected573/7df plus ONLY this workflow flag. Any additional final source delta still requires its owning disposition.
+
+After source freeze, verify exact one-line reversal, YAML/Bash/whitespace and the interrupted finite cell under the explicit budget; ordinary amend/hooks/continue. Bind all919 rows,918 unchanged paths and303 unchanged Go/manifests to7df. Request actual affected final General/verification review of the committed revision and complete unchanged history/migration/stream mapping before another long run. Prior architecture/scope/risk source conclusions remain scoped to unchanged bytes/inputs. NO MIGRATIONS; no new dependency stream. Products/publication/configuration adoption remain pending.
+
+[Actual failure investigation](evidence/dependency-implementation-root-v1/history-race-timeout-investigation.json).

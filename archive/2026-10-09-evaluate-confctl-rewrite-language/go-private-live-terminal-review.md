@@ -1,0 +1,77 @@
+FINAL LT-TERM committed-unit review — NO FINDINGS.
+Blocking: 0. Important: 0. Advisory: 0. Overall risk: High.
+This conclusion covers the selected private source capability and assigned history, with the evidence and operational limits below. It is not native, public, package or whole-product acceptance.
+
+Reviewed binding
+Session 2026-10-09-evaluate-confctl-rewrite-language; workspace /home/aither/workspace/ai/vpsfree.cz; source /home/aither/workspace/ai/vpsfree.cz/worktrees/2026-10-09-evaluate-confctl-rewrite-language/confctl; branch 2026-10-09-evaluate-confctl-rewrite-language.
+Final HEAD 2f61e833a160725e60e592a0651c907b537fea0d, tree 27c58fb5ff4550b1a938a706f5fbb06bc780b2ce, sole parent 14b180fb3d6fc16cec3fdccc06f4921911383c6e. Assignment base 0eb4fe5fe05d4af5ccc7d90e40d0e939815efd17. Final status is clean.
+
+The four ordinary commits introduce exact view7 (c3348a554a633d73fcb4fe7d50d1b3b637550213), family7 (e763a1e846f9aa946fe358b774e60d0f70a3df9b), measurement2 (14b180fb3d6fc16cec3fdccc06f4921911383c6e), then terminal5 (2f61e833…). The last commit adds only five regular0644 files/1850 lines. All 675 parent entries and 659 original entries remain exact; final tree has 680 paths. I independently matched all 16 new imported blobs and their complete introducing messages to reviewed 8caf382/6fe98ee/3c78edc, and all 14 inherited pager/JSON import blobs to their nominated sources. Existing prerequisite findings/conclusions are reused only for those unchanged bytes.
+
+The complete lead packet, accepted 60362B LT design (SHA256 0480a12d8cf204224d4bc5e429c1a88a0661e85c95fb13a9b931f6c811252a1b), assignment, policy/environment/logger-membership dispositions, current dependency acceptances/reviews, view/family/Basic designs and assignments, source/NOTICE/tests and released evidence were inspected. Module-root paths and accepted Basic0eb govern; historical “experiments/confctl-go” and review-pending prose are not current instructions. Applicable workspace/local guidance, mandatory-change-review SKILL and all FOUR full references were applied. Current Git/lifecycle/verification procedures were read; their three disclosed differences from the owner's historical guidance records remain separate, not falsely certified equal.
+
+General — no finding
+At 2f61e833, internal/core/live_terminal.go:46,61,74,83,109 preserves inert copied bindings, separate dynamic UI/view TTY predicates, success-only console caching, unavailable-open retry, raw reached dimension errors and one cached owned-close result. Dimensions serializes acquisition/query/close; missing callbacks fail when reached. Open follows os.OpenFile's no-descriptor-on-error contract. Final close remains a separately exposed result after the caller has stopped views and quiesced resize.
+
+live_terminal.go:129,172 preserves the original three-request order and stdout/input/stderr short circuit, whole-attempt errno rescue, shared partially modified buffer, successful-zero chain termination, stderr TTY/winsize and EOPNOTSUPP-only size rescue. The family environment wrapper retains LINES presence, row evaluation, the second COLUMNS read, greedy ANSICON, positive-width admission, arbitrary precision and fresh80 fallback. Only reached regex operands receive the accepted safe UTF-8 errors; numeric suffixes are not globally validated. It reuses actual Basic scalar owners without importing Basic's different wrapper/order.
+
+live_terminal.go:241,285,313 preserves partial subscription ownership, one active interval, synchronous admitted callback, first unchanged error publication, no second callback after failure, and a receive-only channel retained through release. Release closes admission before unregister, joins admitted work even after cleanup error, never drains/relabels the callback cause, and caches its separate result for concurrent/repeated calls. Its locks do not span callback or join. Accepted callback termination/no-self-release preconditions remain explicit.
+
+The actual view/bar/measurement composition is exercised by owning scripted tests, including terminal_test.go:363,526,606,877,966,1179,1224,1284. The tests distinguish renderer Stop-only failure from resize publication, preserve caller Flush context, test partial acquisitions and concurrent release, and show raw partial writer effects. The seven caller-policy traces at :966 are finite FUTURE obligations, not production wiring or proof of original/native families.
+
+Architecture/repetition — no finding
+The terminal owner composes the actual ui.LiveConsole, LiveView, FamilyProgress and MeasureFamilyProgress. It reuses basicColumnsLine/basicANSICON/basicDecimalPrefix and reviewed borrowed-fd/size/termios helpers. The distinct family wrapper is justified by its three ioctl requests, shared buffer and repeated environment access; replacing it with linuxBasicSize/basicEnvironmentSize would alter the accepted contract.
+
+live_terminal_linux.go:19,72 contains lazy concrete Linux closures and the necessary request-taking four-short ioctl only. No pager, Unicode table, scalar parser, raw-key loop, Process waiter, logger, family scheduler, global signal registry or generic terminal framework is duplicated. Actual source search finds no production caller of newLinuxLiveTerminal/newLiveTerminal; only definitions and tests. Existing SSH display/Process/core owners remain unchanged, with later migration explicitly separate. One console belongs to the invocation; borrowed scopes and streams retain their existing lexical/lifetime preconditions.
+
+Scope/proportionality — no finding
+The split is coherent: three exact independently reviewable dependencies followed by one terminal decision/resource/native-binding capability with its tests and source notice. Five new terminal files are sufficient for the selected boundary. There is no CLI/default/registry/package/host operation, LT-LOG import, prompt/GP-WAIT adoption, optional-provider discovery, fallback executable, native test harness or new dependency in this unit.
+Private comments state ownership, lazy failures, native limits and outer error obligations. Public/operator prose remains appropriately gated on actual composition. The new NOTICE includes the complete tty-screen MIT and io-console BSDL notices; I compared the original license bodies and selected COPYING license option. Existing notices and project licensing remain unchanged.
+
+Risk/compatibility — no finding within the accepted private contract
+The factory borrows original streams, lazily opens literal /dev/tty O_RDWR through Go's opener, closes only its owned console, reads terminal metadata without setting modes, and registers/stops only its own SIGWINCH channel. Lifetime assumptions and KeepAlive are visible. There is no borrowed-fd replacement/close, input consumption, child control, global signal Reset/Ignore or output repair.
+Callback acquisition, callback failure, renderer failure and cleanup failure remain separate error domains. The terminal owner supplies no hidden cancellation of host work. Future outer callers must observe Errors at the accepted admission/operation/completion boundaries and again AFTER Stop/release before normal completion. They must retain each family's body-versus-Stop policy; final console-close failure cannot replace an already selected primary. This requirement is not satisfied merely by the private helper or synthetic caller traces.
+The accepted console cache/lifetime, omitted Readline/tput/stty routes, family environment admission and cooperative resize delivery are intentional differences. Basic wrapping/raw-key/sizing differences, literal family labels/unused meter omission and reached UTF-8 remain explicit unchanged prerequisite boundaries. No hostile concurrent descriptor protection, native coalescing parity, forced callback interruption, terminal restoration after SIGKILL or remote-stop guarantee is claimed.
+
+History, repeated streams and migrations
+I inspected actual raw objects/messages/path changes and per-commit/final diff context. All 60 captured object/path/stat/patch streams match read-only current Git; all 12 dependency/unit/assignment/full forward/inverse streams match current Git bytes. The complete bbde13f86ff6dae3f63c3b4de7ad5446a2907851..2f61e833… chain is:
+9f7e5ee42ed72af1c7781f85d955caf8b778c7a3 local R1;
+d2b276da171382d515d1032332986c44321d4c2c R2;
+4ce362f690bd73eb15f8523e57e141c44cd0f95c corrected SSH;
+707c56352d6ca5207d91bc4e200f5987a5b2a7e9 listing;
+ac2afe17ebc9722e3d6a02540465b5eb367ed6a1 mirror log;
+319315ed0cbaecaaaef7712d842f86c980d2bff8 resolver;
+916def5d6b8685212739dbf69123a670699b10a7 pager;
+53c0845a7365997326ceac6fc6f78295b1e711e2 JSON export;
+1dd4e02ae1fef034af1741bf520b6973a7d811e9 corrected comparison;
+19f531f583b093764397c03f0c01a714779f56c7 shared inherited process;
+0eb4fe5fe05d4af5ccc7d90e40d0e939815efd17 Basic;
+c3348a554a633d73fcb4fe7d50d1b3b637550213 view;
+e763a1e846f9aa946fe358b774e60d0f70a3df9b family;
+14b180fb3d6fc16cec3fdccc06f4921911383c6e measure;
+2f61e833a160725e60e592a0651c907b537fea0d terminal.
+
+Independent conclusion: fifteen distinct capabilities, no obsolete/fixup/transitional approach requiring consolidation inside this assigned range. The inherited child extraction supports a distinct pager consumer and retains the SSH wrapper; it is not a superseded protocol kept only for branch iteration. No repeated dependency/channel/input/pin/lock/generated update stream was identified. Pager tables/resources are one fixed introduction; SSH getent is one runtime binding, not pin churn. Superseded source objects retained as evidence are outside this selected chain.
+NO MIGRATIONS in the new unit or assigned fifteen-commit range: no schema/state conversion or migration intermediate with merged/released/deployed/external-consumption provenance. This source introduction changes no installed state format/protocol/default or coordinated fleet upgrade requirement. Pre-bbde history, eventual rewrite assembly/publication and unrelated G2C-H1 consolidation remain separate gates. Software rollback cannot retract emitted bytes or reverse future host effects.
+
+Independent evidence binding and limitations
+Owner root: /tmp/2026-10-09-evaluate-confctl-rewrite-language-live-terminal-source-implementer3-v1.
+I independently matched 7335 manifest rows/78913599 bytes, current 680 disk/type/fullmode/byte/hash/blob/tree/stage entries, 39 nominated controls, three current raw physical metadata rows, 28 accepted-input descriptors and six original-source descriptors. Before/final control descriptors are equal. The raw index is 77863B, SHA256 3b767f1bea2b6966769cf7fbc706c5de8dc95aa9641434e374c42666f1d5a351, equal to final-bound-index.raw; final-stage.bin is separately an exact stage projection. This does not invent uncaptured historical native-integer/UID/inode/all-ref equality.
+Artifact manifest2094637B SHA256 db4cff0663e4ad86c0b0a02a227944be66dec686ef8087ff08256655081bd7d8; SHA256SUMS937549B be44228867fac453f715a5a5ff1b8ba51cdacc9818d1a9b28fcde79eb4827e6c.
+Unit64877B SHA256 26abcd3dc74f51f04ca61e6538806710a9906a7b112dcad78b2308d29f547470; inverse64897B dbdeceada36a9257c7dd4a800636ac841d9b65862f0cac069ef30a69d8715c1a; assignment182679B 80469eb66f57d1b1603640a9b24cf895aa6bc210743ab2edc54891fd0d944925; full897511B 24e93f494ec4215f2175e8ac278841bc03ac40386aa6d29e3ad4ebabd9fd2934.
+Current guidance differences are only the disclosed git.md c0fa0338…, lifecycle.md63c25358…, verification.mda444a0f5…; historical owner rows remain valid historical observations. Their new queued-operation routing authorizes no action here.
+
+Recorded quick evidence, not reviewer execution: final core51/package0.248s/outer4.577480s, UI77/0.136s/0.738062s and CLI8/0.059s/0.679114s all native0; affected vet0/1.367419s; exact four-file format empty0/0.051254s. Import selections21/19/3 pass. Four ordinary commit-F receipts show active Nixfmt and message hooks passing; terminal3.968025s. I checked actual argv/CWD/DEVNULL/selected environment/statuses and separate raw results, recorder/import/commit/release capture logic, and source snapshots. Every final checked owned file equals committed source. Declared Go1.26.5/local/offline/default compiler/CGO fields are observations, not hermetic networking or compiler/native execution proof.
+
+Preserved failures remain distinct: setup trust native1 omitted the hook Base require; distinct read-only trust-v2 succeeds, with controls unchanged. Initial terminal check native1/package30.025s/outer34.551344s timed out in the test gate; the embedded bytes.Buffer.WriteString bypass is corrected by the test's forwarding method at live_terminal_test.go:602. Production owner bytes are identical between first failed and final checked snapshots. The successful second intermediate source snapshot is absent and cannot certify final bytes; the final snapshot supplies that binding. Bundler warnings and transport/read gaps remain. No uncaptured wrapper streams are reconstructed.
+All 1529 original Basic artifact hashes still match their retained manifest. Its inherited stdin and missing initial native test receipt remain limitations; LT DEVNULL evidence does not backdate them. The old view open-output manifest mismatch remains historical; definitive679 handoff governs its final evidence. Prior measurement recorder failures remain distinct from application failures.
+Reviewer read-only binding precision: my first generic loop treated symlinks as regular/target content; explicit link-text verification subsequently matched all 15 source and five control links. That was a reviewer verification false positive, not an application failure. Likewise saved identity was selected explicitly from roster.members, not the separately displayed current preset catalog.
+
+Residual gates
+No studied code/check/provider/native operation was run by this review. Native /dev/tty availability/CLOEXEC and cache behavior, ioctl ABI/errno/closed-fd distinctions, signal coalescing/ownership/ignore state and native callback delivery, timers/wall clock, PTY/output/EPIPE/SIGPIPE, actual io-console/Ruby comparison, race/full-module/platform/package/install-notice/mixed checks remain unproved.
+Actual logger/raw-log error-returning Process seam, native header/color/stream bindings, per-family cooperative resize observation and primary selection, existing SSH presentation migration, public routing/prose and assembled history remain separate source/verification gates. Blocked borrowed callbacks may prevent quiescence; no timeout or forced-close guarantee follows. I2 remains BLOCKED, full47 unaccepted and full29 readiness unchanged.
+
+Delivery identity reverified: dev-session current native0 returned the exact slug; DEV_SESSION_SLUG and DEV_SESSION_WORKSPACE both absent; trusted workspace binding applies. CODEX_THREAD_ID/native thread 01a12199-a802-7142-b4ea-972500f82470; native turn 01a13aa6-ca5d-7713-b534-5fafe70b8510 remains gpt-6-astra/xhigh/read-only, approval never. Live same-session roster revision67 explicitly selects reviewer0 index0/thread above, review purpose, ready, gpt-6-astra/xhigh/read_only. No override, fallback or delegation. Head/tree/parent/branch and clean status were rechecked immediately before delivery.
+No source/index/ref/evidence/tracking/portal/lifecycle writes, tests/builds or other-owner WIP/held79393 actions. Lead owns disposition/recording; session remains open.
+
+Portal: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-10-09-evaluate-confctl-rewrite-language/

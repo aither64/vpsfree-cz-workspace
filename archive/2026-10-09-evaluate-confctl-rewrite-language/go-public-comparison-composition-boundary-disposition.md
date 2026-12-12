@@ -1,0 +1,11 @@
+C-U boundary disposition for the existing design turn:
+
+Accept one coherent future imp3 composition commit within the proposed 11-path boundary: four existing production core/CLI declaration owners, two existing owning tests, one new internal/core/comparison_public_linux_test.go, existing package.nix and three current prose owners. Name the exact 11 root-relative paths in the complete brief and tie each to the actual owning change. If source trace demands another path, report that concrete deviation before the sole release; do not silently expand. No transitional private production wiring or new process/pager/formatter API.
+
+Install existing pager_source.NOTICE and live_terminal_source.NOTICE byte-exact as required source notices. The latter supplies actual tty-screen/io-console terms; no notice duplication or unrelated live-terminal capability import. Final public prose is lead-owned and must receive the main-agent writing pass before the implementation commit.
+
+B01-B10/P01-P06/S01-S07 and specified O01/O02/O04 source comparisons are ACCEPTED PLANNED prerequisite scope, with precise subcases/providers/results in your brief. This is no execution selection. O03 optional-provider execution and S08 surviving-descendant observation remain separate unproved cells; no optional-route parity, arbitrary encoding/job-control or product descendant/tree-stop claim.
+
+An actual EINTR cell without observed syscall.EINTR remains UNPROVED, not a passing gate. No automatic signal-until-pass campaign or retry. Public C still requires successful selected required rows and any explicit lead disposition of a genuinely unobserved native cell before activation; this reply grants no such residual acceptance. Preserve original/source-injected/native labels and first-failure cleanup evidence.
+
+Keep exact reviewed GP-WAIT and separately committed/reviewed six-file harness + exact runtime provider handoffs before native work, then required native acceptance before C-U source/public activation. Public C before B1. Exact future heads remain unbound, source and public execution remain unselected. Continue the sole NEW design file only, complete exclusive creation/readback; preserve all frozen designs/records, no append or other author-owned write. Saved Astra/xhigh/design/workspace_write and prior boundaries remain. Session open.

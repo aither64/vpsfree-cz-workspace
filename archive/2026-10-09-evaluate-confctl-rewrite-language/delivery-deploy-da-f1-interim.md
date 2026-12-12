@@ -1,0 +1,7 @@
+# Reviewer1 interim D-A-F1
+
+Verbatim direct report against immutable a0738517; complete review continues.
+
+Deploy adapter review in progress; concrete Important D-A-F1 (General + Risk/compatibility) at a073851709fd05c5fd88bdbeab37f879547aab26 internal/core/deploy_process.go:136-140. Reached nonempty health with deploy --max-jobs auto (or other text rejected by the existing Integer grammar) returns health.Report{} before any check execution. Imported corrected internal/deploy/run.go:935-961 expects ordered rows even on error, sees a result-count mismatch and sets every submitted Outcome.Health to Unknown with a RunHealth result count BindingError. All checks are actually known unstarted; HealthRounds also loses their identities. This violates the accepted truthful partial report/DP-F1 contract; numeric zero already returns correct unstarted rows through health.Run. Preserve lazy post-activation parsing and primary parser error, but return one health.Result{Check: check} per submitted check on this early refusal, or an equally narrow existing-owner solution. Extend TestDeployDeliveryHealthWorkerAdmissionAndRetries(auto) to assert ordered unstarted Results/NotReached outcomes, no execution, and preserved completed activation. No shared API/parser/scheduler redesign or eager validation requested. Still completing all-four/history/evidence review; source target remains immutable and no tests/edits executed by reviewer.
+
+Lead accepts Important; implementer2 owns direct correction and regression.
