@@ -8,21 +8,24 @@ configuration that consume them.
 
 - vpsAdmin owns the public module and options. Start from master, which includes
   the earlier 26.11 compatibility changes.
-- Identify whether the vpsFree.cz development-cluster extension, generic
-  dev-workspace, or workspace composition owns each affected development input.
+- The vpsFree.cz development-cluster extension owns the cache override. It
+  supports vpsAdmin sources selected by a session as well as its packaged pin.
 - Update the cache-facing vpsAdmin deployment configuration in
-  vpsfree-cz-configuration. The 26.11 configuration upgrade is still in
-  progress in `2026-12-01-vpsadminos-nixpkgs-2611`. Use its branch as reference
-  and keep the cache change in this initiative's branch.
+  vpsfree-cz-configuration. The separate 26.11 upgrade has now merged at
+  `c13c4d0345efc887df7c59ddab43343b1ca10c33`, the tested configuration base.
+  Pin the reviewed vpsAdmin head and use the new option in this initiative's
+  feature branch.
 
 ## Compatibility and delivery
 
-Determine the exact pins and whether the same module needs to support both
-Nixpkgs generations. Preserve cache behavior, deployed configuration,
-service ordering and upgrade/rollback expectations across affected consumers.
-This change is scoped to NixOS configuration. Assess any unexpected effects
-on stored data, programs, or protocols before proceeding. Publish reviewed
-feature branches and document their integration order and rollout boundaries.
+The vpsAdmin module already requires NixOS 26.11. It will keep the old
+`vpsadmin.varnish` option as an alias so existing source keeps evaluating on
+that NixOS release. The development-cluster module uses the option declared
+by its selected vpsAdmin input and keeps its default pin. The production
+configuration uses the new option with an exact vpsAdmin service pin and
+preserves the daemon and socket ownership settings from the separate 26.11
+upgrade. Publish reviewed feature branches and record their verification and
+integration order.
 
 ## Documentation and verification
 
