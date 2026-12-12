@@ -35,8 +35,9 @@ remaining findings. Final follow-up reviewers used gpt-5.6-sol/xhigh.
   plus both runner builds and actual Ruby loading, passed.
 - Organization CI34631425856: passed at the final commit; see ci-result.json.
 - OSVM RSpec and RuboCop CI: passed. Broad OS VM CI34630335805 is not green:
-  its suite failed three scripts outside the changed NixOS driver; Intel
-  livepatch remains running. See ci-investigation.md and ci-evidence.txt.
+  its suite failed three scripts outside the changed NixOS driver. Both AMD
+  and Intel livepatch jobs passed; all jobs are complete. See ci-investigation.md
+  and ci-evidence.txt.
 
 Both Linux6.12.109 kernels were substituted from configured binary caches.
 No local kernel source compilation was performed. Shared certificates cover the

@@ -1,35 +1,79 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # 2026-09-11-devcluster-packaging-investigation
 
 ## Current status
 
-All repairs are committed, pushed, reviewed and deployed in the user profile.
-Both providers passed final live bridge acceptance, including retained data.
-Final local flake checks, packaged smoke and organization CI passed. vpsAdminOS
-unit/lint CI passed. Broad OS CI has three unrelated suite failures, investigated
-in ci-investigation.md; Intel livepatch remains in progress. Both clusters are
-stopped with all five disk images retained. Keep branches unmerged and the
-session open. The password-reset session remains untouched; its OSVM input needs
-the companion commit before retrying vpsAdmin. No reset, merge, archive or delete
-is authorized.
+Implementation, history cleanup, deployment and user-authorized integration are
+finished. The user explicitly chose the passing shorter verification as the
+merge gate and directed us not to wait for full OS CI. User-requested resource cleanup is complete: all four feature worktrees and
+both stopped test clusters are removed. Branches, tracking and handoff files
+remain, and the session stays open.
+No archive, delete or session closure was requested.
 
-All worktrees are under worktrees/2026-09-11-devcluster-packaging-investigation/,
+Former worktrees were under worktrees/2026-09-11-devcluster-packaging-investigation/,
 with branch 2026-09-11-devcluster-packaging-investigation:
 
-| Project | Current head | Role |
+| Project | Final head | Integration |
 | --- | --- | --- |
-| vpsfree-dev-workspace | 19238ca67ad822b362ae60f0cf7e7b4b27d60397 | Persistence follow-up reviewed and pushed |
-| workspace | 7f083fb38d7c24f910e9de54da4c1f49ff504d8e | Final persistence pin committed, pushed and deployed |
+| vpsadminos | 15802517e2d92dda4ddc07ebac3d1d7ea087b430 | Fast-forwarded and pushed to staging |
+| vpsfree-dev-workspace | c4df3838de8b42083bd43e86bfdff7d45a7e952f | Fast-forwarded and pushed to master |
+| workspace | da639eb240d0e7bea874bf6aaf8aa575f67d73b7 | Fast-forwarded and pushed to shared master |
 | vpsadmin | 8d0ccafd5b307115ddc4b1f24152ba30ed52e893 | Unmodified validation input, local branch |
-| vpsadminos | e6c4c5cfa27ce3b139bba6475be80cfead4b8df4 | OSVM persistence primitive reviewed and pushed |
 
-Active package: /nix/store/qvdcxfks49mhgpamiy07qr0h95skzpia-dev-workspace-0.2.0.
-Generic runtime and its dependencies unchanged. Initial coordination commit f50473c.
-The original investigation and the implementation history below record how the
-scope progressed; this status and plan.md control current work.
+Remote feature refs equal the remote default heads in all three changed projects.
+Their clean worktrees have been removed. Workspace integration preserved every pre-existing
+modified file and the shared index, verified with before/after hashes. The
+workspace feature was rebased onto another session's tracking commit 941bf0ae;
+its flake/configuration files and resulting deployed package are unchanged.
+Fresh temporary target worktrees passed their relevant checks and were removed
+with non-force git worktree remove. Feature branches remain; portal metadata retains every final head.
+
+The six OS commits became two functional commits, 9ff85c8a3 and 15802517e.
+Before rebase the squashed tree exactly matched 1b6566219; after rebase the
+feature diff is byte-identical. Only inherited upstream flake.lock differed.
+The OS and workspace feature rewrites used explicit leases. Existing reviews
+remain applicable; history-validation.md records the mapping and verification.
+
+Deployed package: /nix/store/aamx7bqmg406w3zrfnvpd60knhrgps4s-dev-workspace-0.2.0.
+Stable command resolution and router/portal/Codex/tmux service health pass.
+Generic runtime dependencies are unchanged. Both providers passed bridge start,
+live update, ordinary restart and host/container marker checks. vpsAdmin also
+retained API VPS1 and passed API stop/start. All three NixOS guests passed
+active-toplevel equality and validity of every closure reference after restart.
+
+Before cleanup, both clusters were stopped with all five images retained;
+retained-images.json records that acceptance inventory. The explicit cleanup
+request then removed both clusters, their images and socket/state directories. The vpsAdmin stop
+used its existing DNS timeout fallback, followed by a confirming second stop.
+The OS validation probe now waits for SSH and container metadata before strict
+marker assertions, matching its existing control-channel readiness contract.
+No product behavior was changed for those validation timing failures.
+
+Short verification passes: OSVM 118 examples, runner 235 examples, normal hooks,
+QEMU disk lifecycle, full organization/workspace flake checks, eight packaged
+configurations and both runner loads. Organization feature CI 34686202032,
+OS RSpec 34686156376 and RuboCop 34686156220 pass. OS feature CI 34686156204
+has passed build/cache and AMD/Intel livepatch jobs; its full suite was still
+running at the final snapshot. Default-branch runs 34688125397 (OS) and
+34688141237 (organization) also continue. The user waived waiting for these
+runs as a merge gate; they were not cancelled. See history-ci-status.json.
+
+Kernel/NFS/livepatch repairs belong to the separate user-owned follow-up.
+The standalone nfs-livepatch-handoff.md records the default-kernel selection
+mismatch and the distinct NFS teardown fault, with evidence and repair boundaries.
+Matching staging symptoms were not treated as resolution. No kernel or fixture
+repair was made here; the password-reset session remains untouched.
+
+Temporary bootstrap/config GC roots, integration worktrees and local validation
+helpers/logs are removed after their useful evidence was recorded. The initiative cluster state is now removed; shared provider credentials
+remain untouched in their normal private locations.
+Initial tracking commits f50473c and 175313b remain the baseline; later tracking
+updates stay in the shared working tree under normal checkpoint rules.
+
+Handoff: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-09-11-devcluster-packaging-investigation/
 
 ## Investigation history
 
@@ -506,9 +550,8 @@ The password-reset session needs OSVM commit e6c4c5cfa (or a compatible backport
 in its selected OS input before retrying; this initiative did not touch it.
 
 Generic SSH stdin forwarding, DNS graceful shutdown, and the broader OS CI
-failures are separate follow-ups documented here. The Intel livepatch job uses
-an unchanged OS machine/kernel test and remains in progress; do not report the
-whole OS pipeline as green. No current-head workflow was cancelled or blindly
+failures are separate follow-ups documented here. The Intel livepatch job passed; all jobs are complete. The three investigated
+suite failures mean the whole OS pipeline remains red. No current-head workflow was cancelled or blindly
 rerun. Repository runner-status API access is also unavailable (403); no further
 credential/access changes were attempted.
 
@@ -527,3 +570,364 @@ at its deployed head and will rebase again before any future integration.
 Read-only handoff check found no dedicated vpsAdminOS worktree under the
 password-reset slug. Select or attach a source containing the companion OSVM
 fix there; do not assume an existing OS checkout can simply be rebased.
+
+Final CI result arrived just after coordination checkpoint175313b: Intel
+livepatch passed, all jobs are complete, and the OS workflow is failed only for
+the three investigated suite cases. The local read-only watch exited normally;
+no workflow or watch process was cancelled. Updated final CI artifacts/state
+remain in the working tree under the rule against per-result tracking commits.
+Removed the reproducible downloaded suite bundles after committing curated
+evidence. No further required implementation, deployment or live validation
+work remains; feature integration and the documented independent issues remain
+for follow-up. Both owned clusters remain stopped with retained disks.
+
+## Per-disk implementation quick verification
+
+Core generic descriptor/preparation, rootDisk export/legacy input, per-disk
+QEMU launcher policy and RSpec VM fixture implemented. Test/debug shared state
+and --fresh implemented, including a parent lock registry that closes inherited
+locks in forked workers; state locks cover result publication and worker errors
+join remaining workers before returning. This avoids orphaned work and locks
+retained by unrelated worker children. New unit cases exercise these paths.
+
+OSVM118/0 and test-runner233/0 passed; later added executor/CLI coverage is being
+verified. The shell-launcher Nix check passed without any kernel/VM build
+(four small derivations, deliberate failed-copy fixture retained its old data).
+Both new VM configs evaluate. Consumer contract3/9 passed. RuboCop clean.
+Initial shell/RSpec load-path/TMPDIR issues are recorded in the durable note;
+Minitest in the available Ruby does not include mock/stub, so consumer fixtures
+verify the constructor boundary directly without that dependency.
+Upstream staging remains3eaf7b732 and organization master0a9c974; no rebase needed.
+Workspace feature rebased onto shared master175313b before the next pin/review.
+Overcommit requested renewed configuration signing after entering the normal
+root bundle; inspected the unchanged configuration and signed it normally.
+No live cluster action has run in this follow-up.
+
+Core commit872222439 and organization consumer50c91f1 prepared. Full runner
+unit suite235/0 now passes, including fresh/debug CLI aliases, constructor
+forwarding, lock contention, inherited locks and worker cleanup. OSVM118/0,
+consumer3/9, RuboCop and Nixfmt pass. Both image-reuse checks passed unchanged.
+OSVM/Nix disk behavior and test-runner CLI/state ownership are separate functional
+commits; the consumer follows the shared API in its own commit. Deployment pins
+will be separate from functional changes. Mandatory review covers these deltas
+from the previously deployed/reviewed heads; earlier deployed history is retained.
+
+All follow-up changes committed cleanly for review:
+OS93c47378912af5955b3e0d2321ab7b7740482e72 (pushed),
+organizationf225b2acd95da50556afb95d7eb0223531485d7d (pushed),
+workspace944d9f09bca949c18c7cf6e9846153fbc6292b68 (local after rebase).
+Workspace deployment contract3/14 passed. Only extension and OS smoke-input
+lock nodes changed; generic runtime dependencies remain unchanged.
+Mandatory general/architecture/risk reviews running with sol/xhigh; scope
+follows when a slot frees. See disk-review-packet.md. OS CI34641542401 and
+RSpec34641542362 triggered automatically by publication; RuboCop34641542358
+already green. Organization CI34641602361 running.
+
+### Per-disk review and remediation
+
+All four mandatory lanes completed at the packet heads using gpt-5.6-sol/xhigh.
+General, architecture and scope reported the same Important finding; risk
+reported it as Advisory. Reconciled as Important: evaluator children closed
+their own lock, allowing concurrent state access after parent exit. Fixed
+narrowly in amended OS commit227d590c9de6fcae8b589c6b517dcab47299092c: with_lock
+yields its FD and fork keeps the owning FD while closing unrelated worker FDs.
+The two-state process regression proves both behaviors, and the full runner
+suite passes235/0 after the fix. Normal commit hooks pass. No new public contract
+or design boundary, so focused verification satisfies review remediation; no
+review rerun required. Long integration checks can now start.
+
+Installer regression attempt fails during evaluation with null revision in
+os/modules/installer/cd-dvd/channel.nix. The identical command against deployed
+OS e6c4c5cfa reproduces it. Default revision is nullable; flake snapshots and
+worktrees lack the .git directory used by the old metadata detection. This is
+an existing installer-source issue, not caused by disk preservation. Keep it
+separate; firmware disk handoff has unit coverage and remaining VM checks run.
+
+OS old-head RSpec/RuboCop and both livepatch jobs pass; broad suite pending.
+Organization old-head CI34641602361 passed. Ambient git push invoked another
+bundle's Overcommit context and refused before publication; rerun in the root
+Nix shell. Exact pin resolution attempted before successful push returned404;
+no lockfile change from that attempt.
+
+### Per-disk integration progress
+
+Final reviewed runtime heads: OS227d590c9, organization4499ef78682ad61c85bb33dd825f144bebc24574,
+workspacee890598a2f6068f353e6d00981f2b784e0b128f2, all pushed. Only outdated
+OS CI34641542401 was cancelled after force-push. New OS CI34642943769 runs;
+RSpec34642943778 and RuboCop pass. Organization CI34643064655 runs.
+Full local organization flake checks pass; packaged smoke passes eight configs
+and both runner loads. Workspace contract3/14 passes; package built at
+/nix/store/9qm3s1pbkgl4cfyszq3qlr571ihs73g2-dev-workspace-0.2.0.
+
+NixOS driver passed. CLI accepts one glob only: the initial multiple positional
+selectors only ran driver/nixos. Corrected remaining selection to a brace glob.
+Multi-script start-stop uses #alpine-latest, not #alpine. Selected scripts were
+verified from printed list. New disk fixture hit a data-marker failure after
+root-marker retention passed; investigate SATA device identity before accepting.
+vpsAdminOS test VMs currently stall at early boot, unrelated to data reset so far.
+
+Installer workaround uses an isolated git archive of committed227d590c9 plus
+its actual .git-revision, the supported release source metadata format. The
+original snapshot evaluation limitation remains separate. Dry-run succeeds
+without a kernel build; the real installer test is running. No project code
+changed for this workaround.
+
+Starting authorized profile switch after package checks. For retained vpsAdmin
+roots, recovered the prior rendered configuration lzlj8qny14r29j7gbch76pb6dxdgl2i8
+with the exact previously activated closures. A temporary bootstrap retains
+the installed provider's lifecycle/process/bridge checks and uses that config
+for its first boot, under the runtime's actual shared generation lock. New
+runner will read legacy diskImage through generic normalization. Subsequent
+update and restarts use unchanged stable commands. No disk reset, source
+worktree swap, or password-reset-session mutation. Bootstrap prepared only.
+
+Disk fixture failure diagnosed: the guest assigned root=sdb, data=sdc, scratch=sda
+in the mapping probe. The fixture had written raw marker bytes to variable
+sdX names. Fixed only the new fixture to use its configured PCI/AHCI paths,
+assert block devices, and bind its ZFS pool to the first SATA port. Committed
+ea362b3abeb414498be2302f883847cb9c0acff3 after evaluation and normal hooks.
+This is a narrow test correction of reviewed behavior, not a driver change.
+Interrupted only the obsolete fixture evaluator2533876 with SIGINT; it cleaned
+up its VMs and released its own state lock. Other selected tests continue.
+Corrected fixture runs in its own state.
+
+Debug-fresh created a root marker, test --no-destructive ran the complete NixOS
+driver successfully, and later debug verified the same marker unchanged. Both
+modes resolve the same hashed directory. A new debug --fresh check follows.
+Early OS boot progressed after several minutes; kernel-only diagnostics reached
+mem auto-init clearing, so the earlier apparent stall was slow initialization.
+Do not misreport this as a confirmed kernel hang. Installer built from the
+exported revision and reached firmware boot with no kernel compilation.
+
+User requested using ../../machines/vpsadminos/with-tank.nix for the disk
+fixture. Replaced the repeated pool module/disk definition with that helper,
+passed the stable pool layout through its config argument, and appended the
+scratch disk to its returned disk list. The helper supplies the preserved
+10G disk and its standard {machine}-sda.img filename. Evaluating the generated
+configuration before committing; no runner or deployed cluster behavior changes.
+
+Follow-up acceptance at22:46: both retained clusters are ready over bridge.
+vpsAdmin API VPS1/hostname and node host/container markers pass. Standalone OS
+host marker passes; its retained packaging-smoke container initially was not
+visible because osctld pool import was still in progress. Once tank became
+active, the existing container started and its marker passed. No recreation.
+Both stable provider update commands are running.
+
+The helper-reuse commit a8de619ef is committed/pushed; normal hooks and raw
+configuration evaluation passed. Compared with the running ea362b3ab fixture,
+only the default OS data-disk filename and source-dependent OS paths change;
+test script and other machine settings are identical. Organization smoke pin
+remains ea362b3ab because a8 changes only this independent test fixture.
+
+Real debug/test/fresh sequence is complete: retained marker survives test
+--no-destructive and reopening debug; debug --fresh removes it once, then a
+new marker survives an in-session VM restart. Normal test then passed and
+removed all managed images.
+
+Installer first example hit its900-second boot deadline. The same guest then
+continued into userspace, prepared both target disks and entered installation;
+remaining examples continue. This is a failed local check, not a green result.
+The observed early boot/memory initialization delay needs to be distinguished
+from disk lifecycle failures. No kernel source/configuration was changed.
+
+At22:47, df showed /dev/shm48GiB/48GiB full. Independent runner reservations
+do not account for the combined integration processes and both clusters. This
+is a validation orchestration fault: reduce the owned VM load before judging
+boot timeouts. OS live update passed with current a8-derived system closure
+4rcfi67g5ab8zmxr9mn3a7cjl62z8zl4; retained host/container markers passed.
+Stopping that cluster normally to free8GiB, retaining its image.
+
+At22:49, the old corrected fixture also exceeded its pool readiness deadline.
+Its NixOS assertion had passed; OS boot had consumed most of the900 seconds.
+Interrupted only owned evaluator PIDs2533889,2717662,2739939 (identity checked)
+to release disposable VM backing memory and rerun the affected driver/fixture/
+module checks under one bounded runner. Installer continues with4GiB.
+No retained cluster images were removed.
+
+Both stable live updates returned0. vpsAdmin copied/activated the a8-derived
+closures on services, node1 and both DNS guests, then completed seed/pool
+refresh. Standalone OS passed update and retained markers, stopped cleanly,
+and is restarting with the new configuration over bridge. The affected test
+VMs were cleaned up; /dev/shm dropped to16GiB used before serial reruns.
+
+Standalone OS final restart passed at22:54: hostname dev-os1-updated, current
+closure4rcfi67g5ab8zmxr9mn3a7cjl62z8zl4, original host/container markers,
+container start and stop. Stable stop returned0 and retained its disk.
+vpsAdmin after-update API/node markers passed. Its stop used the known timeout
+fallback during DNS shutdown; repeated stop confirmed not running/cleared state.
+Stable vpsAdmin restart now uses current a8-derived configured closures.
+
+The bounded fixture still lacked a pool after boot with /dev/shm capacity
+available. Interrupted only its evaluator2926053; remaining serial tests
+continue. Debug at current a8 showed /dev/disk/by-path is absent on vpsAdminOS.
+Its stable QEMU by-id links are QM00005(tank/AHCI0) and QM00007(scratch/AHCI1),
+while sdX was again swapped. This is an additional fixture error, separate
+from the earlier aggregate-memory fault. A2GiB diagnostic VM created/imported
+tank using the available ID and started Alpine preservation successfully.
+Prepared a narrow fixture correction: by-id for OS, explicit bounded device
+check before pool wait, and2GiB RAM for this one-container test. NixOS paths
+stay as already verified. No OSVM/runtime/kernel changes.
+
+vpsAdmin stable restart returned0 with current configured closures. Final
+API/data checks and VPS1 stop/start are running before final stop.
+
+Final live cluster checks passed. After stable vpsAdmin restart, API VPS1
+retained the expected hostname, both host/container markers passed, and API
+stop/start completed. Markers passed again afterward. Final vpsAdmin stop
+returned0 without timeout fallback; both stable status commands report stopped
+over bridge. Retained images remain. Installing the final pin-only package.
+
+The fixture quick JSON check caught that direct OS VMs ignore top-level
+machine.memory; moved the setting to boot.qemu.memory in the with-tank config
+argument. Final rendered memory is2048 and expected by-id references appear
+in the script. The2GiB diagnostic pool/Alpine-container probe passed; its VM
+stopped and disposable images were explicitly removed before closing debug.
+
+Fixture-only commit1b6566219 passed JSON checks and normal Nixfmt/commit hooks.
+Upstream staging fetched unchanged at3eaf7b732 before push. Final corrected
+fixture runs in separate disposable state; kernel/OS-driver tests continue in
+the bounded serial runner. Installer installation step passed in1433 seconds;
+its log shows cached Linux with module/initrd assembly, no kernel compilation.
+It is now booting the installed disk shared between the two VM definitions.
+
+Final profile switch completed at23:11 to1kvgk55zc6z0j2nabiljhxq2m0yqll7q.
+Router, portal, Codex and tmux units are active. Final image inventory: four
+vpsAdmin images(services root, both DNS roots, node tank) and one standalone
+OS tank image; no readiness markers remain. Removed obsolete temporary
+bootstrap wrappers after stable restart acceptance. Latest OS head1b6566219
+is pushed and CI34648101590 runs; superseded34645415490 cancellation requested.
+Package input remains ea362b3ab, which contains the final runtime behavior;
+subsequent commits only correct the independent preservation test fixture.
+
+Post-switch pending reconciliation initially showed failure because its timer
+started before the generation switch and waited across the transition. Logs
+explicitly rejected that superseded command. Rerunning the installed unit
+completed with Result=success/ExecMainStatus=0. This exercised the intended
+generation guard, not a package incompatibility. Main runtime services stay
+active. Curl's ambient/system CA bundle does not trust the internal issuer;
+HTTP boundary probing uses no credentials and disables TLS verification, as
+separate evidence from service health. No certificate/configuration change.
+
+Final disk fixture OS retention example passed in302.72 seconds: pool and
+container markers survive restart, temporary-root marker disappears and
+scratch reads zero. Explicit reset example is running. Firmware install
+rebuild passed in342.47 seconds; original suite has only its first-boot
+timeout failure, and the exact first-example recheck remains in progress.
+
+Performing a read-only current provider config evaluation after the fixture
+commits: installed provider environment, lifecycle lock and runtime shared
+generation lock are retained; only config action evaluates cluster-config.text.
+Compare NixOS toplevels with those activated on retained roots to ensure the
+next start at current head does not reference a missing closure. No VM starts
+or disk changes are part of that evaluation.
+
+Final fixture1b6566219 passed all3 examples and cleanup in605.43 seconds.
+The current installed-provider evaluation changed NixOS toplevel paths after
+the final fixture/package-source changes: services m110sxnianxaygxhbkb59yc4f9ind3rw,
+DNS primary gf7s109wvfkkq3fmd8cfv2p410nk6952 and secondary
+zxgdxgqw7lfjp9skgxq9qr7qcqav8i45. Those differ from the a8 closures activated
+during full live acceptance. To leave the retained roots bootable at final
+source, bootstrapping their known a8 config4gsim4ir37nznf9sj6yf7ljdhgx1ap1g
+using the final installed provider/runtime generation guard and existing
+provider lifecycle/identity/bridge checks; then stable update all and verify
+the final configured NixOS closures exist before stopping. This is a closure
+refresh, with no additional code/pin change or disk reset.
+
+Installer first-example recheck passed in553.93 seconds with the same rendered
+ISO/config,4GiB RAM and normal900-second boot timeout, including channel
+registration and all installer-tool commands. Stopped the diagnostic VM,
+destroyed its disposable images and exited Pry cleanly(return0). Original
+suite stays failed for its first timeout; all remaining5 examples passed,
+so all6 behaviors are validated across the original run and exact recheck.
+
+## Final verification and handoff (September 12)
+
+- The overnight local OS driver completed successfully in 1725.26 seconds.
+  The bounded command's nonzero aggregate result includes an obsolete fixture
+  that was deliberately interrupted; module-autoload and the OS driver passed.
+  The final fixture ran separately and passed with normal image cleanup.
+- Downloaded final CI run 34648101590 and its failed suite artifact. All
+  relevant VM/disk/installer tests pass, including the full installer in one
+  run. Both unexpected failures match the prior staging monitor-file/mount-option
+  failures. Preserved exact excerpts and job results in the portal artifacts.
+- Final installed stable `vpsadmin-devcluster update <slug> all` returned 0.
+  Services, node1 and both DNS guests activated the final configured closures.
+  All three NixOS guests passed active-toplevel equality and validity checks
+  for every closure reference. API VPS1 and host/container markers passed again.
+- Final stop returned 0 through the existing 120-second fallback. The DNS
+  primary console showed the control daemon's 90-second systemd stop job.
+  Runner PID 3000879 and all four QEMU PIDs exited. A repeated stable stop
+  confirmed it was not running and cleared stale readiness metadata. Both
+  stable status commands now report stopped, single topology, bridge network.
+- Retained image sizes: services root 12884901888 bytes; each DNS root
+  2578448384 bytes; each provider's node tank 21474836480 bytes. No retained
+  image was deleted. Final fixture and installer recheck have no images left.
+- Removed the temporary final bootstrap/config-evaluation wrappers and private
+  captures after recording sanitized results. The final package remains
+  1kvgk55zc6z0j2nabiljhxq2m0yqll7q; stable dev-session resolves to that store
+  output. Portal, router, Codex and tmux services remain active.
+- Remote feature refs match OS 1b6566219, organization 60649982 and workspace
+  3b729b46. All four project worktrees are clean. No further source/pin changes,
+  merge, session closure, archive or deletion were performed.
+- Handoff: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-09-11-devcluster-packaging-investigation/
+
+## September 12 history cleanup and deployment
+
+OS rewritten head 15802517e was pushed with an explicit lease against the
+previous 1b6566219 remote head. Organization c4df3838 and workspace 1de69c67
+are committed and pushed. Targeted Nix updates changed only the organization,
+OS and inherited OS Nixpkgs nodes; generic runtime dependencies are unchanged.
+Normal OS hooks pass. No implementation review rerun is warranted for the
+byte-identical feature patch; prior reviews and narrow remediations remain
+applicable, with mapping in history-validation.md.
+
+Final-head OS RSpec and RuboCop Actions pass. CI 34686156204 build/cache passes,
+including both disk reuse checks; VM suite and livepatch jobs run. Organization
+CI 34686202032 runs. Local full organization check/smoke and workspace package
+build are in progress. Both retained bridge clusters remain stopped; the known
+bootable vpsAdmin config remains GC-rooted for the final closure refresh.
+
+Profile switch returned 0 to aamx7bqmg406w3zrfnvpd60knhrgps4s; stable command
+resolution and router/portal/Codex/tmux service health are verified. Both retained
+bridge starts are now running, vpsAdmin with its guarded known-config bootstrap
+and OS through the normal installed command. Final OS AMD and Intel livepatch
+Actions both pass; full suite and organization checks remain in progress.
+
+Final organization flake check, eight configuration evaluations and both runner
+loads pass; organization Actions 34686202032 passes. Standalone OS passed live
+update and ordinary restart at closure wpspxy2wib658ajdnsh8azsq46rz2l4q, with
+unchanged hostname, tank marker and container marker. Its final stop returned 0
+and retained the tank image. Two premature validation attempts were diagnosed:
+provider start waits for the VM control channel, before SSH and osctld metadata
+readiness. A bounded service-readiness probe then ran all marker assertions
+once successfully. No product behavior changed; see the new readiness note.
+
+vpsAdmin stable update returned 0 and all three NixOS guests passed current
+toplevel equality and validity of every closure reference. API VPS1 and both
+markers pass. It is now undergoing normal stable stop/start on the exact new
+configuration; final API lifecycle and disk inventory will follow.
+
+The user authorized default-branch integration using the passing shorter
+verification, without waiting for full CI. Both final cluster stops returned 0
+(vpsAdmin through its existing DNS timeout fallback and repeated stop), and
+both stable statuses report stopped/bridge. API stop/start and final markers
+passed. OS staging and organization master are unchanged since rebase. Shared
+workspace master advanced to 941bf0ae with another session's tracking commit;
+rebase only the workspace feature onto it before fast-forward integration.
+No other session's tracking files are modified by this work.
+
+## Resource cleanup completed
+
+User requested cleanup. Both stable provider resets returned 0. All four exact
+worktree heads were proved ancestors of freshly fetched remote defaults and
+removed without force through dev-session worktree remove. Branches and saved
+portal head metadata remain. Tracking, reviews and the NFS handoff are retained.
+No archive, session deletion, branch deletion, global credential removal or
+other-session cleanup was performed.
+
+The already-finished feature CI was inspected during cleanup: 77/80 tests pass.
+The NFS teardown crash recurs with the exact previous stack; the monitor-file
+failure also matches. The third failure is Alpine DNS/HTTP-404 setup failure
+while installing Python, before the memory-view assertions. All six driver
+tests pass. The standalone handoff and cleanup-ci-evidence.txt contain the
+new evidence. Downloaded bulk logs were removed; no full CI wait or rerun.

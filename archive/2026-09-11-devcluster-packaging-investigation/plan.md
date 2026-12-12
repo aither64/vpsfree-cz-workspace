@@ -160,3 +160,77 @@ The existing vpsAdmin120-second stop fallback is shorter than sequential DNS
 service shutdowns. It stops the owned processes but can leave stale PID/readiness
 files, cleared by another stop. Retention passed after such a stop. Improving
 graceful shutdown remains a separate follow-up. No cluster data reset is needed.
+
+## Accepted per-disk preservation follow-up
+
+The user approved implementation of the per-disk plan after reconciling test,
+debug and --fresh. This section supersedes the root-specific API above.
+
+- Every managed file disk has preserve=true by default, optional source image,
+  and blank-image size. preserve=false recreates on every actual start. NixOS
+  rootDisk uses the same descriptor; old diskImage input remains readable.
+  Preserve root filenames and attachment order. Replace files atomically.
+- test deletes managed disks on exit; --no-destructive and debug retain them.
+  --fresh resets all managed disks once per evaluator/attempt, including debug,
+  not between VM restarts or examples. External files/block devices are untouched.
+- test and debug share the existing hashed test path, with a nonblocking lock
+  held before config/log/disk changes through cleanup. Old debug directories
+  are left untouched, without migration or fallback (explicit user decision).
+- vpsAdminOS writable disks already survive restart and must continue to do so.
+  Its direct-boot temporary root stays temporary; firmware installation shares
+  existing disk paths across installer and installed VM definitions.
+- Update both QEMU launchers, OSVM/test-runner tests, Nix image checks, docs,
+  organization consumer/capability checks, smoke inputs and workspace package pin.
+- Verify unit suites and quick checks; commit and run all four mandatory review
+  lanes at xhigh before VM tests and deployment. Run driver/nixos,
+  driver/vpsadminos, system/install, dist-config/start-stop,
+  kernel/module-autoload and new RSpec-style disk scenarios. Validate both
+  development clusters over bridge and retain their existing data.
+- The default NixOS root behavior intentionally changes to reuse; explicit
+  rootDisk.preserve=false retains per-start recreation when needed. Retained
+  roots still need the selected closure copied/activated before changed boots.
+  No disk conversion, production DB/API/protocol/kernel change or coordinated
+  node update is required. Publish matching OSVM/provider revisions before
+  deploying the profile; rollback only to a persistence-capable pair.
+- Reuse this initiative, keep branches unmerged, stop only its clusters after
+  acceptance and retain disks. Password-reset remains untouched.
+
+## Accepted history cleanup and kernel handoff (September 12)
+
+- Deliver a standalone nfs-livepatch-handoff.md with confirmed kernel selection,
+  exact failure/crash evidence, source revisions, reproduction commands and
+  unresolved compatibility questions. Kernel/NFS/livepatch fixture repairs
+  belong to another session; the proposed kernel port here was withdrawn.
+- Squash the six OS feature commits into the final per-disk implementation
+  (including all fixture corrections) and a separate test-runner mode/locking
+  commit. Verify final-tree equality with 1b6566219 before rebasing, then fetch
+  and rebase onto current staging without changing the accepted behavior.
+- Update organization and workspace pins to the rewritten final OS revision;
+  push rewritten branches with explicit leases. Retain the unmerged branches.
+- Run quick checks and reconcile mandatory review evidence with the rewritten
+  series before long integration. Monitor exact-head CI and investigate new
+  failures; the handed-off failures remain failures, not acceptance evidence.
+- Build/deploy the updated development profile. Preserve known-bootable
+  configurations for retained roots, copy new closures before changed boots,
+  verify both bridge providers and data markers, then stop them retaining all
+  five disks. Do not reset, merge, archive, delete or close the session.
+- History and pin changes introduce no new disk format, API, mode semantics or
+  node coordination requirement. The existing retained-root closure ordering
+  and persistence-capable rollback constraints still apply.
+
+## September 12 integration authorization
+
+The user explicitly authorized merging into default branches after the shorter
+verification and directed us not to wait for full OS CI. All short checks and
+both live-cluster acceptance runs passed. Integrate OS into staging, the
+organization extension into master and workspace pins into shared master with
+fast-forward-only history. Fetch each target first; retain branches and the
+open session. Full OS CI is informational, not a merge gate for this decision.
+Kernel/NFS work remains in its separate session.
+
+## Resource cleanup
+
+After integration the user requested cleanup. Remove only this initiative's
+stopped test clusters and clean worktrees, using stable provider/session
+commands. Keep branch refs, tracking, reviews and the standalone kernel handoff.
+This resource cleanup does not archive or delete the session.
