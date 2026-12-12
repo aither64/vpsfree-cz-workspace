@@ -430,3 +430,75 @@ and unchanged details using DOM checks without screenshots. Fold into the WebUI
 commit, preserve API/locking patches, refresh the exact KB pin, run the required
 review and relevant checks/CI. The live WebUI bind mount needs no API restart or
 seed reconciliation for this presentation-only change. Preserve all review data.
+
+## Purpose eligibility and documentation placement (2026-09-17)
+
+Implement optional usable_for=vps|export on Network, IpAddress and
+HostIpAddress Index. It includes any-purpose networks and preserves exact
+purpose filtering; both supplied filters intersect. Reuse a small Network
+mapping and apply SQL filtering before pagination/counts without changing
+visibility or assignment eligibility. WebUI Networking and DNS lists/selectors
+use usable_for=vps; campaign candidate/release behavior is unchanged.
+
+Keep feature behavior in docs/ip-release.md; consolidate ownership/accounting
+invariants in docs/ip-locking.md. Create docs/ip-ownership-operations.md for
+repeatable audits/reconciliation/recovery and
+docs/upgrade-ip-ownership-reservations.md for the legacy multi-location schema
+and writers to campaign migration20260909170000 plus coordinated ownership
+writers. Preserve all audit, writer-ordering, registration freeze, notification
+registry, discovery and rollback requirements. Temporary schemas and site
+overlay rollout belong in this session's rollout record. Readers are API
+consumers, subsystem maintainers and operators; no release number is invented.
+
+API, WebUI and documentation have separate commits. Extend API and browser
+regressions, normalize locales, check Markdown references, review committed
+changes before focused integration tests. Push and monitor CI, update the exact
+KB contract pin and check it; no screenshots. Preserve review data, hold the
+live WebUI on its current forms until the API supports usable_for, and suppress
+repeat development seeding during the services update. No database migration,
+notification-template change, reset, production deployment or lifecycle action.
+
+
+Review runtime source selection: keep the existing vpsAdminOS d4012a723 revision
+for this API/WebUI-only update. The development helper otherwise follows shared
+origin/staging. A detached, unchanged per-session vpsadminos source worktree
+pins that existing runtime; no OS feature branch or code change is introduced.
+# Automatic closure after release (2026-09-17)
+
+A successful nonempty release closes its campaign in the same final database
+confirmation as ownership, quota and release markers. It also clears claims
+for retained addresses without changing their ownership or reasons. Failed
+preparation/rollback and empty attempts keep an otherwise open campaign open.
+The release actor and attempt time identify closure, consistent with release
+markers. Existing explicit closure remains available during cleanup and does
+not cancel the prepared batch; successful release records its own closure.
+
+Member Keep and both administrator exemption actions already require an open
+campaign under its row lock. Verify these checks through the API and stale
+model instances, plus successful/failed transaction completion and browser
+controls. No new schema, generic locking or transaction protocol is needed.
+Older pending chains lack closure confirmations and require explicit closure
+after verifying success. Update the existing development services without
+resetting data and close campaign #1 after verifying its completed release.
+Document feature behavior in docs/ip-release.md and this rollout in session
+records. Refresh the exact KB pin; no screenshots or publication are needed.
+
+## Default-branch integration and channel update (2026-09-17)
+
+The user authorizes merging the initiative into default branches and updating
+the vpsadmin channel in vpsfree-cz-configuration. Rebase the vpsAdmin feature
+onto current master, preserving the reviewed functional commit split; compare
+the patches and verify the resulting head. Refresh the KB exact revision pin,
+integrate vpsAdmin, notification templates and KB through fresh temporary
+target worktrees with fast-forward-only merges, and retain all feature refs.
+Capture portal comparisons before integration. Add configuration as an affected
+repository on the same initiative branch/worktree; update the vpsadmin channel
+with confctl and include its matching notification overlay pin. Preserve
+unrelated channel pins. Validate, review any substantive delta, and integrate
+the configuration update into master. Monitor the resulting CI.
+
+This is source integration and a configuration pin update, not authorization to
+deploy production services. The ownership audit, coordinated writer rollout,
+older-chain draining, registry/template ordering and rollback restrictions in
+docs/upgrade-ip-ownership-reservations.md still apply to a later deployment.
+Keep the development cluster, session and existing worktrees open.

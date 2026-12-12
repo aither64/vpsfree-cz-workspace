@@ -1,3 +1,36 @@
+## Default-branch integration (2026-09-17)
+
+KB aaecac90b9b4f6403a929af774634be7056b2b77 is merged into master and pins
+integrated vpsAdmin a65a4dfeb92a59df4a80a737a20bcbf8558793ff. Full bin/check
+passed in63s; the temporary integration checkout also passed the semantic
+contract (45 controls, 36 paths, 35 concepts, 3 selectors). The final rebase
+preserves all feature patches; only upstream package dependency metadata
+changed. The OS pin, pages and captures are unchanged. No screenshots or wiki
+publication. Hosted Check35245593084 passed. Runtime35245593113 was still
+running at the last captured status; the user explicitly accepts API Specs
+without waiting for the remaining integration/runtime workflows.
+
+## Automatic closure follow-up (2026-09-17)
+
+KB86a30712d70c945d9b02f276e17ddda4154d49da pins published vpsAdmin
+b6b8137befead5975cac32783eb83fd8ab123471. Full bin/check passes on this exact
+revision, with no contract drift. Existing managed pages and captures do not
+cover the campaign closure state; no labels, routes or semantic IDs changed.
+Only the five pin files changed; the OS pin and capture/page content are
+preserved. No screenshots or KB publication. Hosted Check35229126873 and
+managed runtime35229126808 both passed at this exact final head.
+
+## Purpose eligibility follow-up (2026-09-17)
+
+KB043d67e07f11fe436219effa380f0ed4dba53930 pins published vpsAdmin
+e305efe2d223b6371842c3ec1c2a6d3422148442. Full bin/check passes on this exact
+pin (including60 concepts/120 variants). Only the five pin files changed;
+OS6bdf458, managed pages, semantic controls and capture bindings are unchanged.
+The filter correction and guards preserve existing control intent, routes and
+labels; no contract drift was reported. No screenshots were generated and no
+KB page or production write is part of this follow-up. Hosted Check35216043422
+and managed runtime35216043536 both passed.
+
 ## Final batch revision (2026-09-16)
 
 KB `13fdab021319c3654b86175095a62e3365d322e9` pins published vpsAdmin

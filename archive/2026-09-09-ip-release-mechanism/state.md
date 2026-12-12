@@ -1,6 +1,268 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
+
+## Default-branch integration (2026-09-17, merged and verified)
+
+User authorized default-branch integration and the vpsadmin configuration
+channel update. Existing explicit session selection remains authoritative;
+DEV_SESSION_SLUG is absent and dev-session current finds no process session.
+No new initiative, deployment, reset or lifecycle action is needed.
+
+vpsAdmin rebased cleanly onto ced67485e6ed8ea1aad7b97f4cdbcc7b19063e35.
+New feature head a65a4dfeb92a59df4a80a737a20bcbf8558793ff is published with
+an explicit lease against b6b8137b. All15 patches are identical in range-diff;
+the only final-tree delta is upstream's packaged net-protocol dependency bump.
+The completed reviews remain applicable; no new design or runtime change.
+Portal comparisons captured for vpsAdmin and notification templates before merge.
+Template checker passes against the new vpsAdmin revision. Luna monitors the
+new-head CI and checks the KB's matching five-file pin refresh.
+
+Configuration feature worktree added at
+worktrees/2026-09-09-ip-release-mechanism/vpsfree-cz-configuration, branch
+2026-09-09-ip-release-mechanism, base52175f81961c36eaecdb15c7c2cd0bc2503c42d9.
+Its first checkout completed but the post-checkout hook lacked ambient gems;
+Nix-shell bundle install and overcommit installation/signature succeeded,
+without bypassing hooks. Registration is retried against the existing worktree.
+Registration succeeded. Its detached vpsadminos source checkout intentionally
+remains unregistered; it is not a feature branch and must stay available for
+the live review cluster's fixed runtime source.
+
+vpsAdmin a65a4dfe and templates f275bf35 are integrated into origin/master
+through fresh detached target worktrees and fast-forward-only merges. Target
+quick checks: CI selector16/55 and template flake checks pass. Hosted template
+Check35244555440 passes. The current feature-head vpsAdmin runs also validate
+the merged SHA; no separate new master run was visible in the initial inventory.
+
+Configuration generated commit f01bd80413532e21d7e981ec25b3b8e4c8ed0c0c is
+published. Used confctl inputs channel update --commit --no-editor
+'{vpsadmin,vpsfree-notification-templates}'. Only vpsadminServices (c38839d5 to
+a65a4dfe) and vpsfreeNotificationTemplates (6ebfb6f1 to f275bf35) lock nodes
+changed; all other inputs are identical. All hooks passed, retaining generated
+changelog text despite advisory line-width warnings. No new code/design change
+requires review reruns: the completed substantive reviews remain applicable,
+while the KB/configuration deltas are mechanical revision pins. Configuration
+comparison captured. Luna is assigned the exact API/WebUI/mailer container
+builds and current-head CI. A second fresh watcher hit the thread limit, so the
+existing related-batch watcher retained the work. No production deploy.
+
+All four exact feature heads are now integrated into remote master:
+
+- vpsadmin: a65a4dfeb92a59df4a80a737a20bcbf8558793ff
+- vpsfree-notification-templates: f275bf35abc0dc501881b5af78b1e19fb98aec68
+- vpsfree-kb-contracts: aaecac90b9b4f6403a929af774634be7056b2b77
+- vpsfree-cz-configuration: f01bd80413532e21d7e981ec25b3b8e4c8ed0c0c
+
+All portal comparisons were captured before integration. The final KB pin
+preserves the OS input and all page/capture content; full bin/check passed in63s
+and the temporary target passed the semantic contract. Configuration built
+api1, webui1 and vpsadmin1 successfully in167s, generation
+2026-09-17--18-10-40. The configuration target's channel listing confirms the
+two final revisions. Logs: /tmp/ip-release-merge-{kb-check,config-build,
+config-target-channels,kb-target-check}.log. No kernel source build or deploy.
+
+The Luna batch again withheld completed local results while observing CI.
+Main interrupted only its monitoring turn, requested an ownership inventory,
+and accepted the preserved exit0 results/logs without rerunning either check.
+No CI/tests were cancelled. Luna now has a simple CI-only assignment for
+vpsAdmin integration35244190606/API35244190679 and KB
+Check35245593084/runtime35245593113. Current-head i18n35244190496,
+libnodectld35244190330, migrations35244190720, RuboCop35244190727,
+PHPUnit35244190507 and notification templates35244555440 already pass.
+No active superseded jobs were present in either force-push inventory.
+
+Latest user direction: do not wait for CI; API Specs is sufficient. API Specs
+35244190679 was the only remaining required hosted check. Leave integration
+and KB workflows running without awaiting or cancelling them. The watcher was
+instructed to stop only its local four-run monitor and observe API Specs to its
+terminal result. All local verification and merges already succeeded.
+The saved final-monitor artifact also proves KB Check35245593084 passed.
+Integration35244190606 and KB runtime35245593113 were in progress when their
+observation ended and remain unawaited by user direction. API Specs subsequently
+completed successfully at a65a4dfeb92a59df4a80a737a20bcbf8558793ff, including
+the full platform topic and exact-once coverage. The watch command exited0;
+log: /tmp/ip-release-merge-api-watch.log. The four-run
+local monitor was stopped(exit130), without cancelling any GitHub workflow;
+the narrow gh run watch command completed under Luna's ownership. No required
+implementation, integration or verification work remains for this request.
+Production deployment was not requested or performed. Updated plan/state and
+curated records remain in the coordination working tree because the day's
+consolidated tracking checkpoint already exists. Project changes are committed
+and pushed. The stable session URL remains
+https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-09-09-ip-release-mechanism/.
+
+The original feature worktrees, retained branches and live review cluster are
+untouched by lifecycle operations. Fresh detached integration checkouts live at
+/tmp/ip-release-merge-target-{vpsadmin,templates,kb,configuration}; configuration
+has only shell-generated .bin/.bundle files outside tracked content. The session
+remains open and active while the review cluster is retained.
+
+## Automatic campaign closure follow-up (2026-09-17, deployed and verified)
+
+The user found that successfully released campaign #1 remained open. Implemented
+closure in the release batch's existing final confirmation, including removal
+of claims for retained addresses. No ownership, quota, locking protocol or
+schema redesign. Empty/failed attempts do not automatically close an open
+campaign. Existing member Keep and administrator exemption methods already
+serialize on the campaign and reject closed campaigns. API, stale-instance,
+transaction success/rollback/fatal and browser checks cover these restrictions.
+
+Deployed and published vpsAdmin head is b6b8137befead5975cac32783eb83fd8ab123471.
+New runtime changes are only in transaction_chains/ip_release/release.rb.
+All hooks passed; four standalone read-only Astra/xhigh reviewers completed
+(native fresh-reviewer spawn again hit the retained thread limit). Important
+timezone-dependent test assertion fixed; advisory transient completion/edit
+deadlock accepted with the existing daemon DB retry, without generic locking
+changes. See review-close-results.md. Initial API76 had60 pass and16 failures
+from that single helper; corrected focused5/0, engine success/rollback/fatal3/0.
+Engine initially failed to load a missing shared RSpec gem file; isolated
+BUNDLE_PATH succeeded. Initial -e alternation selected0 cases; corrected
+line-selected run proved5. The full local Networking/DNS browser integration
+passed on the final head: one script/example, 692.9s browser, 1650.28s overall,
+exit0; /tmp/ip-release-close-browser.log. All final-head hosted checks passed.
+Old integration35215040312 was cancelled as
+superseded after checking its job inventory for failures (none).
+
+Campaign #1 was verified as five released IPs in completed chain23, then closed
+through the existing API at 2026-09-17T13:33:57Z by test-admin1. Address and
+attempt responses are byte-equivalent before/after. The first verification
+script incorrectly expected an id field in private credential metadata after
+the successful close; corrected verification uses the recorded release actor
+and passed without repeating the mutation. Evidence: /tmp/ip-release-close-existing.log.
+The public services update completed exit0 in457.47s, without reset/reseed.
+Runtime API, supervisor and console router paths all identify finalb6b8137be.
+All13 ownership/quota/campaign/template table snapshots match before/after.
+The seed guard remains ConditionResult=no and WebUI forms point to the current
+worktree. Live OAuth browser checks passed for admin and both members: correct
+Networking lists, closed campaign controls absent, own-address privacy and
+chain23 history preserved. The initial local assertion matched unrelated global
+sidebar edit links; restricting it to page=ip_release passed. No product fix or
+screenshot was needed. Evidence: /tmp/ip-release-close-{services-update,runtime,
+data-before,data-after,live-browser-final}.log.
+KB86a30712d70c945d9b02f276e17ddda4154d49da is published and its exact-pin
+contract check passes. Hosted libnodectld35228803183, i18n35228803327,
+RuboCop35228803358 and KB Check35229126873 passed. Integration35228803181,
+API35228803328 (27 successful jobs) and KB managed runtime35229126808 also
+passed at the exact final heads. Luna observed the existing bounded collector
+/tmp/ip-release-close-ci-monitor.py through its per-run JSON files; the parent
+verified all seven terminal conclusions and the collector's exit0. No duplicate
+collector or tests. No superseded KB jobs were
+active. Fetched upstream ced67485e only changes packaged net-protocol; defer
+that unrelated dependency rebase until integration to preserve this tested
+baseline and focused fix. No merge is requested.
+
+No implementation, review, CI or review-cluster deployment work remains for
+this follow-up. The user can review the updated WebUI; campaign #1 is closed.
+Branches remain unmerged, and the session, cluster and worktrees remain open.
+The stable portal is
+https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-09-09-ip-release-mechanism/.
+The September17 tracking checkpoint already exists; this consolidated follow-up
+record remains in the working tree under the daily tracking cadence.
+
+Quick checks: all changed Ruby lint, JavaScript syntax and commit hooks pass. The libnodectld shell has no RuboCop and the
+root shell has no Node executable; use API RuboCop for the Ruby spec and the KB
+shell for JS syntax. These missing executables are environment failures, not
+test failures. See the purpose-verification note for shell distinctions.
+
+## Purpose eligibility follow-up (2026-09-17, superseded by closure follow-up)
+
+Published and deployed vpsAdmin:e305efe2d223b6371842c3ec1c2a6d3422148442.
+Separate follow-up commits: API d987cf4c1, WebUI ea2797fa2, documentation e305efe2d.
+Published KB:043d67e07f11fe436219effa380f0ed4dba53930, exact vpsAdmin pin.
+Templates unchanged:f275bf35abc0dc501881b5af78b1e19fb98aec68.
+Branches remain unmerged; the session and cluster remain open. No reset/reseed.
+The explicitly selected session is reused despite absent DEV_SESSION_SLUG.
+
+The live API, supervisor and console router use the final e305efe2d packages.
+The public services update completed exit0, including node runtime refresh.
+All13 ownership/quota/campaign/template table count/digests match before/after.
+Campaign1 retains all five releases at2026-09-17 07:19:41UTC in chain23; its IPs
+remain unowned/uncharged. User2 keeps assigned198.51.100.10 and user3 assigned.11.
+Live admin and both members passed real OAuth browser checks of Networking IP
+and host lists, own-address visibility and campaign privacy. No screenshots.
+
+The update restarted the WebUI container, which cleared its temporary frozen
+forms tree/drop-in and old PHP sessions. The live forms link now correctly
+points to /mnt/vpsadmin/webui/forms. Refreshed API discovery in7 current sessions
+using the FPM PHP ini; the first CLI attempt lacked the session extension and
+failed before opening a session. Users may need to sign in again after the
+container restart. The services VM's seed-suppression drop-in remains active
+(ConditionResult=no); keep it during this review runtime to preserve user data.
+
+The helper initially chose newer moving OS staging0855b958. Main stopped only
+that build before activation, then added a detached read-only source checkout
+at worktrees/2026-09-09-ip-release-mechanism/vpsadminos, pinned to the existing
+runtime d4012a7234bc849bb9253efabf229e73011437c3. No OS source changes or feature
+branch. Worktree checkout completed cleanly despite a post-checkout hook
+signature warning; no commit/hook bypass. The fixed-source retry succeeded.
+Console-router stop delayed activation within its5-minute stop timeout; no
+manual kill or cluster reset. See [rollout-notes.md](rollout-notes.md).
+
+Verification: four initial Astra/xhigh review lanes and focused architecture/risk
+reruns completed; all Important findings have direct fixes. Read boundaries,
+PHP absent-VPS guards and Host Show expansion are covered. Native reviewer
+thread limits required fresh standalone read-only reviewers. See
+[review-purpose-results.md](review-purpose-results.md).
+
+Quick checks passed: PHP96 tests/398 assertions, Ruby lint, JS syntax, locale
+normalization, commit hooks and28 Markdown links. Initial Index61/62 found
+unordered Network pagination; explicit ID ordering then Network12/0 and member2/0
+passed. First NetworkInterface34/35 found member includes metadata filtering;
+final export5/0 covers the fix and unowned association privacy. Final Host Show
+case1/0 covers owner/admin expansion and foreign rejection. Do not describe the
+initial broad runs as green. Final Networking/DNS browser integration passed:
+exit0,649.51s browser example,1308.21s overall. Final KB bin/check passes,
+including60 concepts/120 variants; managed page/capture content is unchanged.
+
+Hosted final API35215040221, RuboCop35215040360, i18n35215040288,
+PHPUnit35215040453, KB Check35216043422 and KB managed runtime35216043536 pass.
+Full vpsAdmin CI35215040312 was superseded by the closure follow-up and cancelled
+after inspecting its available failure inventory; no failed jobs there.
+The original bounded collector completed; current results belong above.
+
+Applied the updated routed instructions and Luna/low monitoring. The watcher
+launched browser/KB checks but delayed partial results. Main interrupted only
+its monitoring turn, retrieved its ownership inventory and later final browser
+exit0; no test was stopped/relaunched. Agent handles cannot be resumed by Main;
+existing logs/process identity provided observation. Details are in the
+purpose-verification note. No further project changes or live checks are
+pending for this checkpoint; the closure follow-up above records final results.
+
+Permanent feature/ownership/operations/upgrade placement is mapped in
+[documentation-map.md](documentation-map.md). Logs stay in /tmp/ip-release-purpose-*;
+curated review and rollout records are linked above. September17 tracking
+checkpoint already exists, so this follow-up remains uncommitted in shared
+tracking per the daily cadence. Project changes are committed and pushed.
+
+## Routable address discrepancy investigation (2026-09-17)
+
+Read-only investigation of the user's exact Networking URL found no ownership
+loss or release. Direct database and API checks show user2 owns .10 (assigned),
+.20, .21, 2001:db8:106::/64 and private10.106.0.20. User3 owns .11 (assigned) and
+.22. All five campaign1 items remain eligible and no attempt exists.
+
+Cause: webui/forms/networking.forms.php:ip_address_list hardcodes purpose=vps
+both in the IP query and network dropdown. IpAddress.Index and Network.Index
+apply exact purpose equality. Sample public network1 and IPv6 network3 use
+purpose=any, while private network2 uses purpose=vps. Hence the normal page
+shows only the private address, even though any-purpose networks are valid for
+VPS routing (NetworkInterface#validate_route_assignment! accepts any/vps).
+The earlier review did not cover this normal Networking ownership list.
+
+This is a listing mismatch exposed by the fixture, not a campaign ownership
+bug. No data or project code was changed in this investigation. The appropriate
+follow-up is to include both any/vps in the routable-address query and network
+selector; do not alter ownership or relabel valid networks to hide the mismatch.
+Live evidence is summarized in /tmp/ip-release-ownership-diagnose.log. The first
+read-only helper assumed IpAddress.updated_at existed; removing that nonexistent
+field let the diagnostic run complete. API JSON uses nested user references,
+not raw user_id keys; the direct database query confirmed the same owners.
+
+Hosted API Specs35154673084 and full integration CI35154673050 have now both
+finished successfully. Together with the other workflows recorded below, the
+published vpsAdmin and KB heads are green. No reset, service restart or campaign
+mutation was performed. The September17 consolidated checkpoint already exists;
+this diagnostic update remains in the working tree.
 
 ## Atomic batch release implementation (2026-09-17, live; final CI running)
 
@@ -55,10 +317,10 @@ No production migration-key code or assertions changed. Final-head core and full
 engine jobs now pass; migrations, libnodectld, PHPUnit, i18n and RuboCop pass.
 
 Hosted status at final verification: vpsAdmin CI35154673050 and API
-Specs35154673084 remain running, with24/26 API topic jobs passed and only the
-two platform jobs still running. Their earlier green baseline took35–37min,
-so the current duration is normal. KB Check35155261758 passes; managed runtime
-35155261704 remains running. No current-head failure at last check. Superseded
+Specs35154673084 remain running, with25/26 API topic jobs passed and only core
+platform still running at22:30UTC. Full platform has passed. Their earlier green baseline took35–37min,
+so the current duration is normal. KB Check35155261758 and managed runtime
+35155261704 both pass. No current-head failure at last check. Superseded
 active vpsAdmin CI35153252884 and KB runtime35153501829 were cancelled after
 checking their failure inventory; old API35153252867 was already cancelled.
 Current-head runs were not cancelled.
@@ -115,9 +377,10 @@ replace all previous campaign3/preserved-campaign instructions.
 The session selection is explicitly authorized despite absent DEV_SESSION_SLUG.
 The session remains active; no merge, archive, delete or lifecycle action is
 authorized. Leave the review cluster running. The September16 checkpoint was
-not repeated; one consolidated September17 checkpoint records this completed
-implementation and review reset. Remaining hosted CI is explicitly pending,
-not claimed green. Continue monitoring35154673050/35154673084/35155261704 and
+not repeated; consolidated September17 checkpoint33f0657 records this completed
+implementation and review reset. Subsequent CI status updates remain in the
+working tree, without another checkpoint. Remaining hosted CI is explicitly pending,
+not claimed green. Continue monitoring35154673050/35154673084 and
 investigate any failed attempt before rerunning it.
 Logs are /tmp/ip-release-batch-*; private credentials remain outside tracking.
 

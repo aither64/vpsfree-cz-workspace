@@ -1,10 +1,10 @@
 ---
-schema: 1
+schema: 3
 slug: 2026-09-09-ip-release-mechanism
 codex:
   thread_id: 01a0869b-9a73-7cb1-8635-2c8c0079182b
   socket_path: "/run/user/1000/dev-workspaces/vpsfree-cz/app-server.sock"
-  client_version: 0.153.4
+  client_version: 0.165.0
 creation:
   state: ready
   initial_goal_sent: true
@@ -16,19 +16,43 @@ repositories:
   branch: 2026-09-09-ip-release-mechanism
   default_branch: master
   initial_base_sha: 19971f039771500d5d0304610f91fe6f4af5fed3
+  final_head_sha: a65a4dfeb92a59df4a80a737a20bcbf8558793ff
+- name: vpsfree-cz-configuration
+  project: vpsfree-cz-configuration
+  github: vpsfreecz/vpsfree-cz-configuration
+  branch: 2026-09-09-ip-release-mechanism
+  default_branch: master
+  initial_base_sha: 52175f81961c36eaecdb15c7c2cd0bc2503c42d9
+  final_head_sha: f01bd80413532e21d7e981ec25b3b8e4c8ed0c0c
 - name: vpsfree-kb-contracts
   project: vpsfree-kb-contracts
   github: vpsfreecz/vpsfree-kb-contracts
   branch: 2026-09-09-ip-release-mechanism
   default_branch: master
   initial_base_sha: 81d6d7dfe530884aff3e1d2634e02e4b12fe28e8
+  final_head_sha: aaecac90b9b4f6403a929af774634be7056b2b77
 - name: vpsfree-notification-templates
   project: vpsfree-notification-templates
   github: vpsfreecz/vpsfree-notification-templates
   branch: 2026-09-09-ip-release-mechanism
   default_branch: master
   initial_base_sha: 9e1ddbd973703cf48a43f0e5afc2bfb392a8b676
+  final_head_sha: f275bf35abc0dc501881b5af78b1e19fb98aec68
 artifacts:
+- label: Automatic campaign closure review
+  path: review-close-results.md
+- label: Automatic campaign closure review packet
+  path: review-close-packet.md
+- label: Purpose eligibility review findings and fixes
+  path: review-purpose-results.md
+- label: Export association remediation review packet
+  path: review-purpose-remediation-packet.md
+- label: Purpose eligibility review packet
+  path: review-purpose-packet.md
+- label: Documentation placement map
+  path: documentation-map.md
+- label: Development and rollout record
+  path: rollout-notes.md
 - label: Atomic batch release review and fixes
   path: review-batch-results.md
 - label: Atomic batch release review packet
@@ -51,8 +75,6 @@ artifacts:
   path: review-guide.md
 - label: Published commit map and locking boundaries
   path: commit-map.md
-- label: Review allocation inventory
-  path: review-inventory.json
 - label: Commit separation review findings and fixes
   path: review-split-results.md
 - label: Campaign form follow-up review
@@ -65,18 +87,10 @@ artifacts:
   path: review-packet.md
 - label: Expanded implementation review packet
   path: review-packet-v2.md
-- label: API and node confirmation regression check
-  path: confirmation-check.rb
 - label: Final implementation review packet
   path: review-packet-v3.md
-- label: Localized notification runtime regression check
-  path: overlay-check.rb
 - label: Scope and focused compatibility review packet
   path: review-packet-v4.md
-- label: English IP release email preview
-  path: email-previews/notice-en.html
-- label: Czech IP release email preview
-  path: email-previews/notice-cs.html
 - label: Reminder and release-safety review packet
   path: review-packet-v5.md
 - label: CI failure investigation
@@ -91,5 +105,5 @@ artifacts:
   path: review-packet-v8.md
 - label: Commit separation review packet
   path: review-split-packet.md
-- label: Review fixture preparation
-  path: review-fixtures.rb
+archive_operation_id: 2b4ee3a15e41fc2807cbb19d56a8b7d38a2ccea14411c2156a9b0595b56a7db4
+finalized_at: '2026-12-12T21:58:09Z'
