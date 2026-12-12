@@ -1,12 +1,14 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # Automatic coordination storage cleanup
 
-Phase: all master merges and system deployment succeeded; workspace profile activation in progress.
+Phase: complete — all three master merges, no-reboot deployment, live cleanup verification and reservation release succeeded.
 User explicitly authorized tracking after initially requesting untracked diagnosis.
-User-approved three-repository master integration and no-reboot deployment are in progress.
+User-approved three-repository master integration and no-reboot deployment are complete.
+Remaining work: none. Blockers: none. Next action: automatic collection continues;
+the session and feature branches remain available for follow-up.
 
 ## Phase checklist
 
@@ -16,8 +18,8 @@ User-approved three-repository master integration and no-reboot deployment are i
 - [x] Publish matching, consolidated consumer pins; validate composition.
 - [x] Complete packaged build, native profile exercise, configuration build and CI.
 - [x] Obtain explicit integration/rollout direction and initialize native identity.
-- [ ] Merge through native coordination; activate matching system and profile.
-- [ ] Verify automatic collection, measure reclamation and finish reservation.
+- [x] Merge through native coordination; activate matching system and profile.
+- [x] Verify automatic collection, measure reclamation and finish reservation.
 
 ## Exact repositories
 
@@ -27,7 +29,7 @@ worktrees/2026-10-19-coordination-storage-cleanup/.
 | Repository | Final review base after rebase | Published final head |
 | --- | --- | --- |
 | dev-workspace | f27925c43460066424dd8d6c4ab8ad93a267d60b | 7ceb6b943c7fa6e6db2b42b1fc2d9732c6413e03 |
-| workspace | 8d821fff284602af954e2d3d9799641c70f941d7 | de3237e8b93b2d1de8f4ee1bb6835db229be92d0 |
+| workspace | 392ae7c5bd5fb3d16ae7041741f5f400466601a0 | 30c7945873caafb160513f515d28a0c63c230eed |
 | vpsfree-cz-configuration | a81c6e047606abb1427f10583810695cf59973f0 | 3195c4451dea8ffaff17d2974a5eca67d5d829a0 |
 
 Runtime has two logical commits: f3a3f80 (scratch and worker-root lifetimes),
@@ -135,8 +137,9 @@ or master changed. Cancellation of superseded CI 39222056098 returned HTTP 403
 
 ## Next action
 
-Supervise the approved native integration run, verify live automatic cleanup,
-measure reclaimed space and finish its exact machine reservation.
+No remaining operator action. The selected coordinator performs automatic
+collection every five minutes and on ledger changes. Retain this session and
+all feature branches; no archive, delete or stop was requested.
 Do not archive, delete or stop this session without the applicable direction.
 Portal: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-10-19-coordination-storage-cleanup/
 
@@ -285,3 +288,69 @@ inspection. Driver 3 remains accounted for under fresh observer 4
 
 Requested exact feature heads are integrated. See integration/fc106326-494a-4395-a530-72c9f547fbc7/summary.md
 and integration/fc106326-494a-4395-a530-72c9f547fbc7/result.json for operation receipts. Feature refs and session retained.
+
+Run completed 12:02:36 UTC through stable driver 4, exit 0. All five jobs
+succeeded; original profile recovery completed forward after the expected
+superseded-generation exit. Selected composed package is
+/nix/store/wws2shj3vc7j8sv7ay9z59i39bgjfj5v-dev-workspace-0.2.0; both system
+identities match /nix/store/hah4s65d0m9l29y7xi05nixlnj3841c9-nixos-system-aitherdev-26.05.20261018.8ce7336.
+See native-status-after-deployment.json and live-identities.json. Portal/router,
+App Server and coordinator services are active; TLS/routing returns expected
+401 with public workspace CA. Unqualified curl lacks that private CA; explicit
+/var/lib/dev-workspaces/public/ca.pem verifies normally. Stable session URL and
+current identity remain correct.
+
+Automatic service completed its first applied sweep: 19 worktrees, 143 roots
+and 48 old profile generations removed. Native preview actions=[] / retry=false.
+Profile history is 16 generations (selected/predecessor plus 14 required by
+live work), total coordination roots 347. Integration scratch is 5.0 GiB, down
+from initial 37.3 GiB. Native sources still have live and preparation holds;
+unknown/unfinished integrations and adoption grace are preserved. Ordinary
+reference-aware store GC is now running under the existing cleanup lock via
+the user daemon. The original sudo wrapper refused before GC and is retained
+as failed evidence; no password/privilege bypass was used.
+
+Live service verification confirms the installed coordinator requests collection
+on ledger changes and every 300 seconds. The running package contains the
+new collector. Final package identity differs from the earlier prebuilt output
+because native semantic refresh changed the workspace source; admission rebuilt
+and verified the exact composed candidate. All deployed runtime/input revisions
+match the admitted receipts. Scope remains the three approved repositories.
+
+Ordinary daemon store GC finished successfully: 81 store paths, 12.7 GiB freed,
+exit 0 in 188.107 seconds. It held the existing cleanup lock via a read-only
+file descriptor (no privileged profile pruning). Native event and tool-handle
+completion agree. Utility 2 returned incomplete after the store phase finished
+but before the batch completion marker; its observation is not acceptance. No
+GC process remains. The known-quick final preview and measurement stay inline.
+Workspace comparison was recaptured with the recorded exact native final base
+392ae7c5 and head 30c79458, preserving the merged/deployed patch in the portal.
+
+## Final accepted result
+
+All exact current feature heads are integrated into their configured remote
+masters, all five native jobs succeeded, and live system/profile identities
+match their applied receipts. Normal finish d20c5bb6-e9e3-4b2b-a5ed-1fb50d47afd8
+released aitherdev reservation a45ac159-f074-4206-b52c-db1ba8e6a043 at revision 5.
+It freshly proved the three owned heads plus the actual codex-web and extension
+inputs and rechecked live identities. No recovery, review or rollout remains.
+See live-acceptance.json, finish-result.json, native-status-after-release.json
+and rollout-result.md. All parent operations and utility observers have exited.
+
+Final measurement: 109.2 GiB free (89% used), 40.5 GiB more free than the initial
+68.7 GiB baseline. Integration scratch fell 37.3 to 5.0 GiB. Automatic service
+removed 19 worktrees, 143 root links and 48 profile generations; 16 recognized
+profile generations remain, including selected/predecessor and 14 live holds.
+Ordinary Nix GC reports 12.7 GiB / 81 paths reclaimed separately. Concurrent
+work and rollout allocations affect the net filesystem delta. Final preview
+has no actions and retry=false; selection and active references are unchanged.
+Remaining source payloads have live/preparation references or adoption grace;
+unknown/unfinished integrations stay preserved. No manual store deletion or
+other-session evidence cleanup occurred.
+
+Current documentation is in the runtime coordination/operations guides and the
+configuration's aitherdev disk-retention and coordination operations guides;
+this rollout's exact execution and recovery observations remain session evidence.
+The validated artifact writer registered live-acceptance.json with the portal.
+This final tracking update remains local under the normal same-day cadence;
+the native integration summary/result were already published by its driver.

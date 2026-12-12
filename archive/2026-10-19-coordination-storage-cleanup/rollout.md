@@ -1,12 +1,12 @@
 # Prepared rollout
 
-Status: not executed. No default-branch integration or activation approval has
-been given. Independent review, its fixes and all verification are complete;
-ready, awaiting merge approval.
+Status: user-approved integrate-first rollout; preparing native execution.
+Review and patch-equivalent refresh checks pass; refreshed builds/CI are running.
+No default-branch feature integration or activation has run yet.
 
-Candidate runtime: 5d59adbcdba420e5f127333097348ba1860c970d.
-Workspace composition: 541d7f9ab937579b903e1f4d886ce6bc487f2bf4.
-Configuration: 265ed92ddf52570fa5414c7a4642b22229b3884a.
+Candidate runtime: 7ceb6b943c7fa6e6db2b42b1fc2d9732c6413e03.
+Workspace composition: de3237e8b93b2d1de8f4ee1bb6835db229be92d0.
+Configuration: 3195c4451dea8ffaff17d2974a5eca67d5d829a0.
 
 Build the composed workspace's default package with a
 session-owned output root, using a fresh installed-policy verification watcher.
@@ -57,3 +57,25 @@ matching system bd52dj1ba0sai0bd2w2qmhjnmzxg1p8p, confctl generation
 2026-10-19--10-43-01. Native coordination preparation and admission follow the
 explicitly authorized empty-runtime initialization. No reboot is requested.
 This record describes prepared operations; none has been activated.
+
+## Approved execution update
+
+User: "aha, ok. deploy and merge" after the named three-master/aitherdev request.
+Approval is recorded in rollout-approval-source.json and state.md. Empty runtime
+was stopped with exact-slug confirmation and initialized through ordinary start;
+retained thread is 01a153ed-e471-7010-b678-dae0a7871d90, no roster was added.
+The external lead retains foreground supervision. Do not request approval again.
+
+Current final ranges are in approved-refreshed-heads.json; review provenance is
+in approved-review-reconciliation.md and accepted-*.json. Original built outputs
+above remain historical verification evidence and are superseded for activation.
+Use approved-verification-result.json and the artifacts built from those exact
+heads when the current batch completes. Native integration may certify and
+verify further mechanical tracking/pin refreshes; substantive changes return to
+this lead for applicable review. Never activate a stale configuration baseline.
+
+Storage baseline is in storage-before-rollout.json: about 47.9 GiB of source
+checkouts, 37.3 GiB of integration scratch, 63 profile generations and 436 total
+coordination root links. Available filesystem space was about 68.7 GiB. Measure
+acceptance under the held reservation through acceptance-checklist.md, then
+finish the reservation; preserve the session and feature refs.
