@@ -1,0 +1,6 @@
+- **Result:** Passed. The assigned script exited 0; it reported `browser=0 package=0`.
+- **Command:** `/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/run-browser-package.sh`
+- **Elapsed time:** About 6 minutes 41 seconds.
+- **Tested runtime HEAD:** Not reported in the command output.
+- **Logs and status files:** The script reported no paths in its output.
+- **Failure excerpt:** None. Process handle 75993 completed; no operation remains running.

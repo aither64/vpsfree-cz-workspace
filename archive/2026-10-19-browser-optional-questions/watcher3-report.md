@@ -1,0 +1,6 @@
+Both assigned operations are terminal. Full results are in [watcher3-report.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/watcher3-report.md).
+
+- **Preparation:** Final attempt (PID 1747753) completed with overall, system, and profile exits all **0** in about **10m32s**. Its prepared artifact and profile checks are recorded in [watcher3-preparation-report.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/watcher3-preparation-report.md). An earlier attempt (PID 1732419) exited 75 with missing Bundler gems; that evidence is retained in the report.
+- **CI:** Run `39321999346` on dev-workspace head `987a01b164c8309ff80a8018ac62794ff4acf440` passed with exit **0** in about **4m16s**. Full log: [watcher3-ci.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/watcher3-ci.log).
+
+The report lists all four exact heads from `final-inventory.json`. I made no source changes, retries, or deployments.

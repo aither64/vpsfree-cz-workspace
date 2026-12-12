@@ -1,0 +1,3 @@
+Verification **failed** with script exit status `1`: runtime package passed (`0`), while CI run `39412930820` failed (`1`). The tested revision was `runtimec47e7b5`; helper `helperf3633de` was unchanged, using native `0.163.0`. No operation remains running.
+
+I recorded the result, elapsed time, log paths, and bounded failure evidence in [naming-refined-verification-report.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/naming-refined-verification-report.md). No retry or cancellation was performed.

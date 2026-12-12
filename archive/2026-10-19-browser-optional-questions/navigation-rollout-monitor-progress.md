@@ -1,0 +1,10 @@
+# Navigation rollout monitor progress
+
+- 2026-10-20 17:04 CEST: system preparation completed with snapshot `sha256:d0c2c581c5f11ed248b3f98b5cf8fbc7919ba704f6f72d9114270abecea6b624`. Parent log records `Preparing profile` as the next stage. Driver PID/PGID is 3128005 and remains active. No deployment jobs submitted yet.
+- 2026-10-20 17:08 CEST: profile preparation remains active. The driver tree shows `coordination prepare` (PID 3153617) with Nix build PID 3155905 for the selected coordination source. No new stage, submission receipt, or failure marker has appeared.
+- 2026-10-20 17:12 CEST: profile preparation completed with snapshot `sha256:0df1ff8e08bd4978163d4c733d8464f03b447012b3c53043d4583f142cc71178`. The driver log records the authorized system approval `eaa6dfbe-0e0f-4458-a26c-5ec5a5ffa9bb` and profile approval `d0c80b0f-07ed-441d-8a57-f63c42aaeb66`, both approved; ordered submissions are system `33015e1f-b3da-4620-8960-2d39e952b5ea` and profile `744f0860-6c86-4145-8c6f-7d836b13c36d`, each initially `waiting_approval`. The driver is now running its exact deployment wait/status command. No approval or deployment action was taken by the observer.
+- 2026-10-20 17:16 CEST: read-only status recorded a transition: system job `33015e1f-b3da-4620-8960-2d39e952b5ea` is `claimed`; profile job `744f0860-6c86-4145-8c6f-7d836b13c36d` is `waiting_dependency`. Driver remains active in its exact-job wait loop.
+- 2026-10-20 17:17 CEST: system job transitioned to `running`; profile job remains `waiting_dependency`. No other job state change reported.
+- 2026-10-20 17:19 CEST: system job `33015e1f-b3da-4620-8960-2d39e952b5ea` transitioned to `succeeded`; profile job `744f0860-6c86-4145-8c6f-7d836b13c36d` moved from `waiting_dependency` to `claimed`.
+- 2026-10-20 17:20 CEST: profile job `744f0860-6c86-4145-8c6f-7d836b13c36d` transitioned to `running`; system job remains `succeeded`.
+- 2026-10-20 17:25 CEST: both exact deployment jobs are `succeeded`; deployment result artifact records `passed`. Driver exit marker is `0`, and the recorded driver PID has exited. Reservation `90fb300f-69f5-41e4-a04a-7762125cd713` remains listed in the receipt.

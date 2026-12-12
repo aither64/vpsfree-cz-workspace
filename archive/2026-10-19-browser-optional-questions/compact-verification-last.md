@@ -1,0 +1,3 @@
+**Result: passed.** The specified batch exited 0; all five checks returned 0, including runtime CI run `39430486839` and helper CI run `39430326980`. No operation remains running; no retry or cancellation was needed.
+
+The report is at [compact-verification-report.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/compact-verification-report.md). Logs and exit receipts are in the same initiative directory.

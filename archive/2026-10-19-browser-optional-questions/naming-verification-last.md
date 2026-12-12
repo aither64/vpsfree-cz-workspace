@@ -1,0 +1,3 @@
+**Result: failed** (exit status 1). `helper-native`, `helper-package`, and `runtime-package` passed; CI run `39410404297` failed. The batch took approximately 8m 54s, and no operation remains running.
+
+The requested report is at [naming-verification-report.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/naming-verification-report.md). Exact per-check statuses and logs are in the listed `naming-*.exit` and `naming-*.log` files.

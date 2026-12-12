@@ -1,0 +1,3 @@
+**Result: incomplete.** The rollout driver exited with status 3. System job `e0ecf4c6-809a-4161-8326-15652ec0f05a` is `needs_refresh`; profile job `9204972c-3220-4c27-a570-02d5a48fdea5` is `waiting_dependency`. No operation remained running.
+
+I recorded the requested evidence, elapsed time, and exact source revisions in [naming-rollout-observer-report.md](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/naming-rollout-observer-report.md).

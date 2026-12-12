@@ -1,0 +1,7 @@
+- **Result:** Failed. The assigned script exited **1**; tool session `54030` completed.
+- **Tested heads:** codex-web `641907fb`; portal runtime `911ed529`.
+- **Elapsed time:** About 98 seconds.
+- **Command statuses:** codex-web flake check **0**; portal browser tests **1**; script **1**.
+- **Logs:** [codex-web-flake.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/codex-web-flake.log), [portal-questions-browser.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-19-browser-optional-questions/portal-questions-browser.log). Exit status files are in the same directory.
+- **Failure excerpt:** `optional_questions_browser_test.cjs` expected 2 `.codex-async-question` elements under `#optional-questions`, received 0. `question_browser_test.cjs` passed.
+- **Launch evidence:** The native launch-evidence interface was not available to me, so I cannot independently confirm actual model, effort, or policy from launch evidence.
