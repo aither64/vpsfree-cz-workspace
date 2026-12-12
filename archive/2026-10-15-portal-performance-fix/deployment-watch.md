@@ -1,0 +1,6 @@
+- Command status: `0`.
+- Run `074406d2-822a-4079-9ef4-931a802da234`; phase: `deploying`.
+- Merge jobs succeeded: dev-workspace `2123af4e-4463-48e3-8262-067a93fcf961`, configuration `bc7fc6ca-c13d-4102-b582-6daaafdcd35d`, workspace `6b3cdde3-d444-4518-b908-9c2408232ef3`.
+- Profile job `6ada74fc-56ab-4ac1-8011-7c55eadbcb23` and system job `387d90d7-e811-474f-92c7-9464de92f214` remain `waiting_approval`. Their final states could not be read because the read-only status command was blocked by sandbox `EROFS` on the coordination lock.
+- Bounded log excerpt: “Codex App Server protocol contract is compatible”; “local semantic observation protocol contract passed”; “integration …: deploying”.
+- Logs: [final-integration-resume-3.log](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-15-portal-performance-fix/final-integration-resume-3.log) and [final-integration-resume-3.json](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-15-portal-performance-fix/final-integration-resume-3.json).

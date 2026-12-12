@@ -1,0 +1,4 @@
+- Result: **failed**, exit status 1; elapsed 0.5 seconds.
+- Command: `bash /home/aither/workspace/ai/vpsfree.cz/work/2026-10-15-portal-performance-fix/verify-live.sh`
+- The script produced no stdout or stderr. I did not retry it. No metrics were reported.
+- Requested artifacts: `work/2026-10-15-portal-performance-fix/warmup.log`, `warmup.status`, `warmup.jsonl`, `warmup-result.json`, `live-acceptance.log`, `live-acceptance.status`, `live-acceptance.json`, and `samples.jsonl`.
