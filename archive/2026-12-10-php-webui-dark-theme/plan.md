@@ -22,6 +22,7 @@ Milestones: settled design and package boundaries; implemented themes and contro
 - User explicitly confirmed Auto by default: follow the device setting, with explicit Light/Dark choices saved in the browser.
 - Existing KB screenshots and pins remain unchanged/light, per user direction; new verification PNGs stay separate.
 - Show actual implementation screenshots. Ten local and ten final CI captures were retained and viewed; links and exact source provenance are in package-d.md.
+- User rejected the first actual dark screenshot as visually poor. Reopen visual design, first distinguish capture fidelity from product appearance, then rework the dark treatment and show revised actual pages. Prior passing CI is not visual acceptance. Preserve Light and existing KB media.
 - Integration and production deployment require their own explicit approval. Keep the session open.
 
 ## Compatibility and deployment
