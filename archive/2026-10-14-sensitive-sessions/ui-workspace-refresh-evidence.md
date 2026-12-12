@@ -1,0 +1,5 @@
+# Workspace baseline refresh after UI deployment
+
+Shared workspace master advanced with two unrelated tracking-only commits f45cf41e/18ccec1e. Rebased final workspace policy and pin onto18ccec1e without conflict; both ordered patches unchanged in ui-workspace-final-rebase.range-diff. New final source2f28b46efa3cadebc4b4eeada8128beeb2a0d0ea, runtimeba8669b and all dependency locks unchanged. No substantive edits, new migrations, or changed deployment contracts. Existing independent review remains valid under patch-equivalent rebase procedure. Matching deployment check passes.
+
+User authorization after deploying fixes permits merging existing changes and releasing aitherdev. Redeploy the exact refreshed workspace source through approved profile coordination under existing reservation before finish, preserving prior jobs and roots. No new system activation is needed: config661236f0 and runtimeba8669b remain deployed and current. Portal live checks passed before this source-only refresh, and repeat health/identity afterward.

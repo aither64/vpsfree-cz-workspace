@@ -1,0 +1,11 @@
+# Deployed pin replacement verification
+
+Original deployed workspaceaab8b826 (basee3627ce7) is replaced by final2f28b46e (base18ccec1e). Policy patch is preserved; the same logical input selection updates to runtimeba8669b. Original deployed configuratione5c899e6 (baseac001928) is replaced by661236f0 (same base), with its one logical pin updated to the same runtime and complete generated changelog. Range diffs use exact coordinator flags and live under ui-{workspace,vpsfree-cz-configuration}-lineage.range-diff.
+
+Both are reviewed_change relations because selected runtime changed; no claim of patch equivalence for the complete pin series. The underlying UI remains state-compatible with deployed runtime273a08c. Same independent reviewer /root/ui_review, gpt-6-astra/xhigh, checked complete final series, matching content hashes, preservation of siblings/follows, consolidation, old deployed source retention and rollback compatibility. See ui-review.md final checkpoint. No migrations in any branch.
+
+Replacement receipts will bind the exact final merge approvals after successful later deployments of these replacements. Live deployment and integration results are recorded separately in rollout.md and coordinator receipts. Do not claim release before coordinator finish succeeds.
+
+Workspace latest base refresh316ecaf6/base6415d3ac→2f28b46e/base18ccec1e preserves ordered patch IDs; same runtime locks and same app package3yl7b6. Refreshed profile job7288caae covers final2f28b46e. Quick checks8/144 and4/19 passed; matching deployment contract passes. Exact final tuples with approval IDs: ui-final-lineage-mappings.json.
+
+Final release application: independent review accepted original workspace/config consolidation and state compatibility at316ecaf6/661236f0. Final workspace2f28b46e differs solely through clean rebase over unrelated tracking commits. Ordered range-diff shows both patches unchanged; lead verified quick checks8/144 and4/19 and identical deployed app. Under Git patch-equivalent rebase rules, the existing independent review applies without another reviewer rerun. Receipts carry that review and this explicit rebase proof; they do not assert a separate review turn of2f28b46e. All four exact final heads are now integrated; profile7288caae succeeded with2f28b46e coverage.
