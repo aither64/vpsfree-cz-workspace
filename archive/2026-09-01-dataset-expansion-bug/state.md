@@ -1,5 +1,5 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 # 2026-09-01-dataset-expansion-bug
 
