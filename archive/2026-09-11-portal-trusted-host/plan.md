@@ -101,3 +101,49 @@ All intended changes committed and quick checks passed before unchanged
 mandatory-change-review workflow: high risk, applicable general/architecture/
 scope/risk lanes, gpt-5.6-sol xhigh. Then long host/migration/package checks,
 GitHub Actions feedback and authorized deployment. Apply writing skill to copy.
+
+## Accepted follow-up: usage limits and transcript controls
+
+Show the main Codex allowance on index and session sidebars, above actions and
+outside the sidebar content scroll. Display percentage remaining, a meter and
+local reset time. User chose main Codex only (exclude model-specific buckets),
+hide missing 5h data until reported, and copy source text rather than rendered
+plain text. Narrow rail opens a compact full-details popover.
+
+Read `account/rateLimits/read` through a new typed codex-web Go method. Add a
+session-independent portal GET `/api/codex-limits`, using the configured client.
+Prefer `rateLimitsByLimitId.codex`; fallback only to a main or unlabelled legacy
+snapshot. Identify 300/10080-minute windows by duration, not primary/secondary.
+Live inspection confirmed main primary is currently weekly and secondary absent.
+Return selected windows and snapshot time; cache 30 seconds with concurrent
+request coalescing. Browser reads on load/refocus and every 60 visible seconds;
+keep prior values marked stale on failure, otherwise show Limits unavailable.
+
+Share clipboard text extraction and copy-button behavior in codex-web. Messages
+copy original Markdown; commands copy command plus available complete output;
+file changes copy paths/patches; other activity and errors copy summary/details.
+No timestamps or interface labels enter the clipboard. Collapsed entries copy
+all loaded content; streaming entries copy current content. Both renderers get
+one bottom-right footer containing a small accessible copy button and timestamp,
+with local Copied/error feedback and existing date/approximation tooltips.
+
+Interfaces are additive. No persisted state, host module or instruction changes.
+Provider -> portal -> organization/workspace pins, plus matching configuration
+pin via confctl. Use existing feature branches; deploy to aitherdev without
+merging default branches or closing this session. Cover limits/bucket/window
+selection/cache/errors, clipboard payloads/failures and real responsive browser
+behavior. Quick checks and committed changes precede mandatory review; package
+checks, CI and deployment follow. Previously passed host/migration VMs need no
+rerun unless their implementation or compatibility contract changes.
+
+## Accepted integration
+
+User explicitly requested merging into default branches after reviewing the
+deployed follow-up. Integrate codex-web, generic dev-workspace, organization
+extensions, workspace package pins and configuration pins in dependency order.
+All upstream defaults are master and are ancestors of the reviewed feature
+heads, so no rebases or source changes are needed. Use fresh detached target
+worktrees for independent projects and merge the workspace from shared master.
+Verify final checks from targets, push fast-forwards, monitor default-branch CI,
+retain feature refs and session ownership, and remove temporary merge worktrees.
+No redeployment is needed when deployed source revisions are unchanged.
