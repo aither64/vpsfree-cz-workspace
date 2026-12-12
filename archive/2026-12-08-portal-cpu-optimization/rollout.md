@@ -168,3 +168,134 @@ ignored as supporting evidence for review/integration of these branches; release
 them after that consumer ends. Temporary Go workspace/probe and watcher files
 were removed. Configuration's prepared hook environment remains needed for
 future integration. No temporary service, cluster, archive or deletion was used.
+
+## Follow-up decoder correction and final selections
+
+The second batch uses exact-key raw JSON item maps after independent review
+caught struct decoding's case-insensitive field matching. Final corrected
+codex-web head d69f424f00757c503f34ec54aab0aa118ec137e4 passed race and receipt
+regressions plus CI 48104693043. Decoder benchmark: about 1.5–1.6x faster,
+45% fewer allocated bytes; the earlier struct benchmark is superseded.
+
+Final selected sources:
+- codex-web d69f424f00757c503f34ec54aab0aa118ec137e4
+- runtime afc4183f6528482ec51a87506ac492473e08cdbe
+- workspace a8c04378e50d23b210cd3fd4062231de4602976d
+- configuration d1f0f6ebca5e0171aa6e758f16e2a772c37462aa
+
+Each downstream still has one consolidated dependency update. Only expected
+runtime/codex-web lock identities changed; input edges, extension, native Codex
+and unrelated inputs remain. Vendor hash is
+sha256-uRKm8ypiwUcZu1OvOyc4DNjAMm2GwibQ/sBCtT585uk=.
+Composition contract and held-machine verification pass at final configuration.
+The runtime CI 48105280338 is in progress. Package build is assigned to a fresh
+catalog-selected gpt-6-luna/low watcher under the monitor skill; earlier CLI
+watcher authentication failed, so parent remains available for visible fallback.
+
+Before deployment, a 180-second sample averaged 175.93% CPU (62.19–309.15%
+five-second range). The earlier fresh 60-second sample was 192.23%. Both are
+from PID 2147884 and the previously deployed package. Neither observation
+establishes a fixed workload; compare several windows after activation.
+
+Fresh standalone build watcher /root/round2_build succeeded using the installed
+utility gpt-6-luna/low (catalog file SHA-256
+21d167b143a8deb5d47120ccecfdd1b8d5010e28bcbc469a20af615d9251635f,
+package k94c7ay5q6c5giz5d7cjjl8v5vd1pjwc, generated utility
+verification_watcher-low.toml, full-access/no-approval execution). This native
+route worked despite the earlier standalone CLI authentication failure.
+Build exited 0 in 78 seconds; candidate:
+/nix/store/5brs7nmpqvlhckvhfrgn72c4b9wl3zxq-dev-workspace-0.2.0
+Derivation:
+/nix/store/90854fvpnynf87x6m4yw29r4yyg8ps20-dev-workspace-0.2.0.drv
+Registered root gcroots/round2-candidate protects it until selected-profile
+protection is verified. Full build log is build-round2.log. Native CLI's
+nonfatal PATH-alias permission warning did not fail the build; the final binary
+and provider validation succeeded. No long check remains owned by the watcher.
+
+Pre-switch readiness probes returned 11 native models and 1 naming model without
+submitting prompts. The first helper incorrectly used ObserverOnly, whose narrow
+RPC allowlist refuses model/list; the ordinary client with only explicit
+ListModels reads passed. No live conversation was resumed or modified.
+Capture-comparison receipts refreshed for all final heads; all remote feature
+refs equal their local heads. System profile remains vgg27nhz4276gm838jr9qfnbgs1f314q.
+
+Final runtime CI 48105280338 attempt 1 passed both essential contracts and session
+creation. Fresh watcher /root/round2_ci observed the exact run without retries or
+remote mutations. All owned observer cells/sessions settled. The ordinary switch
+then exited 0 (switch-round2.log); no administrative service intervention needed.
+Selected package is 5brs7nmpqvlhckvhfrgn72c4b9wl3zxq, portal PID 2662024,
+profile generation 350. Native Codex remains PID 246026; system and system profile
+remain vgg27nhz4276gm838jr9qfnbgs1f314q. Health is ok, root and session page HTTP 200.
+Timer restoration is confirmed. Six-minute live measurement started after portal
+restart. The naming child's socket changed with the portal restart, so an initial
+probe of the predecessor socket was stale; probe the newly owned socket instead.
+
+Post-switch native/naming probes passed (11 and 1 models) at the current sockets.
+Profile roots 350 and 349 protect the deployed candidate and its predecessor.
+After all builds, module preparation, hooks and probes ended, removed owned
+candidate/vendor/config-shell/probe-shell roots; the selected profile protects
+the live closure. Perf root remains only through the after-profile. Small raw
+logs/results remain ignored for active review and integration evidence. No
+service, session, branch or recovery journal was removed by this cleanup.
+
+Post-switch 20-second perf capture sampled 3,264 CPU-clock events. Inclusive
+submission-verification share fell 13.63% -> 8.33%; nextThreadItems fell
+12.08% -> 7.32%. Instruction reconciliation remains 15.01% (previously 17.16%).
+Percentages overlap and workload changed: turn-retry processing was 18.41% in
+this sample, so do not sum stack shares or extrapolate a fixed total saving.
+The compact before/after symbol reports retain evidence without transcript text.
+
+After exporting the compact symbol reports and finishing the profiler, removed
+both owned round-two raw perf captures and the temporary perf root. No remaining
+round-two tool/candidate GC roots are needed. Profile 350 and predecessor 349
+remain the recovery references. The CPU sampler is the only still-running
+owned operation until its six-minute result is collected.
+
+Six-minute final sample completed: 188.91% average, 162.79% user and 26.13% system.
+Per-minute means: 246.05, 214.27, 165.47, 139.79, 177.65, 190.25%. Later three
+minutes: 169.23%, range 77.79–297.74%. Pre-switch three-minute mean: 175.93%.
+The later difference is 3.8%, too small relative to workload variation to claim a
+reliable total CPU reduction. The decoder benchmark and sampled call-path costs
+do establish the targeted improvement. The final minute's rise and continuing
+retained/retry work show this is not a stable sub-core workload. All owned
+command sessions are now complete; final health remains ok.
+
+## Approved integration into master
+
+User message "merge it" approved all four repository/master targets. Fresh
+fetches required no rebase; short per-repository claims protected ordinary
+fast-forward merges and SSH pushes. Exact remote master proofs:
+
+- codex-web: `d69f424f00757c503f34ec54aab0aa118ec137e4`
+- dev-workspace: `afc4183f6528482ec51a87506ac492473e08cdbe`
+- workspace: `a8c04378e50d23b210cd3fd4062231de4602976d`
+- vpsfree-cz-configuration: `d1f0f6ebca5e0171aa6e758f16e2a772c37462aa`
+
+The deployed package 5brs7nmpqvlhckvhfrgn72c4b9wl3zxq still runs as portal
+PID 2662024 with healthy /healthz. Its exact source/input lineage is now in
+remote master. Earlier nonancestor pin revisions were superseded by the
+independently reviewed, tested and verified final deployment recorded above;
+they are not claimed as literal ancestors. All functional changes are retained
+in the final integrated source, with no migrations or discarded recovery path.
+No new deployment or unresolved operation was introduced by integration.
+Repository claims were released immediately after push proof. Machine-release
+prerequisites are satisfied: settled verified deployment and integrated lineage.
+The default-branch codex-web CI 48127950607 passed; runtime default-branch CI
+48128060812 repeats the already passed exact SHA and is being observed.
+
+Machine claim released at 2026-12-08T18:18:37Z and released status verified.
+All short merge claims are released. Clean detached merge checkouts were removed
+through Git; feature worktrees and branches remain. The configuration checkout's
+initial post-checkout hook could not find ambient gems; its declared Nix shell
+prepared the dependency environment and installed hooks before claim acquisition.
+Merge and push then ran in that environment with no bypass. No new commit or
+source change was needed. Remove its owned shell root after hook consumers end.
+
+Post-merge runtime CI 48128060812 attempt 1 passed on afc4183f, with essential
+application contracts and session-creation smoke successful. Codex-web master CI
+48127950607 also passed. Fresh verification watcher /root/merge_ci (catalog
+Luna/low, final installed package) completed; all observation work is settled.
+The parent saved the final exact-run JSON after the watcher reported no artifact.
+No failures or retries occurred. Final health is ok. Initiative is complete with
+all exact final heads integrated and no remaining delivery work; records remain
+local under the existing same-day cadence. No archival or deletion performed.

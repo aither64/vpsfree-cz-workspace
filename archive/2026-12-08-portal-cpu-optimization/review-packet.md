@@ -1,3 +1,129 @@
+# Final correction selection
+
+The exact-key review correction supersedes the earlier candidate below:
+codex-web d69f424f00757c503f34ec54aab0aa118ec137e4;
+runtime afc4183f6528482ec51a87506ac492473e08cdbe;
+workspace a8c04378e50d23b210cd3fd4062231de4602976d;
+configuration d1f0f6ebca5e0171aa6e758f16e2a772c37462aa.
+The reviewer requested exact item-key semantics; the lead fixed and verified the
+narrow correction under skill steps 9–10. See review.md for disposition, design.md
+for corrected benchmark, and rollout.md for final build/pin evidence. All four
+feature branches are clean and remote equality verified. Final histories retain
+the same functional split and one consolidated pin stream per consumer; no
+migrations or new interface boundary. Final composition contract passes.
+
+---
+
+# Follow-up final review: submission history projection
+
+This section supersedes earlier head tables below; preserve earlier review evidence.
+The user requested further CPU improvement after the first deployment. Fresh live
+CPU averaged 192.23%, with 17.16% inclusive instruction reconciliation and 13.63%
+submission verification. The completed change projects receipt-relevant fields
+while retaining fresh native pages and shared full-page validation. No cache,
+retry delay, protocol request, admission, cursor reuse or receipt change is intended.
+The only new functional commit is in codex-web; downstream changes select it.
+
+Quick checks passed: new page/content tests, existing queued-send tests, focused
+race checks (1.732s), portal workspacecodex (0.822s) and web (36.725s) instruction,
+retained, submission and progress tests. Synthetic 100-item page: 54.49 to 18.25 ms,
+5.19 MB to 56.7 KB allocated. codex-web CI 48102210324 passed. Runtime CI is active.
+Composition contract passes. Runtime tree equality is proved before/after pin
+history consolidation. Nix vendor output hash is
+sha256-PqtBx1IB6b3f137qeZY6cHiK7EGdPcjKtB9KUs7mF5o=.
+
+Risk high: submission proof and deployment. All four lanes apply. Review the
+complete cleaned series plus final diff across all four repos, including whether
+the projected decoder preserves the prior identity/content and error semantics.
+No migrations or persisted-format changes. Earlier delivered functional commits
+remain, with their deployment evidence in rollout.md. Repeated codex-web and
+runtime pin streams were consolidated to one commit each; no retained intermediate
+pin is needed. Native Codex and extension unchanged. Workspace rebased on current
+shared master c6575cd4e (tracking-only advance). No default-branch merge approved.
+
+Documentation: decoder invariant -> maintainers/source comment ->
+codex/submission_history.go. Supported public behavior unchanged; existing
+submission-storage/reference guides remain applicable. Measurement and deployment
+-> individual execution -> design.md/state.md/rollout.md. No product documentation
+addition or move needed. Same independent reviewer /root/final_review,
+gpt-6.1-sol/xhigh, retained under mandatory-change-review. No team roster exists.
+
+## codex-web
+
+Path: /home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-08-portal-cpu-optimization/codex-web
+
+Base: 61aeb63ff081c9b166567963a2dd320745b059d9
+Head: ce3536a653ab00607d5409ef83ec322d7a751f36
+
+```text
+ce3536a codex: project receipt fields in submission history checks
+8f7b9cf codex: omit display enrichment from recent background reads
+codex/client.go                  |  31 +++++---
+ codex/submission_history.go      |  42 +++++++++++
+ codex/submission_history_test.go | 156 +++++++++++++++++++++++++++++++++++++++
+ codex/thread_page.go             |  25 ++++++-
+ codex/thread_page_test.go        |  39 +++++++++-
+ docs/reference.md                |   7 ++
+ 6 files changed, 285 insertions(+), 15 deletions(-)
+```
+
+## dev-workspace
+
+Path: /home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-08-portal-cpu-optimization/dev-workspace
+
+Base: 853fac36eb80e73957feb787ef61790d45e4c637
+Head: df35947419aa4b6507f756ccc58030c53cf5fab4
+
+```text
+df359474 inputs: select cheaper transcript and submission observation
+4db8677c portal: skip inactive recovery entries before backend reads
+a3fce459 portal: read observer transcripts without display enrichment
+b24934ea providers: reuse validation for unchanged binding bytes and catalog
+flake.lock                                         |  8 +++---
+ flake.nix                                          |  2 +-
+ nix/workspace-portal.nix                           |  2 +-
+ portal/go.mod                                      |  2 +-
+ portal/go.sum                                      |  4 +--
+ portal/internal/codexproviders/binding_wire.go     | 10 ++++++-
+ .../internal/codexproviders/binding_wire_test.go   | 30 +++++++++++++++++++++
+ portal/internal/codexproviders/bindings.go         | 16 +++++++----
+ portal/internal/web/progress_observer.go           |  5 ++++
+ portal/internal/web/progress_observer_test.go      | 31 ++++++++++++++++++++++
+ portal/internal/web/recovery.go                    |  6 +++--
+ 11 files changed, 99 insertions(+), 17 deletions(-)
+```
+
+## workspace
+
+Path: /home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-08-portal-cpu-optimization/workspace
+
+Base: c6575cd4e655136aada0a7b96b147089c43b35c1
+Head: adf253ebb9cf4f84dc3b4d725f0f0659e37cc51b
+
+```text
+adf253ebb inputs: select portal CPU optimizations
+flake.lock | 16 ++++++++--------
+ flake.nix  |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+```
+
+## vpsfree-cz-configuration
+
+Path: /home/aither/workspace/ai/vpsfree.cz/worktrees/2026-12-08-portal-cpu-optimization/vpsfree-cz-configuration
+
+Base: b9ae7ab7151975d3853e0c7c11704d9824a85a9b
+Head: 8a79c972c9681d2b80f4373d9070fe8e34b1205e
+
+```text
+8a79c972 inputs: set devWorkspace to df359474
+flake.lock | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+```
+
+---
+
+## Earlier packet (historical)
+
 # Final review packet
 
 User request: investigate and optimize frequent workspace portal CPU use above

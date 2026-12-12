@@ -31,3 +31,12 @@ Identity: no inherited DEV_SESSION identity or thread binding was present and
 dev-session current reported none. Created this separate initiative through
 dev-session start --no-attach --no-codex. No retained team is available; lead
 investigates and implements, with mandatory standalone final review.
+
+## Delivery decision
+
+After the verified deployment and follow-up optimization, the user directed
+"merge it". This authorizes master integration for codex-web, dev-workspace,
+workspace and vpsfree-cz-configuration. All four exact final heads have been
+fast-forwarded and pushed; the deployed-machine reservation was released after
+fresh remote proofs and healthy live-state verification. Branches and feature
+worktrees remain. This direction does not request archival or deletion.

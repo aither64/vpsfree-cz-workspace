@@ -251,3 +251,133 @@ existing tests do not independently measure skipped backend reads. A new test
 that simply asserts statement ordering is unnecessary for this unchanged
 behavior. Review passes for the final heads above, without granting merge
 approval.
+
+## Submission-history projection final review
+
+### Important — projected item keys no longer have exact map semantics
+
+Originating lanes: general and risk/compatibility. Commit
+`ce3536a653ab00607d5409ef83ec322d7a751f36`,
+`codex/submission_history.go:15`–`19`, consumed by
+`codex/client.go:3472`–`3489`.
+
+The original item is a `map[string]any`, so `id`, `type`, `clientId` and
+`content` are exact JSON keys. The new item is a struct. Go's `encoding/json`
+matches struct fields ignoring case, then `itemPage()` publishes those values
+under canonical map keys. Consequently the new decoder can turn a field the
+old proof ignored into identity/content evidence.
+
+For example, with a recorded queue attempt for client ID `message` and text
+`hello`, this response was unresolved before the change:
+
+```json
+{"data":[{"turnId":"turn","item":{"id":"item","type":"userMessage","ClientID":"message","content":[{"type":"text","text":"hello"}]}}]}
+```
+
+The old lookup of `Item["clientId"]` returns nil. The projected struct accepts
+`ClientID`, rewrites it as `clientId`, and `RequireSubmissionAttemptsResolved`
+can now return success. Similarly, an item with only `ID` passes the projected
+identity check but fails full decoding; a later `ID` beside canonical `id` can
+overwrite the projected identity while leaving the full map's `id` unchanged.
+Shared page-validation code cannot preserve equivalence after this different
+normalization. A malformed native response or unexpected field extension can
+therefore change a receipt-readiness decision. This is a concrete divergence
+from the agreed identity/content and malformed-page semantics, not an asserted
+remote exploit of the current native server.
+
+Preserve the original exact-key behavior for projected item fields. Add parity
+coverage for alternate-case keys and canonical/alternate-case collisions,
+including the public submission-proof result for the response above. The
+current parity table covers ordinary missing/null/duplicate/cursor cases but
+does not cover this struct-versus-map distinction. This finding requires a fix
+or an explicit recorded decision before continuing to longer verification or
+deployment. The earlier no-finding reviews remain evidence for their exact
+earlier heads only.
+
+### Reviewed ranges and remaining conclusions
+
+Retained independent reviewer `/root/final_review`, configured
+`gpt-6.1-sol` / `xhigh`, 2026-12-08. Read the updated packet/design, mandatory
+review skill and all four lane references. Reused unchanged applicable guidance
+and earlier implementation conclusions. All final worktrees were clean.
+
+| Repository | Base | Reviewed head | Complete feature series |
+| --- | --- | --- | --- |
+| codex-web | `61aeb63ff081c9b166567963a2dd320745b059d9` | `ce3536a653ab00607d5409ef83ec322d7a751f36` | `8f7b9cf`, `ce3536a` |
+| dev-workspace | `853fac36eb80e73957feb787ef61790d45e4c637` | `df35947419aa4b6507f756ccc58030c53cf5fab4` | `b24934ea`, `a3fce459`, `4db8677c`, `df359474` |
+| workspace | `c6575cd4e655136aada0a7b96b147089c43b35c1` | `adf253ebb9cf4f84dc3b4d725f0f0659e37cc51b` | `adf253ebb` |
+| vpsfree-cz-configuration | `b9ae7ab7151975d3853e0c7c11704d9824a85a9b` | `8a79c972c9681d2b80f4373d9070fe8e34b1205e` | `8a79c972` |
+
+Inspected complete final histories/messages and diffs, the new decoder, shared
+walker and consumers, tests and Go's actual JSON field-selection implementation.
+The complete workspace series from remote merge base `91e3b4bf7` includes the
+previously described coordination commits plus `c6575cd4e`; this latest shared
+advance contains session evidence and a reusable measurement note, with no
+project implementation or routed-instruction change.
+
+History/consolidation conclusion: no superseded functional design, unused
+compatibility path or redundant dependency-update commit remains. Runtime's
+earlier codex-web selections are consolidated into `df359474`, with the
+unchanged recovery optimization replayed as `4db8677c` before that selection.
+Workspace/configuration likewise each retain one final runtime selection.
+Superseded pins such as `b23ff422`, `d7da784c7`/`8dc89cbf0` and
+`ab15609b`/`c47d74e8` remain historical evidence rather than intermediate
+updates in the final series. The earlier deployed identities and outputs remain
+recorded in rollout evidence. No repeated update stream remains and no
+consolidation exception is needed. Semantic lock comparison shows only expected
+runtime/codex-web nodes, matching revisions/hashes, and unchanged input edges,
+extension/native selection and unrelated dependencies. The final runtime
+implementation outside its dependency files equals the previously reviewed
+recovery follow-up.
+
+Migration conclusion: **no migrations** or new persisted formats. No native
+request, receipt storage, public API, deadline or execution-admission change is
+introduced by design. Existing forward recovery and compatible application
+switch rules remain applicable.
+
+Architecture/scope conclusion: the optimization belongs in the shared native
+client, which owns submission proof. The new mode preserves one pagination
+validator and leaves prompt, identity-lookup, send-discovery and display
+consumers on the full decoder. The small projection addresses a measured
+allocation cost without adding a cache, retry policy or parallel protocol
+walker. Apart from the exact-key finding above, the retained fields and shared
+consumer preserve user-message text normalization, client IDs, duplicate item
+and cursor rejection, full-page validation before visiting, fresh RPCs and
+transport/cancellation propagation. No further abstraction is required.
+
+Documentation placement conclusion: the source comment is the proper home for
+the internal decoder invariant. The supported submission-storage/reference
+guides and README navigation remain applicable; no new public product behavior
+needs documenting. Measurements and intermediate deployments remain in session
+records, and the reusable measurement note belongs under workspace notes. No
+documentation, prerequisite, supported upgrade, failure condition or recovery
+instruction was moved or removed. The claim of unchanged proof semantics needs
+the finding resolved; no separate documentation change is otherwise required.
+
+Verification assessed: packet-recorded focused/race checks, existing queued-send
+tests, projected/full page-validation tests, invalid-content tests and the
+synthetic benchmark. The benchmark measures decoder work, not live CPU impact.
+This reviewer ran only read-only inspections, semantic lock comparison and diff
+whitespace checks; no tests, services, deployment or nested agents. New final
+build/CI and live measurements remain delivery work after the finding is
+resolved or explicitly accepted. Overall outcome: one Important finding;
+no additional Blocking or Advisory findings.
+
+### Lead disposition: exact-key finding fixed
+
+The Important finding is fixed in codex-web
+`d69f424f00757c503f34ec54aab0aa118ec137e4`, amending the original functional
+commit. Item fields remain an exact-key `map[string]json.RawMessage`; only
+canonical consumed keys are decoded into the proof map. No case folding or
+alias normalization remains. Regression cases cover ClientID, ID, Type, Content
+and canonical id plus ID hiding a repeated canonical id. The public submission
+proof rejects every case. Existing malformed page/content, queue receipt and
+focused race checks pass (final race 1.814s). Full-body allocation is still
+avoided, with corrected measured costs in design.md.
+
+This is the requested narrow correction, retaining the reviewed shared page
+validator, consumer, request, receipt and storage boundaries. Per mandatory
+review steps 9–10 the lead inspected and verified it directly; no new review
+lane or whole-review rerun is needed. Updated pins remain mechanical and will
+be consolidated into the same single streams. Original reviewed heads and
+finding remain above; final selection/evidence is recorded in rollout.md.

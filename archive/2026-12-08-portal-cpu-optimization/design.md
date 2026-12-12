@@ -68,3 +68,49 @@ This bounded follow-up uses this lead brief. Run existing focused recovery
 tests, then independent affected-lane review and rebuild/redeploy. Do not add
 a test that merely repeats the guard ordering; existing recovery coverage
 checks the behavioral contract. Reuse unchanged codex-web review and CI.
+
+## Follow-up: submission history projection
+
+A fresh 60-second run on the first deployed candidate averaged 192.23% CPU.
+The 20-second profile attributes 17.16% inclusive CPU to instruction
+reconciliation, 13.63% to submission-attempt verification and 12.16% to its
+history walker. Two retained sessions repeatedly hit the aggregate ten-second
+observation deadline even after more than twenty minutes. These are recurring
+costs, not merely startup work. Inclusive percentages overlap.
+
+Reduce the cost of the existing proof before changing its retry policy. The
+submission-attempt verifier consumes only item identity, type, client ID and
+user-message content, yet the shared decoder currently allocates full maps for
+all tool output and other bodies. Add an internal projected page decoder for
+this verifier, retaining every item/turn identity and the exact existing
+pagination validation. Full transcript/prompt consumers keep full decoding.
+No cache, cursor reuse, skipped pages, early queue success, or changed deadline
+is introduced. Identity conflicts, absent attempts, invalid user content,
+duplicate IDs, malformed pages/cursors, transport errors and cancellation must
+retain their current outcomes.
+
+The scope is codex-web plus its existing runtime and deployment selections.
+Public/native requests, persisted state, receipt ownership, execution admission,
+backend interfaces and UI remain unchanged. Mixed versions and rollback retain
+the prior contracts. Deployment is the existing compatible user-profile switch;
+retain the current package as rollback and preserve the native process.
+
+Quick acceptance: existing recovery/submission tests, projected versus full-page
+validation equivalence for malformed/duplicate/paginated data, user-message
+content preservation, and a synthetic large-tool-output benchmark with allocation
+counts. Final review covers full branch history and consolidated dependency
+streams. Longer acceptance is published CI, composed build/contract, compatible
+activation, health/native/naming checks, and settled live CPU/perf comparison.
+The decoder rationale belongs in a source comment; product documentation needs
+no change because supported behavior is unchanged. Individual measurements and
+rollout details remain here and in the rollout record.
+
+Review correction: encoding/json struct fields accept case-insensitive aliases,
+which changes the old exact-key receipt semantics. Preserve an exact-key raw JSON
+map, decoding only the four consumed fields; all pagination checks stay shared.
+Added alternate-case receipt/ID/duplicate regression cases. Corrected benchmark
+is about 1.5–1.6x faster (49.6–52.6 ms to 32.4–32.7 ms) with 45% fewer allocated
+bytes (5.19 MB to 2.83 MB), superseding the rejected struct projection's numbers.
+No aliasing/custom JSON parser is retained. Recovery uses a corrected forward
+package under the existing transition contract; predecessor protection is for
+recovery evidence, not permission to select an older profile.
