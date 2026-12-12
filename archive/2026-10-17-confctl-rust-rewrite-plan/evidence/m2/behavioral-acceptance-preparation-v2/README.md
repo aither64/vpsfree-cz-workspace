@@ -1,0 +1,23 @@
+# BA-01 v2 comparator source preparation
+
+This seven-file proposal corrects BA01-SOURCE-01–03 under design.md:8058–8322. The sole candidate is proposed.diff, an original-to-v2 delta for the same ten existing repository paths. It is text only: no candidate tree was materialized, parsed, imported or tested. Frozen v1 f7cdaa5c/d8bde408 remains intact and its source construction remains withheld. The exact v1-to-v2 correction diff, anchors and unchanged source boundaries are in consumer-contracts.json.
+
+The comparator selects a closed consumer/stream/purpose before interpreting changed output. Complete LF/CRLF table records may use declared aliases, ASCII padding and permitted display row order while retaining all fields, values, host associations and duplicate counts. Operational field/header/list profiles preserve record order. Parser refusal ends with DIFFERENT for demonstrated information loss or UNQUALIFIED for unsupported syntax; there is no whole-stream token-equality fallback. Named diagnostics retain condition, resource, severity and exact log locator, including internal path spacing. Unmapped changed prose and mixed child/display output remain unqualified.
+
+The actual option-ls-output fixture invokes ls --output name --help. Its unsupported help reflow remains UNQUALIFIED, separate from operational field results. Synthetic unit output is explicitly named synthetic-unit-ls-output and does not replace that fixture's coverage. Real ls-filter, ls-negative-filters, ls-list-attributes, settings-output-columns and settings-attributes frames bind their declared grouping.
+
+JSON interpretation preserves exact integers, Decimal values and signed zero, types, arrays, all keys and null/absence without float or context rounding. Decimal conversion and JSON/signature depth limits return reasoned UNQUALIFIED results. Changed malformed, duplicate and nonfinite file JSON remain DIFFERENT with content reasons; uninterpretable effect evidence remains UNQUALIFIED. No catch-all, retry, truncation, clamp or candidate-truth regeneration is proposed.
+
+The focused runner test sources cover the complete dispatcher: collapsed/split tables, duplicate/association loss, folded/missing diagnostics, locator spacing, CR/control framing, real help reflow, operational headers/records/lists and numeric/depth/content outcomes. They retain the v1 presentation, target/effect/status and structured-value tests. All tests are unrun; the full runner_test.py also contains existing child-execution tests and is not authorized here.
+
+Channels/settings integration is byte-identical to v1. Existing native execution, waits, signals, capture, GC and baseline/LOCK-JSON-01 override/provenance bodies remain outside the new correction. Only two dependent guides change from v1; four other guide successors remain identical. The exact before map is actual724 with immutable O/source references. Proposed after hashes are hypothetical, never identities of materialized candidates.
+
+The 450 source/dependency and16 external bindings reuse the accepted v1 audit by attribution. Current readback is limited to the frozen v1 package, ten live/O originals and named correction inputs; no broad724, cache or closure audit was repeated. Command metadata still maps all29 actions, aliases/defaults,372 core cases,10 settings,20 channels,8 follows and31 helper/31 site scenarios. Mapping is not route or runtime proof. Historical helper/site/parser/codec/native/monitoring gaps stay unqualified; raw expected trees/archives and every historical disposition remain unchanged.
+
+Source conformance, application and execution require separate lead dispositions. Current724/O/E/P1/P2/R/fixed32 and the accepted fixture/driver are unchanged; Gate3 current authority/final release remain absent. UI-02 awaits UI-01 agreement. Live TUI/progress with no functional degradation still requires actual later terminal evidence. Codec wrapper terminal UNKNOWN / monitoring UNMET SAFE HOLD is unchanged; no polling or recovery occurred.
+
+Only standard metadata reads, JSON/text/diff construction and native file hashing/create-new writes occurred. A metadata preflight initially compared a reference object to an identity object; its corrected projection confirmed the same expected bytes. An exploratory presumed candidate filename was absent; the existing declared LOCK-JSON-01.json was then read. Neither event changed input or qualified a runtime failure. Actual outcomes are retained in the packet.
+
+Root owns state/portal and acceptance. This package is immutable at handback, with no automatic application, checks or follow-up.
+
+[Session portal](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-10-17-confctl-rust-rewrite-plan/)
