@@ -1,0 +1,1 @@
+At 2026-10-14T21:52 UTC, the owned command was still the first nix build .#packages.x86_64-linux.default (PID3672633), not the compatibility runner. Passing package test output does not establish package build completion. Parent inspected only owned process identity while watcher retains monitoring.
