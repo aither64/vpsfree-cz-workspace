@@ -1,30 +1,33 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # 2026-10-18-portal-message-recovery
 
 ## Current status
 
-Phase: deployment verified; authorized foreground merge integration running.
-Native coordination is enabled. User permission “yes” on 2026-10-19 authorized
-replacing this initiative’s shell-only runtime. Normal stop removed it; a trailing
-empty-thread recovery error is recorded below. Normal startup created retained
-thread 01a152fe-49e3-7760-bf4c-3a7b894a031f and delivered its idle instruction.
-The external conversation retains responsibility for all changes and operations.
-No roster exists; the same independent fallback reviewer remains responsible.
+Phase: complete. All three fixes are deployed and live-verified on aitherdev,
+all exact final feature heads are merged into their remote master branches, and
+the deployment reservation is released. No implementation, review, deployment,
+approval or cleanup remains. The session and feature refs stay available.
 
-Upstream advanced while waiting. Source rebased cleanly to 8385699; all four
-commits remain patch-equivalent (source-upstream-range-diff.txt). Regenerated
-consumers preserve current provider/lifecycle changes. New published heads:
-source ff36d615, workspace ea401918, configuration 060ea034. Focused checks and
-composition contract passed. Same reviewer completed affected compatibility/history review with no new
-findings (upstream-review-report.md). Refreshed full Go, browser and runtime
-package checks passed; composed-workspace/system/CI verification continues
-under watcher 01a15303-8d43-75c3-a266-d737d46b4c5c (parent exec 69723). Original
-successful evidence below remains historical proof for the previous baseline.
-No deployment or feature integration has occurred. Last coordination status
-reported no foreign reservation; preparation/queue remains the ownership authority.
+- Unknown sends offer Retry original and Dismiss while preserving revised drafts.
+- Index warnings use the shared 30-second grace; cold loading uses 750 ms.
+- Exact timestamps survive refresh; temporary estimates wait for the shared grace.
+- Independent review, full Go/browser checks, package/system builds, feature-head
+  CI and deployed Chromium/Firefox acceptance passed. No migrations.
+- The user's latest instruction was “no waiting for CI”. Local observer processes
+  40787/40788 were stopped after exact identity checks. Default-branch Actions run
+  39220797969 was left untouched and its outcome is intentionally unawaited.
+  See ci-not-awaited.json; no later CI query, retry or cancellation was made.
+- Normal coordinator finish released reservation
+  870576a1-3f84-40f6-8cb3-4ce40f9cfd16 at revision 5. Evidence:
+  finish-reservation2.json and deployment-acceptance.json. It verified exact
+  remote integration, certified workspace replacement and unchanged live state.
+
+The native owner remains thread 01a152fe-49e3-7760-bf4c-3a7b894a031f; this external
+conversation supervised the work. No roster exists; the same independent fallback
+reviewer performed the final and refreshed reviews.
 
 ## Phase checklist
 
@@ -35,31 +38,20 @@ reported no foreign reservation; preparation/queue remains the ownership authori
 - [x] Refreshed compatibility/history review.
 - [x] Refreshed Go/browser/runtime/workspace/system/CI verification.
 - [x] Deploy and verify aitherdev.
-- [ ] Integrate exact final heads and complete handoff.
+- [x] Integrate exact final heads.
+- [x] Respect no-CI-wait instruction, finish reservation and save handoff.
 
 ## Next action
 
-Supervise merge-only integration e8db8fdd-22a3-42dd-a1ee-845253c9a4dd through
-parent exec 12896, merge-integration.log and merge-integration-exit.json. The
-external conversation launched the driver in foreground from the configuration
-Nix shell with its installed hook gems; no responsibility was delegated to the
-idle native owner. The policy watcher was unavailable, so announced parent
-monitoring continues. No permission is pending.
+None required. Session remains open for follow-up; no archive, stop or worktree
+removal is authorized. CI was explicitly excluded from further waiting.
 
-Both activation jobs succeeded. Live identities, HTTPS 401/200, exact served
-JavaScript, healthy native thread and original tmux identity passed. The deployed
-Chromium/Firefox regression passed in 22.35s with mocked API responses; no real
-message or upload writes were performed. Source assets match the verified
-package exactly. deployed-identities.json and deployed-browser-result.json bind
-acceptance to ff36d615 / ea401918 / 060ea034.
-
-Source and configuration remote baselines remain reviewed. Workspace remote
-master advanced only through other-session tracking commits to 93df8eb6; its
-pin needs a certified mechanical refresh. Preserve the deployed ea401918 range
-for final reservation replacement proof. After integration, collect exact heads,
-monitor required default-head CI, then finish reservation
-870576a1-3f84-40f6-8cb3-4ce40f9cfd16 with exact integration/acceptance proofs.
-No archive/deletion/closure is authorized for this initiative.
+Final integrated heads: source ff36d615, workspace 114be696, configuration
+060ea034. The installed driver certified the final workspace generated pin over
+tracking-only master advancement to 92a9a8d3. Its patch is byte-identical to the
+reviewed/deployed ea401918 pin. workspace-deployed-equivalence.json and
+workspace-deployed-replacement.json retain the proof; coordinator finish accepted
+it and independently checked fresh target containment.
 
 ## Exact branches and worktrees
 
@@ -69,14 +61,14 @@ worktrees/2026-10-18-portal-message-recovery/.
 | Repository | Final published head | Comparison base |
 | --- | --- | --- |
 | dev-workspace | ff36d6153a6908751a18adfdf624c3619c1f397e | 8385699aabcc2cfc74b585ca653a4658ff3eef75 |
-| workspace | ea4019189685e5188cf72504e3027af1e6838b51 | c31bd809eafc7805297f35b4d57b9d1e56804a7c |
+| workspace | 114be696f30ba396fa33ebb6c06a01d93ed18746 | 92a9a8d3c88e91b81d7a752fc29d1b807ed9d02f |
 | vpsfree-cz-configuration | 060ea03448af6f9083506d770315ad439279e76e | 95a8b88d383c177fc65bf67d51c901a69c0b2847 |
 
 The initial workspace registration base predates its final pre-review rebase.
 upstream-refreshed-inventory.json and *-upstream-refreshed.diff contain the current
 series and final diffs. Four focused source commits and one final pin per
 consumer remain; no obsolete approaches, repeated pin streams or migrations.
-Repeat the immediate pre-merge history/baseline check and comparison capture.
+The immediate pre-merge history/baseline check and comparison capture passed.
 All project worktrees are clean. Preserve unrelated shared checkout/index edits.
 
 ## Review and verification
@@ -143,8 +135,8 @@ System activation precedes the user-profile application; retain machine ownershi
 through verification and integration. Profile recovery is forward-only through
 the original admitted candidate or reviewed successor. Preserve uncertain attempts.
 
-Selected package last verified:
-/nix/store/a5dcgj4hxcf6q87agjnpp20ls9jn004d-dev-workspace-0.2.0.
+Selected deployed package last verified:
+/nix/store/1xc5smb0v6fxyyk8ywsx9fgl1lzc3z0w-dev-workspace-0.2.0.
 Catalog digest ffaf9deb97720995ad1d662badae7645eba1fede5068eef529c9024efa7e7376.
 An older waiting command correctly refused as superseded after another authorized
 package switch; subsequent commands use the stable selected entry point.
@@ -203,9 +195,8 @@ was returned. No session-owned records for those other initiatives were modified
 The preparation2 observer completed and retained all raw failure evidence; it
 performed no retry or mutation. No preparation or watcher remains running.
 
-On 2026-10-19, the external user was asked asynchronously for explicit scope to
-inspect/recover only those two creation operations, preserving sessions and
-queued requests. The workspace ownership rule requires that scope. Await reply.
+On 2026-10-19, the external user was asked for exact cleanup scope. Their subsequent
+authorization and completed cleanup are recorded below.
 
 ## User-authorized orphan creation destruction
 
@@ -223,9 +214,8 @@ Fsynced both directories and restarted the portal. No other receipt or session
 was changed. orphan-creation-inventory.json and orphan-creation-removal.json
 record safe identifiers/hashes and authorization; receipt payloads remain private.
 
-The package-transition blocker is removed. Profile-only attempt 3 is running;
-it reuses the successful sealed system snapshot from attempt 2. No activation
-or integration has yet occurred.
+The package-transition blocker was removed. Profile-only attempt 3 reused the
+successful sealed system snapshot from attempt 2 and subsequently succeeded.
 
 Watcher capacity failure: preparation3-watcher.log records “Selected model is
 at capacity” and turn.failed. No preparation result was returned by the watcher;
@@ -283,3 +273,24 @@ integration journal had been created by either refusal.
 
 Requested exact feature heads are integrated. See integration/e8db8fdd-22a3-42dd-a1ee-845253c9a4dd/summary.md
 and integration/e8db8fdd-22a3-42dd-a1ee-845253c9a4dd/result.json for operation receipts. Feature refs and session retained.
+
+## Completed integration
+
+Source merge job 414489f5-4595-41cd-8965-8a49380ba2a5, workspace
+abf17273-cedf-4f72-a639-a060d80b9044, configuration
+e30af449-97b2-4896-9c88-9efaa55bd8ff all succeeded. Initial driver call after
+submission returned temporary 75 (“integration driver is already running”);
+resuming the same run succeeded and finalized records. No job was replayed and
+no new run was created. The integration is complete. Normal finish subsequently released the deployment
+reservation; see finish-reservation2.json.
+
+## Final completion
+
+The final live identity check passed again before release. The first finish
+request was rejected before mutation because its acceptance evidence was an
+object while this installed finish API expects a string. Preserved its request
+and refusal. A new request used the accepted nonempty declaration with the
+acceptance artifact path and SHA-256. Normal finish succeeded at revision 5;
+no release bypass or ledger edit occurred. This was a request-shape correction,
+with no application change. See finish-reservation2-request.json and
+finish-reservation2.json. CI remains unawaited under the user's explicit direction.
