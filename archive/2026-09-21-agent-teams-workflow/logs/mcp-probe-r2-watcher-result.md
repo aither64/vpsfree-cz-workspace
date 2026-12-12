@@ -1,0 +1,4 @@
+- Result: **incomplete**; exit status **127**.
+- The test command did not start: `/usr/bin/time` was unavailable.
+- Log: `/home/aither/workspace/ai/vpsfree.cz/work/2026-09-21-agent-teams-workflow/logs/mcp-probe-r2.log`
+- Elapsed time: not measured. No retry was run.

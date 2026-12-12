@@ -1,0 +1,5 @@
+**No Blocking, Important, or Advisory findings** in the four focused heads: codex-web `aee1a8d5`, dev-workspace `462c55e7`, vpsfree-dev-workspace `59d47baf`, and workspace `cad7349c`. The bootstrap request shape and metadata reads align with the [pinned Codex 0.155 App Server source](https://github.com/openai/codex/blob/rust-v0.155.0/codex-rs/app-server-protocol/src/protocol/common.rs). The roster reserves injection and empty-thread retirement before the App Server calls; the downstream pins select the reviewed heads.
+
+**Material test gaps:** The opt-in pinned-binary contract and live first assignment have not run. Actual App Server behavior for lost or late injection, `thread/delete` after a lost response, archive/remove recovery, and a fork with large inherited history remains to be verified. I ran no tests or mutations.
+
+[Initiative workspace](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-09-21-agent-teams-workflow/)

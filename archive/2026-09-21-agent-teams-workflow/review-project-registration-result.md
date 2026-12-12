@@ -1,0 +1,5 @@
+**No Blocking, Important, or Advisory findings** in the four focused commit ranges.
+
+The new client sends the `project/create` and `project/read` shapes covered by the pinned 0.155 protocol corpus. The runtime retains a stable idempotency key, stores the returned UUID before `thread/start`, and reconciles an uncertain start by listing threads in that project. The legacy synthetic reservation is cleared only after an exact missing-project response. The downstream pins select the reviewed client and runtime revisions.
+
+**Remaining test gaps:** live creation and retry on the new package, recovery of the already failed `architect0` reservation, and browser-authenticated acceptance are still pending. I could not independently probe the live App Server’s missing-project response: the read-only Unix-socket connection was denied by the sandbox. The accepted aitherdev cutover is forward-only; the previous direct-team package cannot read a roster once it contains the new UUID.

@@ -1,5 +1,5 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # 2026-09-21-agent-teams-workflow
@@ -54,8 +54,10 @@ later feature-branch integration. No session was archived or deleted.
 
 Current feature heads: codex-web `d542e767310d`, generic dev-workspace
 `ec8cb4211111`, vpsFree extension `ecd56fb91e79`, workspace configuration
-`5826554ea134`. All four are the exact remote `master` heads and their feature
-refs remain available. Browser-authenticated visual acceptance and direct-send
+`5826554ea134`. All four are ancestors of their remote `master` branches and
+their feature refs remain available. The first three remain exact remote heads;
+workspace `master` also includes the final tracking handoff commit `86a2602`.
+Browser-authenticated visual acceptance and direct-send
 mutation remain for user feedback; the acceptance checks did not mutate
 another session's roster or conversation.
 

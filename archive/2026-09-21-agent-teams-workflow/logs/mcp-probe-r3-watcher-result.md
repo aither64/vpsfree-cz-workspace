@@ -1,0 +1,5 @@
+- **Result:** Failed
+- **Test:** `go test ./codex -run ^TestMCPProbe$ -count=1 -v` at `codex-web` head `0f59be1` plus the temporary untracked fixture
+- **Exit / elapsed:** `1` / `242s`
+- **Log:** `/home/aither/workspace/ai/vpsfree.cz/work/2026-09-21-agent-teams-workflow/logs/mcp-probe-r3.log`
+- **Failure excerpt:** `MCP tool never recorded first-probe: context deadline exceeded; marker=""` — `TestMCPProbe` failed after 240.48s.
