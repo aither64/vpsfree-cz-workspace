@@ -51,3 +51,10 @@ details on opening. Complete committed independent review before longer package
 and configuration builds. Monitor long checks with a fresh policy watcher.
 After deployment, compare menu count against read-only coordination API while
 Codex stays selected and verify served assets and system/profile identities.
+
+## Authorized completion
+
+After live acceptance, the user explicitly requested merging these three feature
+branches into their master defaults and releasing aitherdev. Use coordinated
+fast-forward integration, preserve exact deployed lineage, then native finish
+with final integration proofs and acceptance evidence. Retain session/branches.

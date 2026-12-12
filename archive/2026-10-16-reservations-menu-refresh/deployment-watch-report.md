@@ -1,0 +1,3 @@
+**Watcher result: incomplete, escalated.** The system job is `needs_refresh` (`baseline_changed`: prepared deployment would undo integrated machine coverage; rebuild). The profile job remains `waiting_dependency` (`dependency_pending`), and the assigned reservation is absent from the status sample.
+
+Elapsed time was about **58m 54s** from the first recorded observation, including **27m 30s** after resuming this watch. Evidence is in [deployment-watch.jsonl](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-reservations-menu-refresh/deployment-watch.jsonl) and the final status is in [deployment-status.json](/home/aither/workspace/ai/vpsfree.cz/work/2026-10-16-reservations-menu-refresh/deployment-status.json). No watcher process remains running.
