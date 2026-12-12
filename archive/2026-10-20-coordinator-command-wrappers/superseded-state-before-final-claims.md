@@ -4,22 +4,87 @@ lifecycle: active
 
 # Logged coordination commands
 
-Phase: authorized aitherdev rollout preparation; runtime implementation is
-published and locally verified. Default-branch integration is not authorized.
-User authorized aitherdev deployment and verification through
-vpsfree-cz-configuration, including matching runtime/profile selection.
+Phase: implementing the user-approved resource-claims design. The unselected
+wrapper implementation is superseded. Aitherdev rollout is paused until the new
+deliverable passes review and verification. Default-branch integration remains
+unauthorized.
 
-- [x] Investigate merge preparation and agree the simpler design.
-- [x] Implement logged commands, explicit reservations and legacy coexistence.
-- [x] Complete quick checks and independent review; reconcile findings.
-- [x] Pass signed Overcommit, actual systemd and profile recovery fixtures.
-- [x] Publish both feature branches and save exact comparisons.
-- [x] Complete final package build.
-- [ ] Complete GitHub CI.
-- [x] Receive explicit aitherdev deployment direction.
-- [ ] Prepare/review matching pins, owned admission and exact build artifacts.
-- [ ] Deploy system and application profile; verify operation.
+- [x] Review wrapper responsibilities and agree locking plus notifications only.
+- [x] Record the replacement design in design.md before source edits.
+- [x] Initialize this initiative's native owner through ordinary retained tracking.
+- [x] Replace command workers with acquire/status/release/cancel and queued grants.
+- [x] Update owning guides, workspace procedures and site deployment guidance.
+- [x] Pass quick checks and consolidate obsolete wrapper history/pin streams.
+- [ ] Complete independent final review of the claims deliverable.
+- [ ] Run focused integration and package checks, publish matching exact pins.
+- [ ] Deploy and verify aitherdev under the existing explicit authorization.
 - [ ] Await explicit default-branch integration direction.
+
+Current native thread: 01a15a2b-861b-7cf3-a819-bf815bd75167. The approved stop
+closed the empty terminal, then reported an empty-thread recovery error. Ordinary
+start completed retained-tracking creation and returned the real thread/terminal;
+no owner or ledger record was manufactured. The native root was instructed to
+remain idle while the external lead implements and supervises deployment. Live
+roster is null; no team or members were added. Preserve unrelated workspace state.
+
+The previous composed application build completed successfully. The system build
+stopped at confctl's confirmation before activation; use supported build -y for
+the final revised candidate. No rollout job or machine reservation was admitted.
+Prior runtime CI at f7ebc3e passed; those results do not verify the replacement.
+Quick checks for the replacement: 16 claims tests / 80 assertions, profile
+forward recovery 1 / 16, retained coordination selection 9 / 64, 14 browser
+cases, and affected Go policy packages passed. The capability fixture initially
+used a mutable adapter path; correcting it to the Nix Ruby executable satisfied
+the real installed-catalog contract. No production bypass was introduced.
+
+CI at intermediate cb05d6e failed because the legacy preparation-error test
+double lacked package_root after preparation began checking the selected
+workflow. The fixture now declares legacy selection explicitly. The new lead
+notification instructions also required replacing the old keep-the-turn-open
+assertion. Full failed CI logs are retained in claims-ci-cb05-failed.log; verify
+the final head independently rather than accept a blind rerun.
+
+Independent final review completed all four lanes at the recorded exact ranges;
+see claims-review-result.md. It accepted history, pin consolidation and no
+migrations, and identified R1 (retained integration mutations before ownership),
+R2 (collection ignoring claims), R3 (unreserved queued grant notification), and
+R4 (held-claim suspension refusal). All are directly remediated within the
+reviewed contract, without a new executor, adapter, CLI or recovery schema.
+
+R1: retained refresh/recipe/publication and tracking completion use the shared
+repository ownership scope before mutation; host preparation uses that same
+scope. Admission covers short ownership updates so the ordinary artifact writer
+can still take its session writer lock. R2: ordinary/interrupted collection sees
+held common-Git resources and repeats that decision before removal. R3: accepted
+waiters reserve future outbox capacity in recovery growth; publishing the accepted
+grant uses that allowance, even beyond fresh-admission receipt limits. R4: public
+suspend/resume preserves holder and waiter, with no grant while suspended.
+
+Focused remediation checks: claims 18 / 87; retained refresh/tracking and legacy
+background error 3 / 17; ordinary/interrupted collection 1 / 11; public profile,
+suspension and installed-guide checks pass (2 / 35).
+The guide-title assertion was a stale test expectation, now corrected. All are
+narrow requested fixes; use the skill's focused verification rule rather than
+rerunning review solely to confirm them. Final runtime source is 551cbad86e1f91e31d9cc5f6f9a5e596478eda98. A fresh
+Luna/low full-access CLI utility owns the related signed-fixture/package batch
+(handle 2374); parent is not monitoring the same build logs. Matching pins are
+being generated while those checks run. Superseded CI cancellation returned GitHub 403; no credential
+or account configuration was changed.
+
+First long batch completed: signed Overcommit fixture passed; packaged Ruby/Go/
+browser checks passed, but package postFixup failed because it still expected the
+predecessor guide title. Logs are retained; correct that assertion before accepting
+a package. No operation remains running.
+
+A separate disposable contention probe found a queue cycle: holder A keeps a
+machine, waiter B requests machine+repository, then A requests only the free
+repository. The waiter must be ineligible while A owns the machine; current
+551cbad incorrectly blocks A behind B. Evidence: claims-retained-machine-probe.rb
+and its failed log. Correct queue eligibility after the watcher releases its
+exact source build; verify and obtain affected-lane review before deployment.
+
+The remaining sections retain the superseded wrapper checkpoint and evidence
+until final new heads and verification replace the current summary.
 
 ## Identity and branches
 

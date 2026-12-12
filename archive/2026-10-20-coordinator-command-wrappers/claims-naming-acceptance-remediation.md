@@ -1,0 +1,7 @@
+# Naming browser acceptance correction
+
+CI 39472126238 failed at the historical `browser("failed", "naming-error")` assertion. The retained log shows `2026-10-20-development-session` already running its initializer. The production fallback, signed fixture, packaged checks and both deployment builds had passed. This failure reflects the intended changed behavior, rather than a new application defect.
+
+Runtime fda9db07ee7a1eadf92527d0221fc09a3139c681 to fdb13f8381946347da6301218cdf591e98ca4693 changes only nix/tests/session-creation.nix. It now requires successful browser creation, a real ready conversation and follow-up exchange, original alternate provider and attachment, and a second default-provider fallback with a distinct collision suffix and native identity. Each naming attempt is proven exactly once. Existing native/durable proof covers the prompt, model, effort, notification preference and lack of duplicate threads. Nix parse and whitespace checks passed.
+
+This is a narrow acceptance correction within the independently reviewed naming behavior. Under mandatory-change-review step 9, the lead inspected and verified it directly; there is no new design, public contract, migration or compatibility path requiring affected-lane review. Final pins were regenerated from their baseline, preserving one pin commit per consumer, extension 767dfd5, sibling nodes and follows. The deployment contract passed. Previous reviews, fixes and results remain intact; final corrected CI and exact deployment builds are required before activation.

@@ -1,0 +1,5 @@
+Both assigned operations remain in progress, with no terminal output or exit status yet. I have retained both process handles and will continue waiting.
+
+- **Local exact runtime check:** `python3 work/2026-10-20-coordinator-command-wrappers/claims-browser-exact-check.py`; harness `2c29b8019f35f86563ef9725aba7073533eafe67`, runtime `fdb13f8381946347da6301218cdf591e98ca4693`. Session handle `9045`. Its log and result JSON are written by the script.
+- **CI:** run `39477256388` on `2c29b8019f35f86563ef9725aba7073533eafe67`; session handle `29868`. Output is being captured in `work/2026-10-20-coordinator-command-wrappers/claims-browser-final-ci.log`; the command will collect failed-job logs if it exits unsuccessfully.
+- **Elapsed:** over ten minutes. No retries or cancellations have occurred; both processes remain outstanding.
