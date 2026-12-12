@@ -110,3 +110,119 @@ and unsupported refusals and unconfirmed native writes. Final runtime CI
 48890302056 passed the two scheduled jobs. The three extended jobs were
 skipped. Combined native first-turn, goals lifecycle and product checks
 passed on the selected binary, as recorded in state.md.
+
+## December 12 deployment baseline
+
+| Repository | Remote master | Published head |
+| --- | --- | --- |
+| codex-web | 31c0fd9aeff8781bb3b5c9c2abd5ee65f14a0ad5 | 662375a61c6dd1618a90571ee9f4a79db5c3aa93 |
+| dev-workspace | 978489a13a98f7d506e5288627c6f59f786283f9 | 58687493e554758e21867c7a837d12e69f809f58 |
+| workspace | 91c6c940470a5f9368ab39cf909013f883f79e5f | 0631cc82e8978b715e6944991c5560aac3ad6939 |
+| vpsfree-cz-configuration | 7883deb39574db7a33a8189cb788ce3e7e81f724 | 5814e6b382f5e34845ce7add04d7118b9a26c493 |
+
+Each consumer has one final composed pin. The runtime keeps four logical
+commits. The predecessor contributed frozen automaticGoals receipt validation
+and a proof of owned forced native shutdown. The range-diff removes two lines
+that duplicate the upstream boolean validation. Other runtime patches match.
+No changes to migration choices or external interfaces since the earlier
+accepted review. The previous native, browser and CI checks cover those
+unchanged behaviors at their recorded heads. Final-head Go worker, automatic
+goals, maintenance exit/admission tests and six Ruby cases (305 assertions)
+passed. The two-lock deployment contract passed.
+
+The retained independent reviewer verified all four final ranges on December
+12. It accepted the receipt validator, target capability checks, forced-stop
+proof and original source ownership. It found no blocking, important or new
+advisory findings, no migrations and no obsolete commits or repeated pin
+updates. Its own quick checks included seven Ruby cases and 320 assertions.
+The previous advisory about inspection-only evidence for save-failure ordering
+still applies.
+
+## Source roster reader discovered at activation
+
+The predecessor writes retained team conversation locks with a valid slug and a
+lowercase SHA-256 digest. Its package transition reader rejects those filenames.
+The release system activated and passed both confctl health checks, and the
+DeepSeek strict-config probe succeeded. The application switch exited before
+creating maintenance. No native cutover or roster changes occurred.
+
+Compare the same four remote bases above to the following published heads.
+The runtime adds one lock-name parser correction on 58687493, retaining all
+strict owner, file type, mode and length checks. The regression obtains the
+actual writer lock, holds it through inventory and verifies preservation.
+Malformed slugs, missing extension or invalid digests remain rejected. The
+three focused scanner cases pass. The corrected reader accepted the actual
+live state (schema 3, 236 retained sessions). No new migration or public API.
+
+| Repository | Corrected feature head |
+| --- | --- |
+| codex-web | 662375a61c6dd1618a90571ee9f4a79db5c3aa93 |
+| dev-workspace | 74aeec7311fc6829e64ac2f2bfe549753e8a3e82 |
+| workspace | 49ee2596cba73f36ab7be965f950431cdacfe242 |
+| vpsfree-cz-configuration | 7882fa15950488e11cb9d72d9b6c3528fd4ed331 |
+
+The previous exact system configuration is retained in refs/daybreak-deployment
+and its built system is rooted. Each consumer still has a single final pin.
+The separate source-side recovery retains the previous Codex and host workflow,
+and changes only that source's read-only roster scan for this deployment. The
+source later revalidates the target inside its own maintenance worker, so
+using a corrected target alone cannot repair both phases. Source and target
+already agree on retained schema 3. No lock files may be removed.
+
+For the selected 0.174 source, the temporary, private systemd bind mounts
+the original Ruby host with a seven-line conditional inside its read-only
+run_pi_team_preflight method. The conditional requires the exact selected
+package, only the registered workspace, explicit initiative and claim UUID.
+It selects the scanner rebuilt from the 978489a1 source with only the same
+Go lock grammar diff. All other calls and source/target checks stay with the
+original package. Compare the installed source libexec/.workspace-host-wrapped
+to gcroots/source-reader-host. The source reader (gcroots/source-preflight)
+also returned schema 3 and 236 retained sessions. The executable and original
+host are both immutable, and a private systemd mount verification passed.
+
+The ordinary launcher receives the bind and an owned drop-in for the standard
+workspace-maintenance@ worker receives the same bind during this reservation.
+The runtime has one registered workspace, the original operation is terminal
+and the machine is exclusively held. The unchanged maintenance worker restores
+the prepared exact claim environment before revalidation. The temporary
+drop-in is removed and the user manager reloaded after the operation is
+terminal. The global source store and the running portal stay untouched by
+the bind. Preserve original journals and stop on unrelated refusal.
+
+The final configuration head is b6f0f6d1316b21b84a568b8e0c1224caaeac4576.
+Its complete tree is identical to 7882fa15. Its immediate parent is the
+operator-approved, currently running NixOS configuration 5814e6b3. The
+confctl rollback generation and its embedded configuration-info.json require
+that exact deployed revision; the operator can still boot it. Preserve its
+ancestry on the public default for release and recovery. No intermediate
+portal application pin was ever selected, so the workspace has one pin.
+The fresh-plan build guard issue identified in review was corrected and
+checked before starting either build.
+
+The private systemd bind namespace could not read the running source native
+process executable. An independent host-only probe with the bind received
+EACCES on /proc/PID/exe, and an ordinary user unit read the exact native
+path. Maintenance prepare exited before admitting any operation or pausing
+the source, and its proposed UUID has no journal. The private bind and owned
+drop-in were removed. The corrected system is active and both health checks
+passed. Keep the original application selected until its normal switch.
+
+Use checks/selected-reader-entry.rb through the exact immutable RUBYOPT
+require path in the launcher and the transient maintenance worker drop-in.
+The launcher remains a standard user unit with its normal process visibility.
+The loader executes the same reviewed immutable Ruby host at its original
+filename only for its public prepare, switch or maintenance-worker entry.
+The original host ends by exiting with its normal return code. The source,
+workspace, and claim checks at the reader call, all other validations,
+operation ownership, and all service process checks are preserved. Other
+programs and other generations load their own entry normally. The user
+manager and worker had no inherited Ruby options. Inspect the rooted loader,
+checks/reader-entry-binding.sh and checks/source-entry-switch.sh. Remove the
+owned drop-in on terminal settlement and confirm no effect on future units.
+
+The reviewer accepted the final configuration history, the corrected build
+guard and the source loader. The public prepare command completed on the
+expected package pair, with the original host process namespace. Both native
+protocol checks passed. Operation 9ea8c5e0-664c-4cf3-b509-ad49c2ad0b03
+completed with both continuations accepted, and the temporary worker override
+was removed. All public defaults were verified at the deployed heads.

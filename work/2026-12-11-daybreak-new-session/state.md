@@ -1,23 +1,93 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 
 # Daybreak settings for workspace workers
 
-- [x] Implement the new-session checkbox, individual settings, worker badges and both Team actions.
-- [x] Receive initial independent review of the combined goals and Daybreak changes.
-- [x] Verify review corrections, native goals compatibility and final consumer pins.
-- [x] Finish independent review.
-- [x] Build and root the exact system and application.
-- [x] Confirm final runtime CI.
-- [ ] Wait for the goals session to finish and release aitherdev.
-- [ ] Deploy the system and application, verify, integrate and release.
+- [x] Implement the unchecked new-session checkbox, worker settings, badges and Team controls.
+- [x] Verify Codex 0.175.0, goal compatibility, retained records and final consumer pins.
+- [x] Complete independent review and feature-branch CI.
+- [x] Deploy both aitherdev generations and verify the portal and retained conversations.
+- [x] Merge all four feature heads into their remote master branches and release aitherdev.
+- [x] Confirm the runtime post-merge CI result.
 
-The operator approved deployment and subsequent integration. Our machine claim e86964fe-d9d0-4140-8584-fe07923c1d07 is waiting. The goals session
-still holds aitherdev and is working on portal recovery. Its latest published
-runtime candidate at this checkpoint is bf576851. The four product trees are
-under `worktrees/2026-12-11-daybreak-new-session/`. This threadless initiative
-has no retained roster. [Portal session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-11-daybreak-new-session/)
+The operator directed deployment after the goals session, then merge and
+release. The predecessor released aitherdev on December 12 at 00:37 UTC.
+Our machine claim e86964fe-d9d0-4140-8584-fe07923c1d07 was held throughout
+deployment and integration and confirmed released at 09:50:35 UTC. All four
+repository claims were released. The session remains available in the portal.
+[Portal session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-11-daybreak-new-session/)
+
+| Repository | Deployed and verified on remote master |
+| --- | --- |
+| codex-web | 662375a61c6dd1618a90571ee9f4a79db5c3aa93 |
+| dev-workspace | 74aeec7311fc6829e64ac2f2bfe549753e8a3e82 |
+| workspace | 49ee2596cba73f36ab7be965f950431cdacfe242 |
+| vpsfree-cz-configuration | b6f0f6d1316b21b84a568b8e0c1224caaeac4576 |
+
+The worktrees and feature branches retain the initiative name
+2026-12-11-daybreak-new-session. Each public master was updated with a normal
+fast-forward push. The workspace public branch contains only the reviewed pin.
+The shared checkout retained its private coordination history through the local
+reconciliation commit d4d0dc8cb. All disposable integration checkouts were
+removed. The first bootable system configuration, 5814e6b3, is a parent of
+the corrective configuration. System/profile selection and release were
+verified separately.
+
+## Release verification
+
+The selected system is
+`/nix/store/9m634ig3rj29rij6m1pfb0pkkfxz5qpv-nixos-system-aitherdev-26.05.20261204.64ac961`.
+The portal profile is
+`/nix/store/gcinh730djmw5y51n0yi6fdvab15b4c1-dev-workspace-0.2.0`.
+The system and workspace CLI both report 0.175.0. The installed native daemon,
+its serving helpers, the naming child, catalog hash, tmux endpoint, portal and
+provider services passed. Direct HTTP through the portal socket served health,
+the unchecked creation checkbox, settings, badges and Team controls.
+The TLS frontend verified with the site CA and returned its expected
+authentication challenge. The strict-config DeepSeek probe returned
+CODEX_UPDATE_OK. The second system uses the same system Codex executable.
+Feature CI 48955650081 and codex-web master CI 48959573579 passed.
+[Runtime checks](https://github.com/aither64/dev-workspace/actions/runs/48955650081)
+[Protocol library checks](https://github.com/aither64/codex-web/actions/runs/48959573579)
+
+Post-merge runtime CI passed on deployed commit 74aeec7311fc6829e64ac2f2bfe549753e8a3e82.
+Attempt 1 finished on December 12 at 09:57 UTC. Session creation smoke and
+Essential application contracts passed. The workflow skipped its three manual
+extended jobs on this push.
+[Post-merge runtime checks](https://github.com/aither64/dev-workspace/actions/runs/48959594189)
+
+The first system activation succeeded while the old portal was live. Its next
+switch exposed a reader that rejected the predecessor's private conversation
+lock filenames. The corrective runtime recognizes the exact writer format and
+retains all file ownership, mode and empty-file checks. The new reader and
+the corresponding predecessor-source scanner produced the same retained
+236-session inventory. An initial private bind namespace refused inspection of
+the running native process. The supported prepare command succeeded with the
+reviewed, claim-scoped Ruby loader under an ordinary user unit. Neither
+unsuccessful preparation admitted a maintenance operation. No roster or
+lock file was removed. The original source owned every phase of
+9ea8c5e0-664c-4cf3-b509-ad49c2ad0b03. It completed with zero blockers and
+both paused participants' continuations accepted. The temporary worker
+drop-in was removed. The retained root and member thread IDs, worker models
+and efforts, and previously visible transcript item IDs survived cutover.
+[Review and recovery record](worker-controls-review.md)
+
+The direct OpenAI provider advertised Daybreak on gpt-6-sol, gpt-6-luna,
+gpt-5.6-sol, gpt-5.6-terra and gpt-5.6-luna. The codex-lb catalog reported
+enrollment required or unavailable for each model. Manual changes use the
+worker's current provider, model and reasoning. The site's automatic
+cybersecurity-error fallback still selects its deprecated alias and may fail
+when the alias is retired on December 14.
+
+The final and previous active system/application generations, intermediate
+bootable system, original maintenance journal and immutable source-recovery
+artifacts are retained on aitherdev. The initiative roots are under
+`gcroots/{before-system-release,before-application-release,system-release,system-reader-release,application-reader-release,source-reader-host,source-reader-entry,source-preflight}`.
+The four obsolete pre-deployment build roots, unselected application candidate
+root and detached integration/reader checkouts were removed. Product guidance
+is in dev-workspace's docs/codex-providers.md and docs/session-preparations.md.
+The remaining sections record earlier checkpoints.
 
 ## Previous creation-only build
 
@@ -70,7 +140,7 @@ three extended jobs. [CI run 48803813497](https://github.com/aither64/dev-worksp
 This build preceded the combined worker controls and goals changes. Live
 provider and restart checks await the combined rollout.
 
-## Current follow-up
+## Earlier worker-controls checkpoint
 
 - [x] Worker badges and session-wide Daybreak controls.
 - [x] Review, focused checks and final combined build.
@@ -86,7 +156,7 @@ no available lead for this threadless initiative. Observe the predecessor
 and machine claim directly. Threadless claims use local status reads.
 
 
-## Current release candidate
+## Previous release candidate
 
 Independent reviewer new_session_review (gpt-6.2-sol, xhigh) accepted the
 four published ranges in [the review record](worker-controls-review.md).
@@ -114,7 +184,7 @@ The system reports 0.175.0. No system or profile activation has taken place.
 [Runtime CI](https://github.com/aither64/dev-workspace/actions/runs/48890302056).
 
 
-## Deployment handoff
+## Previous deployment handoff
 
 The coordinator reports our physical-machine request
 `e86964fe-d9d0-4140-8584-fe07923c1d07` waiting on the same machine held by
