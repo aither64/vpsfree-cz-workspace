@@ -1,5 +1,5 @@
 ---
-lifecycle: complete
+lifecycle: archived
 ---
 
 # 2026-09-14-node1-stg-livepatch-unload
