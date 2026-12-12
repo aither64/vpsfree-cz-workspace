@@ -88,3 +88,14 @@ and package checks from repository/site guidance. Build and copy outside claims;
 record exact derivations, package, system/profile identities and receipts.
 Acceptance requires the intended Ruby-shell fix and preservation source to be
 selected, successful system/profile receipts, settled jobs and normal release.
+
+## Updated baseline gate
+
+The first ea3f9d36 adoption pins passed exact content/history review but are
+retained as an initial candidate only. The browser deployment ahead of this
+session began activating runtime987a01b1/codex-web641907fb during review. Do not
+build old candidate acceptance artifacts or request integration approval based
+on them. Reconcile the settled browser result and canonical published successor
+first, preserving the Ruby correction, lifecycle behavior and browser behavior.
+Refresh current workspace master documentation/pins as part of final preparation.
+No foreign owner contact or source integration is authorized by this dependency.
