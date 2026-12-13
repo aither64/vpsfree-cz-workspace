@@ -52,8 +52,9 @@ btmp.1            lastlog           messages          private/          wtmp
 
 ## Decisions
 
-- Keep useful recent diagnostic history. Choose retention after checking the
-  pinned modules, writer, and current log layout.
+- The operator chose a 1 GiB size limit and a 90-day age limit for the persistent
+  journal. Rotate the four rsyslog files daily or above 64 MiB with seven
+  archives, using the existing hourly timer.
 - Prepare the repository change and rollout notes. Production activation and
   any manual deletion of existing log history are outside this repository change.
 
@@ -72,4 +73,5 @@ btmp.1            lastlog           messages          private/          wtmp
 
 - Run repository hooks and quick checks on the host's effective settings.
 - Obtain independent review of the complete commit range, then build the exact
-  host with confctl. Record the results and publish the feature branch.
+  host with confctl. Publish the feature branch, then fast-forward `master`
+  under the operator's merge approval and verify the remote ref.
