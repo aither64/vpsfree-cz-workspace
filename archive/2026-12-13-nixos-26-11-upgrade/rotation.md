@@ -82,48 +82,55 @@ Use those checks here. [Nix root traversal](https://github.com/NixOS/nix/blob/2.
 
 ## Lead execution and proof
 
-In the pinned builder checkout, export the existing `CONFCTL_SSH_CONFIG`
-and `NIX_SSHOPTS` from [builder staging](rollout.md#builder-staging-and-build-preflight).
-Use the existing pinned Nix shell and review the current machine list. The
-following batches are disjoint and cover all 13. Their brace patterns were
-checked against confctl's `File.fnmatch?` with `FNM_EXTGLOB`.
+The user clarified that all six runners should have generation rotation
+without GC. This confctl pin enables GC by default for remote rotation,
+so the runner command explicitly passes `--no-gc`. This avoids starting
+maintenance GC during a CI job. The
+pinned builder checkout and existing SSH settings are recorded in the
+[builder staging receipt](rollout.md#builder-staging-and-build-preflight).
 
 ```sh
 confctl generation rotate -lr --gc 'org.vpsadminos/{int.builder,int.cache,int.docker-registry,int.images,int.iso,int.www,proxy}'
-confctl generation rotate -lr --gc 'org.vpsadminos/int.gh-runner{4,5,6}'
-confctl generation rotate -lr --gc org.vpsadminos/int.gh-runner1
-confctl generation rotate -lr --gc org.vpsadminos/int.gh-runner2
-confctl generation rotate -lr --gc org.vpsadminos/int.gh-runner3
+confctl generation rotate -lr --no-gc 'org.vpsadminos/int.gh-runner{1,2,3,4,5,6}'
 ```
 
-1. Run the seven non-runners first. Check that the cache's periodic `ci-gc`
-   and other store maintenance are idle. Capture the full plan, GC results
-   and exit status. Preserve current and required recovery targets.
-2. With a fresh empty-deletion prediction, process runners 4–6 together.
-   If any becomes eligible for GC, move it to its own fenced slot and
-   rebuild the group selector from the remaining exact names.
-3. Process GC-eligible runners one at a time in whichever order they drain.
-   The command bypasses the repository's job marker and flock. Before
-   confirming an eligible runner, ensure no active job or GC and prevent new
-   dispatch for the full operation. Use provider admission control if
-   available or the lead's [idle-stop-reconcile gate](design.md#runner-maintenance-and-proxy-activation)
-   under its documented residual race decision. Restore and verify that
-   runner's listener before moving to the next eligible one. If a runner is
-   busy or there is no verified maintenance window, defer its own command
-   until safe. An idle sample alone leaves a job-admission race.
-4. Record the exact selector set and pre/post profile IDs, pruned IDs, and
-   per-guest GC status or reason for no GC. For a legitimate no-op prove
-   strict SSH, a fresh readable profile list, no eligible host or local
-   deletions and unchanged state afterward. For a pruning result compare actual
-   deleted IDs and GC completion to the accepted plan. Capture plain per-host
-   CLI summaries via non-PTY output when practical. If interrupted or a host
-   is missing, reconcile actual links and command effects before retrying.
-5. Verify the same exact active, booted, profile and next-init paths and
-   valid retained recovery objects. Recheck the relevant
-   [service probes](health-probes.md), including cache HTTP, signed narinfo
-   and a rooted NAR, and restored runner connectivity. Record space reclaimed
-   where available and release settled ownership through the lead.
+The two selectors cover the full fleet without overlap. Check strict SSH and
+the refreshed system profile inventory for each host. Inspect the combined
+plans before confirming, and preserve the current and known emergency
+reference profiles. Check that the cache's periodic GC is idle before running
+the non-runner batch. Verify the planned deletions, per-host GC completion
+where requested, absence of runner GC in the rotate output, and exact
+retained active and prior paths. Recheck common services, public cache and
+the runner listeners after maintenance.
 
-The lead accepted disjoint batches to avoid running the direct GC while a
-runner has a job. The exact command with these selectors still covers all 13
-systems. The upgrade will merge before any rotation command is confirmed.
+The pinned confctl text-mode GC progress reader references a missing
+`Progress#line` method. A local fixture using the pinned classes reproduced
+the failure and verified that the real TTY path reports remote success or
+failure correctly. The GC batch uses builder SSH with a genuine PTY.
+The runner batch can stay in text mode because it explicitly disables GC.
+Review each batch's exact plan before confirming and retain the host
+results plus the command exit status.
+
+## Execution and verification
+
+Both batches completed after the verified `master` fast-forward. They ran
+from the builder checkout at the deployed revision `a754571a`. Confctl
+exited zero for both batches. The non-runner TTY reported `done` on all
+seven hosts. The runner preview explicitly showed `Garbage collection: no`,
+and the runner command did not start a collector.
+[Non-runner GC receipt](rotation-gc-receipt.log) · [Runner command log](rotation-runners.log)
+
+| Batch | Remote generations pruned | Garbage collection |
+| --- | ---: | --- |
+| Seven non-runners | 39 | Passed on all seven |
+| Six GitHub runners | 23 | Disabled on all six |
+
+Runner 1 pruned 10 generations, runner 2 pruned 10, and runner 3 pruned 3.
+Runners 4–6 had no generations eligible under the retention policy. The
+26 builder-local generations remained available. Active and recorded recovery
+profiles resolved and passed store checks on every host. The fleet kept its
+accepted boot markers and exact running closures. Post-maintenance checks
+passed for SSH revocation, common services, and all host roles, including the
+public cache signature and NAR, the ISO, nine proxy TLS names, and the runner
+listeners.
+[Non-runner profile delta](rotation-delta-non-runners.log) · [Runner profile delta](rotation-delta-runners.log) · [Fleet health](post-maintenance-health.log)

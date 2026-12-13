@@ -94,3 +94,26 @@ The verification requirement remains exact committed closure, builder first,
 then cache, and each other host. The private service dependency is the
 lasting constraint and its rationale is next to the line that selects it.
 The individual diagnosis and recovery stay in the rollout records.
+
+## Integration follow-up after the automated pin update
+
+The fleet completed and passed acceptance at deployed Git revision
+`a754571a238879eeb4346bcc61b95e05e595c88d`. The user subsequently chose
+“Merge the verified deployed pin.” Master advanced independently to
+`6b0fd211549c2fa38cbd98d000949cf1a79135ed`, selecting staging `ce7d6e43`.
+The integration candidate is `6a00190129599fcaa1099a7ea54e89cbef15ac1a` above
+that exact master. It preserves the exact deployed tree
+`aac3556acfdfa56261c15a8be5c8bed3d47c93f9` and lock blob
+`24f1304d2315ae22402cd41fd8e96132e574aa24`, including selected site
+staging `9f346619` and its nested container pin.
+
+The only newly authorized history effect is selecting the verified older
+site pin over the daily generated commit on master. Review the rebuilt
+linear range against the previous six-commit range, the lock graph paths
+and their byte-identical result, the independent derivation comparison,
+and migration and repeated-stream disposition. The deployed Git SHA and
+its exact realized paths keep their original attribution. Inspect the
+evidence for any change beyond the producing Git revision embedded in
+the closure provenance. Report whether the integrated descendant
+represents the live feature lineage and whether any final verification
+or review concern remains.

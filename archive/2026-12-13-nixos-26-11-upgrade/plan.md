@@ -46,10 +46,9 @@ and health verification.
 
 ## Post-rollout generation maintenance
 
-The user additionally asked to run `confctl generation rotate -lr --gc`
-across the entire configuration after the upgrade. Once every host is
-verified and the configuration is merged, run it from the pinned
-deployment checkout on the builder under existing machine ownership.
-Verify exact target selection, retention of active profiles, actual
-rotation and GC outcomes, any expected misses, and health after the
-operation before releasing the machines.
+After all 13 hosts are verified and the exact deployed configuration tree
+is integrated, run the pinned confctl rotation from the builder. The user
+excluded garbage collection on the six GitHub runners, so use
+`confctl generation rotate -lr --no-gc` there. Use
+`confctl generation rotate -lr --gc` for the seven remaining hosts. Verify
+the plans, effects, and retained profiles for both disjoint selectors.

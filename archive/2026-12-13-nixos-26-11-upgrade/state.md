@@ -1,5 +1,5 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # NixOS 26.11 for vpsadminos.org
@@ -15,9 +15,9 @@ lifecycle: active
 - [x] Build and verify all exact final closures on the builder.
 - [x] Deploy and verify the builder.
 - [x] Deploy the twelve other machines serially and verify services.
-- [ ] Fast-forward and prove remote master.
-- [ ] Rotate local and remote generations with GC across the fleet.
-- [ ] Verify post-maintenance health and release settled machine claims.
+- [x] Fast-forward and prove remote master.
+- [x] Rotate local and remote generations across the fleet, with GC on non-runners.
+- [x] Verify post-maintenance health and release settled machine claims.
 
 ## Current work
 
@@ -29,7 +29,8 @@ lifecycle: active
 | Upgrade configuration and quick checks | implementer0 | Accepted. Six commits at `a754571a`. All 13 final closures and isolated cache wrapper verified. [Evidence](configuration-review.md). |
 | Proxy ACME upgrade and recovery | implementer3 | Completed. Legacy state archived locally, migration and nine public TLS names verified. [Procedure](proxy-acme.md). |
 | Post-reboot health probes | implementer2 | Accepted. See [health probes](health-probes.md). |
-| Post-merge generation rotation and GC preparation | implementer1 | Accepted. [Rotation](rotation.md) covers five disjoint batches and eligible runner drain. |
+| Post-merge generation rotation and GC preparation | implementer1, implementer3 | Accepted. [Rotation](rotation.md) covers two disjoint batches, with explicit `--no-gc` on the six runners. |
+| Integration of the deployed pin | implementer0, implementer1, reviewer0 | Exact-tree successor `6a001901` passed quick checks, independent history review and the [paired derivation comparison](integration-equivalence.md). Verified on remote `master`, with the deployed SHA preserved on the `-deployed` ref. |
 | Configuration worktree and tracking | Lead | Initial tracking committed and worktree registered |
 
 ## Repository and upstream snapshot
@@ -65,15 +66,32 @@ closures use site nixpkgs `ff8c1669` and vpsAdminOS `9f346619`. During rollout,
 use exact closure paths, NixOS revision and clean configuration source identity
 for proof. Independent review confirmed the deploy path uses the real closures.
 
-## Next action
+## Result
 
-All 13 final boots and the fleet acceptance passed. The repository's daily
-input commit advanced master from `99dac1e1` to `6b0fd211` before the merge
-freshness check. That commit selects the newer upstream vpsAdminOS staging
-`ce7d6e43`. The fleet runs the reviewed rollout's `9f346619` staging pin.
-The lead released the short merge claim after the freshness check refused
-the stale target. Preserve all machine claims and hold generation rotation
-while the user chooses the appropriate final pin and delivery path.
+All 13 hosts passed the serial NixOS 26.11 rollout on deployed revision
+`a754571a238879eeb4346bcc61b95e05e595c88d`. The builder returned, configured
+services passed, and martyet's SSH key was absent on every host. The optional
+`systemd-hostnamed` D-Bus service cannot start under the builder container's
+firmware permissions. Kernel and configured hostname checks passed.
+[Rollout evidence](rollout.md)
+
+The user selected the verified vpsAdminOS staging pin `9f346619` after master
+advanced to `6b0fd211`. Reviewer0 independently verified the six-commit
+history, absence of migrations, identical source tree and lock graph, and the
+comparison of all 13 system derivations against the deployed ones. Only
+confctl's embedded Git revision and its dependent store paths changed.
+Remote `master` was fast-forwarded and verified at
+`6a00190129599fcaa1099a7ea54e89cbef15ac1a`. The dated feature ref is at that
+head, with the original deployed commit preserved on the `-deployed` ref.
+[Integration evidence](integration-equivalence.md) · [Remote proof](merge-equivalent.log)
+
+Generation rotation pruned 62 remote generations and kept the 26 builder-local
+generations. Garbage collection passed on all seven non-runners and was
+explicitly disabled on all six runners. All active and recorded recovery
+profiles remain available. Fleet and role checks passed after maintenance.
+All 13 machine claims and the repository claim are released, with zero held
+claims verified. The session remains available.
+[Rotation results](rotation.md#execution-and-verification) · [Fleet health](post-maintenance-health.log) · [Release receipts](machine-release.log)
 
 ## Final review result and rollout decisions
 
@@ -328,3 +346,7 @@ provenance. The currently running source SHA remains `a754571a`. The
 newer pin changes both the site staging source and nested stable-container
 input. It changes ISO product identity and requires the normal reviewed
 exact deployment. No mutation while the user's decision is pending.
+
+The user then explicitly excluded GC on all six runners. The final two
+disjoint batches use `-lr --no-gc` on runners and `-lr --gc` elsewhere.
+The pinned CLI defaults GC to true, so the negative switch is required.

@@ -566,5 +566,22 @@ the reviewed base changed only the generated lock, to vpsAdminOS staging
 `ce7d6e43`. No local merge or push executed. The short repo claim
 `0591ea03-f560-47d5-97be-2ae9e64d2c40` was released. The lead asked the user
 whether to integrate the already deployed pin or redeploy with the newer
-pin before integration. Machine claims remain held. Rotation follows the
-verified merge.
+pin before integration.
+
+## Default-branch integration
+
+The user chose the verified staging pin `9f346619`. Reviewer0 independently
+passed the exact range `6b0fd211549c2fa38cbd98d000949cf1a79135ed..6a00190129599fcaa1099a7ea54e89cbef15ac1a`
+and the comparison against all 13 deployed derivations. The sole content
+change in those derivations is the Git SHA in confctl's configuration metadata.
+The actual running closures come from `a754571a238879eeb4346bcc61b95e05e595c88d`.
+[Reviewed derivation comparison](integration-equivalence.md)
+
+Publication preserved the original deployed commit on
+`2026-12-13-nixos-26-11-upgrade-deployed` and updated the dated feature ref
+using an exact lease. Remote `master` was fast-forwarded from
+`6b0fd211549c2fa38cbd98d000949cf1a79135ed` to
+`6a00190129599fcaa1099a7ea54e89cbef15ac1a`. The remote ref and ancestry were
+verified at 22:34:08 UTC on December 13, 2026. Repository claim
+`882925a5-7e6f-425c-b5ac-3930cc74c722` was then released.
+[Merge receipt](merge-equivalent.log)

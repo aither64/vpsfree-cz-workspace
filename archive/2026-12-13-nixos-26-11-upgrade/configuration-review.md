@@ -122,3 +122,76 @@ The successor is local and clean. Independent review precedes realization,
 the wrapper's loopback cache and daemon checks, publication, and rollout
 verification. The review should cover the service dependency and the
 compatibility of the older private client with the existing daemon protocol.
+
+## Integration preparation for the deployed pin
+
+The user selected “Merge the verified deployed pin” after the daily updater
+advanced configuration `master` from `99dac1e1ba13075e8cf7c8e17ac3fd2668cd6ac9`
+to `6b0fd211549c2fa38cbd98d000949cf1a79135ed`. The updater commit changed
+only `flake.lock`, moving the site vpsAdminOS staging source to
+`ce7d6e43d068bd82191413b4c3bcb5adeeb01343` and the site OS's stable container
+nixpkgs to `ff8c1669a92f2e940794464130164ea73ed8c9a6`. The deployed staging
+source is `9f346619aa60a4fb2f5c10ceae2c8acae5a4d5d2`, with stable container
+nixpkgs `66c57d8321982360dbdfea29dc7815778ae28b97`. This is a choice to keep
+the verified deployment, including its transitive inputs and ISO identity.
+
+The original reviewed and deployed range is
+`99dac1e1ba13075e8cf7c8e17ac3fd2668cd6ac9..a754571a238879eeb4346bcc61b95e05e595c88d`.
+The original feature branch and checkout retain that head.
+The prepared range is
+`6b0fd211549c2fa38cbd98d000949cf1a79135ed..6a00190129599fcaa1099a7ea54e89cbef15ac1a`
+on the local branch `2026-12-13-nixos-26-11-upgrade-integration` in
+`worktrees/2026-12-13-nixos-26-11-upgrade/vpsadminos-org-configuration-integration`.
+Both heads have exact Git tree `aac3556acfdfa56261c15a8be5c8bed3d47c93f9`.
+The running fleet's configuration revision is the deployed SHA `a754571a`.
+The integration head descends from the advanced master and the deployed head
+has a separate history. [Deployed system and profile receipts](rollout.md)
+
+| Old commit | Prepared commit | Disposition |
+| --- | --- | --- |
+| `cfbc504cbadd6623cb0d741822529bb6008d4126` | `c779eaf3d0982546ce14baa5c9d41520fff63280` | Regenerated the root confctl update with its exact published revision using pinned `confctl inputs set --no-commit confctl`. Relative to the new base this touches only the confctl subtree. |
+| `edd5a07298337debb96b6f57cfdfdbd047bb49c4` | `c4972cad437f6f7be4b04fbf13c45977a4b19d59` | Reused the complete lock blob generated for the original site OS update. The new diff explicitly changes the bot's `ce7d6e43` to deployed `9f346619` and restores only that site's stable-container input. |
+| `f455b04b7a44858c0f1753d6c96c68ff827d3a39` | `0a001a5ebb9e0c04ec935bbbc6cd63c8c9c06ea2` | Same patch and message for the NixOS 26.11 release declaration and its generated lock. |
+| `61e2164136a7ab33bbca6a1638e1732ed9e50b3b` | `a5ce103aeb9b357169f9a1ebfd815731e7d7cfd3` | Same nginx compatibility patch. |
+| `da9f12e1c9d7c5c4782544520437a027de993735` | `7af643cc14c986ced5d4818b0cab1f55edb1892e` | Same SSH key removal patch. |
+| `a754571a238879eeb4346bcc61b95e05e595c88d` | `6a00190129599fcaa1099a7ea54e89cbef15ac1a` | Same cache-only Perl dependency override. |
+
+`git range-diff` shows four unchanged patches, a modified confctl patch due
+to the changed lock node allocation, and the original vpsAdminOS pin patch
+replaced by the explicit bot-pin reconciliation. The original pin patches
+are therefore not a sufficient equivalence proof. Logical edge comparison
+confirmed that each new pin commit changes only its own stream. A provisional
+replay at `07094dd` reached the same final tree but temporarily swapped two
+stable-container lock identities. The confctl-generated first commit corrected
+that intermediate graph, and the provisional series is outside the final
+range. The final six commits are linear, change seven files over advanced
+master, and have one commit per pin stream. The bot update stays in master
+history. There are no migrations or superseded changes in the final feature
+range. [Full range-diff](configuration-integration-range-diff.log)
+
+`git diff --exit-code` between the deployed and prepared heads passed. The
+exact lock blob is `24f1304d2315ae22402cd41fd8e96132e574aa24`, with file
+SHA-256 `7dcf41a132f3bfca94cd6a1b54d4d5375207528b249a3f2dcd5c5c24752e28da`.
+The full 23-edge root-relative lock graph matches, including every locked NAR
+hash and follows path. `nix flake metadata --json` returned the same complete
+lock graph and configuration source path at both clean revisions. The
+configuration source is `/nix/store/j9ggvnr26gmp6a7gnv2yvrbzz4zwkkzw-source`,
+with NAR hash `sha256-g6X0PAJjfrRFLYOb+vZ6AT+SmMcBMed1PinDPVgAJlQ=`.
+[Source and graph receipt](configuration-integration-nar.json)
+
+All six commits passed the repository's pre-commit and commit-message hooks.
+The replayed confctl and cache messages kept their original wording and
+produced the existing nonfatal width warnings. Final
+`bundle exec overcommit --run`, Nixfmt, diff hygiene, machine-key comparison
+for all thirteen selectors and confctl input/channel listings passed. Hook
+tools were the existing exact paths selected by the repository's dev shell.
+The shell environment derivation itself was absent, so the checks used those
+already-realized tools with the repository's existing locked bundle. This
+required no build. The separate integration worktree is clean.
+
+The final tree and input identity checks cover configuration content. The
+independent per-host check must account for the clean Git revision embedded
+by confctl in the system derivations. The deployed output and profile paths
+remain bound to `a754571a`. Independent comparison and scoped history review,
+followed by a fresh target and ancestry check, are part of the lead's
+integration decision.
