@@ -1,11 +1,12 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 
 # Vinyl Cache option rename
 
-All three reviewed feature branches are published and verified. They are
-ready, awaiting merge approval. No production activation is planned.
+All three approved `master` integrations and their checks are complete. All
+temporary merge checkouts were removed and all repository claims released.
+No production activation was performed.
 
 ## Phase
 
@@ -14,7 +15,7 @@ ready, awaiting merge approval. No production activation is planned.
 - [x] Implementation and quick checks, including the final production pin.
 - [x] Independent final review of all three final ranges.
 - [x] Integration verification and feature-branch publication.
-- [ ] Default-branch integration, pending separate approval.
+- [x] Default-branch integration approved and verified over SSH.
 
 The upstream daemon transition was already merged in vpsAdmin when this work
 started. The separate configuration upgrade from
@@ -132,4 +133,79 @@ master still matches its reviewed base. Configuration master at `a6f69dbb`
 requires a freshness check and applicable quick checks on any approved rebase.
 If the vpsAdmin pin changes as part of approved delivery, confirm the new pin
 and exact proxy behavior before activation. The configuration rollout uses the
-matched pin and frontend together. No merge approval has been received.
+matched pin and frontend together.
+
+## Merge approval
+
+At 08:24:41 UTC on 2026-12-13 the user replied “okay, merge it” to the handoff
+listing the three published branches awaiting merge approval. This approves
+integrating the Vinyl Cache changes into `master` in `vpsadmin`,
+`vpsfree-dev-workspace`, and `vpsfree-cz-configuration`. The approval covers
+the named branches in that handoff and patch-equivalent target refreshes.
+It does not cover activation.
+
+Preparation owners are `implementer0` for vpsAdmin, `implementer1` for the
+extension, and `implementer2` for configuration. Preserve the reviewed
+production pin to exact published `8f923cee` and its remote feature ref. The
+vpsAdmin merge will also incorporate the newer target's packaged-gem update,
+so its rebased package closure needs separate `services-up` coverage. The
+production configuration rebase carries the reviewed pin and frontend patch
+together over the unrelated IRC bot changes.
+
+The extension fast-forwarded from `eabf68d8` to
+`17a05f25385a49b62007db87c1a0313e8f2b5613`. The lead verified the new remote
+`master` over SSH and released claim `089e7128-43b0-4009-88a5-ff56703017e5`.
+It is the same commit that passed the feature CI and selected-source check.
+The detached merge checkout was removed after the claim was released.
+
+| Repository | Fresh target | Prepared head | Verification |
+| --- | --- | --- | --- |
+| `vpsadmin` | `b8704b7c8422a63feb125cbb6ee0091e0565cef8` | `676df07da0607588a5b3251b277daeb7b136d714` | Exact range diff matches the reviewed patch. All eleven cache cases and selector checks passed. [Exact-head CI](https://github.com/vpsfreecz/vpsadmin/actions/runs/49087754830) passed. Integrated and verified via SSH. |
+| `vpsfree-cz-configuration` | `a6f69dbb05da500f6d640c82ecfd922abc15cbd3` | `c934b172a23cfd42892283a00a9184cc07ea7eb5` | Both patches and the lock byte-match the reviewed changes. Final-lock proxy projection matched apart from the source path. Integrated and locally verified via SSH. |
+
+Retained `reviewer0` (GPT-6.2 Sol/xhigh) independently checked both rebases
+without findings. The feature ranges are byte-equivalent to the previously
+reviewed complete changes. No obsolete history, repeated pin streams or
+migrations. The prior scoped build remains attributed to `ad5a19b4`. The
+rebased C actual-lock projection proves the same runtime and routing and its
+toplevel can differ in revision metadata. The configuration role
+has no daily auto-update. A future ordinary `confctl inputs channel set` can
+align the vpsAdmin pin to an approved master revision. A `--forward-only`
+step from its exact retained feature pin would reject the differing ancestry.
+
+Configuration `master` fast-forwarded to `c934b172a23cfd42892283a00a9184cc07ea7eb5`.
+The lead verified the exact SSH ref and released repository claim
+`41af9a19-3bd3-44c9-9822-09f991dfad81`. A pre-claim command from the project
+Nix shell hit an incompatible native Ruby extension through `GEM_HOME`. Running
+coordination from the workspace with project Ruby and Bundler environment
+variables removed fixed it. Git merge and push ran with the pinned shell and
+ordinary hooks. The production pin still resolves to exact published `8f923cee`.
+The detached configuration checkout and its transient hook setup were removed
+after release. Compact projection and rebase receipts remain in the evaluation
+scratch directory. No build generation or store roots remain.
+
+The candidate vpsAdmin SHA was published to
+`refs/heads/2026-12-12-vinyl-cache-option-rename-integration`. The original ref
+still resolves to the production pin. Runtime observation
+`3471e574-f573-4d7a-8da5-8a370a324502` binds workflow `228803702`, run
+`49087754830` attempt `1`, and exact candidate `676df07d`.
+Selection artifact `16664324110` binds the compatible ancestor `14766f29` and
+the exact candidate. The selected 24 scripts include `services-up` and three
+node VM cases exercising the updated bundles. The prerequisite job passed
+all four local checks. The native HTTP, nginx and Vinyl fixture used the same
+derivation and inputs as the first verified branch. The native integration
+job `150997554315` and qualification job `151002923914` passed. Final artifact
+`16665248440` records 24/24 selected scripts passing exactly once. Native
+artifact `16665887256` and test logs `16665429110` bind the evaluated inputs to
+`services-up` and the three selected node VM cases. All 34 `services-up`
+examples passed, including live Vinyl Cache, UNIX socket permissions and API
+requests.
+
+All three CI jobs on the rebased vpsAdmin candidate succeeded, including the
+native runner and final qualification. The lead fast-forwarded and verified
+vpsAdmin `master` at `676df07da0607588a5b3251b277daeb7b136d714`, then released
+claim `610db180-233f-4433-9815-7dfb93655970`. Final fresh SSH fetches showed each
+registered feature head equal to its remote `master`. All three repository
+claims are released and there are no machine reservations. The clean detached
+vpsAdmin target was removed. Its original remote feature ref still resolves
+to `8f923cee` and the integrated configuration lock still pins that revision.
