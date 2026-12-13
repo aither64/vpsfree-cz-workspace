@@ -132,7 +132,8 @@ identification still apply.
   triage and acceptance stopping rules; return substantive gaps to their owner.
   Team changes require explicit user direction. Before each substantive team
   work item, check the live same-session
-  roster with `dev-session team list <verified-slug> --as-is`. Use saved addresses,
+  roster with `dev-session team list <verified-slug> --as-is`. Add `--compact`
+  where supported. Use saved addresses,
   purposes and access; verify workspace-write before assigning edits. If access or
   session identity fails, resolve that failure rather than taking over delegated
   work. Report owners, assess results, and keep tracking and short coordination

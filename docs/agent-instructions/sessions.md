@@ -203,6 +203,12 @@ and does not replace final review of the completed, committed substantive
 deliverable after quick checks and before long integration tests. Completed
 substantive documentation and configuration deliverables remain in scope.
 
+Keep the current decision, revision, owner, blocker and next action at the
+top of `state.md`. Link to evidence. During recovery, start with that summary
+and the user's constraints. For routine progress, read changed sections,
+focused diffs and bounded logs. Expand when scope, conflicts or acceptance
+require more context. Required procedures still apply in full.
+
 Keep a phase checklist in `state.md` and update it when its state changes. The
 lead reports a compact progress checklist at the end of every turn, including the current
 phase, completed and remaining work, blockers or material risks, and next

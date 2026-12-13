@@ -129,7 +129,9 @@ the reason is recorded. Independent reviewers retain their saved effort.
 ## Package workflow
 
 Use the verified same-session roster and its saved purposes, settings and access
-before allocating substantive work. Each package names its owner, deliverable and
+before allocating substantive work. Prefer `team list --compact` when the
+installed command supports it. Omit the flag for full instructions and
+presets. Read fresh data for each allocation. Each package names its owner, deliverable and
 file boundary, dependencies, acceptance criteria, checks and required evidence.
 Assignments also name the same-session peers available for routine clarification.
 The lead retains scope, priority, allocation, acceptance, user reporting and
@@ -218,6 +220,12 @@ Supply the text on stdin and identify it as `clarification/current package` or
 `next package`. Use a new stable message ID for each message; retry uncertain
 delivery with the same ID, exact text and options. Preserve sender binding and
 session identity checks. Routine clarification does not require a lead relay.
+Use the same direct reporting rules with goals on or off. Keep routine
+progress and failures you can fix in your own record. Escalate a dependency
+on another owner immediately. Include what changed, a revision or evidence
+link and the action needed. Always send the final result, even to a busy
+lead. A delivery receipt leaves acceptance with the lead.
+
 Scope, consequential design revisions, overlapping ownership and approval-bound
 actions still go through the lead. Report blockers promptly and send an explicit
 completion report through `report_to_lead` with exact revision, checks, gaps and
