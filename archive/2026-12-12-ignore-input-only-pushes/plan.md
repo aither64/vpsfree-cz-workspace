@@ -1,11 +1,10 @@
 # Silence input-only GitHub pushes in #vpsfree
 
 The IRC bot will support an optional, generic push filter. The site
-configuration will opt in for `vpsfreecz/vpsfree-cz-configuration` in
-`#vpsfree` and for the channel's other repositories where input updates can
-be identified by the same rule. A qualifying push produces zero IRC notices
-regardless of the commit authors. Pushes with other changes keep their
-normal announcements.
+configuration will opt in for every repository selected by the
+`#vpsfree` route, including repositories added later. A qualifying push
+produces zero IRC notices regardless of the commit authors. Pushes with
+other changes keep their normal announcements.
 
 See [design.md](design.md) for the configuration contract, acceptance
 cases, implementation packages and rollout steps.
@@ -45,22 +44,26 @@ these events can be ignored and the bot should be silent. the question is how to
 ## Approach
 
 1. Add an opt-in GitHub push filter to the bot's existing per-channel
-   announcement decision. A rule maps a repository to one exact
-   repository-relative path. Require a nonempty ordinary branch push and a
+   announcement decision. A rule maps a repository name pattern to one
+   exact repository-relative path. Require a nonempty ordinary branch push and a
    modification of only that file in every original commit. Apply the rule
    before the existing author filter. Skip the entire announcement when
    every commit qualifies.
-2. Set the rule for `vpsfreecz/vpsfree-cz-configuration` in the
-   `#vpsfree` site configuration. Package the matching bot revision in the
-   site configuration.
+2. Set one root `flake.lock` rule in the `#vpsfree` site configuration.
+   The existing repository selector limits the glob to that channel's
+   repositories. Package the matching bot revision in the site configuration.
 3. Use the existing webhook announcement path when a push contains other
    changes or when the payload cannot establish that all commits qualify.
 
 Proposed setting in the existing Nix block for `#vpsfree`.
 
 ```nix
-ignore_pushes_modifying_only."vpsfreecz/vpsfree-cz-configuration" = "flake.lock";
+ignore_pushes_modifying_only."*/*" = "flake.lock";
 ```
+
+`vpsfreecz/oficialni-dokumenty` and `vpsfreecz/vpsfree-client` currently
+track no root `flake.lock`. Both are covered by the same rule if they
+start making lock-only updates.
 
 ## Decisions
 
@@ -77,7 +80,9 @@ Creating or deleting the lock goes through the existing announcement rules.
 
 The rule defaults to off, so an upgraded bot can use the current
 configuration. Roll out the new rule with the bot revision that supports it.
-The site package pins the bot with a source revision and hash. Validate
+The user confirmed that the site package should keep its existing direct
+source revision and hash. Integrate the bot into its default branch first
+and then integrate the site configuration. Validate
 the combined candidate before activation, and use the prior service
 configuration and package together for rollback. The filter requires no
 persistent-state migration or webhook configuration change.
@@ -95,5 +100,8 @@ describe the generic rule. The site module will own the concrete policy.
 - Cover empty and incomplete payloads, ref lifecycle and forced pushes,
   configuration without the rule, and unrelated channels and repositories.
   Keep the existing author-filter coverage.
+- Cover wildcard repository matches, existing exact-name rules, and the
+  literal file path. Verify that a wildcard never adds repositories to
+  the channel selection.
 - Build the candidate bot container configuration and exercise the existing
   IRC/GitHub webhook integration test against a disposable bot instance.
