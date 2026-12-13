@@ -10,19 +10,18 @@ i'd like you to port vpsadminos-org-configuration to nixos-26.11, i.e. update it
 - deploy it all through builder.int.vpsadminos.org, you have ssh access to it. deploy the builder first, then all targets one by one. use `confctl deploy --reboot <machine> boot`
 - when done and all services are running, merge it
 
-## Affected repositories
+## Affected repository
 
-## Approach
+[vpsadminos-org-configuration](https://github.com/vpsfreecz/vpsadminos-org-configuration)
+owns the deployment. Confctl and vpsAdminOS supply upstream inputs.
 
-## Decisions
+## Compatibility and verification
 
-## Compatibility and deployment
-
-## Documentation
-
-## Testing plan
-- `vpsadminos-org-configuration` is the deployment repository. The upstream
-  confctl and vpsAdminOS repositories supply inputs.
+[Design](design.md) records the package boundaries, compatibility and quick
+checks. [Rollout](rollout.md) records live baselines and recovery for this
+deployment. The thirteen configured targets stay independently deployable.
+Keep existing state versions and workload configuration, and verify 26.11
+and role-specific service health after reboot.
 
 ## Delivery sequence
 
@@ -44,3 +43,13 @@ The initial user request names `vpsadminos-org-configuration` and says
 “when done and all services are running, merge it.” Remote HEAD resolves to
 `refs/heads/master`. Integration is conditional on successful fleet deployment
 and health verification.
+
+## Post-rollout generation maintenance
+
+The user additionally asked to run `confctl generation rotate -lr --gc`
+across the entire configuration after the upgrade. Once every host is
+verified and the configuration is merged, run it from the pinned
+deployment checkout on the builder under existing machine ownership.
+Verify exact target selection, retention of active profiles, actual
+rotation and GC outcomes, any expected misses, and health after the
+operation before releasing the machines.
