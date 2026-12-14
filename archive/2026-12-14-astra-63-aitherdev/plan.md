@@ -28,3 +28,13 @@ the original transition for uncertain effects. Integrate verified branches
 fast-forward into their remote defaults and prove deployed ancestry before
 releasing ownership. Update the team guidance for workspace users and agents.
 Keep rollout evidence in this session and platform guidance with its owner.
+
+## Selection confirmed
+
+All four components were needed. The client and runtime require protocol
+and naming compatibility changes for Numtide Codex 0.177.3. No new public
+API was needed. This release adds one upstream thread-history migration.
+Keep the native migration unchanged and use forward recovery with preservation
+of existing state and generations. Home Manager also needed alignment to
+26.11. See [final acceptance and integration](rollout.md) and
+[history and compatibility review](review-packet.md).
