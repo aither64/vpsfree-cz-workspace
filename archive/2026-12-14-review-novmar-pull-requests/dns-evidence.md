@@ -1,6 +1,41 @@
 # PR #8 DNS evidence
 
-## Recommendation
+## Candidate verification
+
+The user accepted the original one-step DNS cutover with the private cache
+window described below. The staged sequence in the advisory evidence records
+the earlier recommendation. [Settled design](design.md)
+
+**Pass on final candidate** `a7b194e1b88efe3c916228cc70a657ee559a8620`
+(tree `dc14e19fd7acbc8107d25bf1c27fa981d31164fb`). The consolidated #8 commit
+`707ffcc7aba2c24238d37923f080e18b7caebc06`, provisional import commit
+`c46d7960d39f82bb696157d0490408936ecbbf57` and final candidate all have the
+same DNS directories as the verified upstream PR head. The #8 import and
+consolidated commit parents' DNS directories match `master` and the PR merge
+base. `git diff --check` passed for both DNS directories on the final candidate.
+The two zone inputs are as follows.
+
+| View | Master blob | Final blob (identical to PR #8) |
+| --- | --- | --- |
+| Internal | `8924a36a5e68a5b4810ce37ef1e49234367fc523` | `8f255bd5da716ba9965eb0c8c9439fd9e942b922` |
+| Public | `5eb60f3253c8066a13dd48f636b0da0f3afe0141` | `f6d36a44c5b0d363e1d7d91ca6cce2bed4cf0df6` |
+
+Both final zones use serial `2026121200`. Fresh direct, non-recursive SOA
+queries at 12:10:48 UTC on 2026-12-14 confirmed `2026120500` at all five
+public copies (`ns0`–`ns4`) and four internal copies (both internal NS,
+`mon1`, and `mon2`). SSH `git ls-remote origin refs/heads/master
+refs/pull/8/head` still returned the master and PR revisions below. The
+proposed serial advances all observations under RFC 1982. No serial edit was
+needed.
+
+The DNS loader modules, host assignments, health checks, lock and package
+inputs matched master. The prior BIND 9.20.31 checks and canonical record
+comparison apply to those identical zone inputs. The only configured
+monitoring references to the affected names or retained addresses concern
+Meet. `ping`, auth/TURN, current video bridges and test records matched the
+earlier verification.
+
+## Advisory recommendation
 
 Keep the cleanup as independent work. Stage the internal `meet` cutover before
 removing its old target. Ask the Meet service owner to confirm there are no
