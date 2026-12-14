@@ -1,5 +1,66 @@
 # snajpagent in the workspace portal
 
+## Current assembly order
+
+The December 13 direction supersedes the component release and check
+sequences below. Implement the [whole scope](plan.md#goal) together on
+one integration branch per repository. Keep the existing contracts and
+regressions. Add tests with the code and run focused checks needed to
+proceed. Review the complete change together, then verify the assembled
+package and installed workflows. No intermediate package or guest runs.
+Keep grants off until their real admission and recovery paths work.
+Deployment, default-branch integration and upstream submission remain
+separate decisions.
+
+The lead confirmed exclusive integration branches for 1 in
+`dev-workspace-installed-backend` and 2 in `snajpagent-integrated`.
+Administrative recovery covers only the unavailable component dependencies.
+Both owners can reuse earlier deltas on their own branches without waiting.
+Leave the original owners, refs, drafts and pending continuations unchanged
+in their original trees.
+
+* **1, dev-workspace.** Start from `caffb15f`. It includes `fa37e567`,
+  `95556262`, the three New changes through `fd319b47` and the joined
+  opener `db59849c`. Bring over just `56f75aa8` from the published line,
+  `fa37e567..8842e39e` for cold admission, provisioning and packaging,
+  then `e7595778`, `f96dc280`, `bc5732b0` and `5774b35b`. Skip
+  `994abb13` and the other copies of New. Reconcile the committed
+  `b1ada8d1` Web delta with those guards. 1 owns HTTP/1, final read and
+  passive retry corrections at the integrated callers. Adapt the history
+  and Direct draft and tests in `/tmp/s5-private-http-publication.qqieup14/repo`
+  and the provider files from `64ed3292` in
+  `/tmp/s5-private-provider-publish.3DX0sY9L/repo`. Complete the paired
+  path once those corrections and the real cold checks pass.
+* For archive, 1 takes only `f96dc280..bcba951e` from
+  `/tmp/snajp-archive-review.d4eBaotR/repo` and the staged prefix tests
+  from `/tmp/snajp-archive-prefix.06tAccEg/repo`. Finish the indexed
+  prefix correction against the integrated store.
+* Use the existing New form, shared conversation handler, composer and
+  CLI opener against one original lead. Connect repeat Send and exact
+  recovery to the provisioned store, protected pages and the same journal
+  across CLI detach and restart. Preserve legacy reads, claims, writer
+  exclusion, withdrawal and rollback. Keep the v1 gateway compatible.
+  Use the indexed v2 path for managed selection with the native offer.
+  Bring the shared Go module and assets forward together for goals and
+  providers (`93424543` includes `438dea11`). Join the live reader
+  `4a221fc6`, Stop `d1de03c0` and Goals `b45a926c` by their own deltas
+  at the callers. Reuse shared actions for Team, resources, Fork and
+  approved handoff. Keep literal history, fixed two-turn decoding and
+  synthetic preview sources confined to their controls.
+* **2, native.** Start at `53906f97` on `103ba53f`. It already has the
+  VM-off UI fix. Take `5416977d..0c6452fe` once, then `c4c1e33d` and
+  the corrected subscription child. Join `59404ef1` and `f57f8e6e` for
+  goal metadata and attribution. Finish guarded Send, protected continuity,
+  provider return and the single eligible fallback in this tree. Keep
+  the native changes useful independently of portal policy.
+  For Fork adapt the `src/history_helper.c` and Makefile changes and
+  untracked `tests/test_history_snapshot.py` from
+  `/tmp/sjfork.qi0Pkhyl/native`. Exclude generated `config.mk`.
+* Join lifecycle, stopped reads, goal access and budgets, Team and
+  opt-in IRC to the actual consumers. Keep unsupported actions closed
+  and count them as unfinished. Use the existing paired scenario for
+  final acceptance.
+
 ## Proposed integration
 
 Register snajpagent as a third portal backend. Select the backend when creating a
@@ -85,6 +146,58 @@ acceptance cases, including additions needed before upstream submission.
 | `62baac2f` | Coalesced SV/1 state and a cancel receipt cannot establish how a turn ended. Keep a metadata-only interval query over the existing store verifier, including legacy and non-VM builds. | `test_stop_evidence.py` with equal and mid-batch bounds, later turn, replacement and no text output. |
 | `1cd94893` | A local host cannot admit preconnected agent and operator streams through the TCP-only IRC runtime. Keep paired adoption and room containment in the current IRC engine. | `test_irc` with socket pairs, refused join, foreign room, one-sided loss, queued sends and unchanged TCP. |
 | `82f21946`, `deae1493`, `d5caf26b` | Isolate fixture fixes. Wait for recovered turn completion before exit, align the cancellation stub with its builder, and observe a queued local evaluation while the pending native request is silent. | Reproduce separately in `test_native_compact_api.py`, `test_batch_poll` and `test_voice_eval_driver` including the eventual matching ID. No runtime dependency. |
+
+### Interrupt a held command on a cooked terminal
+
+Implementer0 owns one independent fix on `9ee337ce`, separate from the
+recovery fixture and 2's selection work. Keep the regression and Unreleased
+entry with it. This restores the foreground priority rule already in
+`snajpagent.1:383`. On resume with
+`TERM=dumb`, `run_session` uses the local owner. The line discipline sends
+SIGINT instead of a byte. During `/compact`, capacity discovery precedes
+`compaction_started` (`src/app_compact.c`). The held UI skips
+`snag_term_poll`, leaving that signal for the next editor prompt. The
+retained failure at `tests/test_native_compact_api.py:211` saw three GETs
+and two retries. The ANSI control interrupted on the first attempt.
+
+* In `src/term.c` and `term.h` share the existing single-consumer take of
+  **one** pending SIGINT. In `src/ui.c:read_input` keep the raw held-control
+  scan first. Only on `HELD_NONE` during a real command hold (prompt
+  withheld or submission awaiting activity) on the open local cooked
+  POSIX terminal with installed controls, take one as `HELD_INTERRUPT`.
+  Exclude suspended, external, closed, dictating and input-only states.
+  Painting alone grants no permission. Reuse the current generation
+  (zero maps to `UINT64_MAX`), action wake and engine filter, including at
+  output checkpoints. Leave editor cancellation, drafts, typing pause,
+  exit, tool yield and the raw five-press watchdog alone. A signal gives
+  no ring position. Keep buffered bytes and overflow unchanged on that
+  path. Raw controls still discard only through their own boundary.
+* Pass the existing nonblocking `commands[1]` to the cooked terminal at
+  open. After recording pending, `mark_sigint` may only notify that pipe
+  via the POSIX errno-preserving write in `src/wake.c`. Use lock-free
+  signal state, no UI pointers or locks. A full pipe already wakes the
+  reader. Drain before checking pending, then keep the ordinary indefinite
+  wait. This covers delivery between check and sleep or on another thread.
+  A wake alone never interrupts the engine. Bind only for that handler's
+  lifetime, disarm on failed open, close and abort, and quiesce any writer
+  before pipe close or reuse. Keep the input and presentation joins. If
+  another receiver can outlive them, count handler entry before loading
+  the writer and invalidate the writer before checking for in-flight use.
+  Preserve signal restoration, external-editor reset, resize, Windows,
+  raw and detached owners. No timer, mode, provider or protocol change.
+* Pin both `dumb` and `xterm-256color` in the existing resumed PTY case.
+  Check actual modes, reset the catalogue gate and counters per case,
+  type Ctrl-C at the first blocked GET and require the retained-context
+  warning before release with one GET, zero retries or subsequent POST,
+  no added compaction start or result, no late prompt cancellation and
+  clean exit. Allow the tty's own echo. Keep the existing timeout.
+  In `tests/test_ui_input.c` use
+  its private UI inclusion to force delivery just before an indefinite
+  wait and check a readable command wake without relying on EINTR. Cover
+  an idle wake, one take, current and stale generations, queued typeahead,
+  draft and pause preservation, ordinary prompt cancellation and teardown.
+  Run these focused controls on the isolated fix, then repeat on assembly
+  after reconciling any shared UI edits. Leave suite qualification separate.
 
 ### Remove policy coupling before expansion
 
@@ -328,6 +441,75 @@ shell, then the combined suite after review. Record the compatibility fix in
 | Team, Communication, monitoring | Reuse Team roster, role/access, assignment, report, member transcript and activity. Bind each address to the exact member state and recheck it at delivery. Existing Communication grants and receipts remain authoritative for cross-session messaging. Expose compatible monitor inventory and passively observed work state. Gate any Codex-native monitor action that has no equivalent. |
 | Stop, archive, revive, delete, package rollback | Use the existing lifecycle and operation journals. Fence admissions, quiesce workers and goal continuations, preserve native history through archive/revive, and retire only verified owners. Prove interruption recovery and safe behavior for older packages before exposing durable session creation. |
 
+**Installed navigation and tracking.** In dev-workspace extend
+`withSnajpagentWorkLinks` and the index/status renderers to include admitted
+Archive links and counts. Use the existing catalog split and bounded,
+nonblocking publication. Discovery alone grants nothing. Check cold candidates
+on Archive demand without a recurring sweep of retained proofs. Keep the same
+slug. In `web/snajpagent_history_linux.go`, `server.go` and `source_files.go`
+use `FindSnajpagentTracking` only for the selected routes below. Require the
+registered ingress and current protected audience, exact receipt, privacy,
+deletion epoch and no conflicting operation. Under the existing transition,
+runtime and applicable Team guards recheck `lead.reopen` or the terminal archive
+record through bounded publication. Admit bookmarks and downloads afresh.
+Bind subsequent requests to the page scope and retire stale responses.
+Keep pending pages lifecycle-only and leave ordinary `session.Find` closed.
+
+* In `templates/{index,session,details}.html` and `static/app.js` mount one
+  session rail. Share the lazy Files browser and Repositories panel, including
+  `source-file.js`, `repository-review.js`, fragments, back/forward and the
+  existing `?tab=repositories` comparison/line links. Allow only the supported
+  navigation parameters. Suspend hidden reads and clear on scope loss.
+  Preserve browser Find over rendered protected pages including Load older,
+  as in the ordinary view. No journal scan or separate search index.
+* Dispatch the existing file, download, directory, files, artifact and preview
+  handlers and `repositoryReviewAPI` before ordinary lookup. Preserve path,
+  ignore, size, origin and mutation guards, including POST comparison. Supply
+  the repositories fragment from `activeRepositories` and `repositories`
+  on demand without invoking unrelated `sessionDetails` work. Archive uses
+  retained files and registered committed heads only. No live checkout,
+  staged snapshot or upload rights survive via these routes.
+* In `libexec/dev-session` classify managed `worktree` in
+  `with_worktree_session_lock` before Pi/tmux selection. For add/remove,
+  capture-comparison and review-base, keep installed generation checks
+  and preserve ordinary provider admission. Revalidate exact ready
+  schema-8 work, binding, creation proof, privacy and lifecycle under the
+  transition and slug locks before effects. Reuse canonical Git checks,
+  register before checkout and call `sync_portal_repositories` directly.
+  Pass the admitted manifest through `worktree_add`, `update_portal_repository`
+  and sync. Use the strict schema-8 writer with original bytes compared.
+  Preserve every non-repository field and retained branch/base.
+  Never create tracking here. In `repository_{comparisons,review_base}.go`
+  use the same admitted summary for CLI lookup and recheck. Include the
+  managed incarnation in review scope and isolate saved comparison/cache
+  keys by it. Keep ordinary keys unchanged and links valid across archive.
+
+**Activity and Monitors.** Route the existing Team, team-stats, team-thread
+and Communication handlers ahead of ordinary lookup, preserving their own
+operator, Team scope, member scope and consent checks without nested locks.
+In `snajpagent_team_read_linux.go` and `mountProtectedTeam` show saved role,
+access and roster state separately from live availability. For the visible
+selected ready member extend GET `team-stats?member=ADDRESS` with the same
+scope header as `team-thread`. Require `VerifyReadyMember`,
+`ConnectView`/`NextState` and peer and Team recheck. Reuse
+`teamActivity.Snapshot` and the existing badges with observed time, active
+turn or idle and explicit unavailable/stale states. Use the negotiated
+protected turns reader for the same member. Never infer idle from membership
+or a history page. Use [the same handoff observation](#managed-cli-attach-to-the-original-ready-lead)
+for the lead. No all-worker polling. In Resources reuse `monitor_view.go`
+and `monitors.mjs` with `X-Session-Observation` bound to this audience and
+lifecycle. The current utility
+and CI records have no managed producer or compatible owner. Return
+`monitor_read_unsupported` on proved scope, unavailable or retired on proof
+loss. Never report healthy empty inventory, translate Team activity into jobs
+or start probes.
+
+Extend the existing Ruby worktree, Go web and browser cases for registration
+and re-add, Work to Archive navigation, file and comparison deep links,
+reused slug, selected member changes, unsupported monitors and unchanged
+ordinary behavior. Count reads with panels hidden and on selection. A
+dashboard refresh must neither grant access nor open history helpers.
+
 Persist the backend and opaque native session binding in the portal's retained
 identity, separately from the transient owner incarnation and socket. Trusted
 server-side resolution binds workspace, slug, member, working directory,
@@ -366,26 +548,29 @@ slash commands, consume another client's draft, infer media from a suffix
 or silently embed file contents. Native media needs its own accepted
 input, replay and protection evidence.
 
-**Release first, upload custody only.** In dev-workspace `fa37e567`
-`portal/internal/uploads/store.go` and its store and preparation tests,
-exercise one small UTF-8 sample through the real upload and both existing
-claim paths. Keep ordinary file types and limits. `Append` already verifies
-each chunk's SHA-256. `Complete` and `compact` discard those hashes.
+**Release first, upload custody only.** On dev-workspace `fa37e567` the
+uploads owner can work in `portal/internal/uploads/store.go` and its store
+and preparation tests alone. Use one small UTF-8 sample through the real
+upload and both claim paths. Keep ordinary file types and limits.
+`Append` verifies each chunk's SHA-256. `Complete` and `compact` discard them.
 Ready mode 0400, size, claim and wire digest cannot detect an equal-size
 rewrite. Keep the existing ordered `fileRecord.Checksums` through ready
 and compaction, private to the store. Continue to expose checksums only
 for an upload in progress. Clear on deletion. Preserve catalog and chunk
 bounds, capacity headroom and the existing schema. No second blob or ledger.
-Fence older compactors before relying on this evidence. Nonempty legacy
-uploads without it keep ordinary behavior but require reselection and a
-fresh upload for managed use. Never certify old bytes from a current read.
+Older writers can erase the hashes on any catalog transaction. Fence
+them before relying on this evidence. Nonempty legacy uploads without
+hashes keep ordinary behavior but require a fresh upload for managed use.
+Never certify old bytes from a current read.
 
 Join the exact scope, original submission key, text, ordered IDs and
-saved wire without re-preparing. Check complete chunk coverage and bytes
-on the opened private regular file, with no symlink traversal. Compare
-the named file, descriptor, owner, mode, size and change metadata across
+saved wire without re-preparing. File IDs already name unique retained
+objects. Keep the hashes once per file. Check chunk order, lengths and
+bytes through EOF on a private regular file without following symlinks.
+Compare the named file, descriptor, owner, mode, size and change metadata across
 the read. Stream once per verification outside catalog and SQL locks,
-under existing limits and cancellation. Recheck the same claim and pinned
+under existing limits and cancellation. Never hash payloads for status,
+page reads or receipt lookup. Recheck the same claim and pinned
 identity after waits and immediately before use. Preserve existing
 DELETE and collection exclusion through binding and unresolved use.
 Hold changes, substitution, loss or ambiguity. For the trusted operator
@@ -401,31 +586,41 @@ behavior in `web/static/{app,preparation}.js` and existing templates.
 Keep ordered IDs with the original browser attempt. Do not clear edits
 or a newer selection on a late response. Gate upload, action, transcript
 and file read separately. Check the final wire against each existing
-plain-input, slash and byte limit. Reject borrowed or pasted footers as
-claims. Keep both installed gates closed until the following joins work.
+plain-input, slash and byte limit, including 20,000 bytes after rendering.
+Exercise file-only input as well as a caption. Reject borrowed or pasted
+footers as claims. Keep both installed gates closed until these joins work.
 
-* **New, owner 3.** `managedNewPlainText`, schema-4 validation, installed
-  policy and the protected Ready reader currently require text only.
+* **New, owner 3.** `preparationForm` rejects the ID field outright.
+  `managedNewPlainText`, schema-4 validation, `snajpagent_new_http_linux.go`
+  and the protected Ready reader require text only. In
+  `snajpagent_preparation_linux.go` keep discovery free of upload effects.
   Follow [the original preparation claim](#installed-dependencies-for-the-first-managed-new)
   under creation and upload exclusion. Validate, reserve the same UUID
   and destination, claim and bind to the slug and deletion epoch before
-  dispatch. Pass the missing `ScopeID` from `input.UploadScope` to
+  schema-6 publication. Resume the same reservation after interruption.
+  Pass the missing `ScopeID` from `input.UploadScope` to
   `readManagedNewWire`. Keep the exact snapshot, schema-6 IDs, payload
-  and wire digests, initial commitment and single issuance. Check files
+  and wire digests, initial commitment and single issuance. Tracking keeps
+  the normalized prompt digest separate from the wire digest. Check files
   before launch and with worker visibility before Submit. After input
   proof bind that same draft to the original conversation before releasing
   preparation custody. `ReadPreparationClaim` expects a pending draft.
   Read the exact bound submission after conversion. Never adopt by text.
+  Fence incompatible preparation readers before the first retained write.
 * **Send, owner 5.** Extend the [protected composer](#idle-direct-send-on-the-original-lead)
   (`bf848ce9`) under the same request-local mutation and destination locks.
   At shared `438dea11` through `93424543`, `conversation/handler.go` calls
   `Attachments.Prepare` before Sender and passes only rendered text.
-  Use request-local validated selection there. Resolve the original
-  managed key **before** claiming files. Only a fresh admitted miss may
-  prepare `scope/send/browserID`. Reconcile a lost claim reply by that
-  exact key. Keep the wire and SHA in the existing immutable intent and
+  In a request-local preparer share `snajpagent_direct_linux.go`'s
+  logical key lookup **before** claiming files. For an existing intent
+  compare the selection and return its frozen wire. Only a fresh admitted
+  miss may prepare `scope/send/browserID`. Reconcile a lost claim reply by
+  that exact key. Keep the wire and SHA in the existing immutable intent and
   bind the original scope, text digest and ordered IDs in its detail.
-  Preserve the selected owner, settings and idle frontier through append.
+  Recheck the selected owner, settings, file identity and idle frontier
+  before append. Settle a pending claim only from matching native proof
+  or exact pre-issue refusal under the same exclusion. A missing reply
+  alone cannot release files.
   Shared `LookupSend` rejects attachment IDs. Before exposure prove an
   independently opted-in passive retry that compares the saved selection
   without calling Prepare, including with Send withdrawn. Keep existing
@@ -434,29 +629,62 @@ claims. Keep both installed gates closed until the following joins work.
 After possible issue on either path, use the saved wire and original
 owner receipt under current read authority even if a file disappears.
 Never recreate a claim, reread a file to reconstruct input or resend.
-Hold an unissued reservation, changed intent or unknown outcome. Recheck
-registration, privacy, grant lifetime, incarnation and lifecycle across
-waits, before effects and through bounded publication.
+Hold an unissued reservation, changed intent or unknown outcome. Payload
+loss holds affected file use and cleanup while unrelated cold reads and
+saved receipt status remain available. Recheck registration, privacy,
+grant lifetime, incarnation and lifecycle across waits, before effects
+and through bounded publication.
 
 **History and file access, before exposure.** `app.c`'s protected writer
 requires plain input and a clean first response cycle. `history_helper.c`
 rejects structured content and an intervening tool cycle. Owner 4 should
-pair an actual `read_file` with its exact input, call, observed result,
-next provider request and final answer on one owner, then a later direct
-turn. Require uninterrupted [protected coverage](#production-protection-for-public-history-ranges)
+pair one native `tools_read.c` `read_file` with its exact input, call,
+observed text range, next provider request and final answer on one owner,
+then a later direct turn. Include a replacement between Submit and open.
+Never infer the bytes consumed from the prompt or a later file read.
+Require uninterrupted [protected coverage](#production-protection-for-public-history-ranges)
 with masking through that entire sequence. A tool-free echo proves only
 the prompt. Preserve earlier proved pages and hold an unsupported suffix.
-This is also a standalone reader need. No native protocol is selected.
+This is also a standalone reader need.
+
+<a id="private-input-binding"></a>
+
+**Private input, 3 and 5.** The same wire can be pasted. Only the verified
+New or Send claim supplies optional `private_input:{visible_bytes,literals}`
+on managed initial `submit` and `submit_direct`. In `uploads` derive the
+exact UTF-8 caption prefix length in the rendered wire (zero for files
+alone) and the ordered, deduplicated raw paths from `UploadClaimProof`,
+each followed by its distinct escaped wire spelling if needed. No browser
+annotations. Native validates a proper UTF-8 prefix and a nonempty bounded
+list of nonempty NUL-free literals. It never interprets the footer or
+authorizes files.
+
+Let D be lowercase SHA-256 hex of canonical decimal visible bytes then
+NUL, then each UTF-8 literal followed by NUL. For annotated inputs only,
+bind D in Submit duplicate equality, append its 64 ASCII bytes to the
+existing initial commitment preimage for New, and add `private_input_sha256:D`
+to Direct's expected value and the v4 Submit input proof. Preserve the
+full wire, text hash, lease and guarded revision. No retry without masks.
+Before append under that lease retain the literals with the bounded
+producer masks or refuse. Suppress previews and use v4 from this input
+onward, covering echoes, tool context and later replies with the union.
+Mask across the original before projecting only the protected prefix.
+Hold crossing, clipped or uncertain boundaries and any lost coverage.
+Join the private owner, sequence, request ID and D to the exact saved
+selection and wire before adding permitted file metadata. A pasted path
+grants nothing. Keep ordinary inputs and proofs unchanged.
 
 Join the proved input sequence and original request to the exact claim
-before rendering. `ObserveNeutralTranscript` matches raw text and can
-write the catalog. Keep protected reads passive. Return only protected
-display text and permitted file metadata. Withhold an ambiguous, masked
-or clipped boundary and prevent private paths in prompts, echoes, previews
-and errors from reaching the browser. Serve content only through the
-authenticated application upload handler in `web/uploads.go` with the
-original scope, current file grant and verified open file. Check withdrawal
-before headers and during transfer. Preserve attachment disposition,
+before rendering in `snajpagent_history_linux.go`. `ObserveNeutralTranscript`
+matches raw text and can write the catalog. Keep protected reads passive.
+Return only protected display text and permitted file metadata. Withhold
+an ambiguous, masked or clipped boundary. Keep private paths in prompts, echoes, previews
+and errors from reaching the browser. Never substitute unmasked claim
+text for a protected row. Extend `web/uploads.go`'s application resolver
+for the exact bound conversation and epoch. Use the existing authenticated
+`/uploads/s-<conversation>/<id>/content` handler with the original scope,
+current file grant and verified open file. Check withdrawal before
+headers and during transfer. Preserve attachment disposition,
 `nosniff` and no-store. No direct filesystem URLs or unrelated references.
 
 **Proof order.** Run `go -C portal test -mod=readonly ./internal/uploads`
@@ -540,6 +768,26 @@ with both roles preserved and no repeated work.
    startup, with fresh IDs, remapped dependencies, reset accounting
    and [its own policy](#managed-goal-authority-continuation-and-accounting).
 
+**Child pages, 1 and 2.** Use the repeated protected pager from the
+first read. Replace `initial` with `fork:{source,watermark,operation,snapshot_sha256}`
+from frozen creation, using the parent's W inside `fork`. Keep child
+`watermark,instance,directory,journal,through,before`, the exact request
+echo and existing progress and page envelopes. Allow 768 bytes only for
+this request. Key the helper by the full binding. Verify the child feature,
+unique sequence-2 event, child session, all four fields and recomputed
+role/text digest before serving any page, including indexed reads.
+
+Index the inherited pair at 2. Its one `proofs` entry is exactly
+`{fork:1,seq:2,request_id,turn_id,response_id,item_id}` from that event.
+Group the two ordinary role/text rows by `turn_id` with IDs
+`fork/<request_id>/user` and `fork/<item_id>/assistant`. Reserve these
+identities without recording input, execution or a receipt. At creation
+allow child W from 2 through permitted setup, returning just this pair
+with `more:false,next_before:0`. The first real Submit or terminal input
+is local turn 1 and needs direct v3 proof and close. Page both pairs in
+order when they fit. Otherwise page back by the oldest returned real
+input sequence to the indivisible inherited pair. Keep New's v2 rules.
+
 **Portal join on `fa37e567`.** Reuse `#fork-form` and the
 [creation order](#destination-ownership-across-two-portal-writers).
 Preflight under transition SH, source runtime SH, Team SH and lead
@@ -587,7 +835,37 @@ evidence exists. Test competing accepts and lock order under race,
 CLI advance, loss across each wait, crash/reopen and independent child
 lifetime. No installed grant yet.
 
-**Approved implementation can ship independently of child storage.**
+**Installed synchronous Fork on `444ea730`.** Give only
+`web/snajpagent_fork_linux.go:snajpagentForkRequest` one **90 s**
+deadline from the existing preflight boundary through publication.
+The three source captures cross lock releases and each needs its own
+fresh Inspect. Child Start, its conditional Starting inspection and
+the independent Inspect in `PublishForkReady` follow. On the
+`7004a3a2` guest, nearby source Inspects totalled 5.51 s and the
+fixed parent's first Nix connection through Start return spanned
+10.80 s. These comparison timings explain why 15 s is unreliable.
+They cannot identify the 409. Allow margin over that parent's 53.43 s
+from acceptance to observed Ready for the source work and publication.
+
+Keep a **15 s** child deadline around `acceptSnajpagentFork` through
+sync, readback and source release because `operationMu` also gates
+shutdown. On failure or expiry stop there. Use only the remaining
+outer time for the tracked call and final grant check. Preserve caller,
+server and grant cancellation, shorter helper limits, all locks and
+fresh admission after waits. Require current authority even for 202
+`held`. Only proved seed, ready binding and tracking earn `ready`.
+A prior slot confers no provisioning grant. Retain the exact receipt,
+epoch, seed and child across uncertainty. Never repeat an issued Start.
+New and approved plan transfer already hand off before child startup.
+
+Use the existing Go Fork fixtures to distinguish a delayed continuation
+past 15 s from earlier cancellation, lost authority and exact reopen
+without duplicate issue. In the private `forkCreate` helper alone bound
+both the response and captured body by **100 s** from submission.
+Require one POST and the same verified 202 `ready` and inherited rows
+for each child. Keep other waits unchanged. No resubmission or polling.
+
+**Approved implementation, 5 with 3's protected reader.**
 Native has no typed plan mode. Grant explicit selection of the latest
 verified final answer as a proposal, then require explicit approval in
 the common plan actions and `#plan-session-dialog` (`web/static/app.js`,
@@ -598,14 +876,47 @@ wording. Keep protected text out of browser storage. Never infer a plan
 from prose, `/ro`, a goal or preview. Keep Codex's `completedPlan` and
 collaboration checks intact. Gate the two recipient types separately.
 
-* Same lead after 5's [conditional Send](#idle-direct-send-on-the-original-lead).
-  Send `Implement the plan.` at exactly W. The append itself compares W.
-  Bind `plan:<turn>:<sha>` in canonical `ManagedIntent.Detail` and
-  preserve empty direct `TurnID`.
-* Fresh same-workspace gateway lead after 3's New and the source
-  transfer check above. Use a distinct plan creation kind, accepted
-  destination settings, `planCreationGoal` and one real initial input.
-  Retain the approved source and normalized wire separately.
+* In the existing schema-3 declaration and `composePaired`, admit
+  `new.planSame` and `new.planTransfer` independently (optional true
+  `plan_same` and `plan_transfer`, both default off, write only).
+  Bind `CheckPlanSame` and `CheckPlanTransfer` to that frozen decision.
+  Selection needs live protected read, `CheckOperator`, `ManagedSessionV1`
+  and the relevant grant. Neither Send, New nor Fork grants approval.
+  Use the existing v2 `implementPlanRequest` with a sealed selection per
+  recipient. Bind source scope, deletion epoch, receipt, owner, settings,
+  W, turn, response, item, row and SHA. Reopen, reread and compare after
+  waits before fresh issue. Hold original authority through publication.
+* In `history_helper.c` negotiate `final:1` only with `turns:1` on the
+  current page (`before=0, through=W.seq`). Echo it and add only
+  `final:null` or `final:{turn,response,item,id}` to that reply. During
+  the same forward scan keep the latest real group's unique completed
+  assistant `final_answer` matched to `turn_completed`'s response and
+  local item. Require its returned protected row ID and full nonempty
+  text byte-identical to the original. Clean and v4 can qualify.
+  No seed, refusal, partial, masked or clipped text, older candidate
+  after supersession, new journal or change to unrequested pages.
+* `same` additionally requires [conditional Send](#idle-direct-send-on-the-original-lead).
+  Send `Implement the plan.` at exactly W with the required revision.
+  Bind `plan:<turn>:<sha>` as an optional action context in canonical
+  Direct detail, empty `TurnID`, no files. Ordinary Send cannot match it.
+* `new` requires independent same-workspace gateway New admission.
+  Reuse Fork's source and destination lock order, sensitivity floor and
+  final passive `snapshot_ready` check. Permit that idle W comparison
+  on otherwise eligible selectable leads too. Keep Fork's own grant
+  and source rules. In `snajpagent_creation_receipt.go` use the same
+  no-replace destination slot, receipt schema 8, kind `plan`, required
+  private `plan` arm with the source binding above and exact approved
+  wording. Freeze accepted destination settings and separately store
+  `planCreationGoal(sourceSlug, wording)` as the normal normalized
+  `initialInput`. One New commitment and `InputProved`, no seed,
+  inherited files, grants or active goals. Keep receipts 6/7 unchanged.
+  Join `matchesInitialInput`, `libexec/dev-session` tracking, reopen,
+  lifecycle and package readers as an input-bearing creation with
+  the existing manifest and digest. Later use is independent of source.
+* Resolve the original browser ID and context (`recover`) or exact
+  destination slot before checking freshness. Require current recovery
+  authority. After possible issue only inspect the saved operation.
+  No new approval, proposal read or dispatch on passive retry.
 
 Exercise both in the existing dialog and Go handler fixtures. Refuse
 other recipients, tampering, stale proposals, withdrawal and regrant.
@@ -992,6 +1303,223 @@ Count zero provider calls for selection. Use focused VM-enabled
 cases and a VM-off build before review, then the fixture suite. No
 installed opt-in or claim of managed restart recovery.
 
+**First private Go consumer.** Against the proposed native change on
+`1b849a83`, release just two Linux packages under
+`portal/internal/snajpruntime` on dev-workspace `eac8827c`. Freeze the
+spellings with the native commit before pairing.
+
+* In `sessionview/state_linux.go` add `State.ManagedNewSelectV1` beside
+  `ManagedNewOffV1`. Accept neither for ordinary owners. Require integer
+  1 for a present marker, reject both, and freeze the pair on the first
+  state through every later observation, even at equal W. For the new
+  marker require `select_primary`, the complete tuple and
+  `settings_revision`. Keep the auth-directory observation independent.
+* In `ownerlaunch/launch_linux.go` add a zero-default
+  `Request.AllowPrimarySelection` valid only on the already validated
+  fresh committed managed launch. Append the single trailing option.
+  In both existing one-second `verifyManagedNewPolicy` observations,
+  attached and detached, require exactly the requested marker on the
+  same attested writer. Preserve SA/5, EOF and uncertainty handling.
+  Never retry without the option. Extend both `managed_new_linux_test.go`
+  suites in normal and race runs with exact argv, ordinary and old managed
+  controls, invalid combinations, both/missing/malformed markers, flips
+  within a connection and across detach, and the original non-root
+  cgroup, executable and writer checks. No extra probes or installed caller.
+
+**What authorizes the menu.** `supervisor/workers_linux.go` freezes
+the exact INI under the request ID. `ConfigDigest` covers those bytes,
+`ManagedNewV1` commits the initial operation ID and wire hash, and
+`LeadStageRef` hashes the staged host and worker request. None records
+the extra argument. `Owner` identifies the process and native incarnation.
+`OpenSnajpagentReadyLead` proves original r3 custody and input, permitting
+an empty legacy commitment. Neither it nor the supervisor's live
+`managedReady` witness attests a selectable menu. Require a positive
+matching commitment, original stage, frozen config and independent launch
+authorization for this mode. Keep current host, supervisor, worker Inspect
+and exact `ConnectView` checks as in the
+[private operation](#private-managed-provider-operation-for-the-original-ready-lead).
+
+For the disposable pair use one private fixture input to render two
+explicit loopback API-key profiles and literal model/effort rows, counting
+and fallback off. `providerconfig.Prepare` renders one gateway and one
+subscription profile and cannot supply this fixture. Bind the admitted
+public choices and exact provider, endpoint digest, protocol and loaded
+rows to those frozen bytes, executable, auth directory and original owner.
+Derive both catalog and authority revisions from their respective complete
+inputs. Bind the observed settings revision separately. Authorize the
+whole terminal menu at launch. Withdrawing Web Change cannot revoke an
+attached operator's native menu. Keep the four Web grants independent.
+No inference from hello, the marker, live names or browser input.
+
+**Real managed pair after both releases.** On `0276c97a` (the dispatch
+successor of `eac8827c`) use `primaryselection/operation_linux.go` and
+its Linux tests with the exact native build and disposable codex-web
+`93424543` override. In both lock phases require the private `Live`
+opener to match the launch witness above and recompute `LeadStageRef`.
+Carry whether that verified request is managed on `connected`. In
+`catalog` and `recover` check the existing first state on that socket.
+Require the select marker for the managed pair, neither for the ordinary
+PTY control. Recovery bypasses Catalog. Check before native lookup without
+requiring current choices or Change. Neither a commitment alone nor
+`AdmitDispatch` grants opt-in. Preserve saved terminal reads without a
+live owner or current menu.
+
+Launch through the real Go PTY path. Consume the committed first Submit
+on A and prove its receipt and closed answer. Use the actual stage digest
+and worker identity, marking host, Ready and grant inputs supplied by the
+fixture. Exercise all four shared handler methods, durable issue,
+same-grant EX→SH re-entry with runtime EX and the retained controller
+through Pending and Await. Change A→B via SV/1, release control, return
+B→A through attached CLI on that same writer. Use native test inputs
+for the next turns. Check actual routing, masked pages at each cut and
+the current tuple and revision after each change. Keep the
+original New, INI and Ready evidence immutable. Exercise stale CAS,
+withdrawal at re-entry, wrong mode, pre-admission detach and lost reply.
+Reopen the store and recover B by original passive receipt even after A
+returns, without control, Change or redispatch. Count zero provider calls
+for selection. The ordinary PTY and synthetic peer controls alone qualify
+neither this managed path nor HTTP publication.
+
+**Keep installed admission closed.** `snajpagent_initial_input_linux.go`
+requires off for first issue and issued lookup. Preserve both gates.
+Only first issue compares bootstrap settings. At `f96dc280` protected
+history takes its Send selection from creation. The frontier requires
+`codex-lb` and `snajpagentDirectIdle` requires off through final admission.
+Even a terminal provider record blocks fresh Web writes workspace-wide
+in `snajpagent_writer_claim_linux.go`. Preserve that hold until reciprocal
+ID exclusion is qualified. Never clear receipts to make the pair pass.
+
+**First private selected Send, after the corrected real pair.** One native
+commit on the corrected, reviewed plain-subscription series after fixture cleanup.
+As on `0c6452fe`, binding excludes CLI replacement and W catches A→B→A.
+Catalog adoption changes the revision at equal W. Uncertain selection can
+leave both unchanged while ordinary direct admission still accepts input.
+
+* In `src/app.c` and `src/ui.{c,h}`, offer supervised clients one optional
+  SV/1 state field `protected_direct_revision`, identical to that state's
+  `settings_revision` (64 lowercase hex digits). Offer it only at a covered
+  idle cut on the original selectable two-key owner. Refresh through the engine
+  state join on arming or loss even at cached `view_state_seq`, including
+  after tail revocation. Notify outside admission. No new counter or probe.
+* In `src/session_view.c` allow that same field only on `submit_direct`.
+  Malformed values give `error` without a new receipt. Include presence and
+  value in scoped `expected` through Pending and settlement. Exact duplicates
+  (including generation) return the saved result before live checks, even
+  passively. Adding, dropping or changing the guard conflicts. Old servers
+  omit the offer and reject extra fields. Require the offer and existing
+  capability for guarded use. Never retry unguarded. Omission preserves
+  ordinary requests and receipts, including after cancellation.
+* In `commit_event_with_request` under the existing generation lease through
+  append, retain idle and W checks and require fresh revision equality,
+  `submit_origin`, armed nonzero coverage of every turn and no ineligibility
+  or uncertain selection. Share the offer predicate. Pass `next_provider(app)`
+  to the retained-source check here and the actual `turn_provider` at
+  generation. Keep the store's post-upkeep W comparison. A failed guard
+  gives scoped rejection before input. Uncertain input stays unknown.
+  Neither live tail nor input commit proves the answer. Keep actual request,
+  capture, projection and durable close checks. Selection preserves a covered
+  prefix. No rearming across a gap or any reload attempt.
+* Extend `tests/test_history_helper.py`'s real selection, cache replacement
+  via `/model list`, RLIMIT fault and broken-suffix cases. Prove withdrawal
+  with identical W and revision, stale versus fresh at equal W, and exact
+  passive replay after switching back. Keep the PTY and initial Submit.
+  Reuse `tests/test_session_view.py` for malformed, conflicting and legacy
+  shapes. Check VM on and off. Update `design/session-view.md`, the manual
+  and Unreleased. Leave relay, storage, pager and mixed mode unchanged.
+* **Independent Go consumer, one commit.** Start on private dev-workspace
+  `db59849c` (includes `95556262` and the New replay). The two packages
+  can use scripted SV/1 now. In `snajpruntime/sessionview/state_linux.go`
+  expose `State.ProtectedDirectRevision` from this observation only.
+  Absence clears it even at identical W and revision. If present require
+  idle, nonzero W, `managed_new_select_v1` and exact equality to the
+  validated native `settings_revision`. Null, empty, duplicate, mistyped,
+  malformed or contradictory offers are `ErrProtocol`. Never infer one from
+  settings, the shared revision or a previous push.
+* In both packages' `direct_linux.go` extend `NewDirectRequest` and
+  `inputadapter.BindDirect` with zero or one final revision argument.
+  Zero preserves legacy frames. One requires 64 lowercase hex digits,
+  including on recovery. Keep it by value in comparable `DirectRequest`,
+  outside W. Only guarded `SubmitDirect` checks the same client's observed
+  offer and W under the existing operation lock before writing. Retain
+  capabilities, lease and pending checks. The guarded caller takes the
+  first push once via bounded `NextState` on a fresh `ConnectView` before
+  control. Replies can overtake it. No extra RPC, wait for a refresh or
+  unguarded retry. Missing offer means no submission frame.
+* Send the field at top level. In `matchesDirectExpectation` require
+  exactly five keys for legacy and six with the matching guard otherwise.
+  Check presence and value in `ScopedFor`, immediate and buffered results,
+  `AwaitDirectReceipt` and `LookupDirectReceipt`. Neither wait nor lookup
+  requires a current offer. Keep the original generation, W and text hash.
+  Lookup sends only `receipt` and ID. Only its bare Unknown is an unscoped
+  miss. Preserve `DispatchClient`, `AwaitClient` and `LookupClient` authority
+  rechecks, strongest saved evidence and uncertainty after possible issue.
+  Keep local non-entry distinct from an error or bad echo after writing.
+* Run both packages normally and under race with `-mod=readonly` at `438dea11`.
+  Extend `managed_new_linux_test.go` and both direct test files using the
+  existing socket peers. Cover same-W replacement and withdrawal, old
+  owners, missing capability, unchanged legacy, immediate refusal, Pending
+  then buffered commit (`input_received` at `W.seq+1`, draft intact),
+  rejection and scoped Unknown. Cross, omit, inject and duplicate guards
+  in replies. Reject a mismatched saved witness before I/O. Lose authority
+  or the reply, then use one passive lookup on the original owner. No control,
+  resend, polling or new history work. Document in `inputadapter/README.md`.
+* **Separate pairing once native is pinned.** Copy the retained step 4
+  overlay with temporary `93424543`, the new executable and matching reader.
+  Use the original A Submit and one successful Change to B. Pin B with
+  `PinJournalWithState`, check the B offer and set the loopback fixture's
+  expected credential to B. Exercise the real Go adapter through Pending
+  and Await. Require one B input and request and four masked rows. After
+  CLI return to A recover that exact receipt passively with no new input.
+  Host and grants remain fixtures. Web issuance remains unproved.
+* **Later Web join, once after 5's HTTP correction.** The private caller
+  `snajpagentDirectDelivery.bind` in `web/snajpagent_direct_linux.go`
+  constructs both expectations. Supply the same frozen guard to each.
+  Keep the provisioned opener and off-mode caller intact in the Go unit.
+  In private Web history/frontier and direct/live, join protected Newest
+  at W to that pin's idle select state and the frozen two-key launch
+  under current Send authority. Bind choice, source, tuple, revision
+  and menu/authority revisions into a distinct frontier MAC alongside
+  existing inputs. Recompute before control and compare at the three
+  existing admissions. Preserve final read after action through frame.
+  Missing guard or action leaves permitted rows only. No downgrade,
+  new probe, Change lookup or history rescan. Keep indexed v2 exclusions.
+  Save the guard in versioned direct intent detail for exact read-only
+  receipt recovery before fresh checks, even after switch or Send withdrawal.
+* Extend managed PTY and Go direct tests. Force both CLI race orders,
+  stale return to A, same-W cache and append fault, reload and source
+  loss with zero input or provider effect. Prove one B input, actual B
+  routing, four masked rows warm and cold, lost reply and passive recovery
+  without redispatch. Stop coverage on projection loss. Keep New, gateway,
+  subscription and installed paths unchanged.
+* **Mixed repeat Send.** After structured continuity and the single
+  fallback are covered, extend the same `protected_direct_available`
+  predicate to the original selectable mixed owner. At offer and again
+  under the append lease require intact mixed capture, the next primary’s
+  retained sources and the original nonempty account in the attached
+  `codex` snapshot. Keep same-account renewal and all acquisition and use
+  checks. No disk or network probe, live prompt, reply preview or
+  `direct_tail`. Only an acknowledged protected pair and matching close
+  advance coverage. A successful fallback counts once. After CLI selection
+  or fallback, bind Newest at current W to the authorized selected primary
+  and its current `protected_direct_revision`, even when another provider
+  served the last answer.
+* Derive guarded use from the frozen selectable launch. Require the exact
+  select marker and matching offer on both pin and submitting client.
+  Missing, stale or off-mode state permits no fresh Send or unguarded
+  retry. Keep ordinary omission and passive lookup by saved expectation
+  unchanged. Extend the existing mixed rotation case through guarded Send
+  after CLI selection and after fallback, account loss before append,
+  and lost-reply recovery without a current offer.
+
+Before installed New, require a qualified app/native pair and an explicit
+launch decision reproducible from the original authorized package, stage
+and menu through cold admission. Existing managed New and gateway markers
+and their locked `438dea11` composer do not qualify it. Keep pins, supervisor,
+Web, legacy holders and stored formats unchanged. On mismatch hold and
+retain original evidence. No conversion or relaunch. The inert Linux IRC
+receiver is disjoint. Sequence later startup/PTY edits separately and do
+not combine private options in this proof.
+
 **Subscription and fallback on the same option.** Follow the static proof
 with the [live source and fallback proof](#protected-paging-across-repeated-direct-turns).
 Then admit an explicit enrolled subscription primary and one optional
@@ -1014,6 +1542,50 @@ response and owner. Lost observations stay unknown.
 [Native Daybreak observation](https://github.com/vpsfreecz/snajpagent/blob/9a88bb9babba15f2af9715e324c8f60e9f860a41/design/session-view.md#L118)
 
 ### Private managed provider operation for the original ready lead
+
+**Installed binding, 1.** The installed Codex catalog gives provider
+identities and endpoints. New checks one model. Neither supplies the
+finite authorized menu. In `nix/snajpagent-runtime-host.nix` and
+`cmd/workspace-portal/snajpagent_new_linux.go` admit one optional set of
+literal profile/model/effort rows in the paired declaration. Preserve
+absent/off bytes, strict decoding and complete value comparison on reopen.
+Resolve the declared gateway and `openai` through `ReadCatalog`.
+In selectable `providerconfig.Prepare` render the gateway first, then
+`codex` for mixed launches, counting off, exact model limits and only
+the authorized fallback and consent. Include the admitted initial tuple.
+Keep only host mapping facts missing from native rows in a canonical INI
+comment. New and worker admission must reproduce the accepted
+`ConfigDigest` from current authority before issue.
+
+* Carry `AllowPrimarySelection` on the existing staged `WorkerRequest`
+  (omit false), only for a committed fresh lead with that rendering.
+  Bind it through continuation, `LeadStageRef`, supervisor launch and
+  the exact expected first-state marker at issue and lookup. Factor
+  `supervisor/workers_linux.go`'s launch projection for `Live`. Rejoin
+  the original Ready worker by Inspect, which checks its binding and
+  environment digest. Use the same executable, paths, workspace auth
+  directory, commitment and cgroup. Keep raw environment in the supervisor.
+  Reopen `config-<workerID>.ini` with `readWorkerConfig`, recover only
+  the canonical rendering and require exact byte and digest equality.
+* Build `SelectionLaunch.Initial` from the receipt and its full static
+  `Catalog` from those bytes and owner. Derive stable revisions over the
+  authorized mapping and complete loaded menu, including exact endpoint
+  digest, protocol, models and efforts. Validate the static menu without
+  inventing a launch settings revision. For fresh work rederive and
+  compare the whole authorized projection. Bind only the actual peer's
+  state revision and map its selected primary uniquely through that menu
+  for provider state and Send, including CLI switchback and fallback
+  return. The offer and marker alone grant nothing.
+* At `64ed3292`'s scoped entry use the history grant's original Ready
+  custody from landing. Bind its pointer and order, exact method,
+  operation, identity and independently admitted lifetime in a request-local
+  slot. Bind Verify, POST MutationLock and
+  `Operations.WorkerProvider` to that same request. Let the v2 client's
+  `Admit` own producer locks and reuse the grant through Change re-entry.
+  After producer release recheck the original authority under the
+  publisher's fresh locks through flush. Terminal operation reads need
+  only retained read authority. Unresolved lookup uses the original
+  launch menu without calling the current Catalog.
 
 **Private Go composition.** At dev-workspace `fa37e567` the typed native
 client and `primaryselection.Client` implement the four shared operations
@@ -1049,10 +1621,11 @@ can return `operation_not_found` on lookup. Reading a miss creates nothing.
   and original mapping. For an exact rejection save the attributed disposition
   and an allowlisted reason. Store references or digests for private sources.
 
-For isolated Change take transition EX from the outset, then the original
-slug's runtime EX through `Admission.Release`. Borrow that transition for
-the reciprocal preflight before first publication. Passive checkpointing
-uses transition SH then original runtime EX. Never upgrade or reacquire.
+For paired Change take transition EX then the original slug's runtime EX
+through first publication and that admission's `Release`. Borrow the
+transition for the reciprocal preflight. Use the same narrower order for
+the winner's separate dispatch admission below and passive checkpointing,
+transition SH then original runtime EX. Never convert or nest locks.
 Recheck registration, package generation, caller grant, lifecycle/Stop
 holds and original scope after waiting. Follow the
 private Stop store's bounded strict read, UID/mode, atomic publication and
@@ -1110,7 +1683,8 @@ reply. Release the connection and bounded locks on exit.
 
 | Evidence for the original UUID | Shared operation result |
 | --- | --- |
-| Typed pending on the original connection or exact receipt lookup | `running`, without `Applied`. The original call may use `AwaitSelectPrimaryReceipt`. |
+| Typed Pending on first dispatch | Queued only. Keep the controller and call `AwaitSelectPrimaryReceipt` once on that connection. |
+| Exact Pending from passive original receipt lookup | `running` without `Applied`. No controller or Await. |
 | Stored exact committed proof, including a verified no-op with zero event sequence and unchanged native revision | `completed` with the saved `Applied`. A later tuple, changed catalog or new owner cannot replace that historical snapshot. |
 | Stored exact typed rejection, or separately recorded local failure proving the selection call was never entered | `failed` with a stable reason distinguishing the two and no `Applied`. |
 | Issued with lost/malformed reply, bare miss, attributed unknown, an ID-only protocol error, or original owner unavailable | `recovery_required`, without `Applied`. Retain the issue. For unresolved evidence, a bounded reconciliation may call only `LookupSelectPrimaryReceipt` on a freshly attested connection to the exact original live owner. |
@@ -1164,10 +1738,10 @@ identity or loss through publication yields no result. Count one change,
 zero effects on replay and no control on lookup. Run focused normal and
 race cases before review. Keep dependency overrides private until a compatible pin.
 
-**Private HTTP publication, independently releasable.** On `fa37e567`
-one owner can add only unmounted `web/snajpagent_provider_linux{,_test}.go`
-under `portal/internal`. Use the disposable `93424543` module override
-and controlled producers first. In `TestManagedPrimarySharedProviderPublicationGap`
+**Private HTTP publication.** Hold unmounted `64ed3292` on `fa37e567`
+for the [local HTTP correction under protected history](#first-protected-new-page-for-the-original-lead).
+Keep the provider delta in `portal/internal/web/snajpagent_provider_linux{,_test}.go`
+with disposable `93424543` and controlled producers. In `TestManagedPrimarySharedProviderPublicationGap`
 withdrawal immediately after the real client's read still yielded 200
 with provider details. At `conversation/handler.go:194–233,1295–1299`
 Verify precedes dispatch, JSON writes straight to the supplied writer
@@ -1181,13 +1755,12 @@ pins, routes and installed permissions unchanged.
    History permission alone grants none. Require one matching scope,
    canonical host/path and history ingress for GET. Use the existing
    HTTP/1.0–1.1 history transport, including its diagnostics wrapper.
-   For POST require single exact Origin and positive fixed length.
-   Stage exactly that body before locks as in `bf848ce9`'s
-   `stageSnajpagentWebDirect`, without the Send frontier. Cap at
-   `session.MaxJSONRequestBodyBytes` (121,024 bytes), five seconds or the
-   earlier request deadline. Refuse transfer coding, unsupported writers
-   and HTTP/2 before dispatch. Leave decoding, queries and statuses to
-   `NewBackendHandler`. No ordinary fallback.
+   Apply the private refusal rule from entry, including bad scope,
+   failed `freeze` and oversize. Reject Expect before any body read.
+   Require a single exact Origin and positive fixed length for POST.
+   After freeze reuse Send's bounded body read under `work`, without its
+   frontier. Keep decoding, queries and statuses in `NewBackendHandler`.
+   No ordinary fallback.
 2. Run it once on a request-local writer that stages headers, status
    and bounded JSON privately. Inject the exact access grant, resolver
    and final read admission in this fixture. No new grant registry.
@@ -1215,28 +1788,84 @@ pins, routes and installed permissions unchanged.
    method, identity, audience, shutdown and cancellation immediately
    before first output. No recursive grant lookup, discovery, second
    observation or wait-capable callback under that gate. An earlier
-   loss, even with regrant, discards status, headers and body. Drop
-   locks before a fixed no-store 503 or abort on cancellation. Otherwise
-   emit only the staged status, JSON type, no-store and exact body. Keep all three
-   locks through `snajpagentHistoryTransport.finish` and local HTTP/1
-   flush. Withdrawal takes only publication Lock to retire the grant.
-   It waits for an admitted flush, never for a producer. Cancel and
-   clean up outside it. Cancellation during output must interrupt
-   a blocked write by expiring its deadline. Stop or join that callback
-   before release. If it raced a successful deadline reset, expire
-   again. On short write, cancellation or flush failure leave
-   the deadline expired and abort with `http.ErrAbortHandler`. No second
-   response or late drain. Local flush cannot establish remote receipt.
-   Bytes already accepted cannot be recalled.
-   Release once in reverse order even on panic, then retire as needed.
+   loss, even with regrant, discards status, headers and body. Only
+   before output, drop locks and use the fixed no-store 503 under the
+   still-live outer request or abort on caller cancellation or shutdown.
+   Set exact Content-Length for that reply too. For admitted replies
+   emit only staged status, JSON type, no-store, exact length and bytes
+   under `work`. Keep all three locks through the common local flush.
+   Once output starts, failure aborts and cannot fall through to
+   `withhold`. Release once in reverse order even on panic. Withdrawal
+   retires under publication Lock alone and waits only for admitted
+   delivery. Cancel and clean up outside it. Keep the original operation
+   and receipt on publication loss. Recovery stays passive.
 
-**Separate Pending correction and real pair.** In
-`snajpruntime/primaryselection/operation_linux{,_test}.go` let the Web
-caller's private client copy opt into prompt return. Use the existing
-`resolve` on exact Pending at `dispatch` before Await.
-Keep standalone Await and the shared interface intact. Return `running`
-without Applied (POST 202, operation GET 200). Close the controller and
-release producer locks promptly. No waiter, poll or background change.
+**Pending and the original controller.** In
+`snajpruntime/primaryselection/operation_linux{,_test}.go` replace the
+unexposed `fc97f113` change on `df1a70fb`. Drop `PromptReturn`. At native
+`76691d49`, `session_view.c:1019–1034` queues before replying Pending.
+EOF can retire the generation before `ui.c:4530` or `app.c:8715` admits
+the change. Keep the same attested peer, controller and action admission
+through the existing Await and resolution. No handoff, second request,
+background wait or shared/native change.
+
+1. **Independent result fix, implementer1.** In `resolve` keep the
+   admission check at entry. For an attributed reply save the peer-check
+   outcome, then run `a.check(ctx)` on both success and failure before
+   projecting any operation, including `saved.result()` and `running`.
+   Loss returns a zero operation and `provider_unavailable` even with
+   a live context. Preserve the issued record and `finish`'s post-save
+   check. In normal and race tests use the existing `connected.check`
+   callback to cancel or withdraw access during re-attestation, with
+   both peer outcomes. Check zero Requested/Applied, cold passive lookup
+   and no second selection. The old cancellation inside `a.Check` missed
+   this interval. Retain the standalone and four-method controls.
+2. **Private dispatch before control.** For fresh paired Settings Save on
+   `98c29f83`, implementer5 adjusts only `primaryselection/operation_linux{,_test}.go`.
+   Under transition EX then runtime EX, resolve the UUID first. Only on
+   an exact miss run `Live` once in this admission under the original 30 s
+   ingress budget or earlier caller deadline. Keep cancellation, the
+   existing 25 s `Inspect` helper limit and both supervisor exchange
+   limits. Recheck admission after the wait.
+   Never borrow a prior GET. Start one shared one-second deadline immediately
+   before `ConnectView`, capped by the same parent, through the initial
+   `NextState` and peer recheck. The dial timeout ends at return and
+   `NextState` uses `startIO(ctx, false)`. Retain that client. Preserve
+   the active policy, catalog, CAS, enrollment and preflight checks.
+   End EX after the no-replace winner syncs the issue.
+   The retained entry now excludes competing fresh writers under the
+   current reciprocal rule. Close the borrowed delivery store and release
+   runtime then transition. Re-enter once through the private `Admit`
+   callback with an explicit lock phase of the **same Change grant**.
+   Only the still-running first publisher can dispatch. No controller
+   yet. Under transition SH then runtime EX reload the exact unchanged
+   nonterminal record. Compare original scope, live Origin, target,
+   request and same passive peer. Reauthorize the frozen catalog witness
+   against the original state and both revisions. A second `NextState`
+   could wait for a change. Native admission decides the original settings
+   CAS. Never rerun the directory miss against this operation's own file.
+   On drift, cancellation, competing proof or uncertain save hold
+   for passive recovery. A duplicate or collision may only reconcile its
+   original record, with any native lookup under the narrower locks.
+3. Keep these guards and the request's original grant through
+   `AcquireController`, `SelectPrimary`, exact Pending, Await and durable
+   result. Recheck admission after peer waits before control, selection
+   and Await. Link withdrawal and shutdown to the request as above.
+   `sessionview.Client.startIO(ctx, true)` caps each selection exchange
+   including Await at 15 s within the 30 s from ingress or earlier caller
+   deadline. No budget restart. Cancellation closes the socket and
+   withholds the result. It cannot undo an admitted selection. Never
+   release and reacquire across Pending. Close the peer and release
+   producer locks before HTTP publication.
+
+In `TestManagedPrimaryPairedDispatchAdmission` retain the stalled STATE
+and earlier caller deadline cases with zero preflight, issue or control.
+At `98c29f83` a 1.3 s `Live` alone reproduced that pre-issue 503. With
+the correction require both fresh and dispatch proofs, one selection
+and identical medium Applied on original-UUID lookup. Loss before issue
+must still publish nothing. Refusal on re-entry leaves one issued row,
+no control and passive lookup only. Keep GET and recovery unchanged.
+
 An issued ID alone, lost reply or native miss stays `recovery_required`.
 An authorized local miss is `operation_not_found` (404), never permission
 to replay. Stale CAS remains 409 with no issue or rebase. Loss of
@@ -1262,12 +1891,29 @@ disposable Web test overlay. For the Web-only run, map the existing
 fixture into a scratch non-test file in its own package, expose its
 constructor only there and forward `TestManagedPrimaryPeer` in the Web
 test binary. Avoid a reverse import or second peer implementation.
-Deny only Change with a live peer.
-Prove Pending without a terminal reply, cold lookup, withdrawal after
-commit and lost replies. Count one selection, zero control on recovery,
-no producer lock or peer held at flush and no extra native work.
-Keep the fixture's synthetic protocol and isolated authority distinct
-from installed writer qualification.
+Deny only Change with a live peer. Stall the terminal reply and probe
+from another process. Unrelated transition SH must enter, transition EX
+and same-slug runtime access must fail. Exercise re-entry loss, duplicate
+UUID and cancellation. Require one selection at most, zero control on
+recovery and no producer lock or peer at flush.
+
+**Real owner proof.** Pair the same Go client, store and `93424543`
+handler with an ordinary detached Linux PTY owner using
+`tests/test_session_view.py:test_select_primary_applied_noop_receipt_and_cold_owner`'s
+two local profiles and actual `ownerlaunch.ConnectView`. Keep injected
+host, catalog and admission evidence explicit. Observe Pending with the
+original controller still bound, then one committed selection, matching
+event, revision, boundary and durable Applied. In a separate attempt
+withhold consumption of the terminal reply until the journal append,
+then disconnect. Reopen the issued record and prove completion only by
+the exact same-owner passive receipt. For the opposite order use
+`tests/snajpagent-fixture`'s `engine_gated` stall as a separate transport
+control. Observe queued Pending and disconnect. Prove generation release
+while the receipt is still Pending before allowing `engine.release`.
+Require an attributed refusal and no selection event. A busy refusal
+alone cannot prove detach. No sleeps or synthetic completion after EOF.
+The synthetic peer proves ordering only. `app.c:8734` refuses selection
+on the fixed managed owner. Neither fixture qualifies that launcher.
 
 **Existing dialog.** After Send releases the assets, 5 can first exercise
 `web/static/codex-providers.js` in `codex_providers_browser_test.cjs`, then
@@ -1296,6 +1942,44 @@ saves by scope, client, generation, draft and target. Test reload, storage
 failure, reordered replies, withdrawal and changed CLI state. No polling,
 background catalog reads or action on landing.
 
+**Settings observations.** On explicit `ReadWorkerProvider` only, add
+optional `observations` to `WorkerProviderState` in the shared handler
+and show it read-only in that dialog. Omission means unavailable. Keep
+it out of selection CAS, saved attempts, `Applied`, models and recovery.
+Use the same admitted owner, menu and live state, rechecking after waits.
+
+* `profiles:[{providerId,state}]` uses the installed gateway's nonempty
+  regular, readable key check (`key_readable|key_unavailable`) and, only
+  for the declared subscription, one offline `CheckSubscriptionEnrollment`
+  (`valid|absent|expired|refresh_due|unknown`). Keep authority loss fatal.
+  These are local observations. No token reads by Go, remote checks,
+  entitlement claims or inferred access for an already running account.
+  The selected native CLI's workspace `--dotdir` is the parent of
+  `snajpagentNewAuthDirectory`. Its `login codex --openai-device-auth`
+  populates the same `auth` child supplied as `--auth-dir` to all workers.
+  The launcher neither enrolls nor copies credentials.
+* `fallback` is null for off or the frozen menu's
+  `{providerId,model,reasoningEffort,daybreak}`. At `3471a8aa` use the
+  gateway initial tuple and exactly two selectable profiles, gateway then
+  `openai` mapped to native `codex`. Require explicit Daybreak consent for
+  a fixed fallback. Keep the existing no-menu gateway path. Render only
+  literal model limits in `PrepareSelectable`. Self-aliases fail native
+  `provider_model_is_alias`. On reopen leave `Config.Fallback` nil as at
+  creation. `LaunchMenu.Fallback` supplies it once. Never rewrite a saved
+  digest or infer fallback from the current primary.
+* The SV/1 primary describes the next turn. In `app.c` and `ui.c` retain
+  optional live `last_completed_response:{turn_id,response_id,seq,provider,model,effort,fallback}`
+  from the actual rollout dispatch and matching acknowledged
+  `response_completed`, including tool cycles. Capture the fallback flag
+  before reset. Match local IDs, completion sequence within W and tuple
+  against the loaded menu in Go. Expose only `lastCompleted` with public
+  provider ID, model, reasoning effort and fallback flag. Preserve across
+  reconnect to this owner only. Show `fallback_daybreak` separately as
+  `fallbackStatus` using its fixed status and nullable program. Join to a
+  completion only on matching owner, turn and response. Acceptance proves
+  an actionable response to the option, never treatment. A failed attempt
+  cannot replace the last completed response. No pager or journal change.
+
 **Before exposure.** At `fa37e567` `providerconfig.Prepare` supplies
 separate credentials but no second exact row. A separately qualified
 launcher must bind the finite authorized menu to the frozen digest and
@@ -1307,16 +1991,187 @@ RPC is needed. Dynamic choices would need equivalent live source proof.
 Require enrollment and independently enforce attach and portal authority,
 including withdrawal during an existing attachment.
 
-`web/snajpagent_inventory_linux.go` already covers
-issued and terminal records. At `snajpagent_writer_claim_linux.go:113` even
-one terminal UUID blocks fresh writes workspace-wide. Before repeat use
-provide bounded reciprocal native-ID exclusion and retain unresolved holds
-without deleting receipts or walking history. Keep SQL callbacks free of I/O.
-Stage bounded input first. Borrow the caller's exclusion through durable
-issue, recheck after waits and guard response publication through flush.
-Return a proved Pending promptly in production. Leave the private client's
-30-second `AwaitSelectPrimaryReceipt` path out of workspace EX and HTTP
-mutation waits.
+**Repeat use, private successor of `2859d7ea`.** Both
+`web/snajpagent_writer_claim_linux.go:113` (New, Stop, Change) and
+`snajpagent_delivery_claim_linux.go:107` (Send) hold on one provider file.
+Its UUID cannot prove a miss for the independently generated native ID.
+Keep the one-name check for legacy files and hold on mixed state.
+Put each paired selection in the
+[provisioned delivery store](#one-durable-managed-delivery-record).
+This commits the proof and claim together without a second file to repair.
+
+1. **Storage only first.** In `portal/internal/inputdelivery/managed_linux.go`,
+   `managed_provision_linux.go`, a focused `managed_selection_linux.go` and
+   adjacent tests, reserve a distinct `managed_attempts` kind for selection.
+   Reuse the real session key, lead, lead incarnation and external UUID,
+   with all three native columns required under `managed_native_claim`.
+   Keep the delivery codec unchanged. Accept bounded bytes and a required
+   pure validator supplied by the selection owner. Store immutable issued
+   bytes in `body` and the terminal result in a nullable column exclusive
+   to this kind. Add partial unique indexes on
+   `external_id` for selections across the workspace and on `kind` for
+   selections with NULL proof. Thus at most one unresolved selection holds
+   all fresh writers, including across the EX→SH gap. Every terminal outcome
+   releases only that hold. The original key and native claim remain.
+   Provide exact UUID load and an indexed unresolved probe. In short
+   `BEGIN IMMEDIATE` transactions insert issued once or fill NULL only
+   against the exact issued bytes and keys. Check the hold on fresh
+   delivery reservation, claim and issue too. Leave proof recovery open.
+   A selection hit in `Claimed` returns `ErrConflict`, never a delivery.
+2. Use a fresh private store version 2 in the immutable provisioning
+   record, metadata and `user_version`. Verify exact table, indexes,
+   trigger exclusion and WAL on open. The old validator can accept extra
+   indexes alone. Keep the gateway-only v1 build independent. Use a new
+   disposable first-use fixture, no upgrade, adoption or mixed writers.
+   Refuse missing, mismatched and old pairs without repair or rollback.
+   Preserve standalone JSON and its inventory reader. The existing five
+   delivery paths still hold transitions without SQL. No session migration.
+3. **Then pair privately.** In `snajpruntime/primaryselection/{store,operation}_linux.go`
+   choose storage explicitly for the client. Each operation admission
+   borrows its own `OpenProvisionedManaged` handle. Check close before
+   releasing locks on every path. A close error prevents dispatch re-entry
+   or success. Never fall back to files. Only an exact SQL miss permits
+   fresh Change. Resolve UUID before live CAS. Validate canonical bytes
+   (64 KiB combined), `record.valid`, scope and every projected column
+   before writing and on load. Preserve conflict on changed intent and
+   historical GET under read alone. Only an acknowledged first insert can
+   dispatch. Equal or uncertain writes allow original-key recovery only.
+   Keep SQL callbacks pure. Recheck after waits. Preserve EX then runtime
+   EX for issue and fresh SH then runtime EX under the same grant for
+   dispatch through Await. No SQL transaction spans native work.
+4. **Private reciprocal guards on `60a2d0a9`.** Correct `b7eaba19` in
+   `inputdelivery/managed_linux.go`, `managed_provision_linux.go` and
+   `web/snajpagent_writer_claim_linux.go` plus adjacent tests only.
+   Retain the verified workspace name on `ManagedStore` only after
+   `openProvisionedManaged` passes its second record and identity check.
+   Add one pure handle predicate comparing that name, actual version,
+   workspace and path to the expected name, normalized version (0 means
+   1), admitted workspace and `ManagedPath` under the exact clean state
+   root. In `snajpagentDeliveryStoreV2` check the supplied workspace and
+   name against Config and the full scope against the borrowed handle
+   before choosing either path.
+   Only the existing empty-scope claim fixtures may match raw v1 with
+   no retained name, still checking Config's workspace and root.
+   Direct always opens the provisioned pair on both versions.
+   No extra Gate, SQL, file access or lock. Keep lifetime checks in
+   `access`. Never treat `SelectionPending` failure as absence.
+   For fresh v2 work under the
+   [existing destination locks](#one-durable-managed-delivery-record)
+   retain both one-name directory checks and the compound New ID.
+   On the same handle require one clear `SelectionPending` and one
+   `Claimed` miss per candidate, including distinct pause and cancel
+   before the first Stop save even when idle. A row or `Claimed`'s
+   selection `ErrConflict` is the existing native collision. Keep the
+   transactional checks. Exclude concurrent legacy writers.
+
+   In the provision and writer claim tests mislabel a pending v2 handle
+   as empty, 0 and 1 with unrelated candidate IDs. Swap real handles
+   under the expected label across workspaces, roots and registered
+   names. Reject v1 as v2 and raw as provisioned. Require held before
+   any probe or New/Stop publication. Keep the matching raw and paired
+   controls and exact one- and two-ID probe counts.
+
+   * Send uses `OpenProvisionedManaged` once for fresh or passive use with
+     Config's root, name and workspace under the caller's transition SH.
+     Reuse the provisioned fixture from `f96dc280` and the synchronous
+     `return run()` Gate from `47820ee5`. Check authority separately
+     and check `Close(context.WithoutCancel(ctx))` before
+     releasing transition or returning success. Resolve the browser key
+     first. After a miss repeat Load inside the locked claim callback
+     before indexed checks and `openSnajpagentDirectLive`. A late winner
+     never grants control. Keep exact issued lookup and proof retention
+     independent of fresh checks.
+   * After step 3 settles, extend the existing private
+     `primaryselection.Admission.Preflight` in `operation_linux.go` to
+     borrow `opened.managed` synchronously (nil for file storage).
+     Require `Preflight` and `AdmitDispatch` on a fresh v2 Change. The v2
+     Web callback rejects nil and never opens, retains or closes the
+     handle. Only the EX issue phase calls it. Reopen under SH as in
+     step 3 without testing the winner against its own hold.
+     Keep exact repeats, `ReadOperation` and
+     retained Stop recovery outside fresh preflight.
+
+Extend the managed store, provision, reciprocal and paired dispatch tests
+in normal and race runs. With one and many terminal rows prove indexed
+plans, constant bounded decodes and zero added idle work, history scans
+or native calls for storage. Race both claim orders, retired delivery, same
+UUID across slugs and distinct instances. Break each index, proof or scope,
+cancel and lose commit acknowledgements on both writes. Reopen cold.
+In the paired fixtures hold fresh work across slugs on unresolved issue,
+recover passively, allow unrelated New and Send preflights, change A→B→A
+and retrieve the first result unchanged. Include no-op, rejection and
+proved non-entry. In adjacent Web and selection tests force the EX→SH
+gap, both Stop collisions separately, mixed files, wrong version and
+late key or authority loss. Count probes and require no new publication,
+control or redispatch on preflight denial. On this base exercise New
+preflight, private off-mode Send and the Stop coordinator. Keep mounted
+Send, flush and the shared direct opener reconciliation with the
+corrected Web pair.
+
+**Step 4 New worker, implementer3, private Web only.** On `95556262`
+replay `47820ee5` → `63909fdc` → `8a8405f0` from common `fa37e567` once.
+The separate `994abb13` assembly already carries `47820ee5`. Carry
+`56f75aa8` (installed Starting) there once. Mounted HTTP and package
+qualification remain separate. Keep `438dea11` pinned.
+
+In `web/snajpagent_new_{installed,runtime}_linux.go` return the existing
+`snajpagentDeliveryStore` from the private opener with the very scope
+used by `OpenProvisionedManaged`. Require a named provisioned scope and
+check `snajpagentDeliveryStoreV2` on each open, closing even a rejected
+handle. The installed binding stays v1. Only the private runtime supplies
+an explicit fixed v2 scope for a fresh disposable pair. No version
+discovery, fallback, service option or change to the off-mode launch.
+At the compound miss pass the worker's same open pair to
+`preflightSnajpagentNew`. Preserve the [locked dispatch and discovery
+split](#one-durable-managed-delivery-record), including checked close
+before endpoint resolution. A hold here can retain the handoff and
+proved lead. It permits no new initial-input file, control, Submit or
+replacement grant. Issued recovery and tracking repair bypass this guard.
+
+In the adjacent runtime and split tests give `sendClaim` its own
+`OpenProvisionedManaged` and checked close under SH with nil
+`beforeClaims`. Calling the wrapped New opener here would recurse. Extend
+`TestPairedNewSplitWorkerCompletesAndReadReplays` with the actual handoff
+and `runAcceptedManagedNew`. Between them seed another slug's pending
+selection under transition EX. Require collision before `Claimed`.
+A terminal exact native claim still blocks. An unrelated terminal row
+survives one Submit, original lookup and Ready r3. Keep two model calls,
+three opens and checked closes, 13 Gate calls for clean v1 and 14 for
+v2 (one pending probe then one claim), zero fresh probes on replay.
+Hold wrong versions, raw or crossed handles and late authority loss.
+Run focused paired New, reciprocal New/Send, cleanup and lost-sync
+controls normally and with race using temporary `93424543`. Keep the
+fixture host and Go frames distinct from the real-owner proof below.
+
+**Step 4 real owner, one disposable batch after correction and race.**
+Reuse the `1716810e` Go launch overlay with the corrected guard head,
+temporary `93424543` and the retained `0c6452fe` binary and reader.
+An external `primaryselection_test` wrapper can pass a scratch Web
+forwarder into the in-package driver without a reverse import. Call the
+actual `preflightSnajpagentProvider` with that admission's transition
+FD, custody and borrowed handle. Inject registration, host, Ready, menu
+and grants explicitly. Provision v2 once before launch. Set `Store.Managed`
+in every driver process. Replace legacy file witnesses with exact
+`LoadSelection` under admission. State and models open no store.
+
+On one real detached selectable owner close the first A Submit. Read
+shared state and B models. Change A→B under EX then SH with runtime EX
+and one grant. Require one preflight on the reserving handle, checked
+close before each release and a fresh dispatch handle. Account for the
+v2 open and close checks. Dispatch check 12 now precedes Select. After
+real Pending, Await and the matching event, capture the proposed proof
+and fail once before SQL in the existing `finishManaged` fixture hook.
+Require `provider_unavailable`,
+exact immutable issue and native claim with NULL proof. Return B→A by
+CLI without input. At fresh A revision a distinct UUID must hit the
+Web pending guard before reserve or control. Reopen with `ReadOperation`
+alone and recover B without Catalog or control while A stays current. Match
+the withheld proof, owner, ID, revision and boundary. Require a clear
+pending probe and retained claim. Complete a fresh A→B, then read the
+first result unchanged without Live. Require two SQL rows, three selection
+events, unchanged protected pair, one synthetic provider request and no
+legacy file. Keep the existing per-operation budget and teardown. No
+calibration rerun, selected Send, mounted HTTP, guest or activation.
 
 Join the [verified selection suffix](#exact-idle-selection-of-the-primary-provider-model-and-effort)
 to the same authenticated owner's live primary, settings revision and idle
@@ -1409,6 +2264,26 @@ validate Pi-specific identities. Their reservation and append ordering is reusab
 [Binding CAS](https://github.com/aither64/dev-workspace/blob/5154d5e9cbd8e4fcf102b16cd83ebf33cf4f3ee5/portal/internal/session/backend_publication.go#L90)
 · [Exact New comparison](https://github.com/aither64/dev-workspace/blob/5154d5e9cbd8e4fcf102b16cd83ebf33cf4f3ee5/portal/internal/snajpruntime/sessionlaunch/controller_linux.go#L438)
 · [Extended Team binding precedent](https://github.com/aither64/dev-workspace/blob/5154d5e9cbd8e4fcf102b16cd83ebf33cf4f3ee5/portal/internal/web/pi_team_add.go#L22)
+
+**Current lead after Add.** Reuse `openProtectedHistoryLeadLocked`,
+`admitSnajpagentLeadTeam` and `lead.reopen` through publication. A managed
+catalog alone neither grants nor blocks Send. Under Team SH accept a
+proved absent roster with the exact single r3 lead, or require `CheckTeam`
+and `VerifyBinding(original, current)` for the whole ordered suffix.
+A fully published creating slot is valid. A half-published Add or Ready
+holds even at r3. Compare full custody after waits. Keep the original
+binding supplied by that verified join for lead-only comparisons. Never
+trim an unverified binding or relax New, roster or drain comparisons.
+
+Use the current published owner from `currentCustody`. On Resume require
+the exact sealed binding and all successor Ready proofs. Worker Inspect
+must match `ManagedResume.Owner` as PreviousOwner, zero on Start.
+Keep original input proof on its issuing owner. In Settings use this
+same reopen and proved r3 scope in `primaryselection`, checking the
+replacement descriptor, staged session ID and resume cut on the successor.
+For selectable leads compare the exact `snajpagentAcceptedProvider` bytes,
+including the frozen IRC stanza when selected, even before Add. Goal
+directory already uses this opener. Use it for the policy gate too.
 
 **First assignment owns the start.** Reserve the first formal message ID and exact
 envelope against that creating member. Only that assignment may initialize it. The private
@@ -1587,6 +2462,53 @@ its own authorized protection scope.
 · [Native instructions](https://github.com/vpsfreecz/snajpagent/blob/cd6bb64b43fc1879615ca812ca5c250cb6b54442/snajpagent.1#L1158)
 · [Native MCP](https://github.com/vpsfreecz/snajpagent/blob/cd6bb64b43fc1879615ca812ca5c250cb6b54442/README.md#connect-mcp-tools)
 
+**Installed member join, 4 and 0.** The selected schema 6 catalog explicitly
+sets `full_access`. Require `FullExecutionAccess()` and retain saved role/access
+separately. Hold narrower execution or tool ceilings without enforcement.
+Each Add must finish its exact roster and binding revision before the next
+Add. Several members may still be creating. Publish Ready independently
+against each unchanged reservation and committed first assignment.
+
+* 4 stages the frozen role instructions and one `report_to_lead(message_id,message)`
+  function. 0 admits a generic Linux VM fresh named managed New option
+  `--host-tool-v1 <sha256>` immediately before optional final `--irc-control-v1`.
+  Keep FD 3 READY/EOF, FD 4 private same-user Unix `SOCK_SEQPACKET` exclusive
+  with Fork, FD 5 independently optional IRC (nil slot 4 for IRC alone).
+  Prequeue one strict JSON packet
+  `{v:1,type:"host_tool",instructions,tool:{name,description,parameters}}`.
+  Bind SHA-256 of exact bytes in the stage and launch. Enable `SO_PASSCRED`
+  before queuing, verify creator, close unused/frontend copies and set
+  close-on-exec. Reject rights, truncation, duplicate/extra fields or tool
+  collisions. Fit the encoded definition in 32 KiB, instructions in 16 KiB,
+  actual name in 1–58 provider-safe ASCII bytes and description in 4096
+  bytes. FD 4 uses `report_to_lead`. Use `host_<name>` consistently in
+  the model catalog, bound tool instruction, graph and journal, fitting
+  63 usable bytes. Replay syntax grants no execution. Never clip.
+  Bind fixed context and function through the existing native context and
+  tool catalog, including producer protection. No general MCP endpoint.
+* Only a current writable engine tool invocation sends
+  `{v:1,type:"call",session,instance,turn,call_id,name,arguments}` with an
+  arguments object and journal-local 32-hex call ID. One outstanding call, 128 KiB
+  encoded for the escaped 20,000-byte message and envelope. Reply within
+  1 KiB as `{v:1,type:"result",call_id,status}`, status `committed`,
+  `rejected` or `unknown`. Use one cooperative five-second wait. Retire on
+  broken correlation or timeout. Possible issuance stays unknown. Resolve
+  by original external message ID without automatic replay.
+* 4 injects the Report callback at command composition into the supervisor.
+  Pin registry, user state root, host profile and workspace authority
+  directory once in the immutable installed host companion selected by
+  `HostHelper`. Match the portal's actual resolved paths including overrides.
+  Derive `transition.lock` under user state and the existing slug lock under
+  authority. Preserve the descriptor, argv and auth path. Recheck the
+  frozen declaration, registry, named locks, instance and profile at use.
+  Missing or changed evidence disables Team. Never infer paths from auth.
+  Match kernel sender per packet to the witnessed detached writer, staged
+  role, current invocation, member Ready and first assignment. Derive actor,
+  assignment and original lead there. Accept only message ID and message
+  from arguments. Release startup locks before fresh Report admission and
+  `SnajpagentTeamDelivery.Report`. Only exact delivery proof commits. Exercise
+  crossed writers, revoked grant, early call, lost reply and ordinary launch.
+
 Opt-in same-team IRC follows separately. Bind the room to explicit topology, member
 incarnation, operator/agent identity, live connection generation and membership. Prove
 isolation from other same-host teams, reconnect/catch-up and visible gaps. Native
@@ -1595,6 +2517,39 @@ on resume of saved IRC roles. Only the formal path dispatches the assignment or 
 the member's report. Reserve cross-session traffic for the existing Communication grant.
 [Native IRC roles and resume](https://github.com/vpsfreecz/snajpagent/blob/cd6bb64b43fc1879615ca812ca5c250cb6b54442/design/irc-chat.md)
 · [Typed SV/1 routes](https://github.com/vpsfreecz/snajpagent/blob/cd6bb64b43fc1879615ca812ca5c250cb6b54442/design/session-view.md#private-query-routes)
+
+**Communication, 4.** Use the existing operator CLI forwarding to the
+serving portal's `/communication` for managed mutations, with the exact
+source conversation scope and generation, current registration, package
+and lead admission. Keep Codex native caller proof. No member tool, IRC
+or UID-based lead identity. Require distinct explicit exact-pair consent
+for either direction. Keep approval evidence, reply linkage, revoke,
+expiry, public views and exact external-ID retry under the existing owner.
+
+Extend the strict schema-2 endpoint union in `communication/pi_records.go`
+and `endpoints.go` with
+`{backend:"snajpagent",session:{workspace,slug,incarnation},leadIncarnation,nativeId}`
+from the admitted ready retained lead. Preserve schema 1 and both old arms.
+Only that destination uses private
+`snajpagentDelivery:{instance,requestId,mode,wireSha256,outcome}`, exclusive
+with Codex/Pi tuples. Keep it through validation, cloning, aggregation and
+CAS, omit it from public views. Fence incompatible packages before first
+write and while any such record remains, even after expiry.
+
+Under sorted session locks, current grant and destination exclusion, freeze
+the existing `endpointEnvelope` and reserve one `communication` attempt in
+the provisioned managed store by recipient session, lead, conversation and
+external message ID. Bind grant, endpoints, generation, owner, binding,
+wire and exact native expectation with the independent 32-hex request
+claim. Mode `direct` uses guarded idle SubmitDirect, `steer` exact active
+turn Steer. Check the existing envelope and native limits. Sync the matching
+envelope and reference before the once-only `InputIssued` CAS. A crash
+before issue may join only the same proved unissued reservation under fresh
+authority. Recheck grant, holds, Stop and reciprocal claims at issue.
+After issue only original-ID lookup may strengthen `unknown` or `pending`
+to `accepted` or `refused`, including after withdrawal. Only matching
+committed native evidence delivers. Hold mismatch, loss or uncertainty.
+No retargeting or queue fallback. Preserve delivery and revoke capacity.
 
 **Ownership and verification.**
 
@@ -1638,6 +2593,67 @@ the member's report. Reserve cross-session traffic for the existing Communicatio
    support browser Team. The separate IRC pilot owns actual network and reconnect
    verification.
 
+#### Managed Team and Communication provider admission on `a233d82f`
+
+**Settled for one Web change.** [Cohort `1acf2464`](registered-installed-6994d7bb.md#independent-c-and-cohort-only-on-a233d82f)
+had two original Ready leads, two Responses and no refusals. Add returned
+409 in 8.91 s with no logged Inspect. Its generic error cannot identify
+the first failed guard. [3's disposable handler control](/tmp/sj-a233-cohort-409.TbbPmDCM/probe_test.go)
+reproduced that response with unchanged binding. The passive check passed.
+The write check reached ordinary `session.Find`, which always rejects
+schema 8. No evidence warrants a timeout or fixture change.
+
+* **3, on lead allocation, `portal/internal/web`.** Give the already
+  selected managed routes a single-slug admission using fresh
+  `session.FindSnajpagentTracking` in the registered workspace. Require
+  exact active Ready work, no archive operation or terminal state.
+  Hold on missing, incomplete, duplicate, malformed or foreign tracking.
+  In `codex_providers.go` share the existing unmarked provider-state
+  checks after lookup. Keep the actual slug, its empty Codex thread,
+  catalog and state validation, retained Codex binding veto and the
+  exact global, `scoped-v1` and `fork-v2` reservation rules including
+  `BlocksSession`. A removed catalog cannot hide state. Never drop the
+  target, retry a failed ordinary lookup as managed, or extend legacy
+  missing-tracking recovery. Leave ordinary and marked readers intact.
+* Use that check in `snajpagent_team_linux.go` for every existing
+  `write` check and in `snajpagent_team_read_linux.go` for `CanAdd`.
+  This covers Add, assignment, IRC enable/send and fresh managed
+  Communication delivery. Page eligibility grants no write permission.
+  Separately, managed Communication POST in
+  `snajpagent_activity_routes_linux.go` hits ordinary admission twice
+  in `withPortalMutationInvocation`, first inside
+  `requireCurrentHostProfileFor`. Use managed admission at both points,
+  retaining profile identity, 503/409 handling, transition SH and the same
+  expiring invocation. Factor the wrapper in `server.go` only as needed.
+  Keep the ordinary default, schema-2 package recheck, sorted endpoint
+  locks, source scope, exact pair consent and destination proof.
+* Tracking supplies no authority. Keep operator transport, registration,
+  package/native and maintenance checks, write grant, runtime and Team
+  lock order, lifecycle/removal checks, deletion epoch, receipt, privacy,
+  binding and live lead incarnation. Recheck after waits and at effects
+  as today. Preserve installed role, access, catalog, model, effort and
+  enrollment, roster-first Add and binding CAS, first assignment identity
+  and once-only delivery. Supervisor Report uses its own installed
+  authority. Preserve it, both IRC owners and explicit opt-in, revoke,
+  passive lookup, cold reads and mixed-version refusal. No new persisted
+  form, replay, reader change or rollback permission.
+* **Proof and assembly.** Extend adjacent Go tests with the existing
+  Ready fixture. Show actual write admission and Add eligibility, scoped
+  Add reaching the next independent guard or exact reservation, and
+  managed Communication POST crossing both checks to real source
+  validation. Cover changed operator/scope, read-only, stale or incomplete
+  tracking, same-slug binding, invalid or hidden state, blocking and
+  unrelated scoped/fork reservations. Assert no effects on refusal.
+  Run focused normal and race checks with existing ordinary provider,
+  schema-8 isolation, assignment/Report receipt, Communication consent
+  and IRC owner controls. Record exact inputs and first reached guard.
+  0 owns serialized assembly against the [trial head](portal-source.md#trial-production-assembly).
+  After review, reuse 3's existing installed cohort on the qualified
+  successor through Add, one assignment and authenticated Report,
+  Communication, opt-in IRC and lifecycle, with six Responses and zero
+  refusals in cohort-only mode. Preserve all earlier clocks and count
+  assertions. Local controls do not establish that installed tail.
+
 ### Single-host IRC for an opted-in Team
 
 **Use the lead's native room and the member's native agent and operator
@@ -1661,14 +2677,15 @@ role closes both, retires routes and discards queued sends for that pair.
 Preserve the room and history. Remove the old owner before fresh admission.
 Keep ordinary TCP, SV/1 and journal formats unchanged.
 
-**First independent proof, Go supervisor.** On dev-workspace `fa37e567`
-use the existing worker server fixture in `portal/internal/snajpruntime/supervisor`
-and an adjacent Linux test. Inject admission and launch two disposable
-recipient processes. Use real Unix socketpairs and descriptor passing.
-Exercise the ordering below through both custody acknowledgments only,
-then revoke and prove closure with zero IRC bytes. Exercise the same
-failure after just one recipient accepts. Keep all test framing local.
-No native change, installed launch option, worker wire change or grant.
+**Go evidence.** On dev-workspace `fa37e567`, `1389a8a5` exercised inert
+custody with two disposable recipients in
+`portal/internal/snajpruntime/supervisor/irc_custody_linux_test.go`.
+Keep its frame and injected admission local to the fixture. The topology
+assertion needs an independent reference. Freeze the two original socketpairs
+by role and side at creation. Compare each recipient's observed descriptors
+against that map, including a crossed offer with internally consistent
+metadata. Two matching echoes alone cannot prove the wiring. This evidence
+ends before the native fork, attachment or traffic.
 
 **Opt-in and admission.** Add an operator-only enable/disable action under
 the existing Team CLI and policy lock. Show the selected members, their access
@@ -1685,8 +2702,8 @@ A preset, Add, nick or saved IRC preference alone leaves the grant off.
    sender to the admitted process. The later real launcher must match the
    final writer before and after PTY detach, session, instance, UID, boot,
    PID/start ticks, executable, writer lock, cgroup and `ConnectView` peer.
-   Keep the handle provisional
-   until the same supervisor syncs the exact worker Ready outcome. Drop it
+   Keep the handle provisional until the same supervisor syncs the exact
+   worker Ready outcome. Drop it
    on uncertainty. Never persist an FD or recover it from an Inspect reply.
 2. **Before transfer.** Under registered transition SH, slug runtime SH
    and Team SH recheck the original invocation, exact staged refs and
@@ -1700,12 +2717,12 @@ A preset, Add, nick or saved IRC preference alone leaves the grant off.
    record locks before bounded peer waits.
    Make two private Unix stream socketpairs and retain shutdown handles.
    Pass both host ends to the lead and both client ends to the member
-   in agent, operator order. In the fixture use `SCM_RIGHTS` with
+   in agent, operator order. Use `SCM_RIGHTS` with
    `MSG_CMSG_CLOEXEC`. Reject truncated or unexpected ancillary data,
-   aliases and wrong counts and close all received rights on failure.
-   Match acknowledgments to the exact sender and transfer. Both pairs
-   must be held inert before any future activation. Keep all FDs
-   close-on-exec within the trusted workspace-owner boundary.
+   aliases and wrong counts. Match both inert receipts to the exact
+   senders, transfer and original wiring. Recheck before activating each
+   side, host first. Keep all FDs close-on-exec within the trusted
+   workspace-owner boundary.
    Attachment alone proves neither JOIN nor delivery. On partial handoff,
    timeout, mismatch or lost reply immediately `shutdown(SHUT_RDWR)` both
    pairs, close all local copies and reconcile closure. Never replay rights.
@@ -1729,33 +2746,142 @@ uncertain sends for inspection. A reconnect cannot resend them. Only formal
 Assign and Report can deliver an assignment or accept its result.
 [Catch-up](https://github.com/vpsfreecz/snajpagent/blob/28346001/design/irc-chat.md#irc-wire-behavior) · [Send outcomes](https://github.com/vpsfreecz/snajpagent/blob/28346001/design/irc-chat.md#durability-bounds-and-failure-semantics)
 
-**Remaining native gap.** No production receiver delivers a post-Ready
-pair to either running writer. The managed frontend forks the writer in
-`snag_session_process_start`. FD 3 carries one SA/5 READY and EOF. The
-other internal owner entry already uses FD 4. Neither startup report nor
-terminal attachment hands off IRC descriptors. A standalone supervised
-terminal needs a way to receive and relinquish private streams after
-launch. Establish that separately outside the core after implementer2's
-owner work. No packet, descriptor number or launch interface is settled.
-The restriction must apply before `src/app.c`'s `run_owner` restores
-options or applies file and CLI roles. Save no dialable roles. Open empty
-and bind before attachment. Bypass ordinary `snag_irc_open` and prevent
-`app_resume.c`'s legacy snapshot and `app_events.c`'s pending mentions
-from restoring authority or starting work. Hold managed Resume before exec
-until separately proved. Keep reload, slash, model tools and reconnect
-under the restriction. Wake the existing engine wait on control readiness
-even at zero endpoints. Handle loss in the active pump and before traffic
-in `snag_irc_core_tick` even if the engine is busy. `snag_irc_roles` exports
-no network roles, so derive live activity from actual attachment.
-Current managed New skips IRC. Protected direct requests exclude networking
-and IRC context. Keep the gateway-only qualification unchanged and require
-separate writer and history coverage before exposing chat.
+**Typed live IRC, 0 and 4.** 4 uses the existing SV/1 state catalogs and
+controller `submit` with exact current operator channel/query route, ID and
+receipt. No commands, draft edits, agent or connection-event writes. A
+diagnostic can follow partial admission. Keep it private and claim only
+proved local effects. Independently recheck read/send grants, cohort and
+route through publication or issuance. Keep native selectors in the adapter.
+
+0 adds one passive SV/1 `{type:"irc_read",session,instance,watermark,route,before}`.
+Return `{type:"irc_read",status:"ok",session,instance,watermark,route,rows,next_before,more}`
+or `{type:"irc_read",status:"unavailable"}`. Use the exact state selector and exclusive journal
+sequence (0 starts at W). One bounded reverse page in chronological order,
+advancing by examined records even on sparse pages. Keep existing byte,
+event, reply and deadline bounds. Reuse `snag_session_each_event_reverse`,
+`snag_irc_event_record_read` and `history_conversation_matches` for the
+admitted endpoint and case-mapped room across identities, or exact query
+connection, conversation and local identity. Rows are
+`{seq,kind,stream,sequence,nick,text,direction,send_id,state,gap}` with native
+event, direction and delivery names, integer counts, empty strings/zero for
+absent values and a boolean from native history-gap classification. Deduplicate
+public chat by stream and sequence. Keep delivery transitions distinct.
+
+Use the live original managed writer itself to protect this separate read.
+Pin committed W, instance and route before and after the serialized page.
+For key-only launches build from the complete immutable original retained
+snapshots via `snag_secret_set_build_retained_until` with `checked_config`,
+no unresolved source and every credential used through W covered. Apply
+`snag_vm_terminal_preview` including rescan to whole chat nick and
+message/notice text before release. Other events carry fixed metadata only.
+Mixed requires continuous producer coverage from launch including subscription,
+every attempt and renewal through W. Current IRC teardown loses that union,
+so return unavailable until the integrated producer retains it for known
+IRC activity. Never reconstruct from current auth, bypass teardown or rearm
+rollout. Hold on source loss, ambiguous append, stale W, malformed evidence,
+restart or unsupported peer. No new persisted IRC proof, raw journal fallback
+or IRC body in rollout. Cover masked chat, crossed query/room, sparse paging,
+gap, changed W and mixed erasure.
+
+**First native unit, private custody.** At `1b849a83` a local supervisor
+can identify its [fresh writer](https://github.com/vpsfreecz/snajpagent/blob/1b849a83/design/session-view.md#private-managed-new-startup)
+only after launch. It needs to give that same terminal two connected streams
+later and withdraw them without a listener or reattachment. Start in Linux
+`src/irc_runtime.c` and `src/irc.h`. Share `irc.c`'s opaque endpoint check
+through `irc_internal.h`. Give the caller a nonblocking receive and release
+operation for one inert pair. Document it in `design/irc-chat.md`. This
+unit needs no profile, app or launcher edits.
+
+Use one inherited same-user Unix `SOCK_SEQPACKET` socketpair per writer.
+Allow one outstanding transfer. Process one bounded, versioned record per
+dispatch with nonblocking replies. The writer registers its session and
+SV/1 instance on this channel. Require `SCM_CREDENTIALS` from the creator
+on commands and from the actual writer on registration and replies.
+Bind an offer to that registration, an increasing transfer number,
+host or client side and exact opaque endpoint. Only an offer carries rights.
+Check exactly two distinct connected Unix streams before acknowledging
+custody. Return their ordered `fstat` device and inode pairs. Hold both
+without IRC I/O, history, routes or sends. An exact release shuts down and
+closes both before acknowledging. Reject stale, duplicate, malformed,
+truncated or extra data, including rights on other packets. Account for
+every installed FD even on refusal. On protocol error, EOF or failed reply
+retire the control and pair. Never close an alias of the live writer lock
+during refusal. `store.c` uses process-wide `F_SETLK` via `platform.c`.
+Defer disposal of such a stray FD until the writer releases its lock.
+Use a forked recipient in `tests/test_irc.c` for both sides, wrong sender,
+wrong session or instance, stale release, malformed ancillary data, lost
+reply and a fresh transfer after clean release. Assert zero traffic and
+baseline descriptor counts after cleanup.
+
+**Shortest real proof.** Sequence the writer integration after implementer2's
+overlapping profile edits in `src/app.c`, `app_internal.h`,
+`design/session-view.md` and `tests/test_history_helper.py`.
+Add one explicit private trailing
+`--irc-control-v1` on Linux VM fresh `--internal-managed-new-v1` only.
+Without the flag ignore ambient FDs. Refuse an unsupported opt-in before
+launch. Validate FD 5 and set close-on-exec before
+[`snag_session_process_start`](https://github.com/vpsfreecz/snajpagent/blob/1b849a83/src/session_host.c#L219-L269).
+It forks without exec. Close the frontend copy immediately and all copies
+on setup failure. Leave FD 4's separate owner use and FD 3's single SA/5
+READY then EOF intact. Register from `run_owner` after that report without
+waiting for a reply. Neither registration nor READY admits chat. Keep the
+initial Submit hold. Accept offers and activation only at the idle engine
+boundary after that input, with no pending turn or input. Only the supervisor
+can establish both durable Ready proofs.
+
+In `src/ui.{c,h}` include control readiness in `poll_action`'s existing engine
+wait after queued-action checks, preserving deadlines and wakeups even with
+zero endpoints. The engine alone receives packets. Service loss first in
+idle, active and external pumps, even with automatic work held. Reuse
+`managed_new_frontend` and `managed_new_observer` with a disposable launcher.
+Match credentials to the child and view, close the PTY master, wait for
+frontend exit, recheck the same instance and commit the original input.
+Offer and release on that detached writer. Prove zero role bytes and no
+extra events, unchanged writer lock and provider count, both roles shut with
+retained copies, and no leak to exec. Cover bad FD, early offer, crossed or
+extra rights, missing reply, EOF, exit and ordinary launches. Keep this
+custody checkpoint private until activation and loss are proved together.
+
+**Activation and loss.** Only an exact activation of the held transfer
+can move both FDs once into `snag_irc_attach_streams`. Use the caller's
+fixed room and nicks from the verified configuration. Select stream-only
+behavior before role loading, open empty with `snag_irc_open_managed` and
+bind conversations before attachment. Keep file and CLI network roles
+off. Derive `networked` from attachment. Guard reload, slash and
+`app_provider.c` topology tools, including removal. Distinguish attachment
+from both roles joining. Partial activation can already have emitted bytes.
+
+While active the only next command is release. Let the existing IRC owner
+borrow the control FD for polling only. In `irc.c` give control readiness,
+hangup and error priority over simultaneous role I/O in `snag_irc_core_tick`
+and recheck before each nonblocking read or write, including after callbacks.
+Leave the packet unread through removal so the stop stays visible. Check
+loss before queued commands and acknowledgments too. Use `close_streams`
+before disconnect callbacks, then stop polling the control while servicing
+retirement. Keep `request_owner` and mailbox drains live through join. Fence
+new sends, pending mentions, steering and replies before draining accepted
+events. Check again before `snag_app_irc_take_pending` or admitting steering.
+Use `snag_irc_remove` on the exact side and endpoint outside callbacks,
+or `snag_irc_close` on failure. Keep the control FD valid through join.
+Never wait for the engine from a callback holding its mailbox mutex.
+Acknowledge release only after cleanup. Require a new offer after clean
+removal. Control loss disables further transfers on that writer.
+
+Keep `app_resume.c` options at no listener and no clients. Never turn opaque
+snapshot history into launch arguments or rebuild pending work from those
+streams in `app_events.c`. Preserve ordinary TCP and Resume. Hold supervised
+Resume before exec. Prove actual role registration and traffic, simultaneous
+loss and queued output, blocked admission, busy revoke, old-route rejection,
+saved history without reactivation and zero trap-listener traffic. Protected
+direct responses exclude networking and IRC context. Preserve the gateway
+proof and require separate writer and history coverage before exposure.
 
 **Later pairing.** Repeat with actual PTY writers through
 `ownerlaunch/{launch,process}_linux.go` and `supervisor/{workers,worker_server}_linux.go`.
 Preserve comparable owner receipts. Installed `supervisor_linux.go` supplies no `admitMember`.
 Member v2 uses ordinary `--name`, while `ManagedNewV1` is fresh lead only.
-Neither current entry establishes the new control. Require compatible
+Prove a compatible fresh member launch separately. Keep the control with
+the original supervisor outside the comparable owner receipt. Require compatible
 immutable launcher, supervisor, both writers and retained readers before
 opting in. No retrofit, fallback or automatic restart. Preserve
 `team/<32 lowercase hex>` byte for byte. Fence older readers before writing
@@ -2030,16 +3156,42 @@ the same peer after waits, then close. The typed reply fixes the observed
 revision. Hold exclusion through bounded flush and Release. Withdraw
 and clear on grant loss or rollback. No migration.
 
-Before any installed directory route, check the authenticated TLS path in
-`nix/host-module.nix` through `cmd/workspace-portal/router.go` and
-`portal.sock`. The inner HTTP/1 body guard cannot establish original
-HTTP/2 framing. Verify negotiated protocols and effective request
-buffering. `proxy_buffering off` governs responses. If h2 is offered,
-prove a completed empty GET succeeds and an open zero-length stream
-cannot dispatch before completion. Delayed nonempty DATA, reset or
-timeout must yield no goal read or disclosure. Retain HTTP/1 length
-and chunked refusals. If original framing is lost before validation,
-keep exposure closed pending an ingress fix.
+**Installed ingress.** Guest `08bc8243` and app `56f75aa8` share
+`nix/host-module.nix:643–678` and `portal/cmd/workspace-portal/router.go:83–127`.
+Pinned nixpkgs `a5cc6f2c` offers h2 and HTTP/1.1 over TLS. After Basic
+Auth nginx 1.30.4 strips Authorization, sets Host and proxies HTTP/1.1
+to the router socket. Request buffering defaults on with a 16 MiB
+limit. `proxy_buffering off` and the one-hour upstream read timeout
+concern responses. The router redirects aliases and reserializes the
+canonical request over HTTP/1.1 to `portal.sock`. Local staging budgets
+start inside Web. Admission through flush ends at that socket. Neither
+proxy delivery nor browser receipt follows from it.
+
+Keep the existing route. Transfer coding is per hop. Once nginx has
+validated and fully received the request, it may dechunk an empty GET
+or supply a length for a chunked HTTP/1 POST or an h2 POST without
+a declared length. Require the
+actual HTTP/1 request at Web to have no transfer coding or Expect,
+a bodyless GET or a fixed POST of 1–121,024 bytes staged exactly once
+before resolver locks. Keep 5's deadlines, audience and grant checks.
+No framing header, host cutover or change to ordinary routes.
+
+Before exposure reuse `nix/tests/host-module-idempotency.nix`'s
+authenticated socket fixture. Negotiate each ALPN and count first
+upstream bytes separately from complete requests. Hold back the final
+HTTP/1 chunk or fixed byte and h2 END_STREAM (GET with omitted or zero
+length, POST even after all declared bytes). Require no forwarding
+until completion. Check stripped credentials and exact HTTP/1.1 framing
+and bytes on valid completion. In `router_test.go` reuse the Unix backend
+with real HTTP input to check Host, query, Origin, scope and Send frontier
+through to Web. Require one dispatch for a valid admitted request and
+zero protected work or disclosure on malformed framing, pre-completion
+reset or timeout, delayed nonempty GET DATA, or local ingress refusal.
+Reuse the local chunked, Expect and size boundary controls. Keep exposure
+closed if completion is unproved. The two successful `662375a6` reads
+prove neither negotiation nor these cuts. Reuse the next registered
+guest's normal browser requests. Keep paging/Send on `438dea11` separate
+from disposable `93424543` provider and directory checks.
 
 **Standalone edit only, separate from the read pairing.** The closed
 `goal_replace` request carries
@@ -2085,6 +3237,158 @@ Clear retains the cancelled row. Only explicit Resume may rearm held work.
 
 ### Managed goal authority, continuation and accounting
 
+**Integrated callers.** Use native `38252bcf` plus Fork, dev-workspace
+`3471a8aa` and the shared directory writer and assets at `e10745b6`.
+This supersedes the directory-only limit below for capable managed leads.
+
+* **Owner proof.** Both old launch markers promise lifetime automatic-off.
+  Preserve them, ordinary `goal_replace` and unselected launches. Freeze
+  `--goal-policy-v1` on qualified lead launches independently of consent,
+  after optional primary selection and before optional IRC. Exclude member
+  tools. Require `goal_read`, `goal_mutate`, `goal_policy` and inner SV/1
+  `managed_goal_policy_v1:{selectable,policy_generation,enabled,phase}`
+  in place of either old marker. Match the fixed selection boolean to
+  launch custody. Fresh New starts at `0,false,active` (manual only),
+  resume and Fork at `0,false,held`, unarmed. Verify on the actual writer
+  before detach and on a fresh `ConnectView` with peer, cgroup, executable,
+  boot/start, lock and authority rechecks before use. Publish phase changes
+  even at unchanged W (`ui.c` currently skips equal sequences). Reject
+  missing, conflicting or regressing proof. Preserve guarded selection.
+* **Directory.** Keep `goal_read` and its seven-field default. On this
+  pairing request `accounting:true` to add `token_budget,tokens_used,active_ms`
+  per row and distinguish `usage_limited,budget_limited`. Use nonnegative
+  signed-64-range integers, positive budgets, null for unlimited budget
+  or unknown usage/time. Omit the whole trio for unknown legacy budget.
+  Advance set revision on every visible directory change. Keep `goal_field`
+  for complete producer-checked unchanged text only. Bind the Web scope
+  to the existing audience, grant, live lead, set and policy generations.
+  Require independent field, write and policy rights and the full original
+  objective at that scope for Edit. Reuse Direct's exclusion, withdrawal
+  and publication checks. Keep Codex's singleton route unchanged.
+* **Controller grammar.** Both requests require exactly
+  `{type,id,generation,session,instance,goal_set_revision,policy_generation,action}`
+  plus the fields below. Use distinct 32-lowercase-hex request IDs and
+  current controller generation. Both revisions are nonnegative integers
+  through INT64_MAX. Recheck both revisions and rights at the
+  engine under admission. Follow `select_primary` for the one pending slot,
+  Await and passive `receipt` by original ID on the same live owner.
+  `result` has `{type,id,status,operation,expected}`. Operation equals type
+  of request. Expected echoes all request fields except `type,id,generation`,
+  replacing present objective with `objective_sha256` of literal UTF-8.
+  Compare operation and expectation before mutable checks. Reject a changed
+  duplicate without disturbing the original. Pending has no other fields.
+  All terminal replies add `draft_cleared:0,seq,event`. Rejected and scoped
+  unknown have zero sequence and only a fixed reason in event
+  (`conflict|missing|busy|unavailable|unknown`). Keep pre-admission error
+  and bare three-field unknown miss distinct. Neither a miss nor later
+  matching state proves a mutation. Preserve uncertainty and drafts,
+  never replay an unknown write.
+* **goal_mutate.** Create requires objective and omits `goal_id`. All other
+  actions require that exact ID. Edit takes `objective` or `token_budget`
+  or both. Budget on create/edit means default/retain when absent,
+  unlimited for null, else a positive integer. Pause, resume and clear
+  take neither. Use the shared validated wording and native byte limit.
+  Share CLI semantics. Map `create|edit|pause|resume|clear` respectively to
+  `goal_started|goal_reworded|goal_paused|goal_resumed|goal_cancelled`.
+  Commit wording and budget together. Permit identical wording in the
+  extended event only for a budget change, without advancing wording
+  revision. Preserve locks, lineage, usage and turns.
+  Committed and noop add exactly `goal_id,goal_set_revision,watermark`
+  with verified `{seq,end,sha256}`. Create allocates a fresh ID, otherwise
+  echo the target. Commit requires the mapped event and
+  `old revision < seq = new revision <= watermark.seq`. Noop keeps ID
+  and revision with zero sequence and empty event, never on create.
+  Return the applied ID and resulting opaque scope via `GoalDirectoryWrite`.
+* **goal_policy.** Add only boolean `enabled` (desired) for
+  `hold|install|activate`. Hold compares current owner-local generation N,
+  fences admissions and revokes existing arms before acknowledging
+  `held` at N+1, without wrap. Install requires that held choice and
+  generation and yields `installed`, still fenced. Activate requires that
+  installation and yields `active` at the same generation. Only active
+  plus enabled permits automatic maintenance. Each successful phase returns
+  `committed` with zero sequence, empty event, unchanged `goal_set_revision`,
+  W in `watermark` and the resulting `managed_goal_policy_v1` object.
+  This acknowledges live state only. Use hold also for revocation before
+  authority changes. A later hold invalidates all earlier activation rights.
+* Under runtime EX before opt-in's first Submit or an idle change, allow
+  policy control through the initial input fence without consuming it.
+  Hold, save the exact choice pending in unchanged `GoalPolicyStore` schema 1,
+  pause any active set with the existing exact receipt, then install at
+  the resulting revision. Recheck the live installed tuple, idle, preference
+  and authority, sync pending clear, then activate and freshly confirm.
+  On loss use passive lookup and fresh state. Only the exact live phase,
+  owner, generation and choice prove current policy. A hold before pending
+  leaves the saved choice authoritative. Reconcile explicitly with a new
+  hold if needed. Pending, missing proof or a nonactive phase fences Send,
+  Resume and scheduling even after a crash. Restart requires fresh installation.
+  Keep passive reads, safety pause and Stop available throughout, including
+  true opt-in. Never clear Stop or arm on policy changes or reattachment.
+  Check live execution rights at tool mutation, scheduling, transport and
+  retry. Only authorized create or Resume arms eligible work. Keep manual
+  control when off, the CLI attachment lease and Web authority surviving
+  release of its issuing controller.
+* **Accounting.** In the native reducer and checkpoints carry the frozen
+  membership below and fold usage incrementally at committed response
+  boundaries. Record attempt coverage and monotonic active milliseconds
+  per turn as deltas at response and close, excluding inactive waits.
+  Preserve incomplete coverage on crash, retry or missing usage. Reuse
+  the reported-work fold without replay on reads. Persist budget and
+  limited reason. Enforce before tools and the next request, including
+  quota instead of the current indefinite goal retry. Fence older writers via
+  required journal features for new semantics. Keep legacy unknowns.
+* **Goal-bearing Fork.** Keep v1 exact. For a nonempty directory use
+  `snapshot:2` with the same protected pair and reply plus `snapshot:2`.
+  Allow only verified goal metadata after its close through W. Under
+  transfer and field rights read all ordered pages and complete objectives
+  at one scope. Add `goal_set_revision` to `snapshot_ready` request and
+  success echo, preserving quiescence and the final W comparison. Bind
+  that revision and ordered rows into the sealed selection. FD 4 version 2
+  adds exactly `goal_set_revision,goals` to v1. Each row has
+  `{id,status,revision,locked,parent,replaced_by,objective,token_budget}`
+  using source values and nullable links. Refuse missing coverage, unknown
+  budget, bad lineage, changed W, child mask changes or excess seed bytes.
+  Sequence-2 `session_forked` v2 retains those fields plus a fresh
+  `child_id` in each row and top-level `seed_sha256` of exact FD 4 bytes
+  matching retained custody. Replay by that map, remap all links, pause
+  unfinished copies, retain terminal states and reset usage, turns and
+  live waits before READY. Use the child's own revision and policy.
+  In the v2 pager's `fork` request and echo substitute `seed_sha256` for
+  `snapshot_sha256`. Verify the event commitment and recompute its existing
+  pair digest. Keep inert proof and rows unchanged. Require that proof
+  and fresh held-off child with zero active goals before publication.
+
+**Earlier native baseline, directory only.** On an independent child of
+`103ba53f`, a supervisor can follow manually started goals without taking
+the terminal or reading their wording. In `src/ui.{c,h}` and
+`src/session_view.{c,h}` give only the fresh native `managed_new_off_v1`
+relay this additional access. Freeze page access separately from ordinary
+`goal_access` at listen. Retain the immutable directory by reference with
+its set revision at listen and state updates. Refresh must never grant access. Reuse
+`goal_read` and the seven-field, 64-row page. Return five-field
+`unavailable` for every well-formed `goal_field` before lookup. Neither
+advertise nor admit `goal_replace`, even for a controller. Keep the engine
+guard, ordinary fields and edits, older unsupported owners and Stop intact.
+
+Extend `tests/test_history_helper.py` and `design/session-view.md`.
+Both this base and `0c6452fe` already accept attached `/state goal add`
+after committed initial Submit. In `managed_goal_controls`, refuse a
+bound replacement before handing off to the PTY. Passively observe the
+same ID blocked at one turn and completed at two after explicit Resume,
+both with zero active goals. Require stale revision conflict, no field
+bytes, no pending replacement and unchanged controller, journal and
+provider count across reads. Retain detach, model denial and ordinary
+`test_session_view.py` controls. Check a plain first pair in the detach
+fixture. Reads preserve its bound. Goal events still break the protected
+suffix. No rearming, policy acknowledgement or installed grant.
+
+Keep the selectable branch and subscription proof separate. At later
+pairing `64946a36` can omit the field callback and `b45a926c` its field
+controls with `93424543`. No shared change. Keep managed edits held.
+For continuity, `store.c:1688–1719` already replays user `goal_reworded`
+on the same ID with turns intact. Token, time and budget continuity still
+need proof. The native count advances only on participating goal turns.
+Never reinterpret `f9566bf6` replacement receipts or sum lineage as usage.
+
 **Policy inputs and ordering.** The landed workspace creation contract freezes
 the accepted optional `automaticGoals` choice. A new Codex form may default
 on. Omission on an older accepted request means off even after retry. The
@@ -2116,6 +3420,47 @@ turn count through wording edits, including a replacement that changes
 the native ID. Separate workers keep their own accounting.
 [Recorded decision](plan.md#decisions) ·
 [Native multi-goal count](https://github.com/vpsfreecz/snajpagent/blob/2c3ce2674d2221792be08dc41b00a8e46156d830/src/store.c#L3468-L3498) · [Native response accounting](https://github.com/vpsfreecz/snajpagent/blob/2c3ce2674d2221792be08dc41b00a8e46156d830/src/store.c#L2984-L3019)
+
+**After directory reads, reconstruct reported work.** On `103ba53f` a
+native supervisor can recover session totals and current goal rows from
+a checkpoint. Neither records who shared an earlier response. Add one
+private, on-demand query in `src/store.{c,h}`, documented in
+`design/goals.md`. Borrow the serialized native owner at the expected
+session and acknowledged journal end (offset, next sequence and digest).
+Use `snag_session_each_event` once from creation. Stage numeric results
+until replay and the final boundary comparison succeed. Refuse pending
+or faulted writers, stale cuts, unsupported history and overflow without
+partial output. Response commits can leave the goal-set revision unchanged.
+Accept older native records through the same reducer. Leave JSONL alone.
+Keep this full replay off startup, append, paging and dispatch paths.
+No new format, migration, checkpoint fields or SV/1 changes.
+
+Give each `goal_started` one row with its original and latest ID.
+Move the current ID on verified `goal_replaced`. Rewording keeps it.
+At each `turn_started` freeze the active rows from the reduced directory
+only for `input_kind=goal`. Other turns count only toward the session.
+Apply each turn's count and usage once to the session and frozen rows,
+even across a block or replacement. Mark an open turn provisional.
+Rebuild from zero on reread. Extra storage scales with goals. Count
+response starts and completions separately. Fold each `response_completed`
+sequence once using `snag_response_usage_from_json`. Track each field's
+known sum and coverage so missing values remain distinct from zero.
+Derive measured uncached input per response only with valid cache and
+input counts. Reasoning is part of output. Recovery adds no turn.
+Unmatched starts, null usage and unrecorded transport attempts prevent
+claims of complete cost. Wall timestamps cannot prove active time.
+
+Extend `tests/test_context.c` beside `test_cache_accounting`. Start A
+and B together, block and replace A before completion, then reword B.
+Use 45 input, 10 cached and 5 output for that turn, then 7 for B alone,
+3 direct and 2 shared after explicit Resume. Require uncached plus output
+of 52 for the session, 42 for A's replacement and 49 for B across a
+mid-turn checkpoint, reopen and reread. Keep replacement turns at zero
+on edit. Cover two completions in one turn, failure then retry, four-key
+usage, impossible cache, nulls, overflow, stale end and damaged replay.
+Run `./tests/test_context` and `./tests/test_store`.
+Serialize with Fork's later child store edits. Keep measured attempt
+and elapsed-time evidence, budgets and managed dispatch separate.
 
 The full budget package covers the lead's attributable work only, excluding
 separate team members. The native session meter uses full reported input as
@@ -2262,6 +3607,43 @@ transcript path stays passive.
 
 #### Managed CLI attach to the original ready lead
 
+**Integrated caller.** The original-only limit below applied to the first
+slice. Keep `dev-session attach <slug> --as-is [--member ADDRESS]`. Join
+`managed_attach_incarnation` to the strict creation cases, schema 6 New
+or 8 plan with `InputProved`, schema 7 Fork with matching `forked_from`,
+seed and `ForkProved`. All require ready schema-8 tracking. In
+`cmd/workspace-portal/snajpagent_{attach,team_attach}_linux.go` use the
+same sole-lead opener for omitted or explicit lead without a suffix.
+For a real suffix retain `OpenSnajpagentTeamScope`, the full ordered binding
+and `VerifyReadyMember` for exactly the requested ready member. Keep the
+selected package/attach markers and require `ManagedSessionV1` for the
+extended paths. Preserve the existing legacy attach case. In `leadattach`
+and the shared Web worker inspection compare the exact current Ready,
+including zero previous owner on start or the proved previous owner and
+sealed cut on managed resume. A Team successor needs the complete cohort
+replacement proof in `sessionlaunch` and the roster opener before either
+client can use it. Never fall back to the original or another worker.
+Use the connected FD handoff and `snajpagentAttachResult` on both paths.
+
+**Visible handoff.** Share the existing scoped GET activity read in
+`snajpagent_stop_activity_linux.go` and `app.js` even when Stop is off.
+Keep action, recovery and frontier admission separate. Recheck via
+`lead.reopen`. Show current work separately from controller availability.
+Preserve the distinction between an active turn and active goals alone.
+For that worker or the selected member expose the existing
+`ownerlaunch.terminalStatus` read on a separate socket to the verified
+writer. Bound it within the activity deadline, leaving time for the final
+peer check and Stop response even on timeout. Publish optional
+`X-Workspace-Controller-Attached: 1|0` with that sample. Either classic or
+SV/1 control can set it. Show another client holding control without naming
+it, retain the draft and refresh on focus, return and action feedback.
+Missing or stale is unknown and detached is no lease. Never suppress Stop
+or authorize a write from the sample. A proved pre-effect controller busy
+gets explicit contention feedback with existing NotSent semantics. Keep
+ambiguous outcomes pending. Extend command, PTY and browser fixtures for
+member versus lead, Fork/plan, exact successor, stale or partial proof,
+busy, detach and renewed Web input against the same history.
+
 **First independent release.** Add a private Linux attach dispatcher to
 dev-workspace. It takes the installed workspace invocation and an exact slug,
 admits the original ready lead, and starts the packaged terminal frontend on
@@ -2397,6 +3779,62 @@ terminal dispatch.
 
 ### Package source slice
 
+**Combined installation supersedes the candidate pins below.** One
+dev-workspace owner joins the callers on `3471a8aa` with lifecycle
+`8dd5235e`. Pin one published codex-web head including `e10745b6` and
+settings across Go module, assets, vendor hash, flake, lock and composer
+assertion. Join Fork `d2545400` and IRC through `65042187` once on native
+`38252bcf` with remaining upstream-suitable changes.
+
+* **Factory.** The site extension `eabf68d8` calls `lib.mkPackage`.
+  Its existing downstream `.override` reaches the inner arguments of
+  `nix/workspace-portal.nix` only. Expose one nullable
+  `snajpagentManagedSessionRevision` there and through the curried factory.
+  Bind `flake.nix`'s `lockedLinuxNative` and composer check privately.
+  Require canonical derivation, revision, output and final link even
+  after overrides. In the workspace feature flake pin the nested runtime's
+  `inputs.snajpagent.url` to the published fork. Pass that runtime's
+  `packages.${system}.snajpagent` as `snajpagentPackage` and the exact SHA
+  in the site override. Preserve the extension, follows and stock defaults.
+* **Qualification.** Run the unchanged attach, enrollment, New and turns
+  checks once on that output, preserving every marker.
+  Extend the tagged `managed_new_package_linux_test.go` and its Python
+  launcher with one bounded offline case on the installed link. Exercise
+  selectable lead, manual goal policy and inert IRC together, guarded
+  private input and masked v4 readback, held Fork and Resume, and member
+  tool registration with IRC. Require actual replies, cleanup and explicit
+  completion before `postFixup` installs root-owned 0444
+  `share/dev-workspace/snajpagent-managed-session.json` containing exactly
+  `{"schema":1,"managed_session_contract":1}` plus LF. This qualifies the
+  pair only. Cover mismatches, grants and recovery in existing package
+  separation, host evaluation, caller and registered guest cases.
+* **One decision.** Add `supervisor.ReadManagedSessionMarker(app) (bool,error)`
+  with strict bounded no-follow reading. Freeze it beside the direct native
+  target in `qualifyPaired`. Compare both with the selected app, declaration
+  and registration on each reopen, including CLI and lifecycle. Project
+  `SnajpagentNewServices.ManagedSessionV1` in both modes. Use the same
+  proof at the descriptor's supervisor before extended staging. Freeze
+  `GoalPolicyV1` for qualified New and Fork leads even without goals.
+  Reopen against original receipt, config, worker flags and matching SV/1
+  state. Preserve old off/select promises. Never retrofit or downgrade.
+  Replace the draft Team marker and attachment verifier with this check.
+  4 supplies one request-bound `CheckOperator func(context.Context) error`
+  at ingress. Preserve independent action, field, policy, file, Team and
+  consent checks and the separate FD 4 Report identity.
+* **First use and recovery.** In `snajpagent_provision_linux.go` schema 1
+  create currently defaults to v1 while schema 3 verify-read expects v2.
+  Select v2 from the qualified package at both cuts and every opener,
+  even without a menu. Keep the old gateway-only v1 pairing separate.
+  Missing required proof, malformed markers or format mismatches hold.
+  Never adopt, convert or retry creation.
+  On withdrawal retain paired read, original roots and claims. Preserve
+  [forward recovery](#retained-native-inventory-for-package-transition-and-unregister)
+  only with selected and candidate readers independently qualified and
+  agreeing under transition EX, drained custody and the retained native
+  target. Keep ordinary rollback fenced.
+* **Site.** Follow the [Aitherdev stages](#aitherdev-first-switch-and-trial)
+  below. The reviewed configuration now specifies the existing UID.
+
 Package the tested snajpagent master-derived source as an optional
 dev-workspace input using its locked Linux dependencies and native
 terminal/workspace support. Build with automatic update disabled. Retain the
@@ -2406,6 +3844,264 @@ for the future host launcher. Keep package selection opt-in, with a
 reproducible evaluation or focused build check. Use a temporary source
 override only for required changes missing upstream. The host launch schema,
 service lifecycle and user-profile activation are separate slices.
+
+#### Aitherdev first switch and trial
+
+**December 14 decision for December 15 preparation.** The [built pair](site-selection-a233d82f.md)
+(`9c63fc64` configuration, `0c2b519b` workspace) selects `a233d82f`
+with the host runtime disabled. It cannot start a managed worker.
+The lead can allocate preparation now. The [operator
+checklist](rollout.md) must cover the [full trial](#full-integration-acceptance).
+System deployment, profile activation, an outage, one-time provisioning,
+write access, live traffic and individual consents remain separate gates.
+The earlier conditional provider check must leave the active workspace
+unchanged. It does not authorize an installed pilot or integration.
+
+**5 owns site preparation.** Keep the dated branches and normal Confctl
+generations. Only `cluster/cz.vpsfree/machines/aitherdev/dev-workspace-site.nix`
+needs functional configuration changes. Preserve `config.nix`'s existing
+`aither` UID 1000, workspace service, HTTPS route, registry and catalog.
+Use `vpsfree-cz`, `/home/aither/workspace/ai/vpsfree.cz`, `codex-lb` and
+the existing private key-file reference. No credentials in configuration,
+new provider service, IRC listener or system installation of the app.
+Prepare separately identifiable committed selections for the stages below
+on the same pin. Retain the disabled base and matching read generations.
+Never mutate a generated declaration in place or deploy an implicit tip.
+
+After 0's assembled, reviewed and published portal including the Stop and
+lifecycle corrections, select its exact revision once in each source.
+Use `confctl inputs channel set --commit dev-workspace devWorkspace REV`
+for the configuration lock and the existing nested URL in workspace
+`flake.nix` with `nix flake update vpsfree-dev-workspace/dev-workspace`.
+Preserve the extension, follows, ordinary Codex, shared and Pi inputs.
+Only the user profile selects the actual managed executable. Require its
+direct `bin/snajpagent` link, managed-session revision
+`a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc`, package proof and markers.
+The configuration's stock native input does not supply that executable.
+
+**First-use decision for this registration.** Under the trusted local
+operator model the lead can establish first use through the December 14
+[site observations](rollout.md#december-15-decision-and-first-use-evidence).
+The September 10 registry predates the December 11 launch work. The
+registered owner, root, ordinary release history and retained sessions
+agree. Host generations 365–377 span the capability window. None supplied
+the system template, helper or declaration. Even the early New-only
+[host](https://github.com/aither64/dev-workspace/blob/542121da/nix/snajpagent-runtime-host.nix)
+required the installed service. The [provisioner](https://github.com/aither64/dev-workspace/blob/c5cb36b8/portal/cmd/workspace-portal/snajpagent_provision_linux.go)
+also requires the installed authority. The ordinary releases from profile
+362 through 376 (`15aa4089`) corroborate this. Missing intermediate app
+links 363–371 cannot supply the absent host capability.
+
+This initiative had no site activation or provisioning authority. Its
+[host probes](feasibility-host.md) used synthetic user units. The standalone
+login used `dotdir/auth`, the provider probes used separate dotdirs and
+the worker probes used fixture roots. The original [New attempts](snajpagent-new-history-review.md),
+[Attach](snajpagent-managed-attach-pilot/README.md), [offline provisioning](state.md#paired-delivery-provisioning)
+and [registered workflows](registered-installed-6994d7bb.md) used disposable
+guest state. This accounts for failed attempts as well as successes.
+The disabled build and private evaluations did not select a generation.
+Together with both private state directories and the five absent delivery
+names this establishes no prior managed use or attempt here. No user
+attestation or reconstruction of individual Codex events is required.
+Refresh the evidence through the cut. Hold on any conflicting activation,
+prior attempt, changed registration, relevant restore, reset, loss, reuse
+or unexplained break in continuity.
+
+**Lead-owned execution.** The [runtime contract](https://github.com/aither64/dev-workspace/blob/a233d82f/docs/snajpagent-runtime-host.md#offline-paired-provisioning-child)
+requires a durable record outside workspace rollback history. Use a
+private UID 1000 deployment directory such as
+`/home/aither/.local/state/aitherdev-deployments/` after verifying that
+workspace, registry, managed-state, system and profile rollback leave it
+intact. Keep it outside checkout cleanup and temporary storage. Use a fixed
+slot for this machine, owner and registration independent of attempt ID.
+Bind the evidence, approval and claim, roots, registry identity and digest,
+boot, profile generation, package, both declarations and original attempt.
+At step 4 exclusively create the consumption record and sync file and
+directory before dispatch. Separately persist and sync the matching
+checked-close acknowledgement. Preserve both across subsequent switches.
+Loss or restoration of this history blocks creation even with empty stores.
+
+5 prepares the exact commands and inputs in [rollout.md](rollout.md).
+Keep first use separate from the initial profile switch. Prestage the
+whole approved sequence through reopening so no later step depends on
+the portal to launch its successor.
+After approval and claim verification the lead launches the
+[existing deployment pattern](../../notes/cross-project/2026-10-07-transient-deployment-launchers.md)
+once as UID 1000, with `systemd-run --user --no-block`, a unique named
+`Type=oneshot` unit, `RemainAfterExit=yes`, `TimeoutStartSec=infinity`,
+no restart, explicit verified tool paths, session identity and claimed
+machine. Use the prepared configuration shell and noninteractive Confctl
+commands. The parent runs independently of the portal, tmux, coordinator
+and launching client. Run each Confctl activation synchronously in a
+subshell with `8<&- 9<&-`. Wait for settlement and check both system
+links. Keep the parent and locks through outstanding effects. While
+holding EX, avoid portal calls, commands that reacquire the transition
+lock and interactive prompts. Record private phase and exit
+results atomically. Observe that invocation by unit ID, journal and
+receipts. A [lost client](../../notes/dev-workspace/2026-10-11-systemd-run-dbus-during-host-activation.md)
+or absent exit record requires reconciliation before further action.
+
+**Order after approval.** Follow the [site guide](../../worktrees/2026-12-11-snajpagent-portal-integration/vpsfree-cz-configuration/docs/operations/snajpagent-runtime-aitherdev.md)
+and [machine retention](../../docs/coordination.md#machine-retention).
+
+1. Select the matching disabled system and application first. Under the
+   same verified Aitherdev claim and exact session identity, re-establish
+   the actual predecessor, active Codex wrapper and eligible registrations.
+   Compare `workspace-host status`, resolved system and profile links and
+   registry identity against the retained receipts. Recheck the selected
+   identities across waits and the original registration through both calls.
+   For policy 5 without an activation FD to policy 5 with FD 1, use only
+   the exact unselected candidate's synchronous
+   `nix run .#workspace-host -- switch --source "$PWD" --from-candidate`
+   from the composed workspace source with `DEV_WORKSPACE_CLAIM_ID`.
+   Require retained inventory absence across the registry, unchanged
+   Codex, compatible reporting and registration, settled maintenance,
+   unchanged plans and no required Codex restart. A queue, prepared
+   activation or maintenance handoff cannot perform this hop. Hold on
+   drift. Check profile, portal and router executables, private socket,
+   warm Codex dispatch and legacy access before enabling the host.
+2. Keep sessions working during preparation. Before the approved short
+   portal/CLI interruption, check actual clients, pane process trees,
+   pending jobs and writers. Defer if the cut would interrupt work.
+   The guest's sole keeper is a sufficient test fixture. A retained
+   session or unrelated computation alone is no writer. Preserve Codex,
+   tmux, session workers, sockets, bindings and ongoing work. Never suspend the
+   workspace, force an idle state or terminate a session to obtain EX.
+   Under the [offline provisioning contract](#one-durable-managed-delivery-record)
+   block ingress, new CLI and pane dispatch and automatic writer starts.
+   Save aliases, links and prior unit states. Persistently mask the exact
+   portal instance and use persistent false start conditions for the
+   other writer units. Verify skipped starts after reload, protection
+   through rollback and next boot, and drain portal descendants, helpers,
+   timers and queued writers. Require zero managed instances and no
+   unfinished lifecycle. Transition EX excludes participating commands.
+   Independently exclude stale and direct launchers. If that cannot be
+   proved, hold before consumption. On contention before any declaration
+   change or attempt, verify the unchanged disabled pair and restore the
+   prior service state. Recheck the fence after each activation.
+3. Use the proven descriptor mapping in one owner shell. As UID 1000
+   open the existing 0600 user transition file on FD 8 and 0700
+   authority directory on FD 9 without truncation. Take nonblocking
+   exclusive `flock` in that order. Check identity and EX in fdinfo,
+   including after each wait. On each provisioning command alone use
+   `DEV_WORKSPACE_TRANSITION_LOCK_FD=4` and `4<&8 5<&9 8<&- 9<&-`.
+   Keep the originals in the parent and out of activation. Never switch
+   the profile here. Under this exclusion select the approved
+   `snajpagentRuntime.enable = true` generation. Keep `new` configured,
+   `gatewayTextV1 = false` throughout and `gatewayTurns` unset for schema
+   1. Set `teamAuthority = null`, no menu or optional grants. Verify
+   the root-owned 0444 declaration, exact scoped sudo helper and inactive
+   manual `workspace-snajpagent-session@` template. There is no paired New yet.
+4. Before consumption verify by metadata only that any existing
+   `snajpagent/KEY` and `portal/KEY` under the user state root are real
+   UID 1000 directories, mode 0700, for `KEY=vpsfree.cz-8a2a555cb2f65b33`.
+   Auth leaf permissions alone cannot prove this. Hold on mismatch.
+   Keep the child's own full inventory and five-name absence gate.
+   Never use `create` as a probe. Durably consume one attempt
+   before `profile/bin/workspace-host provision-snajpagent vpsfree-cz create`.
+   Supply finite stdin per the contract, matching the independently
+   prepared declaration and the user state root. Record success only
+   after a clean exit and durable close. Activate the read generation
+   without the FDs, changing only to schema 3 with `new.gatewayTurns = "read"`.
+   Recheck the drain, paths, locks, profile, registration
+   and declaration. Run `verify-read` on the same recorded attempt and
+   qualified v2 pair. Join children, release locks, restore exact prior
+   links and triggers and start the compatible portal before reopening
+   ingress. Prove cold read with New denied and check original Codex and
+   tmux identities, session access and warm dispatch. Missing durable
+   proof or a fence that cannot survive failure blocks provisioning.
+   Uncertain creation keeps access
+   closed. Never adopt, repair, erase or repeat creation. With durable
+   success recover forward to read and verify only.
+
+**Trial selections.** Use the same drained change procedure for each
+declaration, including withdrawal. A separate `gatewayTurns = "write"`
+decision covers the workspace, so bound the operator window externally.
+Keep all optional permissions off unless authorized. **Before any write**
+with this app, including a lead-only gateway tryout, require approval
+of the installed Team paths. On `a233d82f` the managed schema 6 catalog
+makes `snajpagentArchiveCatalogCurrent` require `CheckTeam` even for solo
+Archive, live Delete and stopped reproof. The null helper configuration
+above ends at first-use read. Restore the exact `new.teamAuthority` registry,
+user state, profile and authority directory from `9c63fc64` under the
+fence. Verify the changed helper, sudo rule, template and matching read
+selection before the first New. Keep those paths and helper for fixed
+and selectable write and withdrawal. Prove a solo shutdown and cold
+read on that pair. If these paths are not approved, stay in read.
+Enabling this prerequisite can freeze IRC capability on acceptance.
+The first lead-only turn proves startup only. It grants no member,
+IRC or Communication consent. Prepare the following distinct uses.
+
+* **Fixed provider.** Keep `selectionMenu = null`. Use a fresh fixed
+  parent for Fork. The source rejects a selectable owner and the child
+  rejects a menu. For the approved workflows use `forkTransfer`,
+  `planSame`, `planTransfer`, `attachmentUpload`, `goalWrite` and
+  `goalPolicy` only in write. Grant `attachmentRecovery`,
+  `attachmentDownload` and `goalField` independently in read or write.
+  Keep automatic continuation an explicit choice. Exercise attachments
+  separately from a text-origin Revive case. Prove real Stop, drafts,
+  queue, plan handoff, goals, CLI attach, history and Resources.
+* **Team on explicit approval.** Require the managed schema 6
+  full-access catalog and verified operator
+  route. New freezes IRC capability at acceptance. Add and assignment
+  do not authorize a connection. Require [explicit pair opt-in](#single-host-irc-for-an-opted-in-team),
+  test reconnect and withdrawal, preserve separate formal assignment,
+  Report and monitor proofs and require separate Communication approval.
+* **Provider choice.** Use a fresh selectable lead, no Fork grant.
+  Set `selectionMenu.profiles` in order to `codex-lb` then `openai`
+  (native subscription). Freeze finite approved model and effort rows,
+  exact current catalog and a matching gateway `initial` tuple for New.
+  Require the private auth directory even on fixed gateway and valid
+  [offline enrollment](#offline-enrollment-proof-for-installed-new)
+  plus the original worker pin for selectable New. Use the qualified
+  CLI device login only if separately needed and authorized. Verify
+  switching both ways in one conversation. Optional `fallback` requires
+  a listed ordinary subscription model and effort, explicit Daybreak
+  consent for `daybreak = true` and native entitlement proof. Exercise
+  eligible availability failure and return under the approved provider
+  check. Never provoke a site outage or retry a policy refusal.
+
+Keep the original helper, app, native, menu bytes and catalog available
+for every retained owner. A fixed New and a selectable New require
+different Resume configurations. Finish the approved lifecycle under
+the matching selection before an incompatible change or defer the change.
+Do not swap under unresolved work, retrofit a lead or delete to unblock
+a switch. Withdraw to the corresponding paired read with write bits
+removed. Verify cold protected history, stopped custody and original
+receipts. Retained work fences ordinary downgrade. Only the existing
+qualified forward recovery may change a retained reader.
+
+**Installed fallback prerequisite for 0 on allocation.** In `a233d82f`,
+`nix/snajpagent-runtime-host.nix` emits JSON keys in sorted order.
+With fallback present, `fallback` precedes `initial` and `profiles`.
+`portal/cmd/workspace-portal/snajpagent_selection_menu_linux.go`
+compares raw bytes to a struct with `fallback` last. The existing
+no-fallback example cannot detect this mismatch. Confirm with the
+actual Nix output. Admit the exact generated encoding, preserve existing
+accepted bytes and their authority digests, and retain strict duplicate,
+unknown, null, size, order and model checks. No generic normalization.
+Extend the existing host evaluation and `snajpagent_new_linux_test.go`
+with the same fallback-bearing read and write declarations, both
+Daybreak choices, no-fallback control and malformed variants. Require
+successful resolution and exact rendered fallback under a synthetic
+catalog. Hold installed fallback until proved. No native change.
+
+**Evidence for release.** 5 records the source graphs, exact generations,
+app and helper outputs and outstanding gates in [rollout.md](rollout.md).
+Check the deployment checker and its adjacent tests, actual generated
+declarations against the consumer, grants, unit, sudo and boot selection.
+Build and root the final app, applicable Confctl generations and actual
+recovery outputs before a claim. Reuse the registered disposable first-use,
+withdrawal, A/B, C and Fork evidence within its exact scope. Require
+remaining Stop, Team, lifecycle and provider proofs before claiming full
+acceptance. The lead owns approvals and machine coordination. Only then
+use the exact generation's dry activation and approved no-reboot switch,
+verify both system links, service health and the rollback result under
+the fence. Before provisioning retain the exact previous system and
+profile. After first use preserve paired read through recovery even if
+automatic rollback selects an older declaration. Keep the claim through
+uncertain effects and required deployed-lineage integration, then release
+promptly under the coordination procedure.
 
 #### Make the managed portal an explicit package composition
 
@@ -2777,35 +4473,184 @@ Only the matching operation may cross its own pending fence. Neither
 paired read nor write grants archive. Keep portal confirmation closed
 until `web/lifecycle_target.go` and Ruby agree on the native target.
 
-* 3 joins `web/snajpagent_retained_linux.go`'s schema-6 receipt, privacy,
-  deletion epoch, schema-8 ready tracking, r3 lead and compound input
-  issuance to `sessionlaunch.OpenLead`'s `InputProved` spec, descriptor,
-  host, supervisor, worker and original peer. Require the committed New
-  mode. Reject other members, provider operations and competing recovery.
-  Borrow runtime EX for Stop and Send, then take Team SH and stable
-  conversation EX in order. Retain the Stop intent, both IDs and strongest
-  evidence.
-  Reconcile unfinished issued work only by separately authorized passive
-  original-ID lookup while the owner lives. An unresolved Stop or an
-  issued input without terminal proof holds this first path. A proved Stop
-  needs fresh idle, paused revision and zero goals while live. Archive
-  never resumes or retries work.
-* 1 uses `OpenProvisionedManaged` under that transition. `Load` and
-  `Claimed` cannot discover lost browser IDs. For admission add only a
-  bounded read of the existing `managed_attempts` primary-key prefix
-  (direct, workspace, slug, session incarnation) in
-  `inputdelivery/managed_linux.go`. Read one row at a time in key order
-  under exclusion, with the existing row cap and cancellation between rows.
-  Validate indexed keys, claims and bodies, and have 3 match the sole
-  conversation, owner and typed evidence. End SQL before any native I/O.
-  Hold incomplete or uncertain reads. Preserve reservations, keys,
-  claims and proofs unchanged. Archive needs no mass retirement.
-* A CLI attached earlier outlives the locks. Preflight the idle pin,
-  off/zero-goal state and protected closed range. Hold active or
-  interrupted uncovered work for its own Stop and coverage proof.
-  Before sealing W, the draining child must bind a free controller
-  without displacing the CLI. Recheck that idle cut and hold through
-  target sync and conditional stop. No input or cancellation.
+**Private Web preflight only, 3.** Start on `0f45f947` with the two
+disjoint single commits `0a1b90ff` and `9e358577` from `fa37e567`.
+This keeps `f96dc280`'s v1 provisioned fixture, destination lock helper,
+pager and `438dea11`. Use the retained Stop format already there.
+`d1de03c0` supplies the comparison and race controls. Its active opener
+and Web writer, the HTTP corrections and v2 claims need no replay.
+Add an unmounted, synchronous check in
+`portal/internal/web/snajpagent_archive_linux{,_test}.go`. Return only
+success or held. A successful sample grants no later effect.
+
+* The private caller supplies the confirmed `sessionlifecycle.ArchiveRequest`,
+  original target above, fresh archive and retained-read checks with
+  synchronous withdrawal, gateway-only mode and qualified host/helper.
+  Borrow its three proved descriptors through return. Check their current
+  names, take `lockSnajpagentDeliveryDestination` (Team SH then stable
+  lead EX) once and release in reverse. Never reacquire runtime SH.
+  Use `requireSnajpagentCreationAdmission`, exact schema-6 receipt ID and
+  byte digest, privacy, deletion epoch, schema-8 ready tracking, sole r3 lead
+  and `OpenSnajpagentReadyLead` with committed text New, compound issuance
+  and `InputProved`. Match package, UID, work and instance paths and
+  `Retained.Target()`. Hold on Team, provider or competing recovery
+  evidence. Before preparation refuse **all** pending operations, including
+  archive and orphan sidecars. The parent owns coordination, transfer,
+  launch exclusion and eventual exact-journal readmission.
+* Accept proved absence or one exact Stop (two names maximum). Add a
+  read in `snajpruntime/stop/retained_linux.go` with adjacent tests.
+  Reuse `LoadRetainedEntry`, `confirm` and the coordinator's completion
+  rules under exclusion, without running `Reconcile`. Match the entire
+  target, operation, both IDs and evidence. Hold unresolved stages,
+  conflict or uncertain sync even with `FinalIdle`. Allow skipped Cancel
+  only for initial idle or proved natural completion. Require that same
+  final W and paused goal revision live. Interruption alone cannot prove
+  protected coverage.
+* On `4e6ad97e` call `OpenProvisionedManaged` once with a synchronous
+  borrowed Gate. In `inputdelivery/managed_linux{,_test}.go` add
+  `ManagedStore.HasTeamAttempts(ctx, session) (bool, error)`. Validate
+  with `managedSessionValid`. Under one `access` use `SELECT EXISTS` on
+  the two v1 primary-key prefixes, kind in assignment/report and exact
+  workspace, slug and session incarnation only. Include every member and
+  conversation, even retired or damaged attempts. Read no bodies. In
+  `readSnajpagentArchiveDirect` hold on presence, error or cancellation
+  even without a roster. Only proved absence permits one `ReadDirect` on
+  that handle under continuous runtime EX. No extra transaction or schema.
+* **v1 prefix correction on `bcba951e`, inputdelivery only.** CAS writes
+  TEXT, but the verified schema permits byte-identical BLOB keys after
+  damage or partial restore. In both queries use independent
+  `column IN (?N, CAST(?N AS BLOB))` for workspace, slug and incarnation
+  (same parameters 3–5). Include both types for each query's own kind
+  values too. Keep indexed columns bare. Team presence covers up to
+  32 exact prefixes, Direct 16, still one statement and Gate each.
+  Order Direct by all seven original primary-key columns to stream
+  the same canonical order. Require TEXT on all four prefix columns
+  in the member projection, otherwise return the existing invalid
+  empty member. This exposes a bad match before decoding without
+  copying its prefix or treating it as canonical.
+  In `managed_linux_test.go` vary all 15 nonempty BLOB masks per kind
+  with identical bytes. Require presence for both unissued Team kinds
+  and `ErrInvalid` for Direct even after a valid row. Keep different
+  bytes out of scope. Inspect all plan rows for four-column searches,
+  covering for Team, no attempts scan or temporary Direct sort. Rerun
+  the existing Web refusal and count controls.
+* Keep `ReadDirect` direct-only for every caller. Reuse its bound kind and
+  session in the indexed key. For member, conversation, external ID and
+  the three native claims
+  project only TEXT as `substr(CAST(x AS BLOB),1,N+1)`, otherwise empty
+  bytes. Use existing byte maxima 64, 4096, 36 (both ID forms) and 32 per
+  claim. The extra byte exposes overflow. Never filter a bad match or
+  truncate to a valid key. Keep the 512 KiB BLOB check, `decodeManagedIndexed`,
+  required claim and full key comparison before the predicate. Any invalid
+  row invalidates the entire pass, including earlier results.
+  In the archive predicate rebuild
+  the exact lead reservation and claim from frozen custody and original
+  key, wire, selection, generation and frontier. Exclude New and both
+  Stop IDs. Require unretired issued rows, `NewDirectRequest` and
+  `snajpagentSavedDirectReceipt` proving Committed or Rejected. Keep the
+  highest committed input sequence. Require complete success and checked
+  `Close(context.WithoutCancel(ctx))` before native I/O, including cleanup
+  on denial. Allow normal SQLite WAL housekeeping. Preserve every row
+  and intent without logical writes, recovery or repair. Only separately admitted
+  passive original-ID recovery while live may advance uncertain proof.
+* Reuse the history owner checks with `ValidateRequest` and
+  `InspectCurrent` in place of historical Inspect. Require the exact
+  running PID, invocation, cgroup, supervisor and original Ready worker.
+  Use `VerifyDetached` (passive SA/5 STATUS) and
+  `openSnajpagentProtectedSource` with paging and the original New sequence
+  and ID. Require off, idle, zero goals for that owner and W covering all
+  commits. One Newest page at that exact W verifies the closed prefix.
+  Discard rows and close the pin and private helper pool on every exit.
+  Progress or missing coverage holds. Repeat authority and custody after
+  waits, then detached status and the pin's `RecheckState` before success.
+  Compare named journal identity and **exact** EOF at W.end since the
+  live pin permits a suffix. After pin and pool cleanup and both destination
+  unlocks, check the three borrowed names and original lifetimes last.
+
+Use the provisioned direct and protected fixtures with real locks and
+injected parent and peer evidence. Run focused inputdelivery, Web and Stop
+Go checks normally and with race. Check indexed plans and key order, raw
+projection sizes and a bad last key or claim after a valid row (oversize,
+multibyte, embedded NUL, wrong storage class). Each Team kind alone holds
+before native I/O. Cross slug/incarnation without interference and reject
+a foreign workspace. Keep the 0/1/48-row native counts, one page, constant
+retained facts, both Stop outcomes and uncertainty, displaced locks,
+withdrawal through unlock, attached CLI, W advance and extra bytes at
+unchanged W. No controller, lookup, dispatch, drain or lifecycle writes.
+Injected page success for interrupted or silent completion proves only
+the Web checks. Real coverage still requires the `07c0a0d4` pager at that
+exact W. The two-process Stop proof on `16605a93` lacks it.
+
+**Before freeze.** Attach drops locks at frontend start. SA/5 STATUS can
+miss a reservation. An SV/1 controller excludes classic attach but allows
+independent `send`. Application Stop settles specific work. `quit` answers
+before teardown and host drain can kill the entire group. None proves a
+clean shutdown boundary.
+
+* **Native first, from `103ba53f`.** Give a supervised relay one optional
+  SV/1 `prepare_shutdown` for clean shutdown at an exact binary frontier.
+  Use the existing scoped mailbox and instance-local receipt in
+  `src/session_view.c` with a distinct ID, session, instance, bound
+  generation and W. Require the advertised feature and original fresh
+  `managed_new_off_v1` relay for this pairing. Keep ordinary launch,
+  embedded direct, Resume, SA/5 and older peers unchanged. No archive
+  knowledge or new journal record.
+* In `app.c` accept only at top-level idle after post-turn compaction.
+  Reuse direct idle and cursor checks. Refuse even paused queues, future
+  timers, edits, background producers, outstanding effects, recovery or
+  compaction. Require settled binary writes and checkpoints at durable W
+  (`store.c`). Skip the poll-time option save for this action. Reuse
+  `app_resume.c` to refuse dirty options without writing. While the
+  engine waits in the existing synchronous `ui.c` request, have the
+  presenter recheck the original lease, pending relay input, action
+  ring, typeahead, controls, editor, saved terminal and semantic drafts.
+  `unrouted_drafts` alone misses rollout. Never wait on UI holding
+  `view_admission`. Refusal preserves input. In the same presenter step
+  seal all mutation and both attachment paths (`session_relay.c`) and
+  install the preallocated `prepared` receipt before reply. Keep passive
+  state and lookup available. Park on the shutdown wake with the writer
+  lock held. No thaw on EOF, timeout or lost reply, no option append on
+  sealed exit. Close listeners before releasing the writer as today.
+* **Later caller.** Under the same exclusions bind without displacement,
+  repeat authority, original receipt and protected W checks, accounting
+  for our own binding. In `ownerlaunch/journal_linux.go` pin the private
+  named directory, journal and lock. Capture lock identity on the same
+  descriptor proving the original whole-file POSIX writer via `F_GETLK`
+  outside the writer process. Require exact EOF. Sync the sidecar and
+  matching intent below with request identity, W, file IDs and original
+  input before issuing once. Recheck after waits. Sync positive native
+  proof before conditional host Stop. After caller loss resume only that
+  operation by passive original-ID lookup. With proof retain launch
+  exclusion across death, reprove current drain and compare all three
+  names, exact EOF and protected W under the stopped OFD lock before
+  cleanup. Never adopt a successor.
+* **Refused preparation.** Keep this first CLI case free of prior effects.
+  Require no service cleanup and no matching coordination owner or
+  lifecycle receipt inside either creation transaction. Ordinary
+  `bind_lifecycle` can cancel jobs. Defer retirement and tracking changes.
+  Only proved non-issue or exact terminal `rejected` permits release.
+  A lone untouched new sidecar precedes issue. For a lookup miss after
+  caller loss require fresh admission, a non-displacing newer controller
+  on the same live instance and a second miss under that lease. This
+  proves exclusion only if seal requires the still-bound original
+  generation and permanently prevents new binds. Never resend.
+  Under the original locks revalidate the exact active target and
+  untouched operation. Sync `no_effect` instead of positive proof in
+  that journal, unlink the matching sidecar first and journal last,
+  syncing each directory change. Retry that disposition only to finish
+  release. Preserve captures, refs and user work. Never mark archived.
+  Pending, conflicting evidence or death with possible issue and no
+  durable decision keeps both fences and all recovery material for
+  independent recovery. No inferred ack, drain, cleanup or restart.
+
+Use `tests/test_session_view.py` and `test_history_helper.py` with the
+real relay. Race reservation, detached drafts, independent input, stale
+W, compact and disconnect on both sides of admission. Prove refusal
+preserves work and acceptance survives lost reply, blocks reattach and
+leaves identical bytes through signal exit. Then join the stopped pager
+fixture across caller restart, both decision syncs, interrupted refusal
+release and death before proof. The earlier
+`07c0a0d4` clean exit proves only its own run.
 
 **One recoverable operation.** 2 reuses `sessionlifecycle.Retained.Target`
 and `Controller.Stop` in the ordinary archive phase order. Version the
@@ -2813,7 +4658,7 @@ existing journal and `workspace-archive-cleanup.rb` sidecar together.
 Seal the same operation and original target in the sidecar then the
 prepared journal. A sidecar alone recovers that preparation. In the
 journal sync the original directory, lock and journal identities,
-initial input and exact idle W before calling Stop. Revalidate any
+Ready record digest, initial input and exact idle W before calling Stop. Revalidate any
 still-live target and W. Lost stop reply permits only same-target replay
 after fresh admission. If already stopped, rejoin retained custody without
 a socket, controller or new live idle check. Sync the exact ack before
@@ -2830,6 +4675,502 @@ files, staged descriptor and original package root. Save the exact terminal
 journal via `workspace-archive-recovery.rb:save_lifecycle!` in the existing
 per-operation `lifecycle.json` before journal removal. Reopen and compare
 on retry. No separate registry. Keep inventory and package holds.
+
+**Communication and Team Archive/Delete.** Even without a roster, join
+the schema-2 Communication aggregate in both directions to the exact
+workspace, slug, session and lead incarnations and native ID. Under the
+existing transition, creation, runtime EX, Team and ordered destination
+locks, reuse the bounded indexed store reader for every local assignment,
+report and Communication key alongside Direct. Validate both ways against
+the original binding prefix, envelope, claim and typed receipt. Require
+terminal proof for each issued local effect within its recipient's W.
+Recover uncertainty only by passive original-owner lookup while live.
+Orphans, partial Add, conflicting or missing evidence hold. Keep preflight
+passive. After the matching archive or removal fence, before drain,
+use `Service.Expire` for that exact endpoint. Cancel only uncaptured work.
+Retire proved unissued local reservations by CAS, including a capture
+before `InputIssued`. Keep every capture, key and claim without inventing
+a refusal. Outbound delivery stays with its destination for recovery.
+Never lock or operate on a peer session here.
+
+After IRC grant replacement, count a terminal `ManagedIRC` row only as
+local evidence. Match its indexed key, Ready caller and issuing owner,
+complete binding prefix (r3 plus roster revision), grant and controller
+generations, saved operator intent and digests. The external, operation,
+claim and receipt IDs must agree. An issued acceptance needs `irc_event_v2`
+at a positive sequence through that owner's W. A terminal refusal has no
+event or sequence. Retain the claim without reconstructing the old pair.
+This proves neither peer delivery nor revocation. Unresolved issued rows
+hold unless the matching retained grant and original live owner admit
+passive lookup, terminal CAS and reread. Never redirect, resend or defer
+withdrawal.
+
+Keep Composer's no-Stop case. When present, `stop_operation` is the original
+32 lowercase hex digits. Match the current settled Stop or load the named
+retired Stop via `LoadRetiredEntry(ref, "operation-"+id)` with all aliases
+and the exact issuing target. Its final idle cut must precede or equal the
+captured frontier. For a retired Stop the frontier and any accepted event
+must also precede the current settled Stop's final idle cut. Exclude
+current and retired Pause/Cancel IDs.
+A later cut alone cannot establish the old Stop or redirect a claim.
+
+In `web/snajpagent_archive*` and `dev-session` version the existing paired
+record with a quiescing phase. Before withdrawal check terminal record
+capacity and freeze the full `Retained.Target`, roster and grant generation.
+Verify the original r3 lead and every ordered Add/Ready, first assignment,
+worker ref and owner with `VerifyBinding` and the Team readers. Fence new
+effects, including monitors. For active IRC sync closing and use the same
+`ExchangeIRC` release. Under caller-held runtime EX the original supervisor
+may admit only reduction by matching the durable quiescing operation,
+closing grant, frozen roster, endpoint, generation and both Ready owners.
+Avoid recursive runtime SH. Drop record locks before native waits. Require
+both exact RELEASED replies before committing revocation. Recover a lost
+reply only from the same supervisor's retained exchange or that exact
+durable revoked transition. A missing pair proves nothing.
+
+Coordinated authority changes still fence and drain first. In `WatchIRC`
+arm one bounded inotify stream per pair before fresh admission. Watch the
+exact names in their parents for declaration, registration, mutable profile
+links and this slug's binding and roster/grant. Ignore unrelated siblings.
+Drain queued events before offering rights. Sampling misses replacement
+followed by restoration. Either change, parent or watch loss, overflow,
+cancellation or uncertain authority permanently cuts that generation.
+Cancel even an ongoing handshake and shut down both retained stream pairs
+immediately on observation, without waiting for locks or acknowledgements.
+Then serialize closing CAS and release with disable. Contention or lost
+proof leaves the pair cut and held for reconciliation, never reactivation.
+
+Keep the operation, sampled roster and grant, target, ordered owners,
+file identities, initial inputs, sampled W and request IDs immutable.
+Only for IRC sampled enabled or closing, after exact revocation sync one
+complete final cut in `quiescing` before binding any generation. It holds
+the revoked roster digest and one W per owner in order, even if unchanged.
+For each advance prove the sampled (seq, end, sha256) on the same writer
+and files with the bounded native chain reader beneath Stop. Reprove
+protected coverage through final EOF, all detached and idle, settled Stop
+and its same-owner chain, no pending queue or steering, and both directions
+of the terminal input inventory. Release alone cannot explain intervening
+work. Uncovered activity or changed custody holds.
+
+The only same-phase change adds the complete final cut and sets each
+unbound prepare W from it. Compare both cuts on retry and reconcile a
+single legal sidecar advance before proceeding. Use final W through
+drain, cold reads and Revive. Validate Delete selectors against the
+sampled roster and its exact closing and revoked transitions, then pin
+the final digest. Older records and cohorts without a live grant keep
+their single sample. Check every owner before sealing any and sync each
+generation before its one `prepare_shutdown`.
+Recover partial seals forward by passive original lookup. Never replace
+a committed final cut or reissue on a lost reply. Proved non-issue or
+exact rejection permits rechecking an unsealed owner only at that cut.
+Require all prepared proofs before one host Stop,
+then current drain and every stopped OFD/EOF proof through cleanup and cold
+read. Archived Delete reuses this proof. Move the exact roster with private
+selectors and retain the shared stores. Extend both package inventories
+and the shared Pi preflight to recognize the managed arms even after
+revocation or retirement. Preserve Pi checks and hold incompatible switches.
+
+**Recovering a bound shutdown on `ca0ef3d2`.** Ready for lead allocation
+to 4. In `portal/cmd/workspace-portal/snajpagent_archive_pair_linux.go`
+and `snajpagent_archive_cohort_linux.go` fix both callers of
+`ownerlaunch.PrepareShutdown`. Its passive branch rejects a non-nil
+binding callback before receipt lookup, even if the callback itself
+would refuse to bind. Applies to Archive and live Delete, including
+after a completed Resume.
+
+* Under the existing locks reconcile the exact journal and recovery
+  copy, then repeat the admitted live sample with the per-writer
+  Queue rule below. Only for an unbound writer, pass the existing
+  callback to persist the acquired generation
+  in both copies before the single prepare frame. For a bound request
+  without a receipt pass `fresh=false` and **nil**. Look up only that
+  original request on its exact live writer. No acquisition, generation
+  replacement or resend, even on a crash between binding and dispatch.
+  Use the validated solo phase and each cohort writer's own generation.
+  A later member can still be unbound while the cohort is `bound`.
+  Skip proven Prepared writers in frozen order. Keep the final IRC cut,
+  each original input or Fork seed, sample, invocation, journal, owner,
+  request ID and watermark unchanged.
+* Preserve sidecar-first publication. For solo `archiveRecordNext`
+  require any already bound generation to remain identical and an
+  existing receipt to survive drain unchanged. Comparing owner, ID and
+  watermark alone admits a changed generation even when each document
+  is individually valid. Keep the cohort's one-change rule. After
+  authority recheck match the returned request to the durable binding,
+  require `ScopedFor` and validate the resulting record including its
+  original creation evidence before saving Prepared or Rejected.
+  Rejection holds. Missing, pending, uncertain, mismatched or
+  unavailable evidence cannot advance. Keep all prepared proofs and
+  live reproof before host Stop, the cohort drain issue checkpoint,
+  current stopped proof and each stopped journal lock and EOF check.
+  Archived Delete reuses the proved drain. No schema, native, deadline,
+  Revive, cold reader, rollback or `836e0a98` change.
+* Extend `TestSnajpagentArchivePairPersistsOnlyForwardReceiptTransitions`
+  in `snajpagent_archive_pair_linux_test.go`. Make the injected prepare
+  enforce the real callback contract. Cover fresh and reopened solo,
+  lost lead and member replies, prepared prefix and untouched next
+  member. Reuse the existing prepare function type if needed. Prove
+  one durable bind before issue, original lookup with zero new issues,
+  hold on miss or crossed proof and no early drain. Reject a separately
+  valid crossed-generation sidecar or changed saved receipt. Retain the
+  interrupted pair and live removal controls. Run focused normal and
+  race Archive pair cases in the declared shell and report the exact
+  head, issue and lookup counts and both persisted phases.
+
+**Queue evidence on the same writer.** Ready for 5 alongside 4, in
+`portal/internal/web/snajpagent_archive_linux.go`,
+`snajpagent_archive_preflight_linux.go`, `snajpagent_archive_cohort_linux.go`
+and their focused tests. The [local Fork and Web controls](archive-prestop-ca0ef3d2.md)
+show an exact empty Queue before prepare and a Queue refusal in
+65 ms after sealing, with the original pin and passive Prepared
+receipt still available. Native `a78fe113` checks the queue and edits
+before sealing the idle watermark in `src/app.c`. Sealing closes input
+in `src/ui.c`, including the enqueue used by passive Queue. Keep that
+native contract. Change only how the consumer proves Queue emptiness.
+
+* Carry the existing solo `ExpectedRecord` or cohort `team.previous`
+  into the private writer check. Keep an actual empty Queue read on
+  every required unbound sample, including the final IRC cut, a Fork
+  or resumed lead, the cohort lead and **each** unbound member even
+  in a partially bound cohort. Keep ordinary first solo New unchanged.
+  An unavailable, moving, nonempty or incomplete required page holds.
+  Never catch a Queue error and treat it as success.
+* For a recorded seal use only that writer's exact scoped **Prepared**
+  receipt in place of its Queue RPC, including a prepared prefix and
+  the recheck before Stop. Validate phase and record for the current
+  operation, workspace and slug. Match the retained target, invocation,
+  ordered worker, owner, origin, request ID, generation and watermark.
+  Match the live pin against `LeadCut().Journal` or the corresponding
+  `memberCut(i)`, using the frozen final cut when present. Check member
+  count and position before indexing. Keep full sample equality including
+  the lock identity. A phase, generation or `ScopedFor` alone cannot
+  prove a seal. Keep all existing member proof requirements and the
+  separate `DirectCovered` limits on Revive.
+* A bound writer with no receipt may already be sealed. In the exact
+  continuation only, defer **only its Queue proof** through the other
+  live checks and sample comparison to 4's passive lookup above. This
+  permits only lookup of that binding. Until its exact Prepared result
+  is validated and synced, hold every later issue and drain. Do not
+  create a new admission, repeat lookup in Web or bypass an unbound
+  sibling's Queue. Keep both running host inspections, supervisor and
+  worker authentication, detach, idle STATE, settled Stop, goal and
+  provider checks, protected page, EOF, custody reopen and snapshot.
+  Keep the existing stopped recovery path and budgets.
+* Extend the Fork origin, empty Queue and bounded sample fixtures.
+  Count required pre-seal reads and prove refusal still holds before
+  paging. With the same pin and a sealed peer that would refuse Queue,
+  require zero Queue calls for that writer, one protected page and both
+  running inspections. Cover resumed and partial cohort cases, unresolved
+  binding through exact lookup, unbound suffix, final versus sampled
+  cut, crossed receipts, changed owner or files and lost authority.
+  Use the existing cold-only and archived-app controls. Report focused
+  normal and race results with the exact source and per-writer counts.
+  Join both packages before installed acceptance. Reuse the qualified
+  native control and existing Fork and cohort runs. The planned stopped
+  inventory and archived Delete on `836e0a98` consume neither live path.
+  This gives no live shutdown claim for that reader.
+
+Command `19169` reached the outer CLI prepared journal on its first
+Fork Archive. Six InspectCurrent starts and 42.556 s across separately
+bounded commands do not identify a failed cut. No host Stop was logged.
+The recovery defect alone cannot explain a first unbound issue. A sealed
+Queue refusal followed by stopped recovery fits the counts but remains
+unconfirmed. In the existing private failure capture preserve the
+primary error and compare
+the original `.archive.json` and `.archive-cleanup.json` before teardown.
+Report only phase, equality, binding and receipt status, and drain
+presence. Do not retry. Keep the installed Fork and cohort lifecycle
+assertions and the separate cold comparison on their allocated runs.
+
+**Cohort progress after Revive (`ca0ef3d2`).** Ready for lead allocation
+to 4 after the command recovery change. Own only
+`portal/internal/session/lifecycle.go` and `lifecycle_test.go`. The current
+`SampleSnajpagentArchiveCohort` emits inner schema 5 with `completed_resume`
+for a successor. Ruby and `SnajpagentArchiveRecord.Valid` support it.
+`managedDrainEvidence` accepts only cohort schema 4, so
+`ReadManagedDrainProgress` fails before `matchingArchiveCohortOperation`
+can compare the record on live Delete or a repeat Archive. This is a
+source finding. Neither the first solo Fork nor a guest failure proves it.
+
+* In the cohort branch accept the existing schema 4 without a Resume
+  arm and schema 5 with a `completed_resume` object. Reject other versions
+  and mismatched shapes. Leave solo handling intact. Use the same
+  `freezeManagedDrainCohort` projection for both. Keep the schema and
+  **entire** completed arm, including any source archive link, owner,
+  worker and ordered member proofs, in immutable retry evidence. Keep
+  the sampled roster, grant, attempts, cuts, request IDs and owners.
+  Exclude only the existing progress fields, including final IRC cut
+  and prepare watermark updates. Never project out nested Resume data.
+* Return the untouched private record from the same bounded journal
+  read. Retry evidence identifies the operation. Only the original
+  typed comparison, completed custody and full pair checks can admit
+  progress, IRC release or shutdown. Preserve outer Archive 6 and
+  removal 3, selectors, phases and the separate archived Delete rule
+  that binds the drained inner record to its archive operation. Keep
+  the existing size and JSON checks. No extra reads, host or native
+  calls, format conversion, deadline or rollback change.
+* Extend `TestManagedDrainCohortRetryFencesTheOriginalSample` and the
+  existing progress file fixture. Exercise `PendingLifecycleProgress`
+  and `ReadManagedDrainProgress` on Archive prepared and Delete
+  thread_retiring. Check identical evidence across legal progress,
+  distinct evidence on changed Resume link, owner, member, original
+  sample or request, and the complete current raw record on each read.
+  Keep schema 4 and solo controls. Hold unsupported or missing arms
+  and malformed cohorts. Report the exact revision and focused
+  `go -C portal test -mod=readonly ./internal/session` results for
+  managed drain and pending lifecycle cases, also with `-race`.
+  0 assembles separately from 4's command and 5's Web changes in the
+  lead's rebase window. Reuse the planned B Revive to live Delete for
+  installed coverage. Keep `836e0a98` limited to its cold use.
+
+**Host acknowledgement after native preparation (`a233d82f`).** Ready
+for lead allocation to 4. The [installed Fork](/tmp/sj-fork-a233d82f.LeGWCJNZ/outcome.md)
+reached Ready and both exact Prepared records. Systemd stopped the
+child. Neither copy advanced to drained. No helper reply, root drain
+bit or later `InspectCurrent` was captured. The specific refusal remains
+open. Independently, the same-boot host can return Stopped to a passive
+observer while `prepare` still refuses a successor. Only the original
+conditional host Stop can confirm or publish the required acknowledgement.
+This decision applies to managed Archive and live Delete, including
+successors. It does not change the host protocol or retained formats.
+
+**4 owns the command and Web join.** Use the existing
+`portal/cmd/workspace-portal/snajpagent_archive{,_pair,_cohort}_linux.go`,
+`portal/internal/web/snajpagent_archive_{preflight,stopped_team}_linux.go`
+and adjacent tests. Keep the two facts distinct throughout the call.
+
+* Require the original authorized Archive `prepared` or removal
+  `thread_retiring`, reconciled journal and recovery copy, live tracking,
+  exact operation, validated positive seal for every frozen writer,
+  origin, Ready digest, current binding and retained target. Keep the
+  original borrowed transition, creation and runtime locks, Team custody,
+  roster, settled deliveries, grant and final IRC cut where applicable.
+  Recheck authority, matching progress and locks after waits and before
+  issue and publication. Preserve the full live recheck before the
+  original running Stop. Solo uses its existing inner `prepared` record.
+  It has no separate issue bit. A live solo re-entry still requires
+  the entire original live sample and positive match before any
+  conditional issue. Cohort persists `draining` first. For a cohort only
+  that fresh transition can stop a running host. A reopened `draining`
+  with a running host holds.
+* Use the existing `sessionlifecycle.Controller.Stop` and require its
+  exact `DrainProof.Target()`. A successful reply supplies the acknowledgement
+  for this call. Keep it through the remaining proof. Do not send Stop
+  again on a later page, custody or save error. A stopped service, a
+  historical Inspect or a passive current observation alone never
+  supplies that acknowledgement.
+* On an uncertain Stop reply or re-entry with the original sealed
+  operation still undrained, allow one terminal reconciliation under
+  that admission. Include a cohort found already stopped. First prove
+  the **current** exact terminal invocation with `InspectCurrent` and
+  rejoin retained custody without a live socket. Only then call the same
+  conditional Stop on that immutable target for the missing proof.
+  Keep the original `Restart=no` unit and uninterrupted exclusion.
+  The helper either returns its recorded receipt or records the terminal
+  drain under its existing lock, with zero further systemd Stop jobs.
+  Require fresh matching current Stopped after acknowledgement. No
+  automatic second running attempt, loop, new target, descendant stop,
+  start, generation, native prepare or worker action. Hold on pending
+  job, live or unknown recovery observation, wrong or noncurrent tuple,
+  unproved reboot, lost exclusion, cancellation or missing proof.
+  A historical success after replacement cannot pass current admission.
+* Keep this permission explicit at the active command boundary. The
+  shared passive proof functions have no authority to acquire an
+  acknowledgement. Keep drained re-entry, completed Archive, archived
+  Delete, Revive's predecessor checks, cold HTTP and inventory free of
+  host effects. Never backfill an older published drain. Preserve the
+  exact original and successor checks on Resume, including historical
+  predecessor Inspect after replacement, issue checkpoints and the
+  separate `DirectCovered` gate. Uncertain Start or worker issue still
+  permits only original lookup.
+* Before advancing, require exact current Stopped, zero PID, the original
+  boot, request, invocation and group under the established host rules,
+  and every stopped journal proof. Keep all-writer OFD exclusion, named
+  files and exact EOF, continuity, protected first page at the sealed
+  watermark including Fork origin, Communication and settled turn Stop
+  evidence. Preserve sidecar-first sync, exact one-step reconciliation,
+  post-save solo verification and every later Ruby retirement check.
+  A failed check leaves the last durable phase for explicit recovery.
+* In the cohort proof keep fresh `InspectCurrent` around the stopped
+  proof, after the host effect and again at final use. Within that
+  single uninterrupted exclusion use the matching stopped observation
+  for nested pager, store and evidence callbacks. Recheck local authority,
+  exact operation or archive, roster and binding, cancellation and all
+  existing pin and file checks at their original boundaries. No host
+  subprocess per callback. Discard the observation on release, loss or
+  re-entry. Keep the final exact host comparison before success.
+  [4's stopped pager control](/tmp/sj-a233-drain-discriminator.JaPfhlSS/evidence.md)
+  modeled 1.848 s per observation using the running helper timings.
+  Five nested calls expired at 8.006 s with 18.296 s left on the
+  parent. With the two outer checks, the page took 149 ms and retained
+  all five local callbacks. The original solo Fork page took 107 ms
+  with no nested host calls. The control used a synthetic page helper.
+  No installed stopped duration was captured.
+
+**Bound only the work that needs it.** The [guest clock](/tmp/sj-fork-a233d82f.LeGWCJNZ/guest.build.log#L13058)
+shows 51.051 s for the shell. The first continuation inspection to Stop
+close took 25.475 s. The Go clock began earlier. Remaining work includes
+acknowledgement recovery if needed, sealed proof, sync and passive reproof.
+The original 30 s does not reserve this time. For a lead and one member
+with IRC, count one release inspection, three live passes of four
+inspections, then current, ordinary Inspect, Stop and two stopped checks.
+Those 18 helpers alone would take over 33 s at the same modeled cost.
+
+Use one absolute maximum of 90 s from command scope entry for the live
+shutdown continuation only, including setup, every wait, recovery and
+publication. Keep the normal 30 s for initial sample, already drained
+or archived proof, worktree and Revive. Select the longer bound only
+for the original active pair. Never restart a clock at a phase boundary
+or detach from earlier cancellation. Keep host 25 s, page 8 s and all
+native and evidence limits. Validate the bound with the delayed control
+below before release. Ruby invokes separate commands before tracking
+and runtime retirement. Measure the complete CLI as well as the first
+continuation. The registered 110 s guard covers the whole CLI, including
+the initial sample and these passive calls. Report any demonstrated
+outer conflict to the lead before another guest. Keep the 3600 s guard.
+
+**Proof before allocation of another installed run.**
+
+1. Join the [local control](/tmp/sj-a233-drain-local.bzj1c7jx/controls.log)
+   to `archiveFixtureHost`, `TestSnajpagentArchivePairPersistsOnlyForwardReceiptTransitions`
+   and the stopped reader seams. Use real retained proof and persistence
+   where supported. Keep separate component evidence if the local
+   process cannot satisfy installed systemd cgroup custody.
+   Model the installed host at the existing runner. Count and delay
+   the actual serial calls, retaining local work. Record only stage,
+   elapsed and remaining parent, Stop outcome, current proof, authority,
+   OFD/EOF, page, pair and final verification outcomes. Compare the old
+   and corrected bounds, including an earlier cancellation during Stop
+   even with a valid reply. Distinguish cancellation before passive
+   dispatch from a timely stopped reply followed by a failed named file,
+   page or admission. A modeled hold cannot identify guest 12036's cause.
+   In the next allocated disposable case keep the existing failure
+   projection and match the original target to a closed host drain
+   status if available there. No raw ledger, response or journal output,
+   production probe, extra effect or automatic command retry.
+2. Cover fresh and reopened solo and cohort, exact Stopped, lost or
+   Unknown then terminal, durable acknowledgement with lost reply,
+   failed final proof and interrupted sidecar sync. Reject wrong target,
+   stale seal, drift, still-running recovery, pending job, old boot
+   without drain, successor even if stopped and revoked authority. Assert
+   zero effects on passive entry and one manager stop at most. Preserve
+   every writer check and count the two stopped observations around
+   cohort proof independently of page and member count. Run focused
+   normal and race Go cases for command, Web, hostcontroller,
+   sessionlifecycle, ownerlaunch and history. Reuse the pinned native
+   Fork proof and `test/snajpagent_runtime_host_test.rb` exact Stop,
+   unrecorded drain, successor and passive file and manager controls.
+   5 supplies the host evidence. No Ruby or native production change.
+3. Give 0 the reviewed consumer revision for assembly. Reuse 4's Fork
+   and 3's cohort fixtures for the remaining installed proof. Require
+   first Archive, cold rows and exact seals, eligible Revive with one
+   successor, subsequent work and reseal, live and archived Delete,
+   original parent preservation and terminal inventory. Keep both
+   forward readers passive with their separate 8 s Go and 10 s Ruby
+   limits. Preserve rollback refusal and the private `836e0a98` cold-only
+   reader unchanged. Its solo inventory and archived Delete perform no
+   active acknowledgement. No trial activation follows from this brief.
+
+**Creation evidence for shutdown and replacement (`da262506`, `7e2704dd`).**
+Apply this to confirmed Archive, live and archived Delete, cold reads,
+Revive and subsequent cycles. Keep the existing admission for each
+creation. The qualified paired writer in `snajpagent_new_installed_linux.go`
+accepts more than the earlier text-only preflight.
+
+* Schema 6 New and schema 8 approved Plan retain `InputProved`, the exact
+  original issuance, wire commitment and committed Submit. Plan still
+  requires its approved text. Paired New allows separately authorized
+  automatic goals and uploads, including files alone. Match the original
+  caption digest even when empty, ordered selection, private commitment,
+  issuance and annotated v4 proof. Never recreate wire from current files.
+  Keep file custody and disclosure separate. An initial preference neither
+  implies active goals nor authorizes restart. Require the existing idle,
+  settled Stop, policy and zero-active-goal checks. Leave restored policy
+  held pending fresh authorization. Keep older New modes unchanged.
+* Schema 7 Fork has `ForkProved`, zero Input and no issuance or preparation.
+  Verify the original r3 child, receipt, startup seed and commitment,
+  `forked_from` and state-only creation against sequence 2
+  `session_forked`. Keep the fixed solo scope and both seed versions.
+  The parent can be gone. A later real input never replaces this origin.
+  Never invent a Submit, initial goal, grant or parent lookup.
+
+**3, native.** A supervisor needs to close and reopen an independent
+branch before its first local turn and after work, without running the
+inherited exchange. In `src/app.c` bind the existing prepare proof
+`initial_seq,initial_request_id` and final two fields of the fixed
+11-field `--resume-cut` to **2 and the fork operation** for that branch.
+The event's random display `request_id` is separate. Only the required
+fork feature and validated event on this child select the branch. Keep
+the original Submit meaning everywhere else. No new flag or journal event.
+
+At prepare and under the replacement writer lock verify the same complete
+prefix, event, IDs, seed digests and W. Recheck the inherited fields and
+seed objectives against the complete fresh fixed-provider masks using
+`managed_fork_fields_safe` and the current key check. An untouched seed
+has no serving credential or continuation to attest. Fold its pair once,
+with zero local turns. For actual work require each original serving
+scope, full request coverage and ordinary adjacent v3 proof and close
+starting at local turn 1. Preserve all disarm and uncertainty holds.
+Restore the held state without work. Permit a fresh explicit child
+submission at the proved frontier under the normal controller and policy
+checks, including after an untouched restore. Never release an error hold.
+
+In `src/history_helper.c` and Go `history/protected*` allow the existing
+`fork` request with optional echoed `sealed` instead of `initial`. Only
+this combination gets 896 bytes for the extra watermark. Check the exact
+ancestor including a cut at the seed or permitted setup before any local
+turn. The seed has no producing writer. Verify each subsequent whole group
+against its actual writer interval, including on indexed reads. Reject
+crossed origins, changed child, seal or prefix and groups spanning a cut.
+
+**4, custody and lifecycle.** In `sessionlaunch` expose
+`LeadCustody.Origin() (sequence uint64, operation string, err error)`
+on admitted custody from the two proved phases above. Preserve the
+original continuation and Ready digest. Carry the pair through existing
+sample and cut fields, checked against the exact original receipt and
+phase at every transfer. Never infer kind from a number or absent file.
+Retain `ForkProved` and the original operation and commitment in successor
+custody. Clear only the startup seed payload from the Resume worker,
+compare that omission explicitly and never pass the fresh Fork descriptor
+again. Keep exact predecessor links, owner intervals and issue recovery.
+
+Join `web/snajpagent_{retained,archive*,revive*,inventory*}` and the
+existing command preflights to the same proof. Keep the current record
+formats and fence packages that cannot read or drain these arms.
+An exact prepared shutdown and verified protected EOF allow cold custody
+even when the lead lacks `direct_covered`, including an annotated New in
+a proved cohort. Preserve every member proof. Require positive replacement
+coverage for **all** owners before restoring tracking or issuing a host.
+Private annotations remain cold-only under the source rule below.
+
+**5, Ruby.** In `libexec/dev-session` match both manifest shapes through
+finalization and restore. Require the exact Go preflight for each. For
+Delete require the input selector for New and Plan and its proved absence
+for Fork. Validate against the digest-bound creation at its original or
+exact retirement location on retry. Reject stray evidence.
+
+**0, existing callers.** Join `history/{helper_wire,protected*}` and
+`web/snajpagent_history*` to the same live and stopped `ForkPageOrigin`,
+continuity and cursor binding. Add `Continuity *ProtectedContinuity` to
+`ForkProtectedAdmission` and `Fork *ForkPageOrigin` to
+`StoppedProtectedAdmission`. 4 supplies the verified origin from
+`snajpagentForkPageOrigin` to the idle pin and archived history. Keep
+the pager's Submit fields empty for Fork, even with a seal. Use proved
+phase and `Origin()` for existing writer and Stop admission and ID
+exclusions in `snajpagent_{writer_claim,delivery_claim,stop}*`.
+Preserve both Stop claims and original lookup.
+4 owns archive files and inventory, 0 owns pager and caller files.
+These owners can proceed separately on this contract.
+
+Extend the existing native session-view and history-helper, Go sessionlaunch,
+history, Web and Ruby lifecycle cases. Pair the real qualified child and
+consumer for seed-only Archive → cold read → Revive → explicit Send →
+reseal, plus live and archived Delete. Include copied inactive goals,
+lost reply and partial selector moves, changed operation, missing input
+on New, stray input on Fork, unchanged legacy and Plan controls, opted-in
+idle New and an annotated upload with cold read and zero replacement
+effects. Prove one inherited pair, no startup work, one local result,
+unchanged parent and refusal by incompatible readers before enablement.
 
 **Cold read, 0 with 3.** Require the same current stopped proof before
 cleanup and on cold reopen. In `ownerlaunch/journal_linux.go` under
@@ -2856,24 +5197,294 @@ truncation, suffix, replacement and missing coverage in
 Ruby `test/dev_session/{lifecycle_access,archive_cleanup,archive_retirement,revive}_test.rb`
 and the unchanged ordinary Codex controls. Require one real disposable
 archive and cold reopen with no new input, provider call or launch before
-exposure. Keep automatic archive, revive and delete closed. Revive needs
-the exact recovery heads, drained predecessor and compatible same-session
-resume with fresh invocation and grants, old claims and queued work held.
-Delete needs separate confirmation, exact ownership and removal-journal
-replay, verified retirement and private recovery before releasing any root
-or slug. Neither may settle an unknown receipt from journal contents.
+exposure. Keep automatic archive closed.
 
-Future package preservation requires an explicit compatible source/target
-pair and a choice between retaining the exact running invocation and draining
-it first. Pin original closure and recovery records through that decision.
-Before profile selection the predecessor owns recovery. After selection the
-selected package owns forward recovery even if selection reported failure.
-Both pinned hosts refuse rollback. Require a later recovery contract and
-mixed-version switch **and revive** proof before admitting a pair. An older
-installed unregister entry can bypass a newer reader on an orphan. Keep
-durable creation gated until every destructive entry is fenced. Unregister
-needs an independent durable retirement decision for all original owners,
-holds, journals and roots before registry removal, quarantine and discard.
+**Revive from that stopped cut, 1.** Bind the confirmed native target
+through `web/lifecycle_target.go`, `session/lifecycle.go` and
+`dev-session`'s existing revive journal. Version native journal fields
+in both readers. Recheck the terminal archive, current drain, files and W
+under the same exclusions before issue. Restore exact heads,
+schema-8 active tracking and fresh scratch. At `runtime_starting` use
+`hostcontroller.Start` with a fresh rooted request on the same host
+instance, original descriptor revision and closure, naming the drained
+request in `replaces_request_id`. Only the request and invocation change
+on the host. Retain `instances/<id>/members/lead` and its dotdir.
+Before `StageWorker`, match archived `ReadySHA256` to `json.Marshal` of
+the predecessor `LeadCustody`. Stage a fresh `WorkerWireResume` with
+the same native ID, original commitment, cwd, frozen config and selection.
+Bind the prior owner, worker ref and canonical cut in a managed-only
+projection on `WorkerRequest`. Compare decoded requests by value.
+
+Under supervisor mutation exclusion and member EX, require the existing
+canonical `worker-launch.json` in Ready state. Validate its old binding,
+replaced descriptor, owner and boot. Recompute `LeadStageRef` on that
+observation and request against the archived ref. The custody digest
+covers a different object. Missing or conflicting evidence holds.
+Take `PreviousOwner` only from this record. Replace it once with synced
+Pending under the successor binding, validating each owner on its own
+boot. Recheck launch authority at both host Start and worker Resume
+writes. Sync each issue first. After possible issue use only exact Inspect,
+even if the old Ready remains. Never use legacy worker replay. Require the new
+supervisor's synced Ready witness, fresh SV/1 instance, same ID and W
+through detach. Before clearing the journal, atomically record current
+custody linked to this operation in the existing `sessionlaunch`
+continuation. Preserve New and its input proof unchanged. CLI and Web
+resolve that successor with fresh grants. Never replay New, transfer a
+lease, redirect an old claim or infer an unknown result.
+
+**Team Revive.** Settled Communication alone uses the
+ordinary lead cut with consent expired. Hold a member-bearing restore
+before effects until the same `sessionlaunch` continuation covers the
+entire frozen roster on one replacement host. Preserve membership,
+Add/Ready and assignment proofs. Independently reauthorize each role and
+execution ceiling. After successor lead Ready use v2 `StageMember`,
+`MemberStageRef` and `ExchangeMember` with `worker-resume` and `worker-inspect`.
+Freeze a new request ID, empty Name, same member, AddID, incarnation,
+config, cwd, tool digest, IRC capability and first assignment commitment.
+Use that assignment's original Submit sequence and ID in its sealed cut.
+Take the session ID from verified Ready. A named Start has none in its
+request. Recompute the predecessor's member ref under member EX. Require
+exact `PreviousOwner` on Resume and its Inspect, zero for Start and its
+Inspect. Match each boot separately. During recovery admit against the
+exact issued continuation and successor lead witness under lifecycle
+exclusion, without reopening ordinary Team scope.
+
+On Linux VM managed `--resume ID` append to `--resume-cut CUT` the same
+qualified suffixes in order, `--host-tool-v1 SHA256` for member FD 4 and
+optional final `--irc-control-v1` for inert FD 5. Preserve FD 3 READY/EOF,
+fresh channels, original instructions, no Fork payload or member selection.
+Require verified coverage through each W including any protected coding
+turns and unchanged sources below. Otherwise retain cold access. Sync each
+issue first. Inspect alone can recover the same invocation's synced Ready
+and fresh Report binding and IRC registration where required. Never recreate
+channels on Inspect. Publish together after all detached proofs. Resolve
+current Report and new IRC grant instances from this mapping while keeping
+the original Ready and claims intact. No inherited grants, traffic or replay.
+
+Keep the grant wire unchanged. In `SnajpagentIRCGrant.valid` check both
+instance IDs as distinct 32-digit lowercase hex values and retain all
+membership and session checks. For explicit enable CAS, activation and
+live access, join `currentCustody` and `CurrentSnajpagentReadyMember` to
+both fresh supervisor refs and receipts. Require the original pair or the
+fully published successor pair with exact predecessors. Inspect under Team
+SH and recheck unchanged custody under EX for CAS. Inside `GrantIRC` compare
+the supplied `IRCCohort` directly. Closing permits only release of that
+exact pair. Keep loss fencing immediate. Revive leaves absent grants inert
+and revoked grants bound to their historical owners. Neither authorizes
+traffic. Fence readers that reject retained successor IDs even after revoke.
+
+Exercise capture before issue, rapid replacement and restoration under
+contention, watch loss, lost release, interruptions between seals and
+replacements, and unchanged protected rows for all.
+
+**Repeated Archive and Revive, solo and Team.** Keep New, r3, each
+Add/Ready and first input immutable. In `sessionlaunch` keep loading by
+creation identity. Use the last published `LeadCustody` and each current
+member for Archive, live Delete and the next replacement. Verify the
+restored binding and Ready digest at their frozen revision, then verify
+the ordered suffix separately. A later Add starts on that current host
+with zero previous owner. Existing members resume from their immediate
+sealed worker, even when that worker itself resumed. Require the exact
+replaced request, boot, ref, owner, files, native ID and first input at
+each transfer. Partial publication stays fenced.
+
+Version the existing Resume and archive records together in Go and Ruby.
+Carry the source `ArchiveOperation` and `ArchiveSHA256` from managed
+Revive. When archiving a successor, freeze its completed Resume proof
+with this link in that operation's immutable `lifecycle.json`. Keep one
+level only. Under lifecycle exclusion compare the whole completed arm
+and drained record before replacing it with the next Accepted request.
+That record now supplies the predecessor for recovery. Preflight record
+sizes before effects. Pending allows only the identical operation and
+Inspect after possible issue. Publish the entire new cohort together.
+For a legacy first transfer the original continuation and exact embedded
+predecessor cuts suffice to reach the original writers. Missing later
+links or incompatible package readers hold. Never search by directory.
+
+Expose from verified custody, separately from the bytes hashed for
+`ReadySHA256`, each worker's current owner, original input, optional
+incoming seal from `ManagedResume.Cut` and issuer intervals on the same
+files. Follow exact archive links once per admitted read as needed.
+Each writer owns (incoming W, outgoing W] through its final cut, or
+through the current pin while live. Equal cuts prove no intervening work.
+Match Direct, Composer, Team, Communication and IRC claims and inventory
+digests to their issuing owner, binding prefix and terminal proof there.
+Keep old claims reserved. Exact passive results stay with the issuer.
+Uncertainty cannot be redirected.
+
+Under destination EX extend `ReadSettled` to accept a prior Stop only as
+a proved barrier. Verify the unchanged intent, suppression, both claims
+and `VerifyIdleJournalChain` from FinalIdle through its owner's seal,
+then each transfer and later same-file cut. Also allow proved later idle
+work on the same owner without IRC. Preserve original target and IDs.
+Only the fresh later-work test under Repeated Stop may roll the exact
+slot across a proved transfer using the existing aliases and full CAS.
+Old retries remain stale. Revive issues no action.
+
+**IRC eligibility on Resume, 3 and 4.** In `src/app.c` choose the same
+proof at `prepare_shutdown_action` and `managed_resume_restore_protection`.
+FD 5 alone says nothing about role or selection. A selectable lead with
+inert FD 5 keeps the direct v2/v3 checks below and guarded Send. Preserve
+the selection and goal options before the final IRC suffix. Never apply
+the member input exception to it. Only a fixed gateway owner with FD 4
+or FD 5 takes the supervised typed path. FD 4 excludes selection.
+`providerconfig.Prepare` puts an unused keyless login before the gateway.
+Resolve the fixed gateway by configured identity in both mask and scope
+checks. Permit that dormant stanza only with no fallback, no other
+serving route and exactly one unchanged gateway key in the complete mask
+set. Keep the one-provider case. Do not rewrite the frozen config.
+
+For these installed owners give positive `direct_covered` only for the complete,
+closed prefix through W. Reuse the bounded restore checks where live
+evidence falls short. Require a scoped gateway completion, fresh key
+comparison and all actual serving scopes. Only the fixed supervised
+path can restore v4 with `snag_history_restore_protected_turns`. Private
+annotations, missing coverage or unresolved compaction hold replacement.
+Never retry another proof path.
+
+In `web/snajpagent_revive_linux.go` replace both IRC holds only for the
+qualified pair. Before tracking restore and again before host issue match
+every original launch, config, role, cut and channel requirement to its
+own sealed receipt and fresh authority. Require positive coverage and
+the original input at that W. The installed mixed menu requires valid
+enrollment and the 12-field cut with `auth_revision`. Fixed owners take
+11 fields. Hold unsupported shapes or incomplete cohorts before effects.
+Enrollment proves availability only. Native rechecks source equality
+under the writer lock before READY. Later drift holds the issued operation
+for exact Inspect. Exercise a selectable lead with inert FD 5 and a
+login-first fixed member together. Verify unchanged W, no automatic work,
+IRC inert until a fresh grant, one guarded follow-up and rejection of
+swapped proofs and changed sources.
+
+**Managed resume, 1 and 2.** In `ownerlaunch` and `src/app.c` reuse the
+private FD 3 `--internal-managed-new-v1` launch with `--resume ID` and
+`--resume-cut` replacing
+`--name` and `--initial-sha256`. Pass colon-separated decimal dev/inode
+pairs for directory, lock and journal, then SV/1 seq, end, lowercase
+SHA-256 and the original Submit sequence and request ID. Drop the stopped
+OFD lock just before worker dispatch under launch
+exclusion. Under the native writer lock open only those existing files
+and check exact EOF and W with `SNAG_TAIL_REJECT` in `store_lookup.c`.
+Bypass ordinary repair, trash, saved hooks, option writes and automatic
+work. Validate the original frozen config path and digest, authorized cwd,
+selected primary, auth and policy before READY. No first-input hold.
+Keep goals, queue and Stop holds until explicit fresh authorization.
+
+Sync `direct_covered` from the exact `prepared` receipt before teardown.
+Require true for private resume. On the direct path this means protection
+was armed, eligible and covered every turn at W. A reload
+can disarm without moving W. Under the writer lock reuse the bounded
+protected pair scan once through W, anchored to the original Submit.
+Verify every adjacent v2/v3 receipt and close. Rebuild `covered_turns`
+and `covered_pairs` in memory with `direct_protection_pair` on the original
+prompt and final bytes. For each serving provider/model compare its
+`response_completed.continuation_scope` with
+`snag_context_continuation_scope` on the fresh attached credential. Require
+coverage of every masking source. The unused login stanza contributes
+no key in gateway-only mode. Missing proof, a changed key or extra unproved
+sources hold resume and preserve the cold read.
+Keep credentials and scopes inside native. Persist no new secret or digest.
+
+**Unchanged mixed owner, 2.** OAuth scope survives token renewal. Give
+Linux callers a revision of the actual stored ChatGPT login. Old readers
+require exactly six JSON keys. In `src/auth.c:write_tokens` put the fresh
+32 lowercase hex `snag_random_id` already made for this write in
+`user.snajpagent.auth-revision` on the exclusive temporary inode before
+fsync and rename. This one file publishes both on save, refresh and
+rollback, even for identical values. Never copy a previous revision.
+Older readers still work. Old writers, unsupported attributes or tag loss
+leave ordinary auth usable and no mixed handoff. No backfill on read.
+
+In `auth.c,h` sample the tag on the same FD decoded by `read_tokens_sample`.
+Reuse the stable name, precedence and file checks from enrollment. Bind
+the tag to dev, ino and ctime seconds and nanoseconds to reject ordinary
+in-place edits retaining the attribute. Only native atomic writers are
+supported. Pin this revision in `app.c` at the original mixed seed.
+Never transfer it to refreshed tokens. Preserve live renewal and masking.
+At prepare require the same pinned, attached and freshly sampled login,
+including account and access value, and compare the fresh gateway file
+with its retained snapshot. Require the exact deduplicated two-source
+seed to equal the entire live union. Refuse extra sources, any lost
+coverage or no covered gateway completion. A failed gateway attempt alone
+has no key-bound scope. Track that fact at durable close and recover it
+in the same prefix scan. Clear temporary values on every exit.
+
+**Mixed binding, 1 and 2.** Extend preparation to the proved selectable
+relay. Carry `auth_revision` (`tag.dev.ino.ctime_seconds.ctime_nanoseconds`,
+canonical decimal numbers) only in its private positive receipt, bound
+lifecycle/worker evidence and one final colon field of `--resume-cut`.
+Require it for mixed restore only. Keep the original launch, menu,
+auth directory and selected tuple. Recheck current enrollment and match
+the exact pinned revision on the successor's actual seed before READY.
+Require a matching gateway completion plus every serving scope, including
+the actual fallback. Rebuild the same bounded union. Keep the existing
+account fence, guarded Send and diagnostic suppression. No revision in
+enrollment output, public state, transcript or browser. On uncertainty
+retain cold history and allow separately authorized New without replay.
+
+Allow only a verified successor through `direct_public_response`'s
+resume guard. Retain the initial request ID for exclusion. Keep automatic
+producers disarmed without blocking explicit input. READY grants no work.
+Require fresh successor authority, idle frontier, controller or terminal
+origin and current coverage at admission, including off mode. Keep the
+actual request's full context comparison and normal permanent disarm.
+No initial resubmit, preview or unguarded retry.
+
+In `history/protected_linux.go` and `src/history_helper.c` bind the fresh
+writer pin and original input to one optional, echoed `sealed` watermark on
+repeated pages. Size just that request for the extra bound. Source it
+only from verified lifecycle custody and include it in
+the helper key. Verify the exact closed ancestor before publishing. Its
+hash binds all previously proved producers through W. Return actual receipt
+instances even on indexed reread. Require the successor on every later
+pair and reject straddles. Keep ordinary single-instance reads strict.
+Use this same request for live, stopped, member and lifecycle preflight
+reads, including negotiated `turns` and `final`. Check the echo and
+each producer over the whole input or start through receipt and close
+against its custody interval. Verify through final EOF for sealing.
+Count complete groups, including interrupted and empty v4 groups.
+In native `history_helper.c` replace the single `sealed_instance` check
+with each indexed group's actual producer inside the hash-verified
+prefix. Exclude the current writer there and retain the strict suffix.
+Apply the creation evidence rule above to Fork. No producer list on the wire.
+
+In `src/app.c` allow shutdown of an untouched restored lead under its
+initial automatic-work hold. Distinguish it positively from an error
+hold. Only a durably closed cancellation with no pending signal can
+count as settled. Keep all other idle and coverage requirements. Reuse
+the existing prepare and restore scans with original input, fresh source
+checks and actual new writer receipts. An interrupted selectable prefix
+does not acquire direct coverage. Never Submit or release work to reseal.
+Exercise A → B → C with work and an unchanged cut, guarded Send, later
+Add, prior Stop and claims, live and cold pages, active and archived
+Delete, lost issue replies, wrong issuer and a group spanning a seal.
+Check that unchanged reads avoid rescanning archives per row.
+In the revive case prove one explicit Send includes the original context
+once, both masked pairs page together with the new v3 producer, and stale
+cursors, same-W disarm or key substitution admit no new work.
+Extend the existing auth and managed cases for old six-key reads, fresh
+tags on replacement and rollback, both literals masked after mixed
+revive, and cold-only access after tag loss, same-account renewal,
+in-place change, extra prior value or fallback without a proved key.
+
+**Delete and rollback, 1.** Under separate confirmation seal the exact
+target in removal metadata and journal before retirement. Reprove the
+archived drain or drain the current live target under the existing force
+rules. Preserve the retired instance by ID. Move its exact slug selectors
+to private recovery alongside tracking, leaving shared auth and delivery
+claims in place. Sync retirement and the deletion epoch before releasing
+the slug. Retry only that removal, including metadata-only interruption.
+Withdraw creation and writes first for rollback. Keep the capable selected
+app and roots in paired read for recovery. `workspace-host rollback`
+still refuses. Permit a forward recovery switch only for a proved pair
+with drained owners, both inventories under transition EX and support
+for revival on the retained closure. Unknown state holds. Fence every
+destructive entry and require separate verified retirement for unregister.
+Selection transfers forward recovery even on a reported failure.
+
+In the existing lifecycle cases interrupt each issue and custody replacement,
+verify one transcript, unchanged masked prefix, no startup work, stale
+owner refusal, exact Delete replay and incompatible switch refusal.
 [Selection failure boundary](https://github.com/aither64/dev-workspace/blob/6f1ec16cbd492ed65abd7fec271a35be83f80fc1/libexec/workspace-host#L807) · [Rollback refusal](https://github.com/aither64/dev-workspace/blob/6f1ec16cbd492ed65abd7fec271a35be83f80fc1/libexec/workspace-host#L1373)
 
 **Verification endpoints.** Existing source fixtures cover preflight refusal
@@ -3216,6 +5827,18 @@ peer. Keep signal handling wake-only and revoke on engine observation.
 The queued command still releases the display snapshot. It can arrive
 after `read_input` (`ui.c:3421–3443`). No later state can reopen access.
 
+For an exact active standalone `/exit`, close before its submission
+echo. A chain echoes the original line once before dispatch. Keep that
+echo in place. Close only when dispatch reaches the active `/exit`
+after any required route capture, before any exit-specific UI wait or
+effect (`eac1e37b`, `app.c:5055,5129–5134`). Never scan ahead or run a
+prefix twice. With an empty queue, `/next; /exit` keeps the eligible
+frozen tail. For `/retry auto; /exit`, check closure at exit dispatch
+and no subsequent positive fragment. On local loss, transfer a dirty
+ordinary refresh to `ui.view_state_seq = UINT64_MAX` before clearing
+the dirty bit in `revoke_direct_tail`. The next ordinary publication
+must carry the update at the same W with tail access still closed.
+
 Presentation checks the flag under the same mutex at hello and tail
 admission. As sole writer it holds the mutex from the final access and
 revision check through one nonblocking `snag_view_channel_write` for a
@@ -3423,6 +6046,118 @@ retain their V1 paging. Protected clients require the qualified reader.
   implementation, verification or activation window.
 
 #### Production protection for public history ranges
+
+**Integrated coding turns, native and conversation (5).** Generalize the interrupted-close
+rule below. Keep clean v2/v3 and inert Fork proofs byte-compatible.
+
+* **2, native.** In `app.c` separate complete producer coverage from
+  `direct_public_response` and preview eligibility. Follow the actual
+  typed `context.c` construction through dispatch, including loaded
+  instructions, ordered tool calls/results, goal context, admitted
+  steering, queue edits, scoped continuation and interruption framing.
+  At send, check the exact rendered request against that construction
+  and proved journal prefix, including on cache hits. Reuse the retained
+  masks and capture every applicable attempt and renewal.
+  Known control and process transitions alone do not lose coverage.
+  Apply the same rule to compaction only with full capture and proved
+  summary lineage. Unknown context, private input, lost source, gap or
+  disputed append still holds the suffix. Advance the guarded frontier
+  only on acknowledged contiguous closes and recognized metadata. Never
+  rearm from a later clean request. Keep mixed live text withheld.
+* For a richer first or later turn, stage whole masked fields with
+  `vm_public` before reduction and append one optional `0x8002` v4
+  immediately after acknowledged close. Bind journal, instance, policy,
+  actual input origin, consumed queue ID/revision and steering IDs,
+  response cycles, public ordinals/spans and close. Project actual user
+  text once on consumption, public assistant items and fixed tool labels
+  only. No goal boilerplate, tool payloads, private reasoning, diagnostics
+  or invented answer. Advance through an exact user interruption using
+  the partial checks below. Keep failed/policy holds independent.
+* **Repeated pager.** In `history_helper.c` and Go `history/protected_linux.go`
+  key the negotiated scope separately. Add only integer `turns:1` from the
+  first request, including every echo and `protected_progress`. Return
+  `protected_turns_page` with the same session, request, page_watermark,
+  proofs, rows, next_before and more. Keep untagged clean pairs (including
+  terminal → receipt → close), inert `fork:1` pair at 2, initial versus fork
+  origin, sealed predecessor checks where admitted, and old requests exact.
+  No retry without the field. A richer first New must still match the
+  original Submit sequence and ID. Fork's first real input is local.
+* The only new proof is
+  `{v:4,instance,policy:1,turn,start,kind,outcome,close,receipt,items}`
+  plus `input` **only** for `direct`. Use the producing instance and native
+  turn ID (32 lowercase hex), integer sequences and exact
+  `{seq,end,sha256}` watermarks. `start < close.seq`, then the adjacent
+  projection `receipt.seq = close.seq + 1`. Ends strictly increase.
+  The receipt may equal page W exactly. Earlier receipts precede W in
+  both coordinates. Outcome is the actual `turn_completed`,
+  `turn_completed_silent` or proved user `turn_interrupted`. Verify every
+  cycle, span, local identity and close against the journal natively.
+  For cancellation outside an open response require the same committed
+  intent and user/cancelled close, all preceding cycles and tool dispositions
+  accounted for. Never invent a response end or use a preview.
+* Each `items:[{seq,id,role}]` consumes exactly that many flattened
+  `{id,role,text}` rows in order. Require unique IDs, matching roles and
+  nondecreasing `start <= seq < close.seq`. Decimal IDs use canonical
+  integers. Assign the proof's turn to every row. Use existing
+  `TranscriptEntry.TurnStatus` for `interrupted` on all interrupted rows
+  and `completed` on other v4 rows. Preserve clean and seed presentation.
+  * `direct` starts at `input.seq`. Keep `{seq,source:"submit",request}`
+    or `{seq,source:"terminal"}` and exactly one leading `user` at start,
+    `event/<start>/input_received`. Only an annotated Submit adds the
+    [private input digest](#private-input-binding) and permits an empty
+    protected caption. Only a proved `irc_admitted.input`
+    adds the v4-only alternative `{seq,source:"irc"}` with no user row.
+  * `queued` and `goal` start at `turn_started`. Queued has one leading
+    `user` at start, ID `event/<source>/future_turn_queued` or
+    `event/<source>/future_turn_edited` for the **last** effective version.
+    Bind the original FIFO `queue_id,queue_seq`, edits and consumed bytes
+    privately. Goal emits no prompt. A consumed operator steer is `user`,
+    `event/<source>/steering_added` at the consuming `response_started`
+    sequence in its exact admitted `steering_ids` order. Source is the
+    earlier actual event sequence and can precede this group. Never show
+    pending, superseded or cancelled input, nor repeat a deferred steer.
+  * `assistant` uses `<response>/<ordinal>` at the response terminal,
+    grouping public assistant/refusal items from zero in native public
+    order per unique 32-hex response. Require the actual final on normal
+    completion. Preserve proved partials on interruption. `tool` uses
+    `event/<seq>/tool_started` or `event/<seq>/tool_finished` at that event
+    with only `Tool started` or `Tool finished` respectively.
+* Require at least one indivisible proof, including zero-item silent or
+  interrupted groups with no public fields. Pack whole groups newest back,
+  return chronological order, next start strictly after previous group end
+  (v4 receipt, clean close or seed 2). End before exclusive `before`.
+  `more` iff oldest start exceeds the origin floor, then `next_before` is
+  that start, otherwise zero. Keep incremental full-prefix verification,
+  100 rows and at most 100 groups, 16 KiB fields and both 512 KiB frame
+  limits. Hold an unfit single group or missing proof. In negotiated Web
+  and JS paths replace pair parity with verified group/row and cursor
+  checks, including empty advancing pages. Preserve scope and overlap fences.
+* **Context and disclosure.** Bind the exact rendered attachment wire,
+  actual tool-read bytes and subsequent request. Keep Submit ID/sequence
+  privately through the authorized claim join. Mask private paths in all
+  projections and withhold ambiguous caption boundaries as above. Track
+  known IRC events, admitted sequence references, nested input/steering,
+  reminders and host tool context through the same complete producer
+  capture, including renewals. Suppress chat, reminders and private output
+  from rollout. Keep `irc_read` independently admitted. Unknown or uncovered
+  context holds. Neither attachment nor IRC metadata supplies authority.
+* **5, Web.** Reuse Queue and exact-turn Steer and their own receipts.
+  In `snajpagent_{writer_claim,stop,direct}` support both qualified owners,
+  including Stop while policy is pending. Under destination EX use
+  `stop.Store.ReadSettled` for fresh explicit Send/Resume. Verify the
+  original target, idle cut and revision, reserve both IDs and retain
+  suppression of old work. Only a fresh Stop against proved later work
+  may replace that settled slot by full-record compare-and-swap in
+  `snajpruntime/stop`. An old retry never targets a successor. Uncertain
+  outcomes stay held. Preserve drafts and held queues. Recheck current
+  idle W, grants and selectable `protected_direct_revision` at issue.
+  No downgrade or inference of a receipt from the page.
+
+In the existing native history/goal and Go/shared cases exercise first
+tool cycle → queued edit and consumed steer → goal pause/Stop → explicit
+follow-up and cold page back. Include a split masked literal, lost proof,
+unchanged idle work counts, stale edit, opt-in loss, two-goal exhaustion
+and a child idle through first attach. No provider calls from reads.
 
 **One live projection, implementer0 on `b80452fa`.** Give passive
 viewers of the same live owner the last protected direct input while the
@@ -3845,50 +6580,82 @@ ordinary Codex/Pi dispatch and fixture-only literal mode. No browser grant.
    A process-local gate covers only its own grant. Keep installed delivery
    disabled for any authority that can revoke outside this ordering.
 
-**Local HTTP publication correction.** At `b63a156ff904676e834bb5fd4bbaf54c2ff52a66`
-the [shared handler](https://github.com/aither64/codex-web/blob/662375a6/conversation/handler.go#L207-L209)
-defers `Release` and ignores the JSON encoder's write result. Small pages
-can remain in both Go buffers until `finishRequest`, after the current
-release and deadline reset. Change only the protected path in
-`portal/internal/web/snajpagent_history_linux{,_test}.go`. Keep the
-shared renderer, literal fixture, ordinary backends and grants unchanged.
+**Local HTTP publication correction.**
 
-* Support the portal's bodyless HTTP/1.x GET on `http.Server.Serve`.
-  Refuse a request body or transfer coding before admission. Go can drain
-  an unread body on first output, outside a write deadline. Require real
-  `SetWriteDeadline` and error-reporting `FlushError` on the transport
-  before exposing rows. Account for the transparent `readDiagnosticWriter`
-  in the mounted handler. An opaque buffer or a bare `http.Flusher`
-  cannot supply this proof. Unsupported paths return a no-store hold
-  without writing protected data.
-* Use the existing request-local deadline callback to arm a protected
-  writer at final admission. Retain the earlier of the request deadline
-  and five seconds. Record write errors and short writes through the
-  actual response chain. In the admitted target's deferred `Release`,
-  **before** unlocking publication, unpinning or dropping runtime and
-  transition SH, synchronously finish both buffers via `FlushError`.
-  Guarantee cleanup once even on abort. Clear the deadline only after
-  successful flush. This commits the body through the local Go server
-  connection. It says nothing about proxy delivery or client receipt.
-* On failed write or flush, keep the connection unwritable. Expire the
-  write deadline under the gate, never reset it and abort with
-  `http.ErrAbortHandler`. Do not send an error page or continue normal
-  completion. Go 1.26.6 `net/http/server.go:1714–1747,1893–1912` skips
-  `finishRequest` on panic but `conn.close` still calls `finalFlush`.
-  Use the actual `response.FlushError`, which also flushes the lower
-  buffer on upper failure. A connection write error sticks in
-  `bufio.Writer` (`bufio.go:635–655`). The expired deadline also fences
-  late output. An abort alone cannot establish that fence. Previously
-  transmitted bytes cannot be recalled.
+One Web owner can start on isolated `f96dc280` with tracked codex-web
+`438dea11`. Keep the common transport and POST staging once in
+`portal/internal/web/snajpagent_history_linux.go`, with Send's lifetime
+in `snajpagent_direct_linux.go` and adjacent tests. Then replay the two
+unmounted provider files from `64ed3292` and fold their adaptation into
+that delta with temporary `93424543`. After 5's `994abb13` Web join,
+reconcile once on its accepted head, preserving its admission checks.
+Keep the common fix independently usable without provider. No shared
+handler, pin, peer access, server, literal fixture or ordinary route changes.
 
-Exercise the mounted handler with a real buffered HTTP/1.x server over
-`net.Pipe`. Block the server connection's actual write of a sub-buffer
-two-row page. Require grant replacement or close and both EX probes to
-remain excluded, and the pin to remain open, until success or bounded
-abort. Test no reader until after timeout and connection cleanup, short
-write, error, unsupported writer, revoke-first zero rows and repeat
-success. Verify no protected bytes drain after release. Recording
-`ResponseWriter.Write` alone does not exercise this boundary.
+* **Bound refusal too.** Once `dispatchSnajpagentHistory` selects the
+  private path, on an identified lead landing and at provider entry, cover
+  every early exit before output, including missing grants. Go 1.26.6
+  `net/http/server.go:1382–1434,1666–1670,1904–1909` can drain on
+  headers or close the original body even on abort. That Close can
+  read up to 256 KiB (`transfer.go:971–1009`). For an unread or failed body set
+  `Connection: close` and expire the terminal read deadline before
+  rejection or abort. Leave it expired through cleanup. Bound even
+  fixed no-store errors on write through flush or server completion.
+  Refuse any Expect reaching these handlers before Read, which can
+  synchronously flush 100 Continue (`server.go:939–953`). Go handles
+  other expectations before dispatch. Keep GET bodyless. Stage only
+  eligible fixed-length POSTs without transfer coding, once before
+  resolver locks, at most 121,024 bytes. Reset the read deadline only
+  after exact length, EOF and successful close. Never wait on an
+  unfenced Close. No resolver, claim or effect on ingress refusal.
+* **Frame admitted JSON once.** Both pins use `conversation/handler.go`
+  blob `14bca008`. Its `writeJSON` ignores encoder errors. On Go 1.26.6
+  `encoding/json.Encoder.Encode` issues one Write including LF. For
+  admitted page and Send results delay forwarding status until that
+  Write. Set Content-Length from the slice before the real WriteHeader,
+  without copying or encoding again. Provider already has the bytes.
+  Preserve no-store and diagnostics. Forward the frontier only with
+  its successful page. Forbid trailers, transfer coding, missing or repeated
+  output. Keep each producer's own bounds. `FlushError` drains both
+  buffers but `finishRequest` can still emit a zero chunk after release
+  (`server.go:408–422,1467–1494,1661–1664,1714–1724`). That is framing
+  alone. Multi-write landing and dashboard templates still require all
+  protected bytes flushed under admission. Never buffer the whole index.
+* **Retain custody.** Support HTTP/1.0–1.1 on the real terminal or
+  through `readDiagnosticWriter`. Write through the wrapper. Require
+  working deadlines and terminal `FlushError`. Refuse HTTP/2, opaque
+  buffers and bare Flush before protected work. Use available deadline
+  controls even on denial. A wrapper hiding read control cannot bound
+  server cleanup and must stay outside the supported path.
+  Give each stage or publication one budget of five seconds or the
+  earlier caller deadline. Interrupt blocked I/O on cancellation by expiring its
+  deadline. Keep history's final grant, pin and SH locks through
+  `finish` in Release, Send's publication and destination locks through
+  `finish` in Unlock before Release. Use Send's `op.ctx` for output.
+  Its dispatch children cancel before Unlock. Stop or join cancellation
+  and recheck before clearing a successful deadline or unlocking.
+  Re-expire if cancellation raced a reset. On loss during output,
+  short write or flush error expire writes and abort with
+  `http.ErrAbortHandler` under admission. Release once by defer.
+  No second reply or retry. Panic still runs `conn.finalFlush`.
+  Bytes accepted locally cannot be recalled. Client receipt remains unknown.
+
+Extend the Go 1.26.6 `internal/web` normal and race controls with
+`-mod=readonly` and `-run '^TestSnajpagentProtected(History((Mounted)?HTTPTransport|PrivatePagingFlushAndCancel)|DirectHTTP)'`,
+then `^TestSnajpagentProviderPublication` with the override.
+Reuse `protectedHistoryPipe` and real `http.Server.Serve` over `net.Pipe`.
+Withhold body bytes across bad scope, no grant, a 121,025-byte declaration,
+chunked ingress and Expect. Include keep-alive and close, a nonreading
+peer and a short caller deadline. Prove bounded server close without
+client rescue, no 100 and zero work. Stall accepted staging and cancel.
+For small and multi-buffer replies record **every** connection Write
+through close, including after handler return. Check exact length,
+no chunking and no late write on successful JSON delivery.
+Block the last write and probe the applicable locks, grant replacement
+and pin. Cover cancellation, earlier timeout, short/error, unsupported
+writer, revoke first, repeat success and passive recovery after loss.
+Count one producer and no extra native work. Repeat affected controls
+on the joined caller before review.
 
 **Positive fixture and stopping point.** The [current gateway INI](https://github.com/aither64/dev-workspace/blob/c461e526/portal/internal/snajpruntime/providerconfig/config.go#L90-L115)
 omits `exact_token_count`. Native defaults to auto and requires explicit
@@ -4059,71 +6826,256 @@ on the third. This unit needs no reader, marker, migration or
 
 **Live source and fallback proof for [explicit selection](#exact-idle-selection-of-the-primary-provider-model-and-effort).**
 Keep one opt-in and one repeated reader. The original fixed-source owner
-keeps its existing capture lifetime. After the two-key proof, extend
-`src/app.c`, `app_internal.h`, `app_provider.c`, `provider.{c,h}` and
-`secret.{c,h}` for the opted-in live chain only.
+keeps its existing capture lifetime.
+
+**First subscription primary, fallback off** (reference `80f91be4`).
+After the reviewed two-key change, first commit a control in
+`tests/test_history_helper.py`. Let `managed_new_frontend` use `TRANSPORT`
+with only `protection_scenario`'s two loopback base overrides added to
+its clean environment. Prove the existing committed two-key launch and
+mixed-profile refusal. Keep PTY, FD 3 READY/EOF and both digests.
+`start_managed` bypasses this launch. The override covers both providers.
+
+Correct the held mixed change (`87aa3968`) as one unit in `src/app.c`,
+`app_internal.h`, `secret.{c,h}`, the Responses path below, regressions
+and affected references. Keep the initial key and frozen menu. Only slot
+two may be literal `codex`, ChatGPT at `SNAG_CHATGPT_BASE`, no key, pinned
+auth directory. Bind the nonempty account for the owner's lifetime from
+attached `auth_state` via offline `snag_auth_load`. Before READY require
+`snag_auth_config_check` on the gateway and a complete checked seed with
+no unresolved sources. For this bounded seed borrow retained provider and
+tool snapshots from `snag_auth_config_open` through `copy_secret` alongside
+the subscription credential. Refuse missing snapshots without resolving
+again. Clear temporary tokens immediately. After candidate
+auth open and before network changes or swap (`app.c:3709–3746`), reject
+unavailable or different subscription snapshots even with the key active
+and identical INI. Keep the old configuration. Require that same usable
+account at subscription selection (including no-op), app acquisition and
+actual use, even after protection loss. Cover setup reacquisition and the
+pre-body 401 replacement before sending. Reuse attached-state renewal's
+same-account checks (`auth.c:608–664`, `auth_http.c:218`). No disk probe
+or new login rule. Account failure blocks that dispatch.
+
+Keep both live texts withheld, skip key tail comparison and preview arming.
+On **every** mixed turn require final `direct` after transport, one plain
+final, no auxiliary output, continuation, refusal, retry or correction,
+and both masked fields before appending any proof (`app.c:7852–7880`).
+Require the exact durable close to advance. Preserve the older first-turn
+reader and both ordinary and two-key writers.
+
+Current-request masks miss earlier values. Carry the mixed-owner fact
+through `app_provider.c` and `provider.{c,h}` on the existing connection,
+independent of capture or preview, including on key return and after loss.
+Omit request and response body diagnostics at source (`provider.c:925–946`).
+Keep parsing, controls, retry and policy decisions. Emit only fixed local
+reasons, recognized disposition fields and numeric facts for failures.
+Exclude provider text from protocol/wire diagnostics, retry notices,
+HTTP and stream errors, policy and capacity journal details and terminal
+notices. Preserve ordinary diagnostics, semantic output, raw context,
+input pumping and provider wire. No new option, catalog or fallback.
+
+For mixed HTTP/SSE failures (`8f7580bd`, `provider.c:2110–2146`) carry one
+private SHA-256 key in the failure result only for a nonempty tuple. Hash
+the three NUL-delimited bounded fields as ordinarily compared (code, type,
+message with existing request masking), then wipe the mixed message buffer.
+Only `turn_retry` remembers the previous key under the same code/type gates
+and reset (`app.c:7790–7808,8081–8086`). Its presence in the current result
+also preserves message-only rejection in `app_compact.c:145–155`. Keep it
+out of diagnostics and events, including the capacity event's message.
+In separate loopback controls with retries enabled, distinguish A/A from
+A/B/B at fixed code/type. Extend `test_provider_transport.c` for both
+failure sources. Check message-only vs absent facts at the Responses
+compaction decision before both outcomes can become the same exit error.
+
+On one owner prove gateway `/v1/responses` → subscription `/responses`
+(pre-semantic 401, one `/oauth/token`, identical body with renewed bearer)
+→ gateway. Check headers, exact plain prior pairs, zero selection traffic,
+no count, catalog, program or automatic retry and six masked rows warm
+and cold, including split old and new echoes on return. Keep the encrypted
+include request. Require one plain final and empty continuation throughout.
+Exercise real first-answer reasoning plus final, and refusal, each followed
+by a clean turn with no warm or cold extension. Exercise active and dormant
+same-INI account replacement or loss, same-account renewal after disarm
+and zero wrong-account sends. Echo a synthetic earlier bearer in short
+gateway errors after return in normal and verbose modes. Check diagnostic
+and journal absence and unchanged dispositions. Keep the predecessor
+control independent.
+
+In `managed_new_frontend`, separate expected refusal from omitting FD 3.
+Missing login/account, unresolved gateway and seed overflow each need a
+valid report stream, zero bytes then EOF, nonzero exit, no traffic and an
+empty `sessions/` created by `store.c:159–165`. Keep bad-FD coverage.
+From fork, receiver loss on either custodian report (`P` or `S`) must enter
+or continue unconditional cleanup. Record reaps before reporting. Exercise
+both failures with the writer constructed. The dedicated subreaper drains
+only its children and adoptees by pidfd and waitpid until `ECHILD`, under
+the existing deadline. No process-table search or dependency on READY.
+
+**Legacy launcher cleanup, separate test commit.** After the reviewed
+plain change (`9cccaaaf` if cleared), touch only `tests/test_history_helper.py`.
+On Linux run each `start_managed` bootstrap under the existing per-launch
+`ManagedFrontend` subreaper. The launcher exits zero while its writer lives.
+Preserve `--internal-session-owner`, argv, environment, PTY and collision-safe
+FD 3 report and FD 4 master mapping. Close spare copies after fork. Own the
+child from spawn through status setup, READY, View and bind failures.
+Register cleanup before reading READY. Keep normal quit and zero exit.
+On every unwind close control and join before root removal. Only the
+custodian reaps its own children and adoptees through `ECHILD` (8 s drain,
+12 s parent wait). Fail on timeout or nonzero status. Keep non-Linux
+launches and managed New's controlling terminal and fault cases intact.
+
+Preflight the executable, transport and `tests/test_store` for focused runs.
+Inject a reader exception after rotation reaches the held refreshed reply,
+before quit. Release the reply on unwind and require the original error
+and that exact custodian's successful drain. Keep the normal rotation and
+one two-key PTY control. Never run the failing predecessor uncontained.
 
 * **Redaction lifetime.** A later call can echo an earlier bearer.
   `snag_auth_read` can replace it before setup, the transport can reacquire
   and refresh it on a pre-body 401, `provider_models_list` drops its set
   and the turn loop frees each cycle's capture. No existing request owns
   the union. Retain only distinct additional applicable credential values
-  in an owner-private `snag_secret_set`. Capture at app acquisition, actual
-  setup and every replacement before use, including failed primary,
-  authorized program catalog and fallback. Require the same subscription
-  account across renewal, catalog and generation, and the bound endpoint
-  on each leg. Borrow unchanged config snapshots and the
+  in an owner-private `snag_secret_set`. Capture at app acquisition before
+  setup can replace it, then at setup and every replacement before use.
+  Join the checked `protection_out` at close. Later stages must also cover
+  failed primary, authorized program catalog and fallback. Require the same
+  subscription account across renewal, catalog and generation, and the
+  bound endpoint on each leg. Borrow unchanged config snapshots and the
   current checked transport set. Move or copy each extra value once.
   Use one combined matcher over complete original fields before conversion,
   clipping and rescan. No authentication use, token store, refresh-token
   collection, log, digest, record, view or helper export of this set.
-* Bound each literal by `SNAG_WIRE_SECRET_MAX` (16 KiB) and charge retained
-  bytes including terminators and pointer storage against
-  `SNAG_WIRE_BODY_MAX` (2 MiB). Check before allocation. Include merge,
-  matching and rescan in the existing five-second projection budget,
-  excluding network waits. Work follows new captures and current request
-  bytes against that bounded set. Never reread earlier requests for masks.
-  No eviction. On missing capture, ambiguity, invalid bytes, overflow,
-  timeout, reload or loss of this lineage, withhold the suffix and clear
-  its tail. Erase owned values with `snag_secret_set_free` on loss and
-  teardown. Projection failure never retries or changes a provider call.
+* Keep `SNAG_WIRE_SECRET_MAX` (16 KiB) per literal. Only the retained mixed
+  set charges distinct bytes, terminators and allocated pointer capacity
+  against `SNAG_WIRE_BODY_MAX` (2 MiB). Validate and deduplicate borrowed
+  values, then check total growth before copying or reallocating. Keep
+  ordinary ephemeral tool and provider sets unchanged. Debit one five-second
+  monotonic allowance per prospective pair across local capture (seed once),
+  merge, validation, existing matcher, clipping and rescan. Exclude network
+  and renewal waits. Check inside loops and at completion. Pass the remaining
+  deadline to both projections without restarting it at `app.c:7860`.
+  Prove exact fit, duplicate at capacity without allocation, overflow and
+  exhausted budget in existing C fixtures. Include duplicate provider and
+  tool snapshots at capacity in `tests/test_tools.c` and ordinary repeated
+  references alongside enough distinct values to exceed 2 MiB.
+* On incomplete capture, invalidity, timeout, reload attempt, uncertain
+  append, other permanent ineligibility or unproved completed pair, clear
+  the tail and erase the union once with `snag_secret_set_free`. Stop all
+  further retention. Preserve deferred notification outside admission.
+  Normal input temporarily clearing `armed` keeps the union. At committed
+  `response_started`, disarm every mixed `!direct` before transport, even
+  when `!clean` (`app.c:7543`). With loaded `AGENTS.md`, check erasure at
+  dispatch in the transport fixture and preserve the original request. Cover early
+  teardown and prove no regrowth. No eviction or historical rereads.
+  Projection failure never retries or changes a provider call.
   A viewer restart may rejoin the same owner. A resumed writer cannot
   restore this set from current login, ledger or receipts. Read previously
   proved bounds under independent custody only. No rearming across a gap.
-* **Scope.** Require the full admitted direct request on every leg,
-  count off, exact retained context and unchanged framing. The subscription
-  request asks for encrypted reasoning. `context.c:append_response_items`
-  can reinsert it with a structured assistant item only in the same
-  continuation scope. A plain-pair fixture cannot establish that case.
-  Before admitting it, join the existing `snag_response_continuation_valid`
-  records, order and item identity to the actual projection at that
-  append, including cache reuse. Match the sole visible final text to the
-  covered pair. Require the ordinary text-only projection across scopes.
-  Never publish private continuation. Unknown context, compaction, tools,
-  extra output or correction hold. Keep live text subject to the same
-  source union at emission, including return to a static key. The current
-  `bind_first_preview` requires a retained API key. Until the actual
-  attempt can bind the full set, expose only the preceding cut and pending
-  metadata. Never reuse a preview across attempts. Recompute the final
-  pair against the complete union at close.
-* **One fallback.** On this option apply `start_turn_fallback`'s strict
-  Daybreak gate to every configured fallback. Require an unambiguous
-  explicit availability failure (502/503/504), no policy signal on any
-  attempt, no model output or effect and a distinct authorized target.
-  Keep policy/refusal and authorization failures terminal. Guard the
-  earlier automatic clarification branch too. Disable automatic transport
-  and turn retries for this fixture. A pre-body 401 renewal stays on the
-  same account and supplies no fallback permission. Preserve native account-bound
-  program verification and one-call return to primary. No self-fallback,
-  downgrade, additional credential probes or new routing engine.
+* **Automatic compaction (`9cccaaaf`).** For VM mixed owners only, expose
+  `app.c`'s existing `managed_subscription_protection_lost` internally via
+  `app_internal.h`. In `app_compact.c:37–50`, once `compaction_started`
+  data exists, call it immediately before attempting `snag_session_commit`.
+  This bypasses the normal event writer. It covers uncertain append, UI
+  failure, pre-response fitting, hard-budget and rejection recovery, and
+  proactive compaction after the protected close (`app.c:8191–8193`).
+  Preserve account checks, request credentials and compaction behavior.
+  No loss on local sizing, count or empty prefix alone. No regrowth on
+  retry, interruption, completion or return to idle.
+
+  In the test transport build check permanent ineligibility, failed
+  protection, zero local time and a fully freed set before the dispatch
+  split (`app_compact.c:473–478`). The direct Responses summary bypasses
+  the main request probe. In `tests/test_history_helper.py` pin a masked
+  pair below threshold. Keep estimates below it and have the next plain
+  reply report input at threshold. Require protected close then proactive
+  start and hold the one real gateway summary on loopback. Check warm and
+  cold reads at the unchanged earlier bound and empty `unsupported` holds
+  through start and after completion. Release the reply on unwind. Manual
+  `/compact` already disarms and cannot prove this cut.
+* **Scope, after the plain release and before fallback** (`62163ac3`).
+  Extend only the mixed owner's protection in `src/app.c`,
+  `app_internal.h` and the repeated reader in `history_helper.c` together.
+  Keep count off, full direct framing, both live texts withheld and
+  final masking against the complete source union. Allow one assistant
+  `final_answer` with the subscription's native reasoning records.
+  `responses.c` takes the terminal snapshot. Validate its ordered
+  `{before,item}` array with `snag_response_continuation_valid`.
+  Keep only the pair ordinal, terminal sequence and position in
+  `snag_context_capture_seam`'s recent events for each such completion.
+  Match the committed turn, response, scope and item before v3. Advance
+  coverage only after acknowledged projection and matching close.
+  Never retain borrowed pointers across commits or rescan the journal.
+* In `direct_protection_request` compare the actual `create_request.input`
+  with those sources on cache hits and rebuilds. Follow
+  `context.c:append_response_items` exactly. Equal continuation scope
+  (provider, base URL, upstream model, auth and account across renewal)
+  requires every private item unchanged at positions 0 or 1 around
+  the completed assistant message with its provider item ID, final phase
+  and sole `output_text`. Other scopes and empty groups require plain
+  text without upstream IDs. Feed the same raw user and final strings
+  into the existing pair digest in both forms. Missing sources, unknown
+  framing, tools, extra output, correction, retry, compaction or rebase
+  end suffix coverage even on switch-back. No rearming from replay.
+  Future previews still require the complete union at emission and
+  cannot carry across attempts.
+* Relax the later continuation refusal only for `protected_pairs`.
+  For these turns match `response_started`'s serving tuple to the
+  selected input. Reuse validated binary replay, fragment, adjacent
+  v3 and exact close checks. Only the writer witnesses the actual
+  request and account. Keep first v2, `direct=2`, old-reader holds and all
+  formats unchanged. In `tests/test_history_helper.py` first show the
+  plain release holds. Prove gateway → subscription twice → gateway →
+  subscription on one owner, with same-account renewal, distinct private
+  canaries before and after the final, exact requests and ten masked
+  rows warm and cold. Check cached reuse and scope rebuild. At the
+  request verifier omit, substitute, reorder or inject foreign items
+  with identical visible text. Require a hold through the next clean answer.
+  Require no private payload in terminal, diagnostics, views, receipts
+  or either history path. No extra calls or change to ordinary replay.
+* **One fallback, after structured continuity** (`0c6452fe`). First
+  prove two transport facts without enabling fallback. In
+  `src/provider.c:classify_non2xx` distinguish a complete, strictly parsed
+  HTTP 502/503/504 from a retry sample, partial transfer or stream error.
+  Reuse `responses.c:explicit_availability` for one unambiguous error.
+  Reject competing envelopes before nested error precedence can hide
+  policy or authorization denial. Keep ordinary classification unchanged.
+  In `provider.{c,h}` thread optional `protection_out` through the existing
+  Daybreak call into `provider_models_list`. Its context currently frees
+  the catalog set. Return it through `provider_ctx_finish` even on failure.
+  Test both facts in the existing response and transport fixtures.
+* Then join `app.c`, `app_internal.h`, `app_provider.c` and the repeated
+  reader. Only the opted-in mixed launch may add a frozen literal
+  `codex/model/effort` from its authorized rows. Keep aliases, inferred
+  defaults, cache authorization and edits out. Stop policy and authorization
+  denials before automatic clarification. In `start_turn_fallback` require
+  the key primary's first clean failure above, no preceding attempt,
+  policy, semantic output, tool activity, effect or new input. Disable
+  automatic transport and turn retries for the proof. Never fall back
+  from the subscription, even to another model. A selected subscription
+  gets neither catalog nor program. Only explicit `fallback_daybreak`
+  on the fallback invokes `snag_app_prepare_daybreak`. Require the fresh
+  official account catalog's unique listed upstream model, effort and
+  advertised program before measuring the final request. Never downgrade.
+* Merge the failed primary before cycle cleanup and the catalog capture
+  before leaving setup, including errors. Protect diagnostics with the
+  prior union via `protection_in` or omit them. Check the original nonempty
+  account at setup and pre-semantic 401 renewal on both subscription
+  legs. Renewal permits only the same request. Catalog failure uses
+  `fail_daybreak_setup`
+  before a second `response_started`, with no generation or pair. Preserve
+  interruption and discard the candidate on control or recovery. Consume
+  one override at dispatch. Apply the structured check to each actual
+  serving scope, including return to primary on the next call. Never
+  copy the failed request or replace the selected defaults.
 * In the writer and `src/history_helper.c` allow exactly cycle one's
   same-turn `response_failed` with empty `partial_public`, no fragments,
-  retry, policy or new input, then `turn_fallback_started`, distinct
-  cycle-two `response_started` matching that tuple and the usual proved
-  output, adjacent projection and close. Check both request projections
+  retry, policy or new input (`turn_retry_attempts=1`, `retry_count=0`),
+  then `turn_fallback_started`, distinct cycle-two `response_started`
+  matching that tuple and the usual proved output, adjacent projection
+  and close. Check both request projections
   and serving sources. Keep the candidate private across the two acknowledged
   transition events. Narrow the writer's event and cycle guards only for
-  that sequence. Keep both response IDs unique. Only the successful
+  that sequence. Reserve both response IDs in the pager. Only the successful
   response supplies an assistant row. Keep the original input once and
   the selected primary for the next turn. Failure text cannot prove HTTP
   eligibility. The qualified writer checks it before dispatch and only
@@ -4133,12 +7085,18 @@ keeps its existing capture lifetime. After the two-key proof, extend
 Extend the native rotation case in `tests/test_history_helper.py` and
 `tests/test_daybreak_fallback.py` with isolated loopback fixtures.
 Echo retired and current synthetic values in later inputs and outputs,
-including on return to the gateway. Exercise pre-body refresh, catalog
-rotation, overlapping and split values, missing capture, overflow, cold
-helper, owner loss, cross-scope continuation, denied and ambiguous failures,
-one eligible fallback and a successful next primary call. Assert exact
-request counts, endpoint isolation, zero extra rows and no literal leaks.
-Keep integrated account verification separate.
+including on return to the gateway. On catalog 401 issue a synthetic
+30-second bearer. The 60-second renewal window replaces it at generation
+setup without sleeping. Assert the catalog-only value is masked. Exercise
+generation 401 separately, changed account, policy then availability,
+overlapping and split values, missing capture, overflow, cold helper,
+owner loss, cross-scope continuation, conflicting errors and catalog
+failure. Fail a selected subscription with the same eligible 503.
+Require only the gateway failure to switch. Check exact calls, final wire
+digest, one pair, no literal leaks and the next primary body without
+subscription items or program. Keep `test_model_fallback.py` and ordinary
+Daybreak tool-return controls unchanged. Keep integrated account verification
+separate.
 
 **One additional request on the private `protected` pipe.** A read-only
 client can page long completed exchanges without credentials or repeated
@@ -4769,7 +7727,105 @@ and observe cancellation outcome separately from intent. Keep ordinary
 terminal and older SV/1 behavior compatible. Portal Stop remains gated
 until native goal pause and actual interruption are composed.
 
+**Installed Queue and Steer, 5 with 3 and 4.** Use the scoped composer,
+queue list, editor and delivery feedback. In `codex-web/conversation`
+keep `POST message` with `InputDelivery` and `Send` for `followUp`
+(enqueue) and `steer`. Add optional `BackendTarget.LookupDelivery`
+with `LookupSend`'s signature for those exact text-only retries. Reject
+files before preparation on this path. Use `GET queue` and `QueueRead`
+with opaque entry IDs, protected text or withheld and optional `editable`.
+Add opt-in `POST queue/mutate` with
+`{action,queuedSubmissionId,clientUserMessageId,retry,message?}` for
+`edit` (message required) or `withdraw` (absent). Bind separate
+`QueueMutate` and `LookupQueueMutation` to the same typed request and
+`SendResult` feedback. Require the exact attempt in a 202 receipt.
+Only Steer has a target turn. Preserve legacy Queue, DELETE and start.
+Save each attempt before POST. Check delivery only on explicit retry.
+Never fall through to a sender, upload, auto-replay or queue start.
+
+* In `web/snajpagent_{history,direct,stop_activity}` extend scoped
+  HTTP/1 staging, opener, locks and publication. Require the paired
+  `ManagedSessionV1` and request-bound `CheckOperator`. Admit queue
+  visibility and passive lookup independently of each write action.
+  Fresh effects require write mode, current action authority and the
+  applicable enrollment check. On admitted `GET activity`
+  offer `X-Workspace-Queue-Frontier` and `X-Workspace-Steer-Frontier`
+  independently of Stop. Return the chosen value as
+  `X-Workspace-Send-Frontier`. Use the current HMAC key with separate
+  domains over grant, epoch, binding, owner, settings and settled Stop,
+  plus the observed active turn for Steer or the exact queue tuple for
+  an entry ID. Compare afresh under destination EX and one controller.
+  Streaming W may advance. Never substitute the latest turn or ordinal.
+* In `inputdelivery/managed_linux.go` use the provisioned v2 store and
+  `ManagedComposer = "composer"`. Same key as Direct with this kind,
+  exact session, lead, conversation incarnation and a fresh browser ID
+  per action. Check both kinds before live preconditions and reciprocally
+  on insert. Freeze `ComposerAction`, owner and receipt, binding,
+  selection, settled Stop, generation, observed W, wire and digest
+  (empty wire only on withdrawal), entry tuple or Steer-only `TurnID`.
+  Allocate an independent native 32-hex ID under `managed_native_claim`.
+  Check New, both current and retired Stop IDs and pending selection
+  separately. Keep both selection indexes unchanged. No schema change.
+  Only the issued CAS winner dispatches. Save Pending before waiting.
+  Recover against the original owner and exact saved intent without
+  requiring a current offer, queue entry or active turn. Missing or
+  uncertain evidence stays held.
+* Require the original request, matching operation and positive sequence
+  for `future_turn_queued` via `Queue` and `AwaitReceipt/LookupReceipt`,
+  or `steering_added` via exact `Steer` and
+  `AwaitTurnReceipt/LookupTurnReceipt`. Neither uses Direct's W+1
+  `input_received`. A v4 group proves consumption separately.
+* **3, SV/1 and 5, sessionview.** Add optional
+  `queue_read {session,instance,after}` (0 then last enqueue sequence).
+  Return `queue_page {status:"ok",session,instance,watermark,armed,entries,more}`
+  with bounded FIFO pages of `{queue_id,queue_seq,text_seq,text,editable}`.
+  Use the owner's pending IDs and checkpoint creation and latest text
+  sequences. Require one coherent cut, strict progress and the existing
+  response budget. Text is protected or null. Allow editing only complete
+  unchanged plain text. `queue_mutate {generation,id,session,instance,
+  action,queue_id,queue_seq,text_seq,text?}` compares that pending tuple
+  under the controller lease through append. Reject stale, consumed
+  or terminal-edited targets. Use the scoped Direct result and passive
+  lookup grammar with operation `queue_mutate` and expectation
+  `{session,instance,generation,action,queue_id,queue_seq,text_seq,text_sha256?}`.
+  Text and digest only for edit. Commit one `future_turn_edited` or
+  single-ID `future_turn_cancelled`. Preserve drafts, FIFO and holds.
+* Require absent or settled Stop for fresh work. On managed Queue check
+  under control and at append that active input cannot arm a paused
+  backlog or clear suppression. A queue mutation or Steer receipt alone
+  cannot roll Stop. **4** adds `ReadComposer` beside `ReadDirect` via
+  `readLifecycleAttempts` over the same bounded indexed TEXT/BLOB
+  alternatives. Keep Team predicates separate. Validate every matching
+  attempt and proof against the original owner and cut, including terminal
+  refusal. Hold unresolved issues and pending native queue or steering
+  at prepare. Retire only proved unissued work under exclusion. Preserve
+  claims through Delete and exclude incompatible readers.
+
+Cover changed target, paused queue, terminal contention, stale edit,
+lost replies, cross-kind reuse, later Stop, archive and cold lookup in
+the existing handler, browser, store and SV/1 cases. Preserve Codex.
+
 #### Idle direct Send on the original lead
+
+**Installed callers after Add.** For Direct, attachments, Composer,
+Stop/activity and same-lead plan issue, pass the [held lead proof](#one-managed-member-and-its-first-formal-assignment)
+through readiness, claim and lookup callbacks. Hold transition SH,
+runtime SH and Team SH once, then conversation EX on
+`(slug, sessionIncarnation + "/" + leadIncarnation)`. Report,
+Communication and IRC targeting that lead must use the same lock.
+Keep existing stronger exclusions and independent grants. Plan transfer
+uses the source proof under its ordered locks and separate New admission.
+
+Bind fresh offers to the current binding revision. Keep Direct and
+Composer intents, Stop targets and provider scopes at the proved lead
+revision r3 with the exact issuing owner. Inventory checks the same
+prefix and issuer. Resolve saved keys first under read or recovery
+authority against the original selector, wire, generation and claims.
+No new offer, reissue or retargeting on lookup. Add and Ready cannot
+roll Stop or clear suppression. Preserve both current and retired IDs,
+the settled cut and same-owner later-work proof. Cover absent roster,
+Add then Ready across a lost reply and settled Stop, partial publication,
+competing lead writers and stale-owner refusal in the existing cases.
 
 **Native admission, implementer4 on `deae1493`.** Ordinary
 [Submit](https://github.com/vpsfreecz/snajpagent/blob/267c07a6/src/app.c#L7723-L7777)
@@ -4931,29 +7987,150 @@ and attach closed to schema 3 while assembling the independent units.
    default native `a7c2d628` and the first guest's `16605a93` lack this
    pair. Use one exact reviewed native input with repeated writing and
    paging for the final app, probe and guest. Qualify attach separately.
-3. **Installed Web join, implementer5.** After private paging and Send
-   on `b1220c30`, wire `snajpagentHistoryServices` in
-   `web/snajpagent_history_linux.go`. Both qualified modes require
-   [cold admission](#one-durable-managed-delivery-record), the canonical
-   registered audience and committed original Ready lead. Enable paging
-   and scoped `LookupSend` in both. Retain explicit status recovery
-   without a composer in read mode. Only write supplies `admitSend`,
-   Newest selection and fresh Send, each rechecked under current action
-   policy. Keep legacy two-row access unchanged. A page grant alone
-   authorizes no POST. Resolve the request-local lock owner **after**
-   staging bytes and **before** the shared handler copies capabilities.
-   Its `Lock` rechecks the held chain through publication. Release before
-   retirement cleanup. No extra idle observation, polling or store open
-   per rendered row. Enable schema 3 last with both action paths present.
+3. **Installed Web join.** The command supplies the frozen
+   `SnajpagentNewServices` below. Web owns both private policies and
+   the opener. No new exported grant or browser input.
+   * **New, implementer3.** Independently on `63909fdc`, finish
+     `web/snajpagent_new_http_linux.go:composeInstalledSnajpagentWebNew`.
+     For paired write bind `runtime.managedPolicy` to the exact plain
+     gateway New receipt and `openProvisionedDelivery(ctx, gate)` to
+     `OpenProvisionedManaged` with Config's user state root, registered
+     name, canonical workspace and caller's Gate. Reuse the paired
+     `snajpagentWebCapability`, handoff and worker checks. Preserve
+     `TestPairedNewSplit*`, including the fresh issuance decision after
+     unlocked discovery fails. Read retains status, original issuance
+     lookup and proved tracking repair. Preserve schema 2.
+   * **Send, implementer5.** Correct `b1ada8d1` on `994abb13`. Keep
+     `snajpagentHistoryServices`'s paging, production native defaults and
+     scoped `lookupSend` in both modes. Only write supplies `admitSend`,
+     a Newest frontier and fresh Send. Keep read's Check delivery without
+     a composer and legacy two-row access unchanged.
 
-After focused checks and review, use one additional registered HTTPS
-guest with the exact qualified app, closure and system generations.
-Prove [provisioning](#one-durable-managed-delivery-record), cold read
-then drained write. With no intervening restart or declaration
-change prove New A → Send A → New B with A's row retained → Send A again.
-Withdraw both writes to paired read under the same drained cutover.
-Reopen cold with fresh grants and re-attest **both** original owners.
-Recover the exact receipts with zero new effects. No Send-only option.
+**Final read after Send admission.** A current publication slot alone
+cannot attest the installed audience. Under the existing guards finish
+the potentially blocking action check before the final read. In the
+installed pair that read also verifies the frozen write mode when selected,
+the whole declaration, app and native target. Under publication RLock
+compare the original grant pointer, audience and recipient and check
+the original grant, request and shutdown contexts directly after the
+wait. For action also compare the frozen selection and Team exclusion.
+This is the decision point. A separate
+action that can expire during the read needs its original lifetime held
+or synchronous cancellation checked there. Otherwise withhold the action.
+No alternating callbacks or recursive publication lock.
+
+* In `snajpagent_history_linux.go` use the existing final pin observation,
+  decide frontier eligibility, then recheck the lead's read admission
+  including the pair before setting the frontier header.
+  Read loss withholds rows and frontier. Action-only denial keeps rows
+  without a frontier. In `snajpagent_direct_linux.go` put fresh
+  `checkAction` before the final `recheckLocked` and bound output through
+  Unlock. Withhold a fresh result on either loss.
+* In `snajpagent_direct_live_linux.go` cover the actual `live.checkAction`
+  passed to `DispatchClient` on both sides of Submit, beyond `live.admit`.
+  Preserve peer checks. Finish with current read after the action wait,
+  even on denial. Use `readAdmission`'s own short lock for the comparison.
+  Never hold it over the exchange. Read loss is a hold. Only isolated
+  action loss after the frame may retain a typed scoped witness under
+  renewed read, peer and Ready proof, with no Await or fresh success.
+* In write mode avoid waiting on Send to look up an original receipt.
+  `438dea11` copies capabilities before decoding. On already staged bytes
+  decode just the Go JSON `retry` bool as a restriction. True or uncertain
+  parsing suppresses fresh capability and skips the resolver action check.
+  Keep the shared strict decoder as sole dispatcher, fresh authorization
+  and its 403 intact. No second body read. In focused normal/race fixtures
+  withdraw read inside each last action check with the slot unchanged.
+  Assert no disclosure or frame, retained action-only behavior and unchanged
+  native observation counts. Block the action callback and prove a write-mode
+  retry completes with zero action calls. Cover escaped and duplicate keys,
+  malformed input, a lookup miss and a denied fresh request.
+
+Combine the accepted deltas once. `994abb13` already replays `47820ee5`
+on paging and Send `f96dc280`. Take only the New changes above `47820ee5`.
+Reconcile 5's separate [common HTTP correction](#first-protected-new-page-for-the-original-lead)
+from `f96dc280` with the corrected Send staging and real pipe controls.
+Provider adoption is independent. Carry the `56f75aa8` Starting change
+on `95b5a17a` once. Only then enable the paired
+[cold path](#one-durable-managed-delivery-record) in the private
+candidate. Prove both modes through `web.NewContext` and
+the actual handlers without injecting private policies.
+
+For this private guest take the `2bf6cd76` producer once via `8842e39e`.
+Reuse its consumer's locked Linux native
+`c5197ef755b31779b3c43e1f4b631ec5d0129dc3` for `snajpagentManagedNewRevision`,
+`snajpagentGatewayTurnsRevision` and `snajpagentTerminalAttachRevision`.
+The storage build omitted the last option. The inherited-FD client and
+fixture match `16605a93`. No native replay or new pin stream. Keep Go
+and assets at `438dea11` and use the joined app's existing host module.
+Require all three executed probes, markers and exact native link on that
+app. The separation fixture's `allThree` includes enrollment in place
+of Turns. After focused checks and review, use a separate
+`nix/tests/snajpagent-registered-https.{nix,py}`
+variant with `teamConfig = null`, the `ad514a8c` catalog fixture and
+distinct read and write specialisations. Drive the existing real switch
+by mode as well as schema. Prove [provisioning](#one-durable-managed-delivery-record)
+and cold 1 → 3/read → 3/write → 3/read. Within write, without a restart,
+prove New A → Send A → New B with A's row retained → Send A again.
+Keep both original owner witnesses across the drained withdrawal. Reopen
+with fresh grants, recover exact receipts and deny fresh actions with
+zero new effects. Keep the separate First New guest unchanged.
+
+**Paired guest source only, implementer1.** On `a51d0197` take the
+single `9e3cb312` helper change over their common `08bc8243`. Add a
+default-off case exclusive of storage-only. Reuse the registered driver,
+tmux, `offlineNative`, `originalLeadProof` and
+`snajpagent-first-protected-new{.py,-guest.py,.cjs}`. Keep both old
+cases and their inputs working. Evaluate both sibling targets and full
+declarations from the original system. Extend the offline sequence only
+after its one acknowledged create, switch and verify-read. Export the
+verified record identity and digest and database identity from that shell
+before reopening. Pin them with the same boot, registration, profile,
+app, helper, native link and lock names throughout. Allow ordinary SQL
+and WAL changes. Never register, select a profile or provision again.
+
+* Use the same drain and single-shell transition EX then authority EX for
+  each explicit mode switch. Compare source and destination, close both
+  FDs for activation and retain the offline timeout and failure holds.
+  After each successful cut release EX, restore the alias, prove a new
+  portal invocation, restore only prior triggers and coordinator, nginx
+  last. Prove authenticated read with no leads before enabling write.
+  For withdrawal replace the singleton checks with the exact two
+  slug/receipt bindings, locks, issuance and progress files, units and
+  original host and worker identities. In `drained-offline` admit only
+  those additional supervisors and detached writers by exact PID, start,
+  executable, argv and cgroup. Keep the other exclusions. Compare both
+  settled journals and idle W across withdrawal separately from immutable
+  custody. Observe outside EX only.
+* Keep the real New forms, running 202 and receipt-bound Ready 200 for
+  each slug. Bound the CLI contention check inside the existing 55 s
+  attach on A. Require 503 `message_not_sent`, preserved draft, unchanged
+  history and no dispatch. Detach and refresh Newest before submitting.
+  Capture each actual form POST to `/codex/conversations/<slug>/message`
+  with Origin, current conversation scope, opaque Newest
+  `X-Workspace-Send-Frontier` and `message`, `clientUserMessageId`,
+  `retry=false`. Require matching 202, then independently compare the
+  input event at prior W+1 and idle masked page and DOM. Expect four
+  ordered synthetic answers, A's stable 2/4/6 rows and B's own two.
+  Check A's first saved request after B. On cold read require rotated
+  scopes, no composer or frontier, both original New receipts and 202
+  for both exact Send lookups with fresh scope, saved frontier, ID and
+  text and `retry=true`. Old scope gives 404, fresh Send 403 and fresh
+  New the existing 503. No additional input, answer or owner.
+* Before assembly use only the offline zero-build render and declaration
+  comparisons for all three shapes, Python syntax, rendered ty/Ruff,
+  Node syntax and existing disposable guard controls for wrong mode,
+  pair or owner drift, extra writer and failed activation. No guest.
+  At the join select a paired version of the two
+  `test/snajpagent-cutover-proof` overlays against the exact app. The old
+  command calls the removed `loadServeSnajpagentNew`. Use
+  `loadServeSnajpagentNewCold` with both real readers, keep
+  `CheckHistoryPair` and invoke the returned cold check under transition
+  SH and named creation-directory observer SH before retained reads.
+  Release those guards before the existing protected opener. Take idle W
+  from the same attested view with `NextState` and peer recheck. Keep
+  the old six-field witness intact. Only the corrected HTTP/Web and
+  joined cold and CLI app with all three probes can qualify this overlay
+  and the full guest.
 
 Run focused Go/race and browser contracts with two tabs, storage failure,
 lost replies, stale selection and withdrawal. Use the long paging fixture
@@ -5237,15 +8414,15 @@ history even with all five names absent. No adoption of a New-only workspace.
    drain across activation and keep starts fenced across failure and boot.
 2. The trusted cutover parent keeps `transition.lock` EX then the exact
    `instance_runtime(entry)[:authority]` directory EX through **both**
-   commands and the intervening system activation. Run the proposed
+   commands and the intervening system activation. Run the installed
    `profile/bin/workspace-host provision-snajpagent NAME create|verify-read`
    as the registered owner. Pass the original open descriptions as FD 4
    (`DEV_WORKSPACE_TRANSITION_LOCK_FD=4`) and FD 5. Never unlock or acquire
    a second transition in a child. Before dispatching create, durably
    consume the single attempt for this registration in the external
-   record (once per fresh VM in the driver). For each call send one
-   closed JSON object on stdin (32 KiB maximum) with the recorded decision
-   (`first-use` or `created`), attempt reference, phase, UID, name,
+   record (once per fresh VM in the driver). For each call supply one
+   closed JSON object on finite stdin (32 KiB maximum, then EOF) with
+   the decision (`first-use` or `created`), attempt reference, phase, UID, name,
    canonical workspace, user state root, package and expected declaration.
    Match stdin `state_root` to inventory's `--state-root` (user state).
    The declaration's `state_root` names the separate native host layout.
@@ -5295,27 +8472,98 @@ the drain, take both locks, reconcile to paired read and verify only.
 After reboot establish fresh runtime lock identities. A site must pin
 the boot selection separately from guest `switch-to-configuration test`.
 
-Implementer0 alone owns the unexposed Go caller and inherited FD regression
-in `portal/cmd/workspace-portal/snajpagent_provision_linux{,_test}.go`.
-After the paired verifier, producer and cold gate, the same owner wires
-`snajpagent_runtime_linux.go`, `libexec/workspace-host` and
-`test/workspace_host/profile_transition_test.rb`. Use focused Go/race and Ruby
-fixtures with real inherited locks, changed scope or generation, missing
-proof, contention, absent and unsafe parents,
-each interrupted publication, lost acknowledgement, one creation and
-open-only verification. Then exercise the packaged commands across real
-activation in the separate guest. No migration or Pi change.
+**Offline guest release.** Keep the driver in the two
+`nix/tests/snajpagent-registered-https.{nix,py}` files at `08bc8243`.
+Add a default-false `offlineProvision` case ending at verified storage.
+Only First New needs `originalLeadProof`, its extra fixture paths and the
+`snajpagent-first-protected-new.py` suffix. Leave that run intact. Supply
+`qualifiedApp` and `hostModule` from `ebe13606` with the single `2bf6cd76` producer delta
+above their common `fa37e567` base. Keep `teamConfig = null`, the locked
+`438dea11` composer, and one canonical Linux native for the New and turns
+probes. Set `snajpagentManagedNewRevision` and `snajpagentGatewayTurnsRevision`
+to the same reviewed locked input. Check the exact native link and the
+gateway-turns marker beside managed New. Keep the terminal marker check
+on the attach path. First New pins
+`56f75aa8` / `16605a93` / `662375a6` and its host
+module only emits schemas 1 and 2. The producer's stock `a7c2d628`
+input and the standalone `c5197ef7` probe supply no built paired app.
 
-**Cold admission, implementer1 after the verifier.** In
-`cmd/workspace-portal/{main,snajpagent_new_linux}.go` pass an installed
-check to `web/server.go:NewContext` even when preliminary composition
-returned nil or logged an error. Keep it Linux-specific. Retain the
-actual startup transition SH descriptor, then `openCreationWriter`
-(EX or SH observer). Inside the existing 15 s deadline, after
-`requireCreationWriter` and before `loadPreparations` or `loadCreations`,
-compare the fresh declaration to the preliminary selection, including
-absence and unrelated scope. Reject uncertainty, a changed decision or
-failed matching paired composition before recovery or listening.
+* From fresh boot forbid restored state. Check absence of the fixture
+  root, registry and prior private workspace state **before** the
+  foundation's mkdir, profile selection and sole register. Retain the
+  schema 1 HTTPS check and `cutover_guard_controls`. Enter `cutover`'s
+  no-lead branch directly. Keep `empty_first_state`, zero native units
+  and no earlier launch. Ordinary retained tracking has the separate
+  `TestSnajpagentInventoryEmptyAndOrdinary` control.
+* Replace the `3 - new_schema` shortcut for this case with explicit
+  source and target. Use one `gateway-turns-read` specialisation setting
+  `new.gatewayTurns = "read"` with `gatewayTextV1 = false`. Take both
+  expected objects from the evaluated `environment.etc` entries. Compare
+  each installed declaration and resolved system to its expected value.
+  Supply the expected object on stdin. Extend `fixed_names` with the
+  profile link's raw target and nanosecond ctime/mtime to match Ruby's
+  seven-field identity. Check it, the resolved app, registry, helper,
+  native link and both lock names at each boundary. Only the NixOS
+  generation changes. `workspace-host` registration and profile activation
+  consult retained inventory, which holds after creation and under
+  matching schema 3. Never invoke either to change the declaration.
+* Use one fixed slot per fresh registration in the test driver's
+  `machine.out_dir`, outside the VM. Bind the attempt to this boot,
+  original registration, UID, roots, profile generation, app and both
+  declarations. Record consumption once with exclusive creation, file and
+  directory sync before dispatch. Refuse a second attempt even with a
+  new ID. Inside the existing single `machine.succeed(guest_checks(...))`
+  keep 8 and 9 open. For each synchronous `OWNER` command redirect
+  `4<&8 5<&9 8<&- 9<&-` on that command only. Pass the FD variable and
+  finite stdin through to the profile wrapper. Check the parent's
+  `fdinfo` EX locks and independent shared contention around both calls
+  and activation. Splitting the shell across driver commands drops custody.
+* A zero exit from the actual create child is the checked-close result.
+  After the guards pass, signal that exact attempt by atomic file rename
+  in the driver's existing `machine.shared_dir` (guest `/tmp/shared`).
+  One bounded host waiter compares it, separately syncs the matching
+  created record and its directory, then atomically returns that attempt
+  ID in the fresh exchange directory. Bound both waits and join the
+  waiter on every exit. It makes no machine calls. Missing, stale or
+  partial acknowledgement stops the
+  shell before activation. Recheck guards after the wait. Keep the existing
+  FD-free `switch-to-configuration test`, then run only `verify-read`.
+  Require unchanged provision record and database identities across verify.
+* Extend `close_starts` guards to exclude provider and maintenance instances
+  and jobs, pin the Codex app-server unit and socket, and verify the keeper
+  via `pkgs.tmux` with `-S` on `RUNTIME/fixture/tmux.sock`. Retain `activation_condition`,
+  `prove_skipped_starts`, alias/link snapshots and the failure drain.
+  On storage-only success stop before restoring the portal alias and
+  reopening writers or nginx. Assert the mask, holds and zero effects,
+  then end this disposable VM. Only the corrected Web and cold join may
+  continue after EX release through the existing fresh portal proof,
+  exact drop-in removal, prior active triggers/coordinator and nginx last.
+  Never start every worker. CLI attach needs its own qualified join.
+
+**Quick proof before a guest.** Exercise the actual generated parent
+commands on disposable locks with a recording child and activation stub.
+First show that separate shells lose exclusion. Require one create, a
+durable matching acknowledgement before activation, no inherited locks
+in activation, one verify and both locks retained to the final guard.
+Force same-target profile replacement, crossed authority, second attempt,
+child failure, lost acknowledgement and failed switch or verify. Assert
+the last permitted step, no automatic retry and no reopening. Reuse
+the offline driver render, declaration projection, Python compile, ty
+and Ruff checks for both cases. The strict child has separate Ruby
+dispatch and Go store evidence. A reviewed same-output package build and
+fresh VM must still prove the real wrapper, inherited FDs, manager reload
+and both successful exits. None of this requires the held Web join.
+
+**Cold admission, implementer1.** Keep `ddd31681`'s locked comparison
+in `web/server.go:NewContext` even on nil or failed preliminary composition.
+Within 15 s hold startup transition SH then creation writer EX or observer
+SH before recovery or listening. The remaining command work can start
+uncalled on `994abb13` in `cmd/workspace-portal/snajpagent_new_linux{,_test}.go`.
+Use `prepareSnajpagentCold`'s paired decision. Keep its preliminary refusal
+and the final refusal in `decision.check` until the private Web assembly
+above is complete. Change only those two success exits in the joined
+candidate. Keep `composeSnajpagentNew` and command inventory closed to
+schema 3. Reject an incomplete Web composition before loading any records.
 
 * With true absence, valid unrelated scope or schema 1/2, require only
   the fixed negative delivery check. Reuse `inspectManagedDelivery`
@@ -5324,34 +8572,58 @@ failed matching paired composition before recovery or listening.
   No full inventory, SQL, native package or Web audience requirement for
   ordinary Codex-only startup. Preserve existing legacy selection and
   optional native behavior on a clean result.
-* For matching schema 3 require exact UID/eUID, named locks,
-  registration, profile identity, resolved app, full declaration and
-  returned native path around one checked `OpenProvisionedManaged` and
-  close, even at zero rows. Serve requires `workspaceHistoryRegistrationCheck`
-  for the actual private instance and audience. Reuse the paired check
-  in `CheckAuthority` and `CheckHistoryPair`. Set `GatewayTurns` directly,
-  keep `GatewayTextV1` false and retain `EnableInternalSnajpagentCreation`
-  in both modes. Keep the matching refusal until both Web joins land.
-* In `snajpagent_attach_linux.go:runSnajpagentAttach` use the same
-  decision inside the existing 30 s admission, after invocation and
-  registration under inherited FD 4 and runtime SH, before `LoadRetained`.
-  Preserve the independent terminal marker, original lead and launcher
-  checks in either mode. No HTTP audience or Web write grant for CLI.
-  Close validation handles under admission. No service-wide transition SH.
+* For matching schema 3 reuse the host paths, gateway and workspace-keyed
+  auth directory construction. Freeze `GatewayTurns` as read or write in
+  the service and its compared shape. Keep `GatewayTextV1` false and
+  enrollment unset. `main.go` already selects `workspaceHistoryRegistrationCheck`
+  with `CheckHistoryPair` and enables internal creation parsing for a
+  nonnil service. Require this audience for serve in both modes. No
+  fallback to ordinary registration on a missing or failed Web check.
+* Bind `CheckAuthority` and Web's `CheckHistoryPair` to the same decision.
+  Reload once per check, compare the whole declaration including mode and
+  reuse paired qualification against the original native path. Preserve
+  current UID/eUID, registration, profile, app, lock and cancellation
+  checks under each caller's own guards. Never capture the startup FD.
+  Keep the single cold store open and checked close between full rechecks
+  even at zero rows. No store open in the permission callbacks.
+* Independently on `bc5732b0` in the command's
+  `snajpagent_{new,attach}_linux{,_test}.go`, share the frozen check
+  from `composePaired`. CLI needs only the host root and helper, mode
+  and `CheckAuthority` using attach's explicitly supplied registration.
+  Only Web binds its required audience and adds `CheckHistoryPair`.
+  A missing audience never selects CLI. Keep both cold refusals.
+* Keep `runSnajpagentAttach`'s 30 s admission under inherited FD 4 and
+  runtime SH before `LoadRetained`, terminal marker and launcher checks.
+  After `OpenSnajpagentReadyLead` verifies any supplied commitment against
+  the initial issuance, require nonempty `Worker.ManagedNewV1` whenever
+  `GatewayTurns` is set. No second read or hash. At the existing attach
+  fixture seam prove handoff in both modes and reject coherent legacy
+  custody with zero launches and both locks released. Keep schema 1/2
+  success with empty commitment. Real paired success waits for the join.
 
-Implementer5 replaces the raw direct open even on cold lookup. All paired
-callers use **only** `OpenProvisionedManaged` with the exact registered
-name, canonical workspace and user state root. Borrow each operation's
-transition through use and checked close, including cancellation cleanup.
-No relock or native work inside SQL. Keep the existing fresh registration,
-authority, owner and receipt checks. A startup open grants no later action.
-Missing, partial, unsafe or foreign evidence holds without repair.
+Keep `b1ada8d1`'s unconditional synchronous Gate. Send already calls
+`OpenProvisionedManaged` even on cold lookup. As in New and cold admission,
+borrow the held transition through checked `Close(context.WithoutCancel(ctx))`.
+Keep authorization outside ownership transfer and cleanup. Recheck before
+use and effects. No relock or native work in SQL. Missing, partial, unsafe
+or foreign evidence holds without repair. A startup open grants no action.
+
 Implementer1's [passive inventory](#retained-native-inventory-for-package-transition-and-unregister)
 in `web/snajpagent_inventory_linux.go` holds on any of the five names
 independently, even with no database directory. No SQL or row scan there.
 Implementer3 holds a matching schema 3 in the command's
 `snajpagent_inventory_linux.go` even if the passive answer would be
 absent. Do the offline absence check before selecting it.
+
+Extend the focused command and Web normal/race fixtures
+`TestSnajpagentColdDecisionChecksProvisionedPairBeforeHold`,
+`TestSnajpagentColdAdmissionRunsUnderBothStartupGuards` and
+`TestSnajpagentAttachColdAdmissionPrecedesRetainedState`. First prove the
+uncalled service and drift refusals, then the joined positive paths with
+a real temporary pair. Keep `TestInstalledSnajpagentGatewayTurnsHold`
+for the legacy constructor and inventory. Change mode, native target or
+audience across a wait, cancel after open and offer an uncommitted old
+lead. Require no leaked handles, partial service or transfer on loss.
 
 **After EX release.** Keep the same qualified profile and its closure
 rooted for the life of this state. Use the registered user unit through
@@ -5515,6 +8787,388 @@ gates during this native package. [Published goal interfaces](https://github.com
 
 ### Portal Stop for one admitted native conversation
 
+**Installed caller, 1.** In `cmd/workspace-portal` let Web
+`composePaired` bind separate Stop (write) and saved Stop recovery
+(read or write) checks on `SnajpagentNewServices`. Reuse the frozen
+declaration, selected app/native pair and registered HTTPS operator
+audience. CLI, legacy, missing checks and drift confer neither right.
+The same ceiling applies to the existing action menus. Check each
+operation separately against its owner’s evidence — the authorized
+settings menu, goal metadata vs text vs edit and effective policy,
+or Team configuration, roster and destination grants. Resources use
+passive access to the exact owned cgroup. Keep unsupported actions off.
+
+* Route scoped `interrupt` through the protected dispatcher and resolver.
+  Reuse Direct's bounded body and publication, Verify, MutationLock and
+  Release. Bind the reopened Ready target and receipt to the current
+  audience. Borrow transition SH, the protected opener’s runtime SH,
+  Team SH and destination EX once through publication. Close the one
+  admitted store under exclusion. Under one 15 s deadline check the
+  original grant pointer, read lifetime and separately cancellable action
+  or recovery lifetime through final publication. Action loss alone keeps
+  read evidence. On authenticated session re-entry recover an incomplete
+  slot once under those guards by its exact target and operation ID.
+  Keep Work and paging free of reconciliation.
+* Use the attested invocation and cgroup, committed gateway mode and
+  qualified `Restart=no` unit. Require every enabled dispatcher to honor
+  the hold. Bind helper qualification to the exact selected native link.
+  In the existing gateway package proof use `VerifyChain(W,W)` once
+  on its pinned idle fixture to cover the Stop helper in that output.
+  Reuse the mounted composer’s Stop and `stopOutcomeMessage` for current
+  activity or active goals, independent of Send, its frontier and paging.
+  Cover withdrawal at issue and publication and recovery with writes off.
+
+**Mounted Stop during a held newest page.** Ready for lead allocation.
+On `444ea730` and `14e61cc6` a settled Send starts independent Activity
+and transcript reads. With the protected composer enabled, the newest
+page's generic 404 clears both, aborting Activity or erasing an admitted
+Stop. The [resumed A/B run](registered-installed-6994d7bb.md#reviewed-receipt-and-settings-catalog-batch)
+on `444ea730` shows A's thread 404, router cancellation and A's Activity
+hold in that order (lines 26648–51). There is no request join proving
+the cause. An offer lost only after successful browser validation would
+have reached the click checkpoint.
+
+* **0, portal.** In `portal/internal/web/static/app.js` separate history
+  clearing from Activity invalidation on a generic newest 404 within the
+  same visible, active conversation. Keep the pending read or its current
+  result through either ordering. The shared `readTranscriptPage` can
+  lose that status in the local legacy refusal. Use its existing
+  `onPageFallback` if needed to preserve the error locally. Keep rows,
+  Direct selection, Plan and queue display cleared and the connection
+  notice and same-scope retry intact. Activity alone supplies Stop and
+  any independently granted Queue or Steer selectors. Never restore a
+  consumed offer or infer one from history, Send or controller status.
+  Keep explicit consumption, failed or superseded Activity, missing
+  offers, access loss, changed evidence, offline, scope change, section
+  exit, suspension and `conversation_scope_retired` fences. Late replies
+  cannot cross them. Keep one exact scoped click, fresh server admission,
+  original-operation recovery and all deadlines. No extra reads, replay,
+  legacy fetch, server, wire, native or persisted change. Use the normal
+  portal asset version update with its references and tests.
+* **Quick discriminator.** In the existing mounted protected composer
+  case (`TestProtectedComposerBrowser`, `paging_browser_live_test.cjs`)
+  or the mounted `browser_contract_test.cjs` case, exercise the shipped
+  sync and page reader after a settled Send with controlled replies.
+  Prove the old failure, then both orders of held newest and working
+  Activity. Check cleared history and Direct, one current enabled Stop,
+  one click and one `POST interrupt {}` with the exact scope and selector.
+  Cover retirement or suspension during the wait and failed or absent
+  offers with zero issue. Run the changed Web case in the declared shell
+  with its isolated provider catalog and browser enabled where required.
+  Report head, ordering and request counts. Existing delayed-host and
+  Stop admission tests cover the server separately.
+* **3, private fixture.** In `snajpagent-first-protected-new.cjs` split
+  the existing `installedStop` failure label across Send validation,
+  Activity, count guard and click. Record only scoped status, offer
+  presence, completion or cancellation and button availability on the
+  existing traffic. Keep request seven held without a successful answer,
+  zero refusals, working turn, exact click, Pause, Cancel, interrupted
+  terminal, FinalIdle, peer invariance and both Resources samples.
+  The 38 s browser action ended inside the 45 s gate. Refusals were
+  sampled after release. B reads Activity separately via `page.request`
+  while its Communication stream waits for the member's exact report.
+  Preserve its own 115 s gate inside native 120 s idle and the original
+  traffic and release checks. No stream or timer change is justified.
+
+After review, use one registered A/B flow with the corrected qualified
+app and matching observer. Only that flow retains the same two owners,
+prior Send and File claims, cutover, gateway sequence and later custody.
+The earlier passing prefix remains evidence on `444ea730` / `d92a1865`.
+The shared browser behavior carries to `14e61cc6` / `2281f315`, with
+separate installed identities. Keep native `a78fe113`.
+
+**Installed Stop after the click, `52902b6f` / `0c3abb5b`.** Ready for
+lead allocation of the local discriminator and private fixture correction.
+The [A/B record](registered-installed-6994d7bb.md) shows a working offer,
+one click and HTTP 503. On shared `2281f315` resolution and Verify failures
+return 404. The bare hold leaves mutation Lock and Stop, including final
+admission, open. A nearby Inspect began 14.77 s before the error. Thread
+reads also ran Inspect. Neither attribution nor deadline expiry is proved.
+The grant follows withdrawal and cancellation. The 45 s synthetic hold
+began at request seven after the page read, under 33 s before the error.
+The snapshot counts New records and samples refusals after release.
+It establishes no Stop stage.
+
+* **0, local first.** In `portal/internal/web/snajpagent_stop_linux_test.go`
+  reuse the protected Activity/Stop resolver, granted selector, provisioned
+  store and borrowed locks through Verify, Lock, Stop and return. Reuse
+  the active join fixture's host, scripted peers, journal and idle pin.
+  Its standalone `f.run` takes its own locks and misses Web custody. Wrap
+  and delegate the real `lead.admit` with the original context and errors.
+  Count a single fresh solo `openLead` first. The outer `reopenAdmitted`
+  passes `c.read` into three receipt checks. Each `op.readAdmission`
+  calls `op.recheck` (another full reopen) then `lead.admit`. That gives
+  four custody reads and twelve leaf admissions per successful open.
+  Separate these costs from action checks, four delayed host Inspects,
+  supervisor/worker exchanges, native frames and evidence children.
+  Report the head, counts, first failing cut, remaining parent time and
+  saved stages. A controlled delay demonstrates sensitivity only.
+* **Conditional portal scope for 0 on lead release.** If the borrowed
+  path demonstrates the multiplier, remove only the nested custody
+  opens in `snajpagent_stop_linux.go`. Use the outer full comparison
+  with current grant, context, lock, profile, registration, maintenance,
+  lifecycle, receipt and deletion epoch checks at its inner admissions.
+  Keep retirement and authority withdrawal on the same failures. Keep
+  full custody at each live join and decisive post-wait read, both
+  action checks around qualification, independent recovery permission,
+  both cancel-target checks, withdrawal latching and final publication.
+  No cached permission, recursive publication lock or wider deadlines.
+  Keep the 15 s parent, host refreshes and native caps below. If still
+  insufficient, report the measured remaining cost before expanding.
+  Repeat the focused normal and race Stop cases below. Require one
+  original Pause and Cancel, including Noop for a zero goal set, exact
+  interrupted terminal and pinned FinalIdle. Cover cancellation, custody
+  drift, grant loss after sync and at publication, and lost reply with
+  only original-ID lookup. An issued marker alone never permits resend.
+* **3, private A/B.** In `snajpagent-first-protected-new.cjs` require
+  exactly **202** for complete Stop (`conversation/goal.go`, shared
+  `2281f315`). The old 200 expectation would reject success. Keep 503
+  failing. Check request scope and selector equality even on failure.
+  Retain elapsed POST time, equality flags, generic error versus
+  `stop_incomplete` and stage booleans only. In the corresponding
+  `.py` case, on failure before `release-stop` sample once from the same
+  private Stop slot used for success. Distinguish absent, unavailable
+  and exact owner match. Report only matched stage enums, receipt,
+  terminal and FinalIdle presence. Preserve the first failure and
+  unconditional release. No raw identifiers, response text, new traffic
+  or retry. Keep all existing success, peer and count assertions in the
+  next allocated A/B. B's separate Activity read and held Communication
+  keep their existing clocks. This run never reached Team.
+
+**Installed Stop after Pause on `a233d82f`.** The
+[short combined run](registered-installed-6994d7bb.md#serial-short-ab-and-c-on-a233d82f)
+on `1acf2464` reached the scoped offer in 2.951 s and one matching
+POST. HTTP 503 at 15.508 s withheld all stage details. Before stream
+release the exact slot showed Pause resolved with a receipt, Cancel
+unissued and no terminal or FinalIdle. A resolved refusal or partial
+pause also blocks Cancel. Even after a complete pause, either target
+check, chain proof, second controller or fresh admission can hold.
+Five same-target Inspect intervals of 1.545–1.794 s overlap thread reads.
+The trace cannot assign those calls to the POST or prove timeout.
+The two refusals were counted after release. The next gateway predicate
+expects Communication and can reject another request for any reason
+that fails that predicate. There is no proof of a tool, retry or Team
+action. The short case made no File request.
+
+**Decision for lead allocation.** Use the existing shared 30 s ceiling
+for one explicitly selected Web Stop. This replaces the 15 s parent
+above and below for that POST only. On the exact source, 0's
+[borrowed HTTP control](/tmp/sj-stop-after-pause.KlfFYdHE/pending-control.log)
+with 1.7 s per Inspect, zero goals and Pending then Await on both
+leases published 202 in 8.413 s. It used 481 receipt admissions, 37
+supervisor and worker checks each, four host calls, six views, five
+chain checks, one terminal read and one final pin and flush.
+[Delaying the two Cancel target chains](/tmp/sj-stop-after-pause.KlfFYdHE/evidence-late.final.log)
+by 4.4 s each with 12 ms per admission expired the second chain under
+the second lease at 15.007 s with the same stored stages. The four
+host delays and two chain delays alone need 15.6 s. Each chain can
+fit its own limit. These are controlled costs. The guest chain and
+admission times are unknown. The [native controls and worker
+probe](/tmp/sj-stop-after-pause.KlfFYdHE/result.md) distinguish
+cancellation during provider wait from the Web budget. Worker delay
+also reproduced the hold but the scripted peer timed out waiting for
+close. That case remains diagnostic only.
+
+* **0, portal and coordinator.** In
+  `portal/internal/web/snajpagent_stop_linux.go` bound the selected
+  interrupt before resolver locks by the earlier of ingress and 30 s.
+  Keep that absolute deadline through Verify, Lock, action, publication
+  and flush. In `portal/internal/snajpruntime/stop/stop_linux.go`
+  let `StartSelected` and `ReconcileSelected` use that same budget
+  with a hard 30 s maximum. No reset after resolution or Pause.
+  Keep 15 s for unselected and standalone Stop and Reconcile, 200 ms
+  lock waits, 5 s Verify and write caps, 1 s native Observe after
+  admission, existing exchange limits and 6 s evidence including 5 s
+  native. Earlier cancellation, grant loss and shutdown still win.
+  Only an explicit selected request can hold the destination longer.
+  No new work per request, idle work, polling or shared handler change.
+* Keep all admission checks including the four host proofs, current
+  supervisor, worker, mode, custody, authority and peer after waits.
+  Keep suppression and the two separate controller acquisitions.
+  Native `a78fe113` queues both controls before owner admission. A
+  bound connection has no 15 s handshake expiry. Await once only on
+  its own Pending reply with current permission. Close the Pause lease.
+  Require a proved full pause or exact zero-goal Noop. Reprove the
+  original turn, revision, zero goals and chain before and under the
+  Cancel lease. Keep the durable issue sync and fresh pre-write checks,
+  even on an authorized unissued continuation. Preserve refusal,
+  contention and uncertainty. Issued stages permit only exact lookup
+  after loss. No resend, successor control, forced detach or idle loop.
+  Keep exact interrupted terminal, pinned FinalIdle and final authority.
+* **0, caller and proof.** In `static/app.js` give only the mounted
+  protected interrupt 35 s through JSON, retaining the 5 s delivery
+  margin, abort and supersession. Use the normal app cache revision
+  and asset controls. Old pages can still abort at 20 s. Recovery
+  stays with the original operation. No schema, protocol, native,
+  shared client, Activity, Queue or Team change. In adjacent Web and
+  coordinator tests prove deadline propagation and earlier cancellation,
+  both matching Awaits, no extra frames or host calls, refusal, CLI
+  contention, drift, post-sync and publication withdrawal and lost
+  reply. Run focused normal and race Stop cases in the declared shell.
+  Repeat the matched delayed HTTP control through 202 and bounded
+  flush, then under an earlier 15 s parent through hold without Cancel.
+  Bound the delayed probe's scripted waits for issue and socket close
+  by its own test guard where the ordinary 5 s fixture would cut off
+  the leased proof. Require clean peer exits and record stages, calls
+  and remaining time.
+  Use counts and deadline inheritance in routine tests. Exercise
+  `checkPostSendStop` in `paging_browser_live_test.cjs` across the old
+  client limit, cancellation and expiry with at most one scoped click.
+* **3, private fixture on lead release.** In the existing `stop-stages`
+  helper in `nix/tests/snajpagent-first-protected-new-guest.py`, use the
+  same one failure-only read of the matched original slot before release.
+  Add only allowlisted receipt status and problem codes for both stages,
+  `Reconcile` and `Conflict` from `stop/record_linux.go`. Map unexpected
+  values to unavailable. Preserve the 5 s cap, first error and guaranteed
+  release. Exercise the existing helper with Noop, refusal, controller
+  loss and mismatched or malformed records. No new read, raw values,
+  provider data or identifiers. A failed operation stays failed.
+  In the matching `.cjs` give only `installedStop`'s POST waiter and
+  `replyDeadline` one 40 s window armed before click. Keep the page
+  default, earlier offer and count guards and 3600 s VM guard. The
+  separate 45 s held response starts at provider acceptance. Keep it
+  unanswered through cancellation, release in the existing finally
+  and require zero refusals. Preserve the existing failure if it ends
+  early. Use the existing helper and rendered controls before one
+  allocated short Stop on a fresh pair with corrected app and observer.
+  Require three real Responses, exact scoped offer and one POST, 202,
+  original receipts, interruption, idle, both Resources and unchanged
+  peer. C and the fresh cohort remain independent on their own inputs.
+
+**Short installed verification on `ca0ef3d2`.** Ready for lead allocation
+to 3 independently of 0's Activity investigation. The
+[registered run](registered-installed-6994d7bb.md#standalone-ab-on-the-qualified-ca0ef3d2-package)
+on `017b260e` proves the original pair through withdrawal, File, worker
+read, download and first Resources. Keep that evidence at its own inputs.
+The next Send passed. The browser reported an aborted scoped Activity,
+disabled Stop and no click. The exact slot was absent before release.
+The early cancellation at guest 2308 preceded a thread 200. A later
+Activity logged 200 in 2548 ms at 2326 (`ab.build.log:26730`). Neither
+log proves delivery of the offer. This run never tested the POST.
+
+* **3, private fixture only.** Reuse `paired_turns` in
+  `nix/tests/snajpagent-first-protected-new.py`, its `-guest.py` gateway
+  and `.cjs` actions. Preserve the full selection. For a short selection
+  keep the same app, observer, native, managed catalog,
+  `installedContinuation`, registered HTTPS, empty-state provisioning
+  and guarded initial → read → write. That write specialization inherits
+  Team authority. Only the File case needs the extra attachment grants.
+  Use the original A and B questions in two fresh `paired-create` calls.
+  Prove each Ready, original custody, distinct identities, idle
+  `same()` cut, journal digest and empty delivery claims. No restored
+  VM, carried state, substitute receipt or change to cutover guards.
+* Prefer one short combined run when Activity is ready. Reuse the
+  scratch mounts and Resources measurements around A's real Send and
+  Stop, exact B invariance, registration and provisioned pair checks.
+  Then run `installed_cohort(A, B, plan)` intact through Delete, including
+  A's `stopIdle` at B's cold read. Select the exact response sequence up
+  front. Two New, one held Stop turn and four cohort requests give seven
+  real Responses. Retain all prompt, model, tool, claim, zero-refusal,
+  consent, revocation, writer, seal and rollback assertions.
+* A failed Stop stays red. Release its stream in the existing finally,
+  retain the exact diagnostic, end that guest and preserve the first
+  failure. A may still be serving or retrying. It cannot safely supply
+  B's Communication source and the shared gateway ledger. Prepare a
+  separately selectable cohort case on a fresh pair for that failure
+  or if Activity is still blocked. Run it independently at the next
+  allocated slot. Compare A's proved original idle cut and journal at B
+  cold. Expect six Responses. This covers B without claiming the
+  post-Stop comparison. A Stop alone with its idle peer takes three
+  Responses when B is already proved. Never reset counters or skip a
+  failed phase in place. Preserve exact owner continuity within each case.
+* Use the existing exact-helper and rendered-driver controls for each
+  selected order, rejecting skipped, duplicate and crossed requests.
+  Verify the embedded script size and input hashes. Keep the 3600 s
+  guard per guest and all action and stream clocks. The observed 792 s
+  to first New plus 135 s and 119 s for the two browser creates suggest
+  roughly 18–20 minutes to the short tail, leaving about 40 minutes.
+  The full run left 20m36s. Cohort duration remains unmeasured.
+* **0, distinguish locally before a product change.** In
+  `paging_browser_live_test.cjs` use `checkPostSendStop` with the real
+  sync lane, concurrent held newest 404 and its retry. Track the scoped
+  request from Send settlement through body consumption, signal reason,
+  supersession, enabled button and exact click. The mounted reader in
+  `static/app.js` starts its 3 s before transport. The server starts its
+  3 s at snapshot resolution. Thread retries alone do not refresh
+  Activity. Pair this with `TestProtectedStopActivityOffersStableScopedSelector`
+  and delayed Inspect plus actual custody and publication. Separate
+  transport delay from destination contention, failed admission, stalled
+  native STATE and cancellation. Keep one Inspect, 200 ms lock waits,
+  1 s native scope, controller reserve, final peer and grant, no polling
+  or automatic action. If only transport clips a proved in-budget reply,
+  scope a correction to the mounted lead Activity caller on lead release.
+  Prove late, superseded, retired, failed and missing offers cannot act.
+  No timer change from the guest log alone. B's separate scoped GET
+  shares server admission and has no mounted browser deadline.
+
+**Installed observations and Stop on `98c29f83`.** One Web package for
+implementer0 on lead allocation. In `portal/internal/web` use
+`snajpagent_{stop_activity,composer_queue,team_read,stop}_linux.go`
+and adjacent tests. The scoped interrupt branch of
+`snajpagent_history_linux.go` may carry the deadline. Keep the shared
+handler, browser, Plan and write callers of the common opener, Settings,
+coordinator, host helper, native protocol and stored records unchanged.
+Both disposable KVM guests showed installed Inspect taking over one
+second. Ten serial calls at the shortest completed C Save interval
+(1.547 s) alone exceed the Stop budget. These are helper timings,
+without per-request attribution or a production latency estimate.
+
+* **Snapshots.** Bound lead Activity and Queue GET to 3 s each from
+  resolution through publication, matching the browser. Keep selected
+  member Activity inside the existing 8 s Team request. Earlier deadlines
+  and cancellation always win. Use one fresh host Inspect per requested
+  sample. For the two GETs do this after read admission under transition,
+  runtime and Team SH, before taking destination EX. Keep the 200 ms lock
+  waits. Require EX for Queue and for any Activity offers, retain it
+  through flush and allow plain Activity without it. After waiting,
+  reopen and compare the same grant and custody, recheck operator where
+  required and use `verifySnajpagentRunningOwner` on that observation.
+  For a selected member run the complete `VerifyReadyMember` under the
+  Team parent and recheck that scope. Never sample the whole roster.
+* Start one shared **one-second native** window immediately before
+  `ConnectView` for each sample. Include STATE, coherent bounded Queue
+  pages or optional controller status (150 ms cap and 150 ms reserve)
+  and the final peer and admission checks. Preserve publication guards,
+  unavailable/unknown results and independent offer checks. No extra
+  polling, per-page reset, cross-request reuse or helper under the
+  publication mutex.
+* **Explicit Web Stop.** Start the single 15 s parent before resolver
+  locks and propagate its absolute deadline through run, coordinator and
+  publication. Keep the shared Verify step local. Carry the exact Running
+  `HostObservation` from `observeSnajpagentHistoryOwner` at resolution
+  through the borrowed access into the call. Standalone admission obtains
+  its own once under exclusion. Bind request, boot, invocation, cgroup
+  and MainPID to the same qualified `Restart=no` owner. Discard on release,
+  re-entry or any failed join. A stored Running receipt or group alone
+  cannot supply it. At every existing live check reopen custody and repeat
+  authenticated supervisor Ready and worker Inspect with
+  `verifySnajpagentRunningOwner`. Keep mode, qualification, peer, writer,
+  intent, grants and lifetime checks after waits. Start each Observe's
+  one-second native window after that admission, before connecting.
+* Only the host helper proves the unit is still active with no job. Refresh
+  the identical Running observation at the existing **post-sync,
+  pre-write** check of each newly issued Pause or Cancel, including an
+  authorized selected continuation of an Unissued stage. Refresh once at
+  the last publication admission. For idle use the second admit before
+  `pin.observe` and final intent comparison. Otherwise use the sole admit.
+  Reauthenticate and repeat decisive checks after each refresh. Keep both
+  cancel-target checks. No extra subprocess for Await, lookup, evidence
+  or intermediate admissions. Failure holds without fallback. Preserve
+  issued IDs even on pre-frame loss, exact passive reconciliation and
+  the existing read-only evidence rule after action loss. Never replay.
+
+Extend the protected Activity and Queue HTTP, selected-member and Stop
+fixtures. Delay actual Inspect beyond one second (e.g. 1.3 s) through
+successful reads and active Stop. Count subprocess calls separately from
+worker exchanges. Cover destination availability during snapshot Inspect,
+earlier cancellation, stalled native STATE, unit or worker drift, grant
+loss during waits, post-sync refusal, idle drift and lost reply with
+original lookup only. Assert ordering and counts without timing thresholds.
+Run focused normal and race `go -C portal test -mod=readonly ./internal/web`
+in the declared shell with `-run 'Test(ProtectedStop|ProtectedComposerQueue|SnajpagentStop|.*MemberActivity)'`.
+Report exact head, counts and outcomes. Use the existing installed
+Activity and Stop exercise when next allocated.
+
 **Private caller first.** On Go `135a9def` and native `16605a93` the
 [disposable proof](state.md#stop-inventory-and-installed-dispatch) verified
 the active chain at 17, lost the cancel reply at 18 and reconciled the
@@ -5638,8 +9292,8 @@ New, Send nor the history grant supplies any of these rights.
   new work. Wire [preflightSnajpagentStop](#one-durable-managed-delivery-record)
   for both IDs only on a missing Stop slot. Never run the empty-directory
   check against a retained intent or reacquire the destination locks.
-* Reopen and compare that custody and use `verifySnajpagentHistoryOwner`
-  for the exact running invocation, supervisor, Ready worker and cgroup.
+* Reopen and compare that custody and verify the exact running invocation,
+  supervisor, Ready worker and cgroup as in the installed observations above.
   Derive dotdir and executable as in `a531340e`. Rejoin after waits, at
   effect and on evidence return. For `Observe` use a fresh passive
   `ConnectView`, one `NextState` and that client's peer recheck. Require
@@ -5755,8 +9409,31 @@ before the fix. Ordinary standalone launches still omit `submit_direct`.
   with implementer2's prefix producer before implementer0's `direct_tail`.
   This correction alone gives no [protected continuation](#production-protection-for-public-history-ranges).
 
-Before repeated use, only a fresh Stop of proved later work can supersede
-a completed slot. Extend `stop.Store` and retained inventory together.
+**Repeated Stop, 5.** Keep shared `POST interrupt {}`, `Operations.Stop`
+and feedback unchanged. At the admitted live activity read (shared
+`GET activity`), offer one `X-Workspace-Stop-Frontier` for an active turn
+or positive active goal count, independently of paging and Send. In the
+managed wrapper use the first 128 bits of a separately domain-tagged
+HMAC with the existing frontier key as 32 lowercase hex operation ID.
+Bind grant/epoch, exact `stop.Target`, predecessor operation or absence,
+displayed turn ID or idle, goal revision and count. Streaming W can advance.
+Freeze and echo this header on click and exact retry. No shared wire change.
+
+Under destination EX match saved IDs first, including across restart.
+Publish settled success only with the original final idle pin and revision
+reproved as above. Return stale for later work or a retired ID. Never
+reconcile it against a successor. An incomplete slot only permits
+that operation, with recovery passive and explicit fresh action authority
+for an unissued step. Never reinterpret a missing or stale header as new.
+For fresh action recompute the selector on the coordinator's actual initial
+observation before publication. Require absence or exact `ReadSettled`.
+For rollover verify the same owner chain from `FinalIdle` to strictly
+later W and either a different, currently active turn ID or positive active
+goals at revision greater than `FinalIdle.seq`. Journal growth, a queue,
+or a Send receipt alone proves no such work. Repeat normal lease and effect
+checks. Recheck current and retained claims on every writer.
+
+Extend `stop.Store` and retained inventory together.
 Preserve the exact old intent by synced no-replace hard links keyed by
 operation and both native IDs in a private per-slot directory. Then
 compare the full prior value, atomically replace and sync the slot.
@@ -5859,8 +9536,11 @@ the requested upper bound or advance it while the child runs.
   chain checks and one terminal read. An explicit join may add one
   prior-prefix check. Passive recovery takes at most one issued lookup,
   five helper calls and no acquisition or dispatch. Allow one final
-  idle pin and recheck. Count each host join (one Inspect and two
-  supervisor exchanges). No session scan, retry loop or polling.
+  idle pin and recheck. Count two supervisor exchanges per live join
+  (retain the standalone 32 interrupted and 25 natural worker checks).
+  Count full host Inspect separately, at most four with both effects,
+  three with one effect and two for passive recovery including return.
+  No session scan, retry loop or polling.
 
 Use the existing Ready, reciprocal and typed-peer Web fixtures with a
 real private slot in focused normal and race tests. Count the three
@@ -7481,6 +11161,22 @@ a successful POST always has an authorized destination it can reach.
    publication. Use the existing receipt and runtime checks for each
    destination. Return a generic hold on indeterminate scope.
 
+   **Operator actions, 4.** In the installed Linux router and
+   `servePortal` bind authority to the live Unix peer per connection.
+   Use kernel credentials, stable process identity and exact service
+   cgroup. The authenticated router accepts nginx.service ingress only.
+   Require that selected `workspace-portal` in `workspace-router.service`
+   for the proxied path. A direct operator CLI must be the selected
+   forwarding executable under the trusted operator account in the
+   portal's host mount namespace, outside managed worker units. Compare
+   pinned namespace identities. Installed workers have private mounts.
+   Ordinary tmux and sudo callers need no logind session scope. Recheck
+   at effects. Hold absent or ambiguous proof, including an older router.
+   Keep the same request-bound check for Team, IRC, managed operator
+   Communication and other operator-only grants. Preserve separate consent,
+   Host, Origin and operation checks. No header, environment, UID, TTY or
+   attachment grants the role. Report still requires the bound FD 4 actor.
+
 2. **Wire readers separately.** In `serve` keep the internal 4/6 decoder
    enabled for either valid installed declaration. In `web.NewContext`,
    before `piConversationHandler`, construct the private protected
@@ -7992,6 +11688,38 @@ ordinary launches, attach, Stop and recovery unchanged.
   birth, then fresh admission for `HostReady`. Failure leaves
   `HostRunning` and zero worker calls. Progress requires the usual
   worker, binding, initial issuance and committed input proofs.
+
+**Socket publication on fresh installed startup (`6994d7bb`, owner 0).**
+In `sessionlaunch/controller_linux.go` opt in only for the invocation
+of `continueHost` that entered `Accepted`, met the installed
+`ManagedNewV1` condition above and synced `HostRunning`, whether Running
+came from Start or the permitted Inspect. In `hostcontroller/observe_linux.go`
+use the existing observation deadline, capped by the caller, for publication
+through reply EOF and identity verification. On the pinned, verified instance
+directory, recheck only the no-follow `control.sock` entry at short,
+cancellable intervals. Wait only while the entry is initially absent
+(`ENOENT`) or the expected UID's Unix socket is at `0700` between bind
+under `UMask=0077` and chmod.
+Once seen, require the same device and inode through `0600`. Disappearance,
+replacement, any other error, type, owner or mode holds. Only `0600`
+permits the single dial. Keep peer authentication before the request,
+one exchange, all identity checks and fresh admission after the wait
+before saving `HostReady`, staging and issuing. Never renew the budget,
+retry a dial or exchange, or add a helper call. Keep default observations,
+worker wire, Resume and later continuations immediate.
+
+Extend the existing hostcontroller and sessionlaunch tests, normal and
+race. Show the immediate path misses publication, then synchronize late
+bind and delayed chmod with the first pending observation. Prove one
+connection and request, one original worker
+and no extra Inspect on direct Running. Cover an earlier deadline across
+publication and reply, cancellation, wrong or changed socket, failed
+exchange, withdrawn admission and failed save. Require zero worker effects
+on hold and reopen the actual checkpoint after uncertain sync. Only an
+authorized original Retry when offered may continue a paused New by exact
+receipt and attempt. GET stays passive. Keep the guest's single POST and
+Ready assertions unchanged. The observed pause does not identify which
+step failed.
 
 Extend the existing host fixture in focused normal and race runs.
 Script Start separately from Inspect. Exercise the installed branch

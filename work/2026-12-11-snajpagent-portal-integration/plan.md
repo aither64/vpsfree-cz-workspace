@@ -16,9 +16,10 @@ codex-lb, shared goals, and per-session process and scratch accounting.
   session runtime, adapter registration, and lifecycle integration.
 - [codex-web](https://github.com/aither64/codex-web) for shared conversation
   rendering, optional previews and the shared goals interface.
-- The site workspace for package selection and local provider and IRC profile
-  configuration. Add the snajpagent host prerequisite to the site configuration
-  if the installed host module needs an update.
+- The site workspace for the selected user-profile package and native input.
+- [vpsfree-cz-configuration](https://github.com/vpsfreecz/vpsfree-cz-configuration)
+  for the matching Aitherdev host module, verified owner UID, provider
+  configuration and explicit workspace permissions.
 
 ## Approach
 
@@ -30,6 +31,12 @@ checkpoint if a required behavior has no viable implementation within scope.
 
 ## Decisions
 
+- On December 13 the user asked to implement the full design first,
+  then review it together. Use one working branch per product and reuse
+  the existing portal. Stop separate component reviews, intermediate
+  qualification runs and optional polishing. Use focused development
+  checks as needed. Review the completed implementation before final
+  integration tests. Keep all requested functionality and safety checks.
 - Base snajpagent on upstream `master`. Pin an exact tested revision for
   packaging, including any required integration patches.
 - On December 12 the user clarified that every native change must be
@@ -79,6 +86,18 @@ checkpoint if a required behavior has no viable implementation within scope.
 - The finalized scope is in implementation. Start with disposable fixtures.
   Keep deployment and default-branch integration under their explicit
   approval gates.
+- On December 14 the user approved one bounded check using both real
+  providers, fallback and return in one managed conversation, conditional
+  on the disposable tests passing. It must leave the active workspace
+  unchanged. No deployment or default integration is included.
+- At 20:50 UTC on December 14 the user asked to prepare for an
+  Aitherdev trial on December 15 through `vpsfree-cz-configuration`.
+  Prepare the host prerequisites and matching workspace user-profile
+  selection, first use, trial checks and recovery. No deployment,
+  enablement on the live host or default integration was requested.
+- The lead owns the first-use determination and coordination. Use the
+  actual site and project evidence. Protect working sessions. Keep
+  operator approval for deployment separate from the technical checks.
 
 ## Compatibility and deployment
 
@@ -87,7 +106,10 @@ separately from owner incarnation and retain native history through archive and
 revive. Select a package through the workspace user profile and keep a
 compatible package available for any retained snajpagent sessions on rollback.
 Keep the host runtime prerequisite compatible with the selected application and
-keep temporary storage separate from durable history and credentials.
+keep temporary storage separate from durable history and credentials. Use the
+[combined package decision](design.md#package-source-slice) for both first
+use and later reads. Keep the existing gateway-only format separate. Never
+convert a retained store as part of package selection.
 
 ## Documentation
 
