@@ -1,6 +1,6 @@
 # Lead cost and queued input across sessions
 
-Proposed design, 13 December 2026. Target the amount of work the lead
+Approved design, 13 December 2026. Target the amount of work the lead
 repeats and the time a user waits for a decision. A goal can legitimately
 span many hours. The useful unit of comparison is a finished task of the
 same quality, including all workers and recovery.
@@ -159,5 +159,37 @@ selections. Keep the selected native package and normal release path.
    shifted worker cost or worse delivery. For an enforceable latency
    guarantee, require the native handoff and validate it separately.
 
-The replay and schema inspection are complete. Runtime behavior and cost
-savings still require an implementation and paired trials.
+The replay and schema inspection are complete. The [verification record](state.md)
+distinguishes disposable native tests from paired trials with real models.
+The latter remain necessary before claiming cost or latency improvements.
+
+
+## Implementation boundaries
+
+The user approved implementation. The lead owns both worktrees. Use the
+existing CLI list result after validation for the projection, the goal
+and team tool descriptions for policy, and the workspace rules for package
+ownership and smaller reads. Preserve the full output and old receipts.
+The portal owns the timer, the backend owns the native request and durable
+retry evidence. Reuse existing activity watches, admission locks and the
+submission implementation. The installed queue exposes IDs and order but
+no creation time. Use first observation as a lower bound. Restrict the
+trial to explicitly configured lead identities. Other providers keep the
+existing delivery behavior. Test in isolation before any deployment.
+
+
+## Review adjustments
+
+The shared observer's raw event hook copies notification bodies before
+filtering. Use the existing activity summary and queue mutation completion
+instead. Ignore browser refreshes. Observe at worker startup and recheck
+the current head and turn before delivery. A change made through another
+client can remain unseen until a subsequent check. The same head and turn
+keep their original observed time across brief disconnections. A worker
+restart begins a new observation.
+
+Keep the advisory database separate under the existing submissions tree.
+The ordinary package compatibility check covers it. Give admission and
+the SDK's receipt reconciliation a shared 500 ms context budget. After
+disabling reminders there is no further reconciliation. Unresolved hints
+can remain in their own store without blocking actual input.
