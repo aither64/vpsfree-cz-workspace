@@ -20,3 +20,18 @@ errors and narrow rendering. No new polling or unbounded state reads.
 Verify the application and disposable archive lifecycle before activation.
 Align both downstream locks, check the host, preserve the current deployed
 generation for recovery and recheck a disposable round trip after selection.
+
+The previously accepted Astra archive blocks rollout. Its journal records
+completed checkout removal. Git reused the administration path and the
+filesystem reused its inode. Permit that case only after recorded removal
+with a different live checkout identity, validated reciprocal pointers, an
+external registration and the same common repository. Do not write to the
+replacement. Use this bounded change for administrative recovery of that
+same journal under installed locks before package selection. Test simulated
+inode reuse, interrupted removal and dangling replacements.
+
+Review narrowed the exception to conversation input and readiness only.
+Keep default observations strict so a browser retry cannot conflict with a
+new automatic archive, scheduled retries or retained start or revive.
+Verify both paths against the same stopped receipt, including the original
+records via an isolated read-only check.
