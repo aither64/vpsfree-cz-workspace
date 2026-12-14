@@ -1,22 +1,29 @@
-# Retained failed campaigns still consume future disk capacity
+# Require evidence before reserving retained disk growth
 
-A fresh portable verifier campaign can fail admission even when retained images
-appear almost empty. Measure allocated blocks separately from apparent lengths.
-Unallocated image extents remain possible future growth when ownership completion
-is unproved. Existing allocated bytes already reduce the measured free space;
-add only the unallocated remainder to the protected reserve.
+Count retained growth only for a documented reservation or active writer whose
+remaining writes overlap the verifier on the same filesystem. Record the owner,
+workload, host and device, time window, current evidence and basis for the
+remaining incremental bytes. With no overlapping commitment, use zero. Resolve
+known overlaps of unknown size before starting, or schedule the work separately.
+Apparent image lengths describe theoretical growth. Allocated blocks already
+reduce measured free space, so count incremental bytes once per filesystem.
+See [Verification and limits](https://github.com/vpsfreecz/vpsfree-kb-contracts/blob/d74ee2f74755565196630e23794e920821d010f2/cluster/runtime-contract.md#verification-and-limits)
+for the verifier's storage admission contract.
 
-This initiative retained two earlier runs and both isolation roots. Their tanks
-still had approximately64GiB of unallocated growth. A prior48GiB reserve covered
-only the two earlier tanks plus16GiB host reserve, so it was obsolete. Fresh
-accounting needed approximately80GiB protected reserve before the new campaign's
-92GiB future output growth. With166.55GiB free, admission refused before builder
-headroom. State/store/daemon scratch shared one filesystem and were counted once.
+The October 2026 assessment covered two retained runs and both isolation roots.
+It assumed approximately 64 GiB of potential growth in their tanks. The prior
+48 GiB allowance covered the two earlier tanks and a 16 GiB host reserve. The
+revised assessment assumed about 80 GiB of protected reserve and 92 GiB of new
+campaign output growth. With 166.55 GiB measured free, that assessment refused
+admission before builder headroom was added. State, store and daemon scratch
+shared one filesystem, which the assessment counted once.
 
-Package-only preparation can have a separately measured assessment for a small
-wrapper plan. Its success does not admit guest construction. Keep builder scratch
-unknown unless concrete evidence bounds it; download/NAR sizes do not do so.
-Seek additional measured capacity or a separate owned disk-backed filesystem;
-never infer cleanup savings from absent processes or incomplete receipts.
+Assess package-only preparation for a small wrapper plan separately from guest
+construction. Keep builder scratch unknown until concrete evidence bounds it.
+Download and NAR sizes measure transfers or store contents. Seek additional
+measured capacity or a separate owned disk-backed filesystem. Keep foreign or
+uncertain state intact. Count cleanup savings only with explicit cleanup
+authority and verified completion for the owned resources.
 
-Evidence: work/2026-10-05-network-ipv4-left-counter/finish-direct-capacity-blocker5.json.
+The [original receipt](../../archive/2026-10-05-network-ipv4-left-counter/finish-direct-capacity-blocker5.json)
+was recorded at `work/2026-10-05-network-ipv4-left-counter/finish-direct-capacity-blocker5.json`.
