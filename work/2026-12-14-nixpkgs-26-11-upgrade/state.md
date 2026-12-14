@@ -14,10 +14,14 @@ lifecycle: active
 The inventory, upgrades and reusable workspace skill are complete on the
 published feature branches. The standalone KB runtime smoke passed after the
 capacity and host multicast corrections, and all its guests and claims were
-retired. The remaining verification is the final KB managed-page CI suite,
-which is queued for a shared runner. The existing observer owns its result.
-The prepared local KVM teardown diagnostic is parked until that run reaches
-a conclusion. Default integration remains a separate decision.
+retired. The remaining verification is the KB managed-page suite. The final
+hosted attempt ended before GitHub assigned a runner. The local exact-head
+run passed Firewall and GRE, and Guix passed all five examples on
+an isolated retry. KVM reproduced the previously observed node1
+shutdown timeout after all 17 workload examples passed. The focused
+serial diagnostic shut down cleanly. Full stock KVM shutdown remains
+unqualified at the pinned OSVM/guest shutdown boundary. Default
+integration remains a separate decision.
 
 ## Assigned packages
 
@@ -325,13 +329,11 @@ draft PR procedure.
   managed-page attempt was canceled to retain one suite for the final
   source. The [final page runtime suite](https://github.com/vpsfreecz/vpsfree-kb-contracts/actions/runs/49341109693/attempts/1)
   and [hosted checks](https://github.com/vpsfreecz/vpsfree-kb-contracts/actions/runs/49341109593/attempts/1)
-  are observed. Hosted checks passed at d74ee2f. The managed-page
-  run failed and implementer0 is examining its exact artifact while
-  the smoke owner works on the separate node refresh diagnostics.
-  The first managed-page evidence shows Firewall, GRE and Guix passing.
+  produced terminal results at d74ee2f. Hosted checks passed. The
+  managed-page evidence shows Firewall, GRE and Guix passing.
   All 17 KVM examples passed. The runner's automated node1 teardown
   then timed out running `poweroff -f` through the OSVM virtio shell
-  with no shell protocol bytes. The cleanup path reaped both QEMUs and
+  with an empty final read buffer. The cleanup path reaped both QEMUs and
   removed the guests and workflow state. Artifact 16792213242 and the
   exact job log preserve the failure. The reason for the missing
   shutdown response is unproven, and this occurs in a different path
@@ -450,7 +452,62 @@ draft PR procedure.
   [hosted checks](https://github.com/vpsfreecz/vpsfree-kb-contracts/actions/runs/49369858504/attempts/1)
   and [managed-page suites](https://github.com/vpsfreecz/vpsfree-kb-contracts/actions/runs/49369858354/attempts/1)
   use runtime CI observers. Their results are separate from the public
-  launcher's local smoke. The hosted checks passed.
+  launcher's local smoke. The hosted checks passed. Managed-page attempt
+  49369858354 ended with workflow conclusion failure and job 151939442101
+  canceled before runner assignment. GitHub's check annotation says no
+  self-hosted runner acquired the job after multiple attempts. The job
+  had zero steps and the run produced zero artifacts. This attempt supplies
+  no guest or teardown evidence. Local operation
+  de89a6b0-664b-4ad7-947d-72b6fced4e76 runs the same published source,
+  fixture derivations, 12 scripts and stock shutdown. It uses two runners
+  within a single stock test command, with the prepared passive KVM
+  diagnostic. The preflight verified the exact lock, signed kernel
+  cache paths, fixed host ports and incremental host capacity.
+- Progress response managed-page-guix-timeout. At exact e02a187, the
+  local Firewall and GRE suites passed. Guix failed during channel
+  preparation while KVM continued under the same run. Preserve
+  the completed suites and let KVM run to its stock cleanup. The owner
+  is comparing failed local and passing hosted Guix evidence before
+  deciding whether a Guix-only retry is justified.
+- Local Guix authenticated the pinned channel and built its command
+  and profile, then hit the fixture's explicit 30-minute timeout
+  while building the package cache. A substitute lookup warning was
+  followed by successful lookup progress and local builds. There
+  is no demonstrated continuing cache outage or certificate failure.
+  The earlier hosted run passed the same five Guix assertions on the
+  identical fixture derivation, with no successful shell transcript.
+  Guix did shut down normally locally. Exact Guix-only operation
+  969ff49c-b4af-4f15-9d9b-0b20802683de used the existing timeout and
+  ordinary cleanup after the outer command joined. It passed all
+  five examples and exited 0 with matching fixture, kernel and Guix
+  image 20261128. No timeout or trust change was needed.
+- Local managed-page operation de89a6b0 completed with runner exit 1
+  and log capture exit 0. Firewall (five scripts) and GRE (one script)
+  passed. The complete KVM workload passed five scripts and 17 examples,
+  then reproduced the prior node1 stop timeout. The runner's cleanup
+  finished. The passive shutdown diagnostic and native logs confirmed
+  the boundary described below.
+- Progress response managed-page-kvm-shutdown. Both runs timed out in
+  OSVM's output read for `poweroff -f` before the QEMU reap wait. The
+  passive samples show node1 stayed alive with CPU progress and no
+  shutdown milestone on its serial console. Both QEMUs were then
+  reaped and destroyed through stock cleanup. The focused
+  [serial diagnostic](design.md#k-distinguish-managed-kvm-shutdown-stages)
+  independently records guest shutdown progress. Exact
+  `kb/kvm#nfs-locking` operation ce134d0f-9991-4f16-8aa1-7a41d07a4e7b
+  passed both examples and joined. Its serial trace showed the pool
+  export, container shutdown and kernel power-down. The QEMU exit was
+  0 without a TERM fallback. This focused workload had one container
+  and different shutdown output routing. Both full failures ended with
+  six provisioned containers, NFS last and two nested libvirt guests
+  last known active. The exact guest's base64 encoder did not flush a
+  test payload comparable to historical six-container shutdown output
+  while the input stayed open. A passive raw read would not reliably
+  expose shutdown progress. Neither the focused pass nor absent output
+  distinguishes guest container/pool shutdown from virtio reply
+  delivery. The bounded diagnostic is closed. Any further upstream
+  investigation should capture independent shutdown milestones with the
+  full workload and ultimately verify unmodified stock KVM shutdown.
 - The corrected-port smoke's exact verifier exited 0 at 19:16:40 UTC
   and wrote a completed immutable runtime-smoke receipt with 54
   assertions. It covered guest attestation, member access, lease
@@ -474,12 +531,3 @@ draft PR procedure.
   mount, claim, service or guard holder remained. The attempt's
   private raw receipts and stopped artifacts retain their roots for
   inspection. They have no live recovery dependency.
-- The managed-page owner confirmed that the final NFS example completed
-  its shell unmount. It did not capture the nested process state before
-  shutdown. The OSVM stop timed out before it reached its QEMU reaper wait.
-  An isolated, synthetically verified diagnostic can record bounded
-  host process and console progress through the stock `after_test_run`
-  hook. The focused `kb/kvm#nfs-locking` selector keeps the two original
-  assertions and normal stop, and only tests that workload's sufficiency
-  to reproduce the timeout. Pending a single useful run after the public
-  smoke, with capacity measured for its actual selected closure.

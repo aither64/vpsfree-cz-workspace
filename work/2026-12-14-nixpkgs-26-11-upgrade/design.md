@@ -571,7 +571,7 @@ was read. The control exited 0 and released all sockets and locks. This
 reproduces the transport failure outside the guests. Only the real
 smoke can establish that correcting the link suffices for node startup.
 
-**Fresh qualification for lead coordination.** Keep the same reviewed
+**Fresh qualification, completed.** Keep the same reviewed
 `e02a187` verifier and workload. Change only `local.multicastPort` to
 21249 in the network settings. Verify the three TCP forwards separately
 and recheck UDP 21249. Reacquire its OSVM per-user lock nonblocking in
@@ -591,6 +591,94 @@ credentials, disks and sentinels. Retain the completed receipt and
 separately prove ordinary final shutdown and claim release. On failure,
 stop advancing and classify the new stage before any further attempt.
 Managed-page OSVM teardown remains independent.
+
+The corrected-port campaign passed all 54 assertions at 19:16:40 UTC.
+Final exit, registration retirement and guard release were independently
+checked. See [the receipts and exact run references](state.md).
+
+### K, distinguish managed KVM shutdown stages
+
+**One diagnostic completed by implementer0.** All 17 KVM examples
+passed before node1 stop timed out on both hosted `d74ee2f` and local
+`e02a187`. The latter's exact fixture
+`44233avi8vs6bfi80w8z68qqbdf91y1d-os-test-kb-kvm.json.drv` has one
+script worker. Its machine order stops node1 before services, so the
+normal runner has not yet shut down the NFS server at node1 stop.
+The final read-only ISO example sent TERM to nested QEMU and unmounted.
+It did not demonstrate process exit. Whether NFS contributed to the
+timeout remains open.
+
+At OS `ecec859f`, `TestEvaluator#do_run` stops each guest after
+`after_test_run`. `Machine#stop` executes `poweroff -f` before waiting
+for the reaper. The timeout occurred in the virtio serial shell's
+`output_read`. `Shell#read_output` binds a new reply buffer per read,
+while `read_command_result` can already have consumed earlier frames.
+Zero final buffer bytes cannot establish whether the guest entered
+poweroff. The observed QEMU remained live to +870 seconds. Forced
+fallback, reap and destruction completed, leaving graceful stop unproved.
+
+- The agreed limit was one local `kb/kvm#nfs-locking` run on exact
+  `e02a187`, with the same evaluated fixture, native runner, guarded
+  fixed ports, fresh resource check, kernel cache and monitoring. Keep
+  the two assertions and normal stop. Use an isolated, untracked
+  attachment scoped to this successful test's node1 instance in the
+  existing hook. Leave both repositories, test bodies, VM definitions
+  and services guest untouched.
+- Route a fixed entry marker and the existing poweroff command's output
+  to the independent ttyS0 console. Preserve single invocation, original
+  arguments and status, shell framing, timeout, reaper and fallback.
+  Failure to open the serial path must still permit the stock command
+  exactly once. Check the attachment with a private PTY and failure
+  stubs before use. Keep guest logs private. Report only fixed stages,
+  timing, outcomes and cleanup evidence.
+- The OS halt script runs pre-run hooks, then `osctl shutdown --force`,
+  then pre-system hooks and `runit-init 0`. Distinguish pool/container
+  locks, export and container stop, unregistration, the CLI's shutdown
+  marker wait after lost daemon contact, and subsequent runit/kernel
+  messages. An absent marker alone is inconclusive. Attribute a stall
+  only to the last demonstrated boundary.
+- Stop after this discriminator. A pass under serial redirection can
+  reflect buffering or timing, and a single script omits the other
+  containers and their ordering. Require full unmodified KVM teardown
+  for acceptance. Escalate an isolated upstream failure with its exact
+  boundary. No provider change, deadline extension, extra shutdown
+  invocation or alteration to E/P follows from this diagnostic.
+
+**Decision after `ce134d0f-9991-4f16-8aa1-7a41d07a4e7b`.** Both NFS
+examples passed in the focused run. With output redirected to ttyS0,
+the guest reported a single container stop, pool export, handoff to
+runit and kernel power-down. The shell returned success in 8.48 seconds.
+Both outer VMs exited normally. This closes the authorized diagnostic.
+
+The two full runs took 2,601.72 and 4,369.48 seconds including the
+900-second failure. Both reached NFS last after different preceding
+orders. Each provisioned six containers on one tank, including two
+last observed running nested libvirt guests and a storage subdataset.
+The focused run removed those other workloads and changed the output
+path. It also stayed below the pool's default four parallel stops.
+`AutoStop::Plan` announces each container before stopping it, so even
+the final progress count cannot identify completed or stalled tasks.
+The exact KVM test body is unchanged from the KB base at `80dcb979`.
+
+The selected node's coreutils 9.12 `base64 -w 76` received synthetic
+input through local pipes. At 428 bytes (the historical full shutdown
+output size) and 4,096 bytes the encoded pipe remained unreadable with
+the writer open. Both decoded exactly after EOF. A 65,536-byte control
+streamed before EOF. A passive reader on the existing single virtio
+shell therefore cannot reliably expose a short, incomplete shutdown.
+
+**Remaining qualification blocker.** Full managed `kb/kvm#*` shutdown
+has no passing stock result on the selected OS. Evidence ends during
+node1's poweroff reply, before reaper wait, with no stage 3 observed.
+Neither a guest shutdown defect nor lost command transport is isolated.
+Retain this exact boundary for the upstream OSVM and guest owners.
+Do not repeat a subset or the page matrix. A redirected full run would
+cost another full parent and still change a variable under diagnosis.
+If the owning investigation resumes, preserve all five scripts, collect
+independent guest shutdown and daemon progress alongside shell framing
+in the same attempt, and require a passing full unmodified run for
+acceptance. No K fixture or provider change is supported by this result.
+Guix's isolated five-example pass and the launcher smoke stand separately.
 
 ## Downstream consumers, independently releasable
 
