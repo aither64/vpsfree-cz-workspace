@@ -1,0 +1,15 @@
+# Implementer3 workspace-update checkpoint
+
+Corrective normal services update parent15129/tool da9154 succeeded. Actual new stock capture is in corrective-refresh-3a2985/actual-newstock-unit.json and actual-newstock-packages.json. Source remains frozen primary3a2985, OS762. API b7ma/envjzw/PHPn9lf/servicesqh3/result9y3/unitgmm/Puma b2p0/PID26157/start478970. Owned90 and fresh3a guest namespaces absent at capture. All five product assets match. Served PHP GET returned200/hashf5ac. Original cheap+stock/preview strict batch passed; all122 nonserver versions+REALpaths equal; runtime digestb6eb unchanged.
+
+Fresh api-preview candidate is complete, no logic delta: driver only PLAN_HASH changed from reviewedc377; inverse remote literal transformation exact; immutable archive959+inventory unchanged. Existing38 local guards passed without helper/Popen/guest mutation. Candidate is frozen. Exact plan/driver/remote/quick hashes, producer hashes and observed output existence are in workspace-update-checkpoint.json.
+
+Current-composition/current-consumers/current-identity JSON are complete in corrective-refresh-3a2985 using existing interface. Composition has actualprimary3a, actual9y3 result/hash and pending-none; consumers project all4 current native applied provenance without guest proof replay. C paths unchanged and measured within actualqh3 closure. Owner1 message178d2e23 team assignment joined exit1 (delivery unconfirmed). Candidate lead report3fcb8e89 toolg3:220 completed unconfirmed and explicitly requests same-ID retry. No retry was started after the pause request. Reuse those IDs only for identical retries. No live child agents; all shell sessions joined.
+
+No activation/update/rollback by implementer3. Parent owns all mutation launches. On resume inspect actual parent messages, candidate hashes and activation status/PID/log existence FIRST; do not retry an uncertain operation. If parent activation0 occurred, use current terminal actualunit/PID+normal API/PHP health then handoff owner1 existing full anonymous readiness and finitevisual. Current two-curl proof is not fullbrowser readiness. Current login package asset proof is complete; served login inline-assets route proof remains to be established through existing normal readiness/visual, not falsely claimed. No user permission/CI/testhead uniformity/backup gates. Auxiliary test-only successor does not change deployed3a attribution.
+
+User requested turn end for workspace update. No owned background workers or mutation children. Queued prompts/goals intact.
+
+## Resumed after workspace update
+
+Saved hashes unchanged; all activation outputs absent. Exact current session/roster/public helper verified. Existing local guard prefix passed all38 again without helper/guest action. Candidate report3fcb8e89 and owner1 projection handoff178d2e23 are now confirmed delivered. Correct interpreter is /home/aither/.nix-profile/bin/python3; /usr/bin/python3 is absent. Exact parent argv/cwd/env and hashes are in resume-ready.json. Parent owns activation; no activation was run here.

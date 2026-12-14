@@ -1,0 +1,11 @@
+# UI-only refresh resume checkpoint
+
+Normalservicesupdate55035 genuinelyjoined0/chunk7f39d8; do notrepeatupdate/rollback/boot. Actualsource3a9e/systemlcs/APIpzx/envd60/PHPk0/unitvyfqSHAa886/Puma lahzSHA c845/APIpid114014/start3427450/Invocationeeac; stockowned90absent and freshui-polishnamespaceabsent captured. ServedPHPtheme200/TLS0/SHAaa153 and actualAPIc91packageproofpassed. ONEoriginalcheap+stock/previewstrictbatch67377 joined0, all122nonserverversions/REALpaths exact/digestb6eb; neverrerunwithoutchangedinput. InitialNix2.34derivationJSON envelope wascorrected beforeproofran.
+
+Previouspauseinterruptedbeforecheckpointwrite; originalreport4d3d48f3deliveryunconfirmed/obsoleteintermediatewording, donotretrythatstaleprogressmessage. Noownchildren orcommandsremain.
+
+Afterworkspace restart currentpublicgcinh/catalog13b69a6c/providerjxi measured. RelevantSSH/catalog/generation/profileidentity controls equalreviewed16gs; nativebin/runtime.sh/shutdown and relevantcontractfields equal1hav; onlyothercontractkeycodexDaybreakCreationPolicy differs. No wholeruntimeequivalenceclaim. Actualrunner3257496survived, selectedaz6/appliedpendingnone/newlcs retained.
+
+FreshsameA5cdcandidate FROZEN in api-preview, attemptapi-ui-polish-20261212-A5cd; plan eafea501/driverfe24c461/remotec06d0b58/dropin4859132d; originalarchive959/controlflowpreserved, inverseknownliteralbyteproof/syntax/38currentlocalguardsPASS. Freshnamespaces oauth-preview-haveapi-ui-polish-20261212 and vpsadmin-oauth-preview-ui-polish-20261212. Parentexactargv reported249809c5 CONFIRMED, ownsactivationONCE; noactivationbyimplementer3. Inspectparentcurrentstatus/outputeffects beforeanyfutureaction.
+
+Existingcurrentcomposition/consumers/identity producersnowcomplete inthisdirectory; source3a9e/currentgcinh/provenanceexact/expectedCcurrent, configuredLogoAssetNULL/BUNDLEDconfig10819. Post0collector prepared api-preview/capture-preview-readonly.sh, notrun. Owner1needsfinalcurrentidentityonlyafterparentactivation0+normal2health/terminalrec; thenexistingfullanonymousreadiness+finitevisual underparentlaunch. No brandingprofileadoption/claims/configchange/source/CI/backupinventorygate.
