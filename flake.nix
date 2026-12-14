@@ -138,7 +138,7 @@
               const {getSupportedThinkingLevels} = await import('${piWorker.piPackage}/lib/pi/node_modules/@earendil-works/pi-ai/dist/index.js');
               const configured = JSON.parse(readFileSync('${package}/share/dev-workspace/pi-providers.json', 'utf8'));
               const expected = ['gpt-6-astra', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-6-luna',
-                'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna', 'gpt-5.5', 'gpt-6.2-sol', 'gpt-6.2-astra'];
+                'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna', 'gpt-5.5', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6.3-astra'];
               assert.deepEqual(configured.catalog.models.map(model => model.id).sort(), [...expected].sort());
               for (const id of expected) {
                 const model = runtime.getModel('openai', id);
@@ -270,7 +270,7 @@
                 (.teams.delegated.roles.team_lead.instructions | contains("Use available implementers for independent work")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("do not take over delegated application edits")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("full base-to-head series")) and
-                .teams.delegated.roles.designer.model == "gpt-6.2-astra" and
+                .teams.delegated.roles.designer.model == "gpt-6.3-astra" and
                 .teams.delegated.roles.designer.purpose == "design" and
                 .teams.delegated.roles.designer.access == "workspace_write" and
                 .teams.delegated.roles.designer.effort == "xhigh" and
@@ -313,7 +313,7 @@
                 .teams.lead_reviewed.roles.team_lead.access == "workspace_write" and
                 (.teams.lead_reviewed.roles.team_lead.instructions | contains("Investigate, design and edit application code yourself")) and
                 (.teams.lead_reviewed.roles.team_lead.instructions | contains("ready retained review-purpose member")) and
-                .teams.lead_reviewed.roles.reviewer.model == "gpt-6.2-astra" and
+                .teams.lead_reviewed.roles.reviewer.model == "gpt-6.3-astra" and
                 .teams.lead_reviewed.roles.reviewer.effort == "xhigh" and
                 .teams.lead_reviewed.roles.reviewer.allowed_efforts == ["xhigh"] and
                 .teams.lead_reviewed.roles.reviewer.access == "read_only" and
@@ -346,7 +346,7 @@
                   "long_check", "uncertain_check", "workflow_wait", "ci_wait", "deployment_wait"
                 ] and
                 ([.teams[].roles | keys[]] | index("verification_watcher") | not) and
-                ([.teams[].roles[].model] | all(. == "gpt-6.2-sol" or . == "gpt-6.2-astra")) and
+                ([.teams[].roles[].model] | all(. == "gpt-6.2-sol" or . == "gpt-6.3-astra")) and
                 ([.. | strings] | all(contains("gpt-5.6-") | not))
               ' "$catalog" >/dev/null
               ${pkgs.jq}/bin/jq -e '

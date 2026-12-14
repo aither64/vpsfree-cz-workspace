@@ -82,7 +82,7 @@ let
   };
 
   designer = mkRole {
-    model = "gpt-6.2-astra";
+    model = "gpt-6.3-astra";
     effort = "xhigh";
     allowed_efforts = [
       "high"
@@ -227,7 +227,7 @@ rec {
           instructions = defaultInstructions.lead_reviewed_lead;
         };
         reviewer = reviewer // {
-          model = "gpt-6.2-astra";
+          model = "gpt-6.3-astra";
         };
       };
     };

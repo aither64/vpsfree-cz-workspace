@@ -109,12 +109,14 @@ class AgentInstructionsTest < Minitest::Test
     end
   end
 
-  def test_default_sol_policy_documents_exact_requested_model
+  def test_default_team_policy_documents_model_versions
     core = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8').gsub(/\s+/, ' ')
     teams = File.read(File.join(ROOT, 'docs/agent-teams.md'), encoding: 'UTF-8').gsub(/\s+/, ' ')
 
     assert_includes(core, '`gpt-6.2-sol`')
     assert_includes(teams, 'model = "gpt-6.2-sol";')
+    assert_includes(core, 'GPT-6.3 Astra/xhigh')
+    assert_includes(teams, '`gpt-6.3-astra`')
     refute_includes(core, 'gpt-6-sol')
     refute_includes(teams, 'gpt-6-sol')
     assert_match(/Existing members\s+retain their saved model, effort, access, and instructions\./, core)
