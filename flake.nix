@@ -67,6 +67,7 @@
             extensions = previous.extensions // {
               skills = previous.extensions.skills // {
                 update-codex = "${workspaceSource}/skills/update-codex";
+                update-nixos-release = "${workspaceSource}/skills/update-nixos-release";
               };
             };
           });
@@ -112,11 +113,14 @@
                   "kb-cleanup", "kb-contract-build", "kb-contract-fetch",
                   "kb-contract-manifest", "kb-contract-reconcile", "kb-page",
                   "kb-release", "kb-stage"
-                ] and ([.skills[].name] | index("update-codex") != null)
+                ] and ([.skills[].name] |
+                  index("update-codex") != null and index("update-nixos-release") != null)
               ' "$catalog" >/dev/null
               ${pkgs.jq}/bin/jq -r '.commands[].path' "$catalog" |
                 while IFS= read -r command; do test -x "$command"; done
               test -d ${package}/share/codex/skills/update-codex
+              cmp "${workspaceSource}/skills/update-nixos-release/SKILL.md" \
+                "${package}/share/codex/skills/update-nixos-release/SKILL.md"
               export HOME="$TMPDIR/home"
               mkdir -m700 -p "$HOME"
               ${pkgs.coreutils}/bin/env -i HOME="$HOME" PATH=/empty TMPDIR="$TMPDIR" PI_OFFLINE=1 \

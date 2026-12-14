@@ -39,6 +39,16 @@ class AgentInstructionsTest < Minitest::Test
     assert_match(/ready, awaiting merge approval/, sessions)
   end
 
+  def test_update_nixos_release_skill_is_routed_and_readable
+    core = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8')
+    skill = 'skills/update-nixos-release/SKILL.md'
+    route = core.lines.find { |line| line.start_with?('| NixOS or nixpkgs release upgrades |') }
+
+    refute_nil(route, 'Release upgrades need a direct procedure route')
+    assert_includes(route, "](#{skill})")
+    refute_empty(File.read(File.join(ROOT, skill), encoding: 'UTF-8').strip)
+  end
+
   def test_machine_release_routes_to_the_workspace_policy
     coordination = File.read(File.join(ROOT, 'docs/coordination.md'), encoding: 'UTF-8')
     sections = coordination.scan(/^## Machine retention[ \t]*\r?\n(.*?)(?=^## |\z)/m)

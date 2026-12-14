@@ -1,18 +1,19 @@
 # vpsFree.cz Development Workspace
 
-Coordinate independent vpsFree.cz repositories here, including worktrees,
-compatibility and deployment constraints. Not a monorepo.
+Coordinate independent vpsFree.cz repositories, worktrees, compatibility and
+deployment here.
 
 ## Required procedure routing
 
-Read applicable procedures in full before these activities; links and summaries
-do not count. Paths below are relative to this file. Reuse unchanged reads in
-this context; reread after changes or context loss, and recheck routes when scope
-or phase changes. Report unreadable guidance and apply the recovery rule below.
+Read applicable procedures in full before acting. Links and summaries do not
+count. Paths are relative to this file. Reuse reads until changes or context loss.
+Recheck routes when scope or phase changes. Report unreadable guidance and
+follow the recovery rule.
 
 | Before this activity | Read |
 | --- | --- |
 | Updating Codex | [Update skill](skills/update-codex/SKILL.md) |
+| NixOS or nixpkgs release upgrades | [Release skill](skills/update-nixos-release/SKILL.md) |
 | Selecting projects/cross-project scope; planning compatibility; designing, implementing or reviewing portal/backend interfaces | [Project map](docs/agent-instructions/projects.md) |
 | Starting/resuming initiatives; writing plans, state, notes or handoffs | [Session setup and tracking](docs/agent-instructions/sessions.md) |
 | Repository/worktree/branch operations; downstream pins; coordination commits; declaring unmerged branches ready | [Git and worktrees](docs/agent-instructions/git.md) |
@@ -24,8 +25,8 @@ or phase changes. Report unreadable guidance and apply the recovery rule below.
 | User-facing prose, translations, examples, KB/media; visible WebUI changes affecting KB text/screenshots; KB staging/publication | [Knowledge base and writing](docs/agent-instructions/knowledge-base.md) |
 | Creating or amending any commit, installing hooks, or preparing commit messages | [Commits and hooks](docs/agent-instructions/commits.md) |
 
-Before edits, read the repository AGENTS.md and routed procedures; CWD proves
-no reading. Scope authorized subagents, supply guidance, require reading, and own results.
+Before edits, read repo AGENTS.md and routed procedures. Scope authorized
+subagents, supply guidance, require them to read it, and own results.
 
 ## Workspace administration
 
