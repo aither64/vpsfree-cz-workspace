@@ -5,7 +5,7 @@
     nixpkgs.follows = "vpsfree-dev-workspace/nixpkgs";
     vpsfree-dev-workspace = {
       url = "github:vpsfreecz/dev-workspace/eabf68d87b6a5b966306577697df735627602094";
-      inputs.dev-workspace.url = "github:aither64/dev-workspace/200bc3ddca3bc5706d9cbd59d07787a10898f9e6";
+      inputs.dev-workspace.url = "github:aither64/dev-workspace/afbdcbe46d9246ea16ace99ab5ca1b2f739e1e4b";
     };
   };
 
