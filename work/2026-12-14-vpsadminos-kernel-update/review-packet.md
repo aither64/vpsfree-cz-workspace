@@ -1,168 +1,223 @@
-# Final review packet for stable Linux 6.12.122
+# Final review packet for Linux 6.12.122 with NLM compatibility repair
 
 The request was “update vpsadminos stable kernel to 6.12.122. merge when
-verified.” The candidate makes 6.12.122 build 1 the stable default, carries
-all 50 downstream owners, and keeps 6.12.121 and every other prior catalog
-entry selectable. The unstable default remains 6.18.49 build 1. Acceptance
-requires independent review followed by both exact-head ZFS-mode product
-builds and focused boot/runtime verification. Future rollout and older-boot
-qualification are outside this source delivery.
+verified.” The revised candidate selects 6.12.122 build 1, retains the
+6.12.121 rollback entry and every earlier catalog definition, and leaves
+the unstable default at 6.18.49 build 1.
 
-The [plan](plan.md), [design](design.md), [current state](state.md) and
-[verification brief](verification.md) describe scope and authority. The slug
-and two checkout branches are `2026-12-14-vpsadminos-kernel-update`, under
-`worktrees/2026-12-14-vpsadminos-kernel-update/`.
+The first candidate failed the NFSv3 remote lock reacquisition case.
+The approved repair restores the 6.12.121 polling behavior for generic
+server-side NLM exports. The lead accepted the Linux polling delay and
+the predecessor limitation for clients that rely exclusively on a grant
+callback. Source publication and integration require independent review
+of these heads, both exact-head ZFS-mode product builds, and the focused
+runtime checks in the brief, including healthy NLM lock transfer and the
+unmodified complete NFS cancellation suite. Future deployment and its
+older-boot qualification are outside this source delivery.
 
-## Exact ranges and final history
+[Plan](plan.md) · [Design](design.md) · [Current state](state.md) ·
+[Verification brief and receipts](verification.md) ·
+[First candidate packet](review-packet-first-candidate.md)
 
-| Worktree | Base | Head | Head tree |
+## Exact revisions and history
+
+The slug and registered topic branch are
+`2026-12-14-vpsadminos-kernel-update`. Paths below are relative to the
+workspace root.
+
+| Worktree | Exact base | Final head | Final tree |
 | --- | --- | --- | --- |
-| `linux` | `d55bde4653692400e0cbb40c5400b295da34bf82` | `36e5266936bce294612791d92b1b0c56ea85a8fe` | `5590a856e68fd173958628880cc5e89cd03cf529` |
-| `vpsadminos` | `4150aa5a9d529d190cbd6780fd080666b4f35110` | `e45fff3c7085e992a370f3afac89a5315f411485` | `ccec7f3120a4bc5b3b5c3db20a82de4f56650742` |
+| `worktrees/2026-12-14-vpsadminos-kernel-update/linux` | `d55bde4653692400e0cbb40c5400b295da34bf82` | `94dbb72c4b3a0c0dff5062e710206b688087d0ad` | `55cbc2f6b84b872a82545a48f85d1d76489bddfe` |
+| `worktrees/2026-12-14-vpsadminos-kernel-update/vpsadminos` | `4150aa5a9d529d190cbd6780fd080666b4f35110` | `78f9de38f373ee729a2f54e35d753974e79d98f1` | `ef84f92018dcf966693763a020b800eb6ae595d7` |
 
-The [Linux replay record](linux-replay.md#final-correspondence-and-checks)
-contains the complete ordered old and new ranges and one row per patch. The old
-packaged range was
+### Linux series
+
+The original packaged predecessor range was
 `9d1a0a88d90ae4f45ec1a123b0a20ffd35ae54e4..06c6191d104083b0d667f12bc3b7e9df20f2c397`.
-Inspect both full ranges directly with `git log --reverse`, `git range-diff`,
-and `git diff <base>..<head>` with `GIT_NO_LAZY_FETCH=1`. Replaying onto the
-verified v6.12.122 tag preserved order, added/removed lines, file modes, author
-names, emails, dates, messages and sign-offs for all 50 patches. The sole
-range-diff context change is the nearby upstream BPF map-accounting declaration.
-No conflicts, empty picks, omitted or adapted patches, or new patch versions
-remain. The downstream files touched and the complete upstream delta were
-cross-checked. Both worktrees are clean.
+Its 50 logical patches replayed onto the peeled 6.12.122 tag
+`d55bde4653692400e0cbb40c5400b295da34bf82` and remain the first 50 commits
+of the final range with the same exact SHAs and order. The archived packet
+and the replay record account for every old and new SHA, unchanged patch
+text, authorship, history, and the one BPF context difference.
+[Complete 50-row correspondence](linux-replay.md#final-correspondence-and-checks)
 
-The complete OS series is one commit,
-`e45fff3c7085e992a370f3afac89a5315f411485 os: update stable kernel to 6.12.122`.
-The final diff adds the 19-line
-`os/packages/linux/catalog/6.12.122.nix` and changes the one stable literal in
-`os/packages/linux/available-kernels.nix`. Review the exact local diff using
-`git diff 4150aa5a9d529d190cbd6780fd080666b4f35110..e45fff3c7085e992a370f3afac89a5315f411485`.
-The entry and selector are one atomic change because the default needs the new
-entry. The single update stream is the stable kernel source pin and selector.
-There are no repeated dependency or generated updates, superseded final-history
-commits, or migrations. A local message-only amend replaced unpublished
-`b56e5f1a98e2b00d0e4365b16c19d1434b48ffd6` with the final commit, with equal
-trees and the same base. Linux scratch recovery refs are recorded in the replay
-record, outside the final topic range.
+The first candidate ended at `36e5266936bce294612791d92b1b0c56ea85a8fe`
+(tree `5590a856e68fd173958628880cc5e89cd03cf529`). Its direct child and
+the sole additional commit is
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad [vpsAdminOS] lockd: keep generic NLM waiters on client polling`.
+Its entire delta is `fs/lockd/svclock.c`, eight insertions and three
+deletions within `nlmsvc_lock`. This server policy follows the upstream
+6.12.122 change and is a distinct logical owner from earlier client
+cancellation. No transplant adapted, empty, dropped or superseded.
+There are 51 commits and zero merges in the final downstream range.
+[Revised Linux history and publication](linux-replay.md#nfsv3-compatibility-follow-up)
 
-SSH proved the dated Linux topic equals the candidate. The final Linux version
-ref is reserved for publication after reviewed product verification.
-vpsAdminOS staging still matched the exact base when re-read. The OS candidate
-is local for review. The lead owns publication and integration.
+Read the full Linux range with `GIT_NO_LAZY_FETCH=1`, using
+`git log --reverse <base>..<head>` and `git diff <base>..<head>`.
+The old candidate is retained at
+`refs/dev-session/2026-12-14-vpsadminos-kernel-update/linux/first-reviewed-candidate`.
+The GitHub dated ref at `git@github.com:vpsfreecz/linux.git` advanced
+fast-forward and fresh SSH advertised the exact final head. The final
+`refs/heads/vpsadminos-6.12.122` was absent at the final branch check.
 
-## Inputs and package boundaries
+### OS series
 
-- Linux `36e5266936bce294612791d92b1b0c56ea85a8fe`, flat archive SHA-256
-  `sha256-e2kzGFV4guG7/1viL+xgmh6dpydgO0MnzAdlYcZQOeM=`.
-  The `fetchurl` derivation declares the canonical commit archive URL with a
-  flat fixed-output hash. Its exact source store path is rooted locally.
-  [Archive verification](linux-replay.md#archive-byte-hash)
-- Build 1, recipe `v1`, native nixpkgs
-  `3c1b4aef12b6d7161428c0a4caf721a9ebc69277` and tree hash
-  `sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=`. The fixed resolver,
-  store tree hash and native compiler binding agree. OS runtime nixpkgs remains
+The complete OS series is the one commit
+`78f9de38f373ee729a2f54e35d753974e79d98f1 os: update stable kernel to 6.12.122`.
+Its final diff adds the 19-line
+`os/packages/linux/catalog/6.12.122.nix` and changes the stable literal in
+`os/packages/linux/available-kernels.nix`. The catalog entry and default
+move together because the selector requires the entry.
+
+The first published OS candidate `e45fff3c7085e992a370f3afac89a5315f411485`
+(tree `ccec7f3120a4bc5b3b5c3db20a82de4f56650742`) is retained locally at
+`refs/dev-session/2026-12-14-vpsadminos-kernel-update/vpsadminos/first-reviewed-candidate`.
+Fresh SSH reported the previous candidate on the dated OS ref and the
+original base on `staging` after the local replacement. The 6.12.122 entry
+has never been in staging. Reconstructed the replacement from that verified
+base with the normal catalog check and Git hooks, which compare the staged
+candidate to HEAD. This leaves one OS commit and lets the genuine staging
+baseline enforce immutable retained builds. The old-to-new OS range-diff
+changes the message and two catalog values only, the Linux revision and
+archive hash. The introduction date remains December 14, 2026 UTC.
+
+The only update stream is the stable kernel source pin plus selector.
+The former pin was superseded and is absent from the final OS history.
+The reviewed first candidate and its results remain available for provenance.
+No repeated dependency or generated updates and no migrations exist in
+either final range. Both worktrees are clean. The lead owns OS publication,
+independent review and integration.
+
+## Causal evidence and scope
+
+The first candidate's candidate-only diagnostic reused the original boot
+payload and fixture. On server tmpfs `00:18:1583`, nfs1's blocking write
+request deferred. Its CANCEL ended with EIO and no matching server dispatch
+occurred in the intact interval. After nfs2 UNLOCK succeeded, the same
+deferred request pointer, owner and range obtained the lock with no new
+nfs1 LOCK. The nfs2 holder was gone and nfs1 was stopped. The server still
+held a POSIX write lock and attempted the GRANTED_MSG callback to nfs1.
+The surviving peer still failed to reacquire. The exact 6.12.121 staging
+case passed under run `49343406268`, attempt 1, job `151997754071`.
+[Trace chronology and exact input receipts](verification.md#candidate-diagnostic-confirms-the-retained-nlm-waiter)
+
+The stable release includes `d8da1e421dd48486d0ef639ffc4045da893e39e6`,
+whose broadened NLM async predicate causes generic POSIX requests to queue
+on the server. Both repaired decisions use the same explicit flag value.
+A generic contended waiter gets NLM blocked and polls, while nonblocking
+contention gets denied. Custom lock handlers without the flag keep the same
+fallback. GFS2 and OCFS2 still set the explicit flag. NFSDv4, shared locking
+helpers, and the downstream client shutdown and RPC lifecycle paths have
+identical blobs to the first candidate. The repair avoids broad revocation
+of legitimate locks, changing client shutdown behavior, and a tmpfs-only
+exception that would leave ordinary ZFS exports affected.
+[Accepted scope and compatibility trade-off](design.md#repair-sequence-and-acceptance)
+
+## Pin and package compatibility
+
+- Linux `94dbb72c4b3a0c0dff5062e710206b688087d0ad`, flat archive SHA-256
+  `sha256-oeFLtGS3Ay70IpatDNymgS4g7tetk6X8oEgx8oW7EXo=`. The canonical
+  archive hash independently matches the downloaded bytes. Its Makefile and
+  modified source blob match the published Git commit.
+  [Archive receipt](linux-replay.md#nfsv3-compatibility-follow-up)
+- Build 1 keeps recipe `v1` and native nixpkgs
+  `3c1b4aef12b6d7161428c0a4caf721a9ebc69277`, tree hash
+  `sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=`.
+  Current OS userspace keeps nixpkgs
   `ff8c1669a92f2e940794464130164ea73ed8c9a6`.
-- Kernel package configuration includes the unchanged nixpkgs
-  `bridge_stp_helper` and post-5.19 randstruct seed patch. Both applied with
-  the package builder's GNU patch semantics in dry-runs. The bridge patch
-  matched at offset 14 with fuzz 2. Its target and the randstruct patch target
-  are byte-identical to the packaged predecessor, so the strict
-  `git apply --check` rejection of the bridge context is an existing mismatch.
-  The new entry has empty per-version patches and no feature, structured
-  configuration or post-config patch overrides. The evaluated kernel and
-  initrd module lists match the corresponding predecessor mode.
-- ZFS `481845fca6ae3f61ca2262c1a5693a58ae364650` and
+- Kernel patches and config keep the pinned bridge STP helper and randstruct
+  5.19 seed patch. Both applied under GNU patch dry-runs to the repaired
+  tree. The existing bridge patch uses fuzz 2 and offset 14 on a target
+  file the repair does not touch. Per-version patches remain empty.
+- ZFS continues to pin `481845fca6ae3f61ca2262c1a5693a58ae364650` and
   `sha256-/zeZH5EJYa0zaNcbMUoeHp6UnHNAMUrjgok/VgWI88A=`.
-  Both kernel-side modes resolve the same source and ordered
-  `zfs235-free-account.patch`. Its dry-run passed against the pinned source.
-  ZFS userspace evaluates to the same previous userspace derivation on the OS
-  package set, with the same source and no kernel patch. The native util-linux
-  helper output remains the built-in configuration's retained dependency.
-- The Linux Git source owns the downstream behavior. The OS catalog owns
-  immutable version and revision selection. The kernel module, standard QEMU
-  default, CI toplevel matrix, stable test fixtures and ZFS providers consume
-  that selection. No new interface, workflow, recipe, configuration pin,
-  numbered livepatch target, schema or persisted format is introduced.
-
-Older generations and build 1 remain usable for rollback while persisted
-state and pool features permit it. Modules must be rebuilt for the new kernel
-ABI. No coordinated fleet update is planned. The candidate must prove both
-boot modes before integration. Actual older-boot transitions apply when a future
-deployment scope is approved.
+  The same `zfs235-free-account.patch` applies to both kernel-side providers
+  and passed its dry-run against the pinned source. ZFS userspace uses the
+  same source on the OS package set without the kernel patch. The built-in
+  mode retains its native util-linux helper.
+- The catalog is the source of version selection for the Linux kernel module,
+  standard QEMU system, CI kernel matrix, stable guest fixtures and both ZFS
+  provider paths. Modules must rebuild for the selected kernel ABI. Retain the
+  predecessor for rollback while persisted state and pool features permit.
+  The repair introduces no schema, on-disk format or coordinated fleet change.
 
 ## Documentation and workflow inventory
 
-| Topic | Reader and class | Authoritative source | Check or remaining gap |
+| Topic | Intended reader and class | Source | Evidence |
 | --- | --- | --- | --- |
-| Versioning, archive pins and rollback | Kernel maintainer, reusable operations | vpsAdminOS README and `docs/os/kernel-updates.md` | The README links the process. Its version, hash and immutable-build workflow matches the change. |
-| Downstream history and provenance | Kernel maintainer, reference | `docs/os/patch-series-policy.md` | Applied one logical owner per patch and preserved the full correspondence. |
-| CI selection and placement | Maintainer, reusable operations | `docs/os/testing.md`, `.github/workflows/kernels.yml`, `.github/workflows/ci.yml`, `.github/workflows/kernel-entry-check.yml`, `.github/workflows/livepatch-qualification.yml` | Existing paths cover the two-file change. The kernel workflow derives both modes from `lib.kernelBuilds`. The catalog checker is a local hook and an advisory PR/manual job. Exact-head product runs remain pending. |
-| Livepatch and mixed-generation scope | Operator, reusable operations | `docs/os/livepatches/process.md`, `tools/livepatch/discover.sh` | Existing selector-only exemption covers a new catalog entry with no numbered batch. Actual future rollout qualification remains separate. |
-| This port's revisions and checks | Current reviewers, individual execution | [Replay](linux-replay.md), [design](design.md), and [verification brief](verification.md) | These records retain exact revisions, commands and scope without adding release-specific material to permanent documentation. |
+| Kernel catalog, archive pins and rollback | Kernel maintainer, reusable operations | vpsAdminOS README and `docs/os/kernel-updates.md` | Existing versioning and immutable-build workflow covers this update. |
+| Downstream history and repair ownership | Kernel maintainer, reference | `docs/os/patch-series-policy.md` and the lockd policy comment | The 50 original owners carry forward. The new server policy has its own commit with stable and mainline provenance. |
+| Container termination contract | Operator, supported operations | `docs/containers/administration.md#nfs-during-container-shutdown` | The repair preserves client-side terminal cancellation and scoped teardown. |
+| CI selection and livepatch boundaries | Maintainer, reusable operations | `docs/os/testing.md`, `docs/os/livepatches/process.md`, `.github/workflows/{kernels,ci,kernel-entry-check,livepatch-qualification}.yml` | Existing path filters and generated modes cover the two files. No workflow, test or numbered batch changed. |
+| Exact failure, repair and qualification | Reviewer, individual execution | [Replay](linux-replay.md), [design](design.md), [verification](verification.md) | Revisions and receipts are kept with the execution. The original build and runtime evidence remains attached to the original heads. |
 
-Existing product documentation already explains the supported versioning and
-maintenance behavior. No product documentation update is needed for this
-catalog entry.
+Existing product docs remain accurate. The changed lockd behavior is explained
+beside its capability decision and in its commit. No further durable product
+documentation change is needed for this port.
 
 ## Quick checks
 
-- Both Linux ranges passed `git diff --check`, the target descends from the
-  verified tag, and the final downstream diff adds no conflict markers.
-  Both paired patch contents and the complete upstream changed-line delta
-  were verified. The Linux archive was downloaded by the canonical Nix prefetch
-  command and independently hashed as bytes.
-- OS staged and committed commands passed
-  `python3 tools/kernel-entry-check.py check --as-of 2026-12-14 --base <base> --index`
-  and its `--tree <head>` form. `git diff --check` and explicit `nixfmt --check`
-  passed. The trusted local Overcommit shell passed Nixfmt,
-  KernelEntryCorrectness and all commit-message hooks for the final commit.
-- `nix eval --json .#lib.kernelBuilds` retained every existing pair and added
-  only 6.12.122 build 1. The repository QEMU system evaluation selected stable
-  6.12.122 and unstable 6.18.49, both build 1, and resolved explicit 6.12.121
-  build 1 in both ZFS modes. The stable native compiler, ZFS package roles,
-  kernel source, module identities and patch order matched the accepted brief.
-- The existing `tools/test-kernel-builds.nix` aggregate `.checks` probe fails
-  identically on the unchanged exact staging base and the candidate under
-  Nix 2.35.6. Its `osPkgs.hello` negative fixture evaluates the absent
-  `kernelBuild` attribute in `os/modules/config/kernel.nix:163`, escaping
-  the fixture's `tryEval` at `tools/test-kernel-builds.nix:228`. This is a
-  reproduced baseline failure of the broader probe. Targeted coverage uses
-  the repository plan's selected derivations, the normal QEMU system, and
-  the separate both-mode CI input and parity assertions.
-- The `zfs-package-parity` metadata check passed with IFD disabled. Its dry-run
-  needed only its own sentinel derivation, whose direct derivation inputs are
-  Bash and no-CC stdenv. The test did not require a Linux or ZFS build.
+- Linux passed complete-range and incremental `git diff --check`,
+  conflict-marker check, direct-parent and exact 50-prefix comparison,
+  head/tree and Makefile checks, and commit-format `scripts/checkpatch.pl`
+  with zero warnings and errors. The exact source diff and quick inspection
+  verified one flag decision, both use sites, original status behavior,
+  and unchanged opt-in, NFSDv4 and client paths. Archive content and remote
+  head proof are recorded in the replay receipt.
+- OS passed Nixfmt, the staged and exact-head offline catalog checker,
+  commit-message hooks, post-checkout, and empty-input pre-push in the
+  repository Nix shell. An initial offline dev-shell entry attempted a local
+  toolchain bootstrap before any Git action and was interrupted. The normal
+  substituters restored the unavailable shell dependencies, and the retry
+  built only its small environment-recording derivation.
+- The existing aggregate `tools/test-kernel-builds.nix` `.checks` probe
+  remains a known baseline failure under Nix 2.35.6. Its intentionally
+  incompatible `osPkgs.hello` fixture raises an uncaught missing
+  `kernelBuild` attribute in the unchanged kernel module. The first review
+  independently reproduced it on exact staging and the first OS candidate.
+  This repair leaves both the module and test fixture unchanged. The focused
+  normal QEMU, selected build plan, ZFS parity and CI-input assertions cover
+  the changed paths.
 
-- On the final, pinned OS head, both existing
-  `tools/test-ci-kernel-inputs.nix` mode assertions passed. The retained
-  roles include the Linux archive, selected and configuration kernel
-  outputs and dev references, ZFS, native compiler, binutils and nixpkgs
-  source. The targeted `tools/test-kernel-builds.nix` `.plan` evaluated
-  the same kernel, configuration and module derivations as the QEMU
-  probe. The parity output was available with builders disabled at that head.
-- The package's actual fixed-output source was realized with all builders
-  disabled at the final OS head. Its derivation is
-  `/nix/store/hjr63919m7bkrdk2laxi13a75gvyarch-36e5266936bce294612791d92b1b0c56ea85a8fe.tar.gz.drv`.
-  Both modes resolve the same archive with the verified byte hash and
-  registered source root.
-- The following expected CI identities come from evaluation at OS head
-  `e45fff3c7085e992a370f3afac89a5315f411485` with IFD and all builders disabled.
-  Compilation and runtime verification remain pending.
+- Exact-head `lib.kernelBuilds` matches the first candidate and still
+  adds only 6.12.122 build 1 to staging's inventory. The actual QEMU
+  default evaluates to 6.12.122 in both ZFS modes. Explicit 6.12.121
+  still evaluates in both modes and unstable still selects 6.18.49.
+  Metadata comparisons against the first candidate passed for the
+  selected compiler and native package set, module release and lists,
+  ZFS source, patch order, userspace package and helper. The kernel
+  source resolves to the new revision and the fixed flat hash in both
+  modes. Its output was realized with all builders disabled.
+- The targeted repository build plan and both CI kernel-input role
+  assertions passed on the final head with IFD and all builders disabled.
+  Both mode role sets resolve the same source below. Kernel and ZFS
+  provider identities match the actual QEMU selections.
+- The selected Linux fixed-output derivation is
+  `/nix/store/f2vakh8gwrqakq5xffanharsc0afgjrx-94dbb72c4b3a0c0dff5062e710206b688087d0ad.tar.gz.drv`.
+  The realized source is `/nix/store/sbl9495aqikxk43x44mbzybvy718h0ad-94dbb72c4b3a0c0dff5062e710206b688087d0ad.tar.gz`. The actual derivation
+  declares the canonical commit archive URL and flat output hash.
 
-| CI output | Evaluated derivation | Expected toplevel path |
+| Exact-head CI output | Evaluated derivation | Expected toplevel path |
 | --- | --- | --- |
-| `ci-toplevel-kernel-6_12_122-r1` | `/nix/store/paljavs1vr9mmg6x9jhicsg4h7x534az-vpsadminos-system-vpsadminos-26.11.git.e45fff3.drv` | `/nix/store/nssn6h9jfrxpi5rdjy34g7jkc4szwcrw-vpsadminos-system-vpsadminos-26.11.git.e45fff3` |
-| `ci-toplevel-kernel-6_12_122-r1-external-zfs` | `/nix/store/02347j20xvqp72dq7ax52w7ppi216brs-vpsadminos-system-vpsadminos-26.11.git.e45fff3.drv` | `/nix/store/j5s88mvrmkh84c3v1ll0rf6qskx7m5hz-vpsadminos-system-vpsadminos-26.11.git.e45fff3` |
+| `ci-toplevel-kernel-6_12_122-r1` | `/nix/store/hfwjlmyxkiyzh0z26y4fwn7f9c7q53nw-vpsadminos-system-vpsadminos-26.11.git.78f9de3.drv` | `/nix/store/9ays4s9albd51rlaj5ggm5mms96rswzb-vpsadminos-system-vpsadminos-26.11.git.78f9de3` |
+| `ci-toplevel-kernel-6_12_122-r1-external-zfs` | `/nix/store/rqhv9y0gcz0agqan7wpyan7x3qah9pfn-vpsadminos-system-vpsadminos-26.11.git.78f9de3.drv` | `/nix/store/zxn6s0ya7j51d8k502ncg48xh6m34f76-vpsadminos-system-vpsadminos-26.11.git.78f9de3` |
+
+The exact-head `zfs-package-parity` check passed. The native dry-run
+listed only its metadata sentinel
+`/nix/store/pbm6b6bw81x15008ls0n49x90dxns0sz-zfs-package-parity.drv`.
+It built with IFD disabled and realized
+`/nix/store/jq4ib55j450xyxyixzpp5q2f7qxi4kr7-zfs-package-parity`.
+
+These are evaluation and source-only results. Kernel builds and guest
+checks on the repaired heads follow the independent review.
 
 ## Review focus
 
-Risk is high because the stable default changes host kernel behavior, with
-tenant isolation, module ABI, ZFS and rollback implications. The general,
-architecture and repetition, scope and proportionality, and risk and
-compatibility lanes apply. The verified retained review-purpose member is
-reviewer0, saved `gpt-6.2-sol` with `xhigh`. The lead owns independent review
-dispatch, acceptance, and the subsequent exact-head product verification.
+Risk is high because this changes the stable host kernel and its lockd
+server behavior, with container isolation, module ABI, ZFS and rollback
+implications. The general, architecture and repetition, scope and
+proportionality, and risk and compatibility lanes apply. Retained reviewer0
+uses saved `gpt-6.2-sol` with `xhigh`. Review the complete two-repository
+ranges and the added behavioral delta before repaired-head product checks.
 
 [Development session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-14-vpsadminos-kernel-update/)

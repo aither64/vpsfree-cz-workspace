@@ -94,6 +94,41 @@ The runner selected one four-test preparation slice and at most two local
 build jobs. The exact script selection is retained in `selection.log` and the
 parent selection in `native-prebuild-selection.json`.
 
+### Initial VM batch passed three independent suites
+
+Native operation `320de3fc-b48c-4c1c-aa41-e5f329234ac8` finished with exit 1.
+It ran four scripts. `osctl/nfs-cancellation` was the only unexpected failure.
+The three passing cases have `expected_success` result receipts, six QEMU
+exit-0 records and matching evaluated and launched kernel, initrd, system and
+squashfs paths. The original guest logs, full per-machine payload receipts and
+system `security-evidence.json` excerpts are retained under
+`artifacts/package-v-e45fff3-local1/native-focused-results/`.
+
+| Suite | Passing evidence at OS `e45fff3c7085e992a370f3afac89a5315f411485` |
+| --- | --- |
+| `kernel/cpu-view/cgroups-v2#cpu-view-cgroups-v2` | 165 examples passed. The stable guest's last 10 examples cover native amd64 and 32-bit compat affinity, exact masks and guards, invalid lengths and copy failures. Its booted release and source assertions passed for 6.12.122 and `36e5266936bce294612791d92b1b0c56ea85a8fe`. The other guest uses the existing 6.18.49 tuple. |
+| `kernel/module-autoload` | All 16 examples passed across the enabled and disabled stable guests, including wrapper logs, explicit host `modprobe`, allow/block probes and runtime toggle. Both launched the exact reviewed builtin 6.12.122 kernel image. |
+| `zfs/boot-modes` | Both 6.12.122 guests passed. Builtin reported `CONFIG_ZFS=y` and no loadable ZFS module. External resolved `zfs.ko.xz` into the verified external provider. Both passed snapshot, clone, rollback and send/receive payload and cleanup checks. |
+
+Guest OS metadata reports the reviewed revision with `revisionDirty=true`.
+The native wrapper creates `result/test-runner` before taking its immutable
+source snapshot. A private Git index compared that snapshot against the
+reviewed commit. Tracked files match, and the sole extra entry is the ignored
+wrapper symlink to the pinned runner. The same link is present in the original
+and diagnostic clones. The two NFS attempts use the identical evaluated JSON
+`/nix/store/6j59s8ds9lkqcvnkljms5fy6hj5l6y0h-os-test-osctl-nfs-cancellation.json`.
+The diagnostic's launcher checks the dirty flag and may record an evidence
+exit independently of its runner result. Interpret both receipts with this
+snapshot evidence.
+
+The original `/tmp/vp.SrJ9Yd/{os,vm}` scratch held 25 MiB of checkout and
+36 MiB of VM logs/state at inspection. The watcher is terminal. No runner,
+QEMU, virtiofsd, mounts, sockets or disk images remained in that path, and the
+four test locks were obtainable. The diagnostic uses a different clone and
+state directory and its required candidate fixture closure has its own root.
+Retain the copied evidence. The original scratch is disposable once the lead
+has accepted the evidence capture.
+
 ### NFSv3 remote lock reacquisition failed
 
 In operation `320de3fc-b48c-4c1c-aa41-e5f329234ac8`, `osctl/nfs-cancellation`
@@ -234,7 +269,307 @@ candidate-only diagnostic is ready. Remove the owned clones, state and root
 after the diagnostic or any necessary matched retry finishes and logs are
 preserved.
 
+### Candidate diagnostic confirms the retained NLM waiter
+
+Native operation `98b5f8c5-ecbe-41bb-9033-ff9b0b650cbf` reused the exact JSON
+and boot payload of the original failed run. The first six NFSv3 examples
+passed. The seventh reached the original FIFO release and reacquisition.
+The host overlay logged original evaluated script SHA-256
+`72ca8cca03d1188fe7f74c4aaa729047c10f7f44195dc82bb373ffb22454773c` and diagnostic
+script SHA-256 `c35950165784fff60bee1759e3ea493334164e2ad83a540f5770a072a1ee3b0d`.
+The exported inode was `tmpfs` dev `00:18`, inode `1583`, with the whole-file
+write lock range `0..9223372036854775807`. The early trace snapshots retained
+all 2,215 and 2,404 events respectively, with zero overruns or drops on all
+four CPUs. Guest trace timestamps below use the trace clock.
+
+| Time | Server and client evidence |
+| --- | --- |
+| `588.660266` | `nfs1` peer `192.168.1.21` sends the original nonblocking LOCK probe. Its server `F_WRLCK` returns `-11`. This is a separate request. |
+| `591.998179` | Next LOCK from `.21`, XID `0xb371e1dc`, reaches lockd. VFS defers the blocking `FL_SLEEP F_WRLCK` with `ret=1`. Request `fl=0000000067d1c25c`, owner `0000000094cb7169`. |
+| `601.173567` | `nfs1` starts async CANCEL. XID `0xb471e1dc` is submitted to local transport, and the task ends `-EIO` with no matching server dispatch in the intact interval. The pre-FIFO server snapshot still shows the holder and queued request while `nfs1` is stopped. |
+| `618.227120` | The holder peer `.22` UNLOCK reaches lockd after the FIFO signal. Its server `F_UNLCK` returns 0. `nfs2` holder PID 604 with fd 3 for the file is absent in the post-FIFO snapshot. |
+| `618.227765` | The *same* deferred request pointer, owner, inode and range acquires with `FL_SLEEP F_WRLCK ret=0`. There is no intervening `.21` LOCK. A POSIX WRITE remains on the export with `nfs1` stopped. |
+| `618.228296` | The server starts `GRANTED_MSG`. The same task looks up `nfs1`'s lockd port and attempts a connection to `.21:111`. Neither confirms the NLM grant went on the wire or received a protocol response. Subsequent original nonblocking `.22` reacquire attempts return 1. |
+
+This confirms the conditional repair discriminator. The architect and Linux
+replay owner independently confirmed the exact pointer/owner correlation. The
+verified exact staging case remains sufficient as the original comparator.
+An extra local baseline trace is unnecessary for this attribution. Keep the
+healthy connected waiter test on a distinct file and the unchanged complete
+NFS suite as separate verification for any reviewed repair. The original
+watcher remains responsible for the diagnostic's terminal status. The
+before/after artifacts and bounded transcript snapshot were preserved during
+the live poll in `nfs-v3-pair/candidate-live-evidence/` under Package V's
+artifact directory.
+
+The diagnostic then reached its natural terminal state. All six predecessor
+examples passed, and the unchanged seventh example failed after 953.19 seconds
+when its original `nfs2` nonblocking reacquisition command was terminated at
+the 900-second polling bound. The selected test ended after 1603.33 seconds
+with `runner.exit=1` and `test-result.txt` equal to `unexpected_failure`.
+The final snapshot at trace time 1526 retained the POSIX whole-file write lock
+on tmpfs dev `00:18`, inode `1583`, while `nfs1` was stopped and its former
+holder process was absent. All four per-CPU trace buffers still reported zero
+overruns, commit overruns and dropped events. The final raw trace contains
+66,122 events and is preserved as `candidate/nlm/after-poll.trace`, with its
+summary, loss statistics, machine logs and exit receipts beside it. Teardown
+left no matching QEMU, virtiofsd, mount or socket, and the test state lock was
+obtainable. The wrapper-specific evidence receipt remains 1 because of the
+separately recorded `revisionDirty` source-snapshot caveat; the exact boot
+payload receipt itself matched.
+
+### Repaired-head verification batch
+
+Wait for the lead's accepted repaired Linux commit, archive bytes and final OS
+revision, and independent final review. The previous accepted source and all
+its results remain bound to the first revisions. Compare the exact incremental
+Linux and OS ranges before selecting coverage. Require `fs/lockd/svclock.c`
+as the only incremental kernel path and only the Linux revision/hash values in
+the OS catalog changing from the first candidate. Verify the input lock,
+recipe/toolchain/config, ZFS inputs and ordinary fixture/runner hashes. The
+first candidate's exact affinity and autoload passes remain relevant evidence
+for unchanged scheduler and module policy. They do not establish final-head
+runtime status. The architect confirmed final-head CI or native evidence for
+both requirements. [Repair design](design.md#repair-sequence-and-acceptance)
+
+| Check | Shortest faithful repaired-head evidence |
+| --- | --- |
+| Kernel and cache | On the exact new OS push, use only the two `6.12.122 r1` mode jobs for release. Evaluate fresh target toplevel, kernel, dev, initrd, module tree, selected config, ZFS and source paths. Record run/attempt, checkout, `BUILD_OUT`, cache copy and profile. Query both toplevels and recursively verify signatures on the union of the signed closures. Reconcile closure path references and NarHashes with the rooted local images. Use the first candidate's signing/config metadata findings to guide comparison. Changed inputs require fresh evidence before attributing any new byte differences. |
+| ABI | On exact new mode outputs, compare generated and dev configs, release and `Module.symvers`; verify builtin `CONFIG_ZFS=y` and modules.builtin. For external, resolve `zfs` and `spl` in the booted module tree, record provider/vermagic and compare all ZFS imports against the exact kernel and SPL exports, and SPL imports against the exact kernel. Verify dev, source, recipe, toolchain and `kernel-build-inputs/` roots. The original ABI results describe the original build only. |
+| Cancellation | One unmodified full `osctl/nfs-cancellation` parent on the repaired builtin image, including all 66 examples and 900 s timeout. Start as soon as the repaired builtin can substitute or is rooted. This is the long critical path. No diagnostic overlay in this process. |
+| Connected waiter | Separate normal runner process on repaired builtin with only the host observer/control overlay. Reuses original v3 VM/server/client setup and context. Use a distinct file and keep both clients online. Require holder lock and nonblocking exclusion, then a later blocked server LOCK for the one supervised blocking waiter, hold transfer within 75 s, peer exclusion while the new holder is active, and final reacquisition. Preserve exact identity and raw bounded trace. |
+| Both ZFS modes | `zfs/boot-modes` once at the repaired head, covering actual boot of both rebuilt kernels with their correct providers and the full payload checks. One external guest is enough for the module provider and ZFS data path. The full NFS and connected checks use the product's normal builtin fixture. |
+| Autoload and affinity | Require successful `kernel/module-autoload` and `kernel/cpu-view/cgroups-v2#cpu-view-cgroups-v2` with its exact stable native/compat group. Use exact repaired-head CI job logs if available. Otherwise include them in the shorter native lane. The auxiliary unstable affinity VM retains its original pin. |
+
+On `aitherdev`, use a single monitored batch with two lanes. The first runs
+unmodified NFS. The second runs the connected control and then the missing
+independent cases one parent at a time. Use fresh per-parent short state
+directories, separate runner processes, `--prebuild --fresh --jobs 1` for each
+lane, and one Nix job at 12 cores per lane. Recheck `/dev/kvm`, memory,
+`/dev/shm` and store headroom at launch. Start with `nfs` if only builtin is
+ready, then use `other` for the remaining exact-head cases once the native
+slot and both modes are available. When both modes are ready initially,
+`all` starts the two lanes together. An operation receipt covers both child
+lanes. Keep each result file and the combined exit. Stop duplicate queued
+work only under the lead's separate authority. Do not start a parallel local
+build of a mode already building effectively on CI.
+
+The host-only control is `artifacts/package-v-lockd-repair/connected-v3.rb`.
+Static checks against the existing evaluated fixture retained exactly the
+original suite and v3 context hooks and the one added control example. The
+trace parser rejects the earlier nonblocking probe, wrong peer and deferred
+return. It requires a distinct `.21` LOCK after the waiter marker and the
+server export's device/inode with `F_WRLCK`, `-EAGAIN` and no `FL_SLEEP`.
+The waiter itself runs one blocking call. A 75 s acquisition budget covers
+the 30 s kernel poll plus margin, separate from the holder's 90 s startup
+grace budget. The runner is built from the locked OS flake with its output
+link under the session root outside the clone. This keeps the earlier
+`result/test-runner` symlink out of the Nix source snapshot. Provenance,
+console, result and trace data are retained per lane.
+
+Before local compilation, rerun the cache/status preflight from this brief
+using the new evaluated output paths and fresh negative cache TTL. Check the
+exact candidate archive bytes with the candidate fixed-output source path
+and protect them locally if needed. The first ordinary CI failure was a 429
+on the first archive. If a repaired-host fetch hits 429, preserve exact job
+logs, verify the reviewed flat source hash and arrange authorized normal
+runner/cache availability before a targeted retry. Reuse an already signed
+target or active capable job when appropriate. For queued missing modes,
+the existing exact two-target direct flake build with unique links provides
+one bounded local batch. No source, CI or cache mutation was launched from
+this preparation.
+
+Bind `artifacts/package-v-lockd-repair/accepted-inputs.json` after review. Use
+the exact `osHead`, `osTree`, `linuxHead` and `linuxArchiveHash` in that receipt,
+the fresh absolute `scratch` prefix containing detached `os`, attempt-specific
+`roots` and `evidence` directories, and evaluated `builtinKernel` and
+`externalKernel` paths with `/bzImage`. Use `additionalNativeSelectors` for
+the known exact-head gaps. The normal default if native evidence is needed
+for all independent cases is the three selectors listed above.
+
+The repaired input packet is otherwise concrete. Linux is
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad`; its rooted canonical archive is
+`/nix/store/sbl9495aqikxk43x44mbzybvy718h0ad-94dbb72c4b3a0c0dff5062e710206b688087d0ad.tar.gz`
+with flat hash `sha256-oeFLtGS3Ay70IpatDNymgS4g7tetk6X8oEgx8oW7EXo=`. The OS
+head is `78f9de38f373ee729a2f54e35d753974e79d98f1`, tree
+`ef84f92018dcf966693763a020b800eb6ae595d7`. Its only delta from the first
+candidate is the repaired Linux revision and archive hash in the 6.12.122
+catalog. The evaluated builtin target is
+`/nix/store/hfwjlmyxkiyzh0z26y4fwn7f9c7q53nw-vpsadminos-system-vpsadminos-26.11.git.78f9de3.drv`
+and expects `/nix/store/9ays4s9albd51rlaj5ggm5mms96rswzb-vpsadminos-system-vpsadminos-26.11.git.78f9de3`.
+Its selected direct-boot kernel is expected at
+`/nix/store/6j5b13lvk07cqgg17jav9hqp250dcz3s-linux-6.12.122/bzImage`.
+The external target is
+`/nix/store/rqhv9y0gcz0agqan7wpyan7x3qah9pfn-vpsadminos-system-vpsadminos-26.11.git.78f9de3.drv`
+and expects `/nix/store/zxn6s0ya7j51d8k502ncg48xh6m34f76-vpsadminos-system-vpsadminos-26.11.git.78f9de3`.
+Its selected kernel is expected at
+`/nix/store/pcnmdli3x4c58pg6nlga04dfwlh9w3g6-linux-6.12.122/bzImage`.
+These are evaluated identities, not realized or signed-closure proof. The
+independent repaired-head review passed without Blocking or Important findings,
+and both dated refs now publish the exact heads. The clean detached clone is
+`/tmp/vpr.Sy3sPU/os`. It has no branch or remote-tracking refs and matches the
+head, tree, lock and unchanged NFS fixture blob above. The accepted input
+receipt has SHA-256
+`489e5ef898cd52b46a8cdcbd4acba8881b3660079223c1088efa35e6519c4332`.
+
+The evidence collector is fail-closed for every selected parent and guest.
+It requires exactly one expected test state, the exact machine count, an
+`expected_success` result, every required machine launch log, equality of all
+four configured and launched payload roles, direct boot, QEMU exit 0, the
+mode-specific kernel, and the booted OS/Linux/release identity. Each machine
+log must contain exactly one QEMU launch, exit, direct-boot marker and zero
+exit status. The unchanged unstable affinity guest is also bound to the exact
+evaluated 6.18.49 bzImage, release and source. The
+connected control additionally requires all three trace stages and its own
+boot identity. Missing state, config, log, receipt or trace makes
+`evidence.exit` nonzero. Its prepared checksum is
+`7362a8e6536480ff938ef79d66e2d73d3cbdad5bdcae7bef61145abab1604a42`;
+Bash syntax and both stored checksum receipts pass.
+
+At the initial exact-head check, external target job `152159573809` in kernel
+run `49432037018` attempt 1 had started, while builtin target job
+`152159573831` was queued. Ordinary Build OS job `152159359599` in run
+`49432037012` was active. Livepatch run `49432037123` attempt 1 had passed.
+Both expected toplevel narinfo objects and the repaired source narinfo still
+returned HTTP 404 from the signed vpsAdminOS cache. The source bytes remain
+protected by the local GC root. Give the active exact rows their initial
+opportunity and hold a duplicate local cold build. Recheck their job steps and
+the cache before selecting the exact two-target fallback.
+
+Both exact target rows then passed. External job `152159573809` ran on
+`gh-runner1` from 00:50:47 to 01:29:46 UTC. Builtin job `152159573831` ran on
+`gh-runner2` from 00:51:46 to 01:55:40 UTC. Every checkout, build, cache copy
+and profile step passed at OS head
+`78f9de38f373ee729a2f54e35d753974e79d98f1`. The logged outputs and profiles
+are exact.
+
+| Mode | CI derivation and `BUILD_OUT` | Profile | Signed cache identity |
+| --- | --- | --- | --- |
+| Builtin | `hfwjlmyx...drv` and `9ays4s9a...-vpsadminos-system-vpsadminos-26.11.git.78f9de3` | `2026-12-14-vpsadminos-kernel-update-kernel-6.12.122-r1-builtin-zfs` | NarHash `sha256-92a/j48hEE00h6hjzIdeLvzF87+POiqnLWOpyRYf0hs=`, 803 paths, closure size 3,365,410,008 bytes |
+| External | `rqhv9y0g...drv` and `zxn6s0ya...-vpsadminos-system-vpsadminos-26.11.git.78f9de3` | `2026-12-14-vpsadminos-kernel-update-kernel-6.12.122-r1-external-zfs` | NarHash `sha256-mVmvKcevf1HtkXaLCsZ+W4LlVapdu38iHHaYz1IT2OA=`, 799 paths, closure size 2,860,924,856 bytes |
+
+The union contains 814 distinct paths. Recursive remote verification requires
+one trusted signature and passed for every path. The repaired flat source is
+also signed, with NarHash
+`sha256-Hzdkulkvcw32XF48S0v9JEeFj2qfKgfW/htIXi8P3Ts=` and exact
+`f2vakh8g...drv`. This is sufficient signed availability for the native batch.
+A fresh local dry run still proposed 25 derivations and a 1.1 GiB unpacked
+transfer, so do not use `nix build` for ordinary rooting.
+
+The substitution-only wrapper is
+`artifacts/package-v-lockd-repair/substitute-closures.sh`. Its first
+lead-owned invocation used SHA-256
+`e6f40fb6e3d1c3d0fe9ec5a32073275dd98953a38ae735eca4ab815f315e0102`.
+It copied both exact closures from `https://cache.vpsadminos.org`; preserved
+`copy.exit` is zero and the 803-path builtin and 799-path external remote
+closure receipts are intact. The invocation then exited 1 because legacy
+`nix-store --check-validity` does not accept `--recursive` on this host. It
+did not create either GC root or any ABI receipt.
+
+The second lead-owned invocation used corrected wrapper SHA-256
+`79a5e04d28f0d28a415726778b0156eae0784e8df504418a6532da3e7d2fbffa`.
+It recognized the preserved successful copy, did not recopy or build, and
+validated all 814 distinct local requisites. It then exited 2 before roots
+or ABI because local `nix store verify --recursive --sigs-needed 1` reported
+267 pre-existing shared store paths as untrusted. That local database trust
+metadata is not a cache-content mismatch: recursive verification against
+the remote cache passes for the complete 814-path union.
+
+The resume wrapper is now SHA-256
+`7238066caaa4587062056eb90553a3514a40f4913aed4f5ec470e67db99ecf19`.
+It preserves both failed-attempt receipts and skips `nix copy`. Its exact
+host-side preflight passed: both remote receipts agree on every overlapping
+NAR hash, size and reference list; all 814 local paths have the same NAR
+hash, size and references as the signed remote union; and recursive remote
+signature verification with one required signature passes.
+
+The subsequent authorized resume completed without another copy or any
+build. `remote-signature-verify.log` has one successful check for each of the
+814 cache paths. `local-closure.json` equals the signed remote union on path,
+NAR hash, NAR size and complete reference list. The exact roots are:
+
+| Mode | GC root | Exact output |
+| --- | --- | --- |
+| Builtin | `gcroots/package-v-lockd-repair/signed-builtin` | `9ays4s9albd51rlaj5ggm5mms96rswzb-vpsadminos-system-vpsadminos-26.11.git.78f9de3` |
+| External | `gcroots/package-v-lockd-repair/signed-external` | `zxn6s0ya7j51d8k502ncg48xh6m34f76-vpsadminos-system-vpsadminos-26.11.git.78f9de3` |
+
+Both modes retain the exact repaired source archive `sbl9495...94dbb72.tar.gz`,
+locked nixpkgs source `1dmnil...`, GCC wrapper `1pin5p...` and binutils wrapper
+`7npg49...`. The builtin output uses kernel `6j5b13...`, dev `nkqj5p...`,
+config-dev `nsfg6c...`, module tree `yc1hmh...`, initrd `j7l7g...`,
+`CONFIG_ZFS=y`, a builtin ZFS entry and no loadable `zfs.ko`. The external
+output uses kernel `pcnmdli...`, dev/config-dev `nsfg6c...`, module tree
+`izk54f...` and initrd `6ny5xj...`. Provider `iy8694...` supplies its ZFS and
+SPL modules with vermagic `6.12.122 SMP preempt mod_unload modversions`.
+The CRC receipt checks 327 ZFS kernel imports, 98 ZFS-to-SPL imports and 189
+SPL kernel imports, with zero mismatches and zero unknowns. Mode identities,
+retained inputs, module versions, provider hashes and CRC summaries are under
+`artifacts/package-v-lockd-repair/abi/`. The failed
+`local-signature-verify.log` remains separate evidence from attempt two.
+
+The successful no-copy resume used this argv; do not invoke it again after
+the completed receipts and roots:
+
+```bash
+bash /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/substitute-closures.sh \
+  /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/accepted-inputs.json
+```
+
+If both exact rows fail on transport or become materially delayed before
+effective compilation, the prepared fallback is
+`artifacts/package-v-lockd-repair/build-closures.sh`, SHA-256
+`52ebf646f60b4217d6d533c6ed2a3755969f625abc3d73366e570d23cb24e12a`.
+It revalidates the clean clone and all four exact target derivation/output
+identities, requires the rooted source, performs a dry run, and then builds
+both locked installables in one daemon request with two jobs and 12 cores each.
+Both outputs receive attempt-owned roots at `closure-toplevel{,-1}`. It records
+the complete build log, exit, exact output-set comparison, roots and closure
+sizes under `artifacts/package-v-lockd-repair/closure-build/`. That directory
+and both roots must be absent, so the wrapper cannot silently reuse an earlier
+attempt. Use `/tmp/vpr.Sy3sPU/os` as cwd and the exact argv below only after a
+fresh job/cache/local-daemon check and lead release.
+
+A read-only dry run against the accepted clone and fresh cache TTL listed 47
+derivations to build and 13 small paths to fetch. The plan includes both exact
+6.12.122 kernel derivations, builtin and external ZFS providers, module trees,
+initrds and the two expected toplevel derivations. It did not launch a build.
+
+```bash
+bash /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/build-closures.sh \
+  /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/accepted-inputs.json
+```
+
+```bash
+bash /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/run-vm-batch.sh \
+  /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/accepted-inputs.json all
+```
+
+Run the new-head closure batch only after fresh exact job/cache checks. Use
+`nix build --dry-run --no-write-lock-file --option allow-import-from-derivation false --option narinfo-cache-negative-ttl 0`
+on both exact `ci-toplevel-kernel-6_12_122-r1` installables from the detached
+reviewed clone. Prefer `--max-jobs 0` with attempt-owned links for available
+signed paths. Use two 12-core slots and `--out-link "$roots/toplevel"` only for
+the local compile fallback with suitable capacity. Record both actual link
+paths, matched drv/path pairs, and the fresh exact cache and ABI results in
+this record. Root the fixed-output archive before any authorized local
+build. Fingerprint both repaired closure payloads before guest tests so a
+later signed comparison keeps its own exact provenance.
+
 ### Livepatch discovery passed
+
+Repaired-head run `49432037123` attempt 1 and discovery job `152159359449`
+passed at exact OS head `78f9de38f373ee729a2f54e35d753974e79d98f1`. Artifact
+`16828443787` records push range
+`e45fff3c7085e992a370f3afac89a5315f411485..78f9de38f373ee729a2f54e35d753974e79d98f1`
+and the one changed path `os/packages/linux/catalog/6.12.122.nix`, digest
+`bd9db2b2e125c1471c8c8d9a2a0299026b205c9fdd64116157dcab93e509f74a`.
+Both selected and affected plans bind the repaired source revision and report
+zero selected sets, zero planned rows and empty matrices. Their raw extracted
+files and individual SHA-256 receipts are under
+`artifacts/package-v-lockd-repair/livepatch-49432037123-1/`.
+[GitHub artifact](https://github.com/vpsfreecz/vpsadminos/actions/runs/49432037123/artifacts/16828443787)
+
+The first-candidate record follows for provenance.
 
 Run `49362826952` attempt 1 and discovery job `151914336925` passed. Artifact
 `16801885931` (`livepatch-plan-49362826952-1`) matched GitHub's ZIP SHA-256
@@ -545,6 +880,88 @@ Escalate a conflict between that pending evidence and the promotion gate.
 | `kernel/module-autoload` | Stable guests `autoload_enabled` and `autoload_disabled` boot and exercise the paired allow/block probes, wrapper logs, explicit host `modprobe` and runtime toggle. |
 | `osctl/nfs-cancellation` | Fixture asserts `uname -r` and the exact catalog Linux source revision before its examples. Require passing NFSv3/v4, private mount teardown, legacy NLM shutdown and forced stop/restart coverage. |
 | `kernel/cpu-view/cgroups-v2#cpu-view-cgroups-v2` | Require the `stable native CPU affinity` example group, including raw `amd64` and `386` probes. Its stable machine asserts the release and booted source revision. The script also runs generic quota/cpuset fixtures on unstable. |
+
+### Repaired exact-head native batch passed
+
+The lead-owned command ran once from the clean detached
+`/tmp/vpr.Sy3sPU/os` clone and completed at 2026-12-15 05:08:24+01:00:
+
+```bash
+bash /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/run-vm-batch.sh \
+  /home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-vpsadminos-kernel-update/artifacts/package-v-lockd-repair/accepted-inputs.json all
+```
+
+The launcher SHA-256 is
+`7362a8e6536480ff938ef79d66e2d73d3cbdad5bdcae7bef61145abab1604a42`
+and the accepted-input receipt SHA-256 is
+`489e5ef898cd52b46a8cdcbd4acba8881b3660079223c1088efa35e6519c4332`.
+`batch.exit` records `fullNfs=0` and `secondary=0`; control, full-nfs and
+related each record `runner.exit=0` and `evidence.exit=0`. The control also
+records `identity-matched=true`. No `run-vm-batch`, test-runner or QEMU
+process remained after completion.
+
+| Selection | Exact result |
+| --- | --- |
+| Connected NFSv3 control | 1/1 passed in 140.47 seconds. The supervised waiter acquired 30.69 seconds after holder release began, excluded the first peer while held, relinquished, and allowed that peer to reacquire. |
+| Unchanged `osctl/nfs-cancellation` | 66/66 passed in 6,365.21 seconds. The repaired NFSv3 remote-lock cancellation example passed in 46.76 seconds. All four 25-cycle stress cases for NFS 4.2, 4.1, 3 and 4.0 passed. |
+| CPU view | 165/165 passed, including all stable native `amd64` and compat `386` short-buffer affinity cases 156–165. |
+| Module autoload | 16/16 passed across enabled and disabled stable guests, including paired block/allow probes and the runtime toggle. |
+| ZFS boot modes | 2/2 passed. External provenance resolved to `/nix/store/iy869435prsdghlwq7gjzq79mn1j5fyi-zfs-kernel-2.3-vpsadminos-6.12.122`; builtin reported `CONFIG_ZFS=y` with no loadable ZFS module. Both completed their data operations and cleanup. |
+
+There are eight unambiguous guest launches. Every retained machine log has
+exactly one `ACTION: qemu-launch`, one `ACTION: qemu_exit`, one
+`BOOT_MODE: direct` and one `STATUS: 0`. Seven stable-kernel boot receipts
+bind OS `78f9de38f373ee729a2f54e35d753974e79d98f1`, clean revision state,
+Linux `94dbb72c4b3a0c0dff5062e710206b688087d0ad` and release `6.12.122`.
+Builtin-mode guests launched
+`/nix/store/6j5b13lvk07cqgg17jav9hqp250dcz3s-linux-6.12.122/bzImage` with
+config `/nix/store/dxwlwcg30nj6xb9ck0i67h1vadxw4jgj-linux-config-6.12.122`;
+the external ZFS guest launched
+`/nix/store/pcnmdli3x4c58pg6nlga04dfwlh9w3g6-linux-6.12.122/bzImage` with
+config `/nix/store/jw18cpayp33m810qsscjir1rjlyddncd-linux-config-6.12.122`.
+The auxiliary CPU-view cgv2 guest binds the same OS head to independently
+pinned kernel
+`/nix/store/nr7jr8kcd14dxvv88scgx6m7ffkxrz5y-linux-6.18.49/bzImage`, source
+`a770f5086fc500ca258852aea1cb3e209a342d2b`, release `6.18.49` and config
+`/nix/store/ypjdffqvz8fj1lv5da84b7l3flaq44v3-linux-config-6.18.49`. Each
+`machine-payloads.json` preserves the evaluated kernel, initrd, toplevel and
+squashfs used by that launch.
+
+The diagnostic-only connected control used wrapper source SHA-256
+`e14eb8f1baef03c6280fa2f32421193d6e959ec2aae28c2e551eda9f11bb2715`.
+The runner logged original fixture script SHA-256 `8c4439b5...` and generated
+test-only overlay SHA-256 `d652a193...`. The evidence binds the distinct tmpfs
+export at device `0:18`, inode `1436`. The intact trace shows the original
+`.22` holder, two `.21` contended LOCK attempts returning `-11` without
+`FL_SLEEP`, `.22` UNLOCK, the same supervised `.21` client acquiring on its
+poll, a fresh `.22` attempt denied while `.21` held, `.21` UNLOCK, then `.22`
+reacquisition and UNLOCK. `/proc/locks` snapshots corroborate the holder
+transition and final cleanup. All four per-CPU snapshots report zero overrun,
+commit overrun and dropped events. Changing lockd owners/pointers across the
+poll is expected; peer, exported inode, whole-file range and request ordering
+establish the handoff.
+
+`artifacts/package-v-lockd-repair/all/SHA256SUMS` covers all 93 retained
+regular evidence files and verifies cleanly; its own SHA-256 is
+`d9c3439132e99bea6181b9f84977ae813661632da981e8c268b344ebdaf79ceb`.
+The two signed-closure wrapper failures recorded above remain distinct:
+the first stopped only on the unsupported legacy `--recursive` flag after a
+successful copy, and the second stopped on local DB trust metadata after
+validating all 814 requisites. Neither reached roots or ABI; the later
+no-copy resume supplied the accepted roots and receipts.
+
+At 2026-12-15 05:11:58+01:00, ordinary run `49432037012` attempt 1 still had
+its broad `Run test suite` job `152199010203` in progress in `Run tests`, with
+no artifact yet. Its exact-head `Build OS and populate binary cache` job
+`152159359599` had completed successfully, including all preliminary checks,
+the toplevel build, cache copy and profile generation. This broad tail is
+supplemental under the accepted design now that both exact target builds and
+all required focused native coverage have passed; it is not recorded as a
+green suite and any later relevant failure still requires diagnosis.
+
+The exact signed roots, Linux source root, `/tmp/vpr.Sy3sPU` scratch clone and
+all batch evidence remain retained. No cleanup, ref, CI, source, merge or
+integration mutation was performed during result collection.
 
 Record successful test/script exit and required example lines. Tie ZFS and
 autoload boot evidence to their evaluated guest outputs as well as the tested

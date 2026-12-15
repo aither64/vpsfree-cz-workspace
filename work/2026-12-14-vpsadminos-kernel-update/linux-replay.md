@@ -239,4 +239,67 @@ when it realizes the kernel package's own fixed-output source. Reassess the
 temporary root after that source is independently protected for the product
 checks.
 
+## NFSv3 compatibility follow-up
+
+The sections above record the first Linux candidate,
+`36e5266936bce294612791d92b1b0c56ea85a8fe`, and the first OS candidate,
+`e45fff3c7085e992a370f3afac89a5315f411485`. The two commits remain reachable
+through session-local `first-reviewed-candidate` refs in their respective
+repositories. Their original packet and product results remain attributed to
+those exact heads. [First review packet](review-packet-first-candidate.md) ·
+[Runtime failure and diagnostic](verification.md#candidate-diagnostic-confirms-the-retained-nlm-waiter)
+
+The exact candidate trace confirmed that nfs2 unlocked the exported tmpfs
+inode. The same nfs1 request then became a server write lock after that client
+stopped. The CANCEL task ended with EIO and no matching server dispatch was
+recorded in either intact trace window. The initiated grant callback tried
+to resolve the stopped peer's lock service. The surviving client still
+could not reacquire. The exact 6.12.121 staging case passed.
+
+The revised range is
+`d55bde4653692400e0cbb40c5400b295da34bf82..94dbb72c4b3a0c0dff5062e710206b688087d0ad`
+and its tree is `55cbc2f6b84b872a82545a48f85d1d76489bddfe`. The original 50
+replayed commits retain their exact SHAs and order. The 51st commit,
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad`, has the first candidate as its
+direct parent. It changes only `fs/lockd/svclock.c` with eight insertions and
+three deletions around `nlmsvc_lock`.
+
+Both NLM decisions now use a single explicit `FOP_ASYNC_LOCK` value. Generic
+POSIX files and custom handlers without the flag keep client polling.
+A contended waiter still receives NLM blocked and a contended nonblocking
+call receives denial. GFS2 and OCFS2 still set the flag explicitly. The
+shared capability helper and the NFSDv4, lockd client and SunRPC shutdown
+paths have identical blobs to the first candidate. Linux waiters can take
+one polling interval to acquire an available lock. The lead accepted the
+predecessor limitation for clients that rely exclusively on a callback.
+
+Final range and delta `git diff --check`, conflict-marker check, exact
+51-commit count, empty merge list, patch-order comparison, version checks,
+and `scripts/checkpatch.pl` passed. The source change is a single new
+vpsAdminOS-owned patch. It has no migration. The local message-only amend
+of `3c17952c0093fc49a6c5016c4c4a5abeb99ed6b4` corrected the provenance
+reference format and retained the same source tree. Only the final
+repair commit was published.
+
+The dated Linux topic advanced without force from the first candidate to
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad`. An SSH read of the exact ref
+`refs/heads/2026-12-14-vpsadminos-kernel-update` at
+`git@github.com:vpsfreecz/linux.git` returned the revised head. Product
+builds and runtime acceptance for the repaired head follow independent
+review.
+
+Nix prefetched the revised canonical archive without unpacking. The archive
+is 247,012,118 bytes and its independently verified flat SHA-256 is
+`sha256-oeFLtGS3Ay70IpatDNymgS4g7tetk6X8oEgx8oW7EXo=`. Its Makefile reports
+6.12.122 and the archived `fs/lockd/svclock.c` matches the committed Git blob.
+[Revised archive](https://github.com/vpsfreecz/linux/archive/94dbb72c4b3a0c0dff5062e710206b688087d0ad.tar.gz)
+
+The revised archive is protected in the aitherdev Nix daemon store as
+`/nix/store/sbl9495aqikxk43x44mbzybvy718h0ad-94dbb72c4b3a0c0dff5062e710206b688087d0ad.tar.gz`.
+The Git-ignored root
+`gcroots/linux-source/linux-94dbb72c4b3a0c0dff5062e710206b688087d0ad.tar.gz`
+was verified with `nix-store --query --roots`. It protects the archive for
+the final OS source check and product verification. The first candidate
+root also remains for the prior diagnostic and recovery evidence.
+
 [Development session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-14-vpsadminos-kernel-update/)

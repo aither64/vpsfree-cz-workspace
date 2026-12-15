@@ -269,17 +269,18 @@ developing, publishing feature work, reviewing, testing or waiting for CI.
 
 ## NFSv3 compatibility finding • 2026-12-15
 
-**Hold Linux promotion and OS integration.** The [first failure and
+**The repair brief is ready for lead release. Hold Linux promotion and
+OS integration until the repaired candidate passes.** The [first failure and
 staging comparison](verification.md#nfsv3-remote-lock-reacquisition-failed)
 show a relevant difference. On Linux `36e5266936bce294612791d92b1b0c56ea85a8fe`
 and OS `e45fff3c7085e992a370f3afac89a5315f411485`, example 55 stopped
 `nfs1`, observed continued exclusion and successful I/O in `nfs2`, then
 timed out trying to reacquire the same lock after the release FIFO write.
 On 6.12.121, staging job `151997754071` passed that example and the suite.
-The original log lacks the server owner transition after release. It cannot
-prove which process or RPC retained the lock.
+The [diagnostic trace](verification.md#candidate-diagnostic-confirms-the-retained-nlm-waiter)
+now establishes that the server granted the stopped client's queued lock.
 
-### Supported behavior and causal hypothesis
+### Supported behavior and cause
 
 The [container shutdown contract](https://github.com/vpsfreecz/vpsadminos/blob/e45fff3c7085e992a370f3afac89a5315f411485/docs/containers/administration.md#nfs-during-container-shutdown)
 requires terminal cancellation of the selected client's namespace tree,
@@ -295,8 +296,8 @@ arbitrary unreachable remote server.
   (`stage-1-init.sh`, lines 79, 112 and 153–165). The console shows live
   overlay creation. The fixture creates `/srv/nfs-cancellation` on the host
   and `osctl-exportfs` bind-mounts the directory in
-  `operations/server/spawn.rb` lines 276–282. Confirm the actual exported
-  inode's filesystem in the probe. Both `shmem_file_operations` and the
+  `operations/server/spawn.rb` lines 276–282. The probe confirmed tmpfs.
+  Both `shmem_file_operations` and the
   paired ZFS `zpl_file_operations` use generic POSIX locking.
 - In `fs/lockd/svclock.c`, upstream stable
   [d8da1e4](https://github.com/gregkh/linux/commit/d8da1e421dd48486d0ef639ffc4045da893e39e6)
@@ -318,42 +319,35 @@ arbitrary unreachable remote server.
 
 ### Diagnosis and release decision
 
-Implementer1 owns the [candidate diagnostic](verification.md#prepared-nfsv3-diagnostic).
-Use the exact staging CI pass as the initial control. A matched local
-staging trace is useful if the candidate leaves the mechanism ambiguous.
-The host overlay preserves the original guest, suite and context hooks,
-all six preceding v3 cases, isolation, shutdown and 900-second poll.
-Protocol groups normally run in random order, so v3 can run first. A pass
-in isolation leaves possible effects of earlier v4 groups unresolved.
-The unchanged full suite remains the acceptance check.
+The [seven-case diagnostic](verification.md#prepared-nfsv3-diagnostic)
+used the original failed guest's evaluated JSON and boot payloads. The
+[snapshot comparison](verification.md#initial-vm-batch-passed-three-independent-suites)
+accounts for `revisionDirty=true` through the wrapper's ignored runner
+link. Keep the runner and evidence exit receipts distinct.
 
-Capture both sides of release before trace cleanup. Correlate export
-device/inode and filehandle, holder exit, `/proc/locks`, and RPC peer,
-operation and status. In `filelock:posix_lock_inode`, match the request
-(`fl`), owner, range, flags and result. Both the initial blocking attempt
-and `nlmsvc_grant_blocked` use the block's saved `a_args.lock.fl`.
-Distinguish the earlier nonblocking probe. The server PID identifies
-lockd, and a transport success cannot establish the NLM reply. Record
-ring losses, especially if UNLOCK falls between the immediate snapshot
-and the oldest event retained after polling.
+On tmpfs `00:18`, inode 1583, the initial nonblocking probe returned
+`-EAGAIN`. The subsequent blocking LOCK from `nfs1` deferred at 591.998215.
+The client's CANCEL task ended with `-EIO` and no server dispatch in
+the loss-free interval. The server still showed its queued waiter after
+`nfs1` stopped. The holder in `nfs2` unlocked successfully at 618.227197.
+At 618.227765, the same saved request `67d1c25c`, owner `94cb7169`, acquired
+the whole-file write lock without another client LOCK. Only then did the
+server submit GRANTED_MSG. The holder's fd disappeared, the server WRITE
+remained and the survivor's first reacquisitions failed. This establishes
+the regression without assuming callback receipt or indefinite retry.
+Staging's exact passing case suffices as the control. Retain the diagnostic's
+terminal outcome separately. No additional baseline run is needed.
 
-The predicted discriminator is a deferred blocking waiter on 6.12.122,
-successful holder UNLOCK followed by acquisition by that waiter without a
-new client LOCK, and subsequent denial of the surviving peer. Expect no
-such queued grant on 6.12.121. A live holder, failed UNLOCK, different
-file, effective server cancellation of that waiter, or a new intervening
-request requires a different diagnosis. An uninstrumented passing retry
-alone does not close the original finding.
+### Repair package • ready for lead release
 
-### Conditional repair package • blocked on diagnosis and lead acceptance
-
-If that transition is confirmed, prefer a matching reviewed upstream fix
-if available. Otherwise propose restoring 6.12.121 polling behavior for
-generic **server-side NLM** requests only. Implementer0 would own the
-Linux topic and `fs/lockd/svclock.c`. Use one consistent explicit
-`FOP_ASYNC_LOCK` decision for both the wait path and duplicate-block
-guard in `nlmsvc_lock`. Keep the existing non-wait VFS attempt, blocked
-reply on contention for waiting clients, and ordinary nonblocking denial.
+Implementer0 owns the Linux topic, `fs/lockd/svclock.c` only, and the
+dependent catalog refresh in O. Restore 6.12.121 polling behavior for
+generic **server-side NLM** requests only. In `nlmsvc_lock` derive one
+local boolean from `nlmsvc_file_file(file)->f_op->fop_flags & FOP_ASYNC_LOCK`.
+Use it consistently for the wait path and duplicate-block guard. With no
+opt-in, preserve the original wait intent for the NLM reply, clear
+`FL_SLEEP` before VFS, and on `-EAGAIN` remove the transient entry. Return
+blocked for waiting clients and denied for nonblocking contention.
 Preserve GFS2/OCFS2 opt-in, custom non-async handlers, NFSD v4, the shared
 capability helper, and client namespace shutdown, retry and isolation.
 No grant expiry, forced unlock, lost-ack assumption, client retries after
@@ -368,16 +362,49 @@ Special-casing tmpfs would leave the same transition on ZFS. Changing the
 client protocol or extending ownership decisions across namespaces is a
 broader design and requires separate direction.
 
-If released, keep the 50 transplants accounted for. A deliberate lockd
-server policy is a distinct vpsAdminOS logical change caused by the new
-upstream base, separate from the existing client teardown patch. Explain
-provenance, scope and trade-off in that commit and adjacent code. Preserve
-the first candidate for recovery. Repeat K's source, history and archive
-checks, then refresh O's single unmerged catalog pin and hash through
-normal hooks without altering the introduction date. Re-review both new
-histories and semantic delta before long checks. Require the exact new
-builds and affected checks above, including the complete unmodified NFS
-suite. Also demonstrate a connected blocking waiter eventually acquires
-after a live holder releases, then relinquishes to the peer. Allow for the
-Linux poll interval and verify real exclusion and progress on a distinct
-file. Keep the prior failure and all old results tied to their tested SHAs.
+### Repair sequence and acceptance
+
+1. **K then O, implementer0.** Append one distinct `[vpsAdminOS]` server
+   policy commit to `36e5266936bce294612791d92b1b0c56ea85a8fe`. Explain
+   stable `d8da1e421dd48486d0ef639ffc4045da893e39e6`, the lost-CANCEL
+   transition, polling trade-off and validation in its message. Keep the
+   reason for requiring explicit opt-in beside the decision. Verify the
+   sole incremental diff and all three handler classes above, refresh
+   K's range and history checks for 50 unchanged transplants plus one new
+   owner, then publish the dated topic and verify the new archive bytes.
+   Preserve the first candidate and its evidence. Consolidate O into one
+   two-file commit against staging. Relative to the prior candidate only
+   build 1's Linux rev and hash change. Keep `dateAdded = "2026-12-14"`.
+   Repeat applicable quick checks and hooks against the actual staging
+   base and final heads. Retain the established negative fixture finding
+   if its inputs remain unchanged.
+2. **Independent review, lead dispatch.** Supply the exact old and new
+   Linux ranges, all 50 correspondences and the added policy patch,
+   complete OS base-to-final series, final tree diffs, refreshed archive
+   and two-mode derivations, history and migration conclusions. Require
+   review of both final heads and their relationship before the OS
+   feature push and long checks. Prior review covers the first heads only.
+3. **V, implementer1 under lead coordination.** Use the two new target
+   builds, signed closure and ABI checks above. Use exact-head CI evidence
+   once, with native coverage for gaps. As soon as the repaired builtin
+   image is available, check healthy handoff and the unmodified complete
+   `osctl/nfs-cancellation` suite. Do not wait on unrelated matrix rows
+   or repeat the failed candidate's diagnostic. Cover both ZFS boot
+   modes, modules and stable native/compat affinity on the repaired
+   kernel as above. Preserve earlier evidence at its tested heads.
+4. **Healthy handoff, separate from suite acceptance.** Reuse the same
+   NFSv3 guest, export, original setup and mounted peers in a short
+   host-side check on a distinct file. Keep both clients connected.
+   Have `nfs2` hold an exclusive lock, establish that `nfs1` cannot take
+   it nonblocking, then start a single blocking waiter. Observe its
+   contended server LOCK before releasing the holder. Expect the generic
+   VFS attempt to return `-EAGAIN` without `FL_SLEEP`. Release `nfs2`
+   and allow a bounded wait covering the 30-second poll plus scheduling
+   margin. Require that same waiter to acquire and hold, exclude a fresh
+   `nfs2` attempt, then release and allow `nfs2` to reacquire. Record
+   boot identity, request ordering, timing, exclusion and cleanup. No
+   added client retry loop can substitute for the original blocking call.
+5. **Delivery, lead.** Resolve relevant failures, confirm approval covers
+   the final scope, refresh the saved comparison, then follow the existing
+   version publication and staging integration order. On failure retain
+   6.12.121 as stable and preserve both candidates. No rollout.

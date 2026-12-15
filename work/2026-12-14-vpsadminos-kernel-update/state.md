@@ -4,29 +4,36 @@ lifecycle: active
 
 # vpsAdminOS stable kernel 6.12.122
 
-Current phase: product verification. The independent final review of OS
-`e45fff3c7085e992a370f3afac89a5315f411485` and Linux
-`36e5266936bce294612791d92b1b0c56ea85a8fe` completed with no findings.
-The [review packet](review-packet.md) records the exact source and tests.
+Current phase: repaired-head product verification passed and Package V is
+accepted. The repaired OS head
+`78f9de38f373ee729a2f54e35d753974e79d98f1` passed independent re-review
+and was published on the dated feature branch. Its exact Linux source is
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad`. Both exact matrix builds, their
+814-path signed remote closure union, exact local roots, static ABI checks and
+the required repaired-head focused guests passed. The immutable Linux version
+branch is published. Staging integration remains lead-owned and pending renewed
+user approval for the material lockd compatibility repair.
 
 - [x] Identify the exact predecessor and target and release the Linux brief.
 - [x] Prepare downstream Linux source and vpsAdminOS catalog and pass applicable quick checks.
-- [x] Complete independent final review.
-- [ ] Pass product build and focused runtime verification.
-- [ ] Publish the verified Linux version branch and fast-forward
-  vpsadminos `staging`.
+- [x] Complete independent review of the original candidate.
+- [x] Prepare the NFSv3 compatibility change and re-review the new exact heads.
+- [x] Pass product build and focused runtime verification.
+- [x] Publish the verified Linux version branch.
+- [ ] Fast-forward vpsadminos `staging` after renewed integration approval.
 
 The remote default is `staging` at
 `4150aa5a9d529d190cbd6780fd080666b4f35110` at initial inspection.
 Its stable selector is 6.12.121. The downstream
-`refs/heads/vpsadminos-6.12.122` was absent at the initial remote check.
+`refs/heads/vpsadminos-6.12.122` was absent at the initial remote check and is
+now published at `94dbb72c4b3a0c0dff5062e710206b688087d0ad`.
 
 | Package | Owner | Status | Next dependency |
 | --- | --- | --- | --- |
 | [Linux replay and dated candidate](linux-replay.md) | implementer0 | Accepted | Candidate SHA and archive bytes established. Independent review and product verification pending. |
 | OS catalog and quick checks | implementer0 | Accepted | Exact final two-file update, trusted hooks and both-mode metadata checked. |
 | Independent final review | reviewer0 | Accepted | No findings. Both complete histories, exact inputs and staged scope accepted for testing. |
-| [Focused verification execution brief](verification.md) | implementer1 | Accepted | Use exact-head CI evidence or the bounded native fallback after final review |
+| [Focused verification execution brief](verification.md) | implementer1 | Accepted | Exact matrix/cache identities, local equality, roots, ABI and all required focused native coverage passed. Ordinary broad CI tail remains supplemental and in progress. |
 
 Both projects have registered worktrees under
 `worktrees/2026-12-14-vpsadminos-kernel-update/` on the same-named branch.
@@ -182,17 +189,59 @@ NFS test passed on exact staging/6.12.121, run `49343406268`, attempt 1,
 job `151997754071`. An upstream NLM notification path changed in the
 candidate. Merge remains gated on a resolved relevant finding.
 
-Progress response `nfsv3-lock-release-wait`: The existing timeout fired.
-Implementer1 preserved the original guest logs and is narrowing the
-reproduction with the exact base result. Implementer0 independently
-examines the exact Linux increment and possible causal path. The current
-runner continues through independently useful guests without a duplicate
-run.
+The focused batch is terminal, exit 1. CPU affinity (native and 32-bit),
+module autoload, and the two ZFS boot modes all passed. Their actual guest
+input paths are being recorded for reuse. The NFS test failed in case 55,
+with immediate failures in the same fixture after the timeout. The final
+NFSv3 forced-stop/restart example passed, as did cases 60–65.
+
+Progress response `nfsv3-lock-release-wait`: The original watcher has
+joined. Released the pre-reviewed seven-case candidate diagnostic using
+the already rooted image. Native operation
+`98b5f8c5-ecbe-41bb-9033-ff9b0b650cbf` runs the reviewed fixture and unchanged
+assertions with a host-only observation overlay. It compares release,
+peer ownership and RPC behavior with the exact staging pass available
+as control. Implementer1 owns diagnostic evidence. The architect's
+conditional resolution in [design.md](design.md) remains gated on a
+causal trace or other sufficient evidence.
+
+The candidate trace shows that the surviving client successfully released
+its original lock on tmpfs. With the waiter stopped and no matching server
+CANCEL received, lockd granted the same deferred request to the departed
+client. The new server lock persisted, the notification RPC was attempted,
+and the surviving peer's reacquisition kept failing. Independent source
+and trace checks agreed. No matched baseline trace was needed given the
+intact candidate trace and the exact staging pass.
+
+The lead released the repair to implementer0. It restores the prior
+server-side NLM polling route for generic filesystems. It preserves
+explicit filesystem async opt-ins and the existing downstream client
+cancellation. Healthy Linux waiters can again take up to a poll interval.
+Callback-only clients retain the predecessor's limitation.
+
+The targeted diagnostic finished, exit 1. Its six setup/dependency
+cases passed. The original seventh NFSv3 lock reacquisition case failed
+after 953 seconds. The command separately flagged a dirty marker caused
+by the wrapper's generated symlink. Exact tracked snapshot, fixture and
+guest identities matched the first VM batch.
+
+The repaired Linux head is `94dbb72c4b3a0c0dff5062e710206b688087d0ad`,
+tree `55cbc2f6b84b872a82545a48f85d1d76489bddfe`. It adds one lockd
+commit on top of the exact 50 previous downstream commits and is the
+verified SSH head of the dated Linux candidate. The canonical flat
+archive hash is `sha256-oeFLtGS3Ay70IpatDNymgS4g7tetk6X8oEgx8oW7EXo=`.
+The repaired OS head is `78f9de38f373ee729a2f54e35d753974e79d98f1`, one
+commit over the same staging base, with only the source rev/hash changed
+from the first catalog candidate. The first heads are retained at
+local backup refs. Normal catalog, package and hook checks passed.
+
+Reviewer0 retained GPT-6.2 Sol/xhigh and all four applicable lanes for
+the updated committed ranges. No long repair checks have started.
 
 ## Integration preparation
 
 Saved the portal comparison for vpsAdminOS at
-`4150aa5a9d529d190cbd6780fd080666b4f35110..e45fff3c7085e992a370f3afac89a5315f411485`.
+`4150aa5a9d529d190cbd6780fd080666b4f35110..78f9de38f373ee729a2f54e35d753974e79d98f1`.
 Prepared the session-owned detached target at
 `/tmp/vp-612122-integrate.reNu1n/vpsadminos`, verified its clean baseline
 against fresh remote staging, compared hook sources across the exact range,
@@ -200,7 +249,58 @@ and signed the integration worktree's trusted Overcommit configuration.
 The target checkout is disposable once the integration receipt is complete.
 Recheck the remote and target under the claim before making changes.
 
-Next action: retain the three independent guest results and resolve the
-NFSv3 lock reacquisition failure with a targeted check. Publish the exact
-version branch and merge staging only after the relevant failure is
-corrected or shown unrelated with positive verification.
+At 2026-12-15 05:10+01:00, the lead published the immutable Linux version
+branch `refs/heads/vpsadminos-6.12.122` by a non-force SSH push. Fresh remote
+reads show both the dated candidate and version branch at
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad`.
+
+The user's initial instruction explicitly authorized vpsAdminOS default-branch
+integration after verification. The later lockd compatibility policy materially
+changed the reviewed patch. The Git procedure therefore requires renewed user
+approval before the `staging` fast-forward. No repository claim is held while
+that approval is pending.
+
+## Repaired-head review and feature publication
+
+Reviewer0 completed all four lanes on Linux
+`d55bde4653692400e0cbb40c5400b295da34bf82..94dbb72c4b3a0c0dff5062e710206b688087d0ad`
+and vpsAdminOS
+`4150aa5a9d529d190cbd6780fd080666b4f35110..78f9de38f373ee729a2f54e35d753974e79d98f1`.
+Risk remains high due to NFS lock ownership across tenant shutdown.
+There were no Blocking or Important findings. One advisory noted that the
+prepared native evidence collector could accept missing guest records.
+Implementer1 owns the acceptance correction. Require each tested guest's
+booted source and payload evidence before crediting its runner result.
+The reviewed histories have no obsolete commits, repeated streams or
+migrations. See the [repaired review packet](review-packet.md).
+
+Replaced the dated OS feature ref with a lease bound to the exact first
+published head, after preserving the first candidate in its own local
+backup ref. The normal pre-push hook ran. Fresh SSH equality proves the
+repaired OS head, and the saved portal comparison now uses that head.
+The old history remains traceable through the backup and original CI.
+
+| Repaired-head run, attempt 1 | Selected evidence | Runtime observer |
+| --- | --- | --- |
+| [49432037018](https://github.com/vpsfreecz/vpsadminos/actions/runs/49432037018) | Full matrix passed. Exact targets 152159573809 (external) and 152159573831 (built-in) published the expected signed 799-path and 803-path closures. | `decf4391-156d-4c64-b2a2-3085b403dcb7` |
+| [49432037012](https://github.com/vpsfreecz/vpsadminos/actions/runs/49432037012) | Exact-head Build OS job 152159359599 passed all checks, build, cache and profile steps. Broad test job 152199010203 remained in progress at the 05:11+01 read. | `d2c3aec9-a037-45b0-98ce-53dc95dd79bd` |
+| [49432037123](https://github.com/vpsfreecz/vpsadminos/actions/runs/49432037123) | Qualification passed. Artifact 16828443787 confirms zero affected sets on the repaired pin-only branch update. | `dd488d8f-0aab-4c46-81af-04184dba2d40` |
+
+Runtime-owned observer registrations are durable and bind the exact repaired
+OS SHA, workflow, run and attempt. The lead-owned native batch completed once
+with `batch.exit` `fullNfs=0`, `secondary=0`; every phase's runner and evidence
+collector exited zero. Connected NFSv3 handoff passed 1/1, the unchanged NFS
+suite 66/66, CPU view 165/165, module autoload 16/16 and both ZFS boot modes
+2/2. Eight machine logs have exactly one launch, exit, direct-boot marker and
+zero status; seven stable receipts bind the exact repaired Linux head and the
+auxiliary cgv2 receipt binds its expected unstable pin. The connected trace
+has zero overruns or drops and proves contention, holder release, waiter
+progress, exclusion, relinquish and final peer reacquisition. See the
+[verification record](verification.md#repaired-exact-head-native-batch-passed).
+
+All 93 regular batch evidence files are covered by
+`artifacts/package-v-lockd-repair/all/SHA256SUMS`. Exact signed roots, source
+root, `/tmp/vpr.Sy3sPU` scratch and evidence remain retained; no cleanup has
+run. Next action: lead acceptance and delivery sequencing. Keep tracking the
+supplemental broad CI tail and diagnose any later relevant failure before
+promotion.
