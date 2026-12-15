@@ -54,7 +54,10 @@ red/green, related 213-example and complete 1,633-example daemon checks passed.
 Mandatory review's daemon-side setup-error finding was fixed and the follow-up
 found no remaining issues. Fresh SSH refs bind the exact feature head and leave
 staging unchanged. Automatic RuboCop and RSpec passed; the OS build/VM
-pipeline remains under exact runtime observation.
+pipeline remains queued without an assigned self-hosted runner. The exact
+provider fixture and frozen focused launcher are ready, but the reviewed CI
+result is an explicit no-VM gate. Work is blocked on external runner capacity;
+Resume after CI 49609875523/1 reaches a terminal result.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -81,7 +84,7 @@ integration remains a separate decision.
 | P, workspace composition | implementer0 | Published and verified | b5ef4d6 on c88847db. Package and all eight checks passed, including installed skill bytes, Pi and provider composition |
 | Direct pin branch review | reviewer0 | Accepted | Sol/xhigh general lane. No blocking or important findings, obsolete history, repeated streams or migrations. Paging check outside existing codex-web CI scope |
 | K, KB runtime fixtures and smoke | implementer3 | Public smoke passed | e02a187 passed strict verification, review and all 54 public smoke assertions on UDP 21249. Final public stop, claim release, service retirement and port guard release proved. Separate managed-page CI remains open |
-| K, managed-page KVM qualification | implementer0 | Corrected osctld fix published; exact provider prepared, CI pending | 37d43a5a removes the duplicate notice from the forced helper while preserving graceful and explicit-kill notices. Review remediation, local suites, RuboCop and RSpec passed. The focused run is frozen behind exact CI; full stock KVM remains |
+| K, managed-page KVM qualification | implementer0 | Blocked on self-hosted CI capacity | The reviewed fix and exact provider are ready. CI 49609875523/1 is queued without a runner; focused and full stock KVM runs remain |
 | Y, reusable workspace skill | implementer0 | Implementation accepted | 103e4a8 published. Review fixes, packaged skill and routing checks passed |
 | E, workspace extension | implementer2 | Published and verified | 3cf2ea9. Both KB consumers and quick checks passed with the real legacy receipt shape. Host-migration VM and ordinary flake and devcluster job passed |
 
