@@ -81,7 +81,7 @@ integration remains a separate decision.
 | P, workspace composition | implementer0 | Published and verified | b5ef4d6 on c88847db. Package and all eight checks passed, including installed skill bytes, Pi and provider composition |
 | Direct pin branch review | reviewer0 | Accepted | Sol/xhigh general lane. No blocking or important findings, obsolete history, repeated streams or migrations. Paging check outside existing codex-web CI scope |
 | K, KB runtime fixtures and smoke | implementer3 | Public smoke passed | e02a187 passed strict verification, review and all 54 public smoke assertions on UDP 21249. Final public stop, claim release, service retirement and port guard release proved. Separate managed-page CI remains open |
-| K, managed-page KVM qualification | implementer0 | Corrected osctld fix published; provider preflight frozen, CI pending | 37d43a5a removes the duplicate notice from the forced helper while preserving graceful and explicit-kill notices. Review remediation, focused red/green, 213 related and 1,633 full daemon examples passed; automatic RuboCop and RSpec passed. Exact-provider and full stock KVM gates remain |
+| K, managed-page KVM qualification | implementer0 | Corrected osctld fix published; exact provider prepared, CI pending | 37d43a5a removes the duplicate notice from the forced helper while preserving graceful and explicit-kill notices. Review remediation, local suites, RuboCop and RSpec passed. The focused run is frozen behind exact CI; full stock KVM remains |
 | Y, reusable workspace skill | implementer0 | Implementation accepted | 103e4a8 published. Review fixes, packaged skill and routing checks passed |
 | E, workspace extension | implementer2 | Published and verified | 3cf2ea9. Both KB consumers and quick checks passed with the real legacy receipt shape. Host-migration VM and ordinary flake and devcluster job passed |
 
@@ -767,11 +767,14 @@ draft PR procedure.
   the same immutable provider source mount; services does not consume its two
   changed files. A separate immutable runner snapshot contains only the frozen
   flake files and the original byte-identical K extension under normal discovery.
-  The packet remains unrealized and unrooted. Preparation is released while CI
-  queues: it must recheck signed dry paths, realize and separately root the
-  exact locator and fixture, prove native script listing and installed daemon
-  bytes, then require an empty offline launch plan. CI 49609875523/1 must still
-  pass at the exact reviewed head before any focused guest is registered.
+  Preparation passed. Separate retained roots protect locator `mc7wr072…` and
+  fixture `jm4q58cd…`. The signed plan built only the approved userspace and
+  node1 fixture chain, with no kernel work. Native listing returned only
+  `kb/kvm#networking`; installed `stop.rb` bytes match reviewed `37d43a5a`, and
+  service/config attestation found no observer or diagnostic injection. The
+  offline launch plan is empty. Frozen launcher `acca27e4…` rechecks those
+  identities, capacity, ports and the UDP lock. CI 49609875523/1 must still pass
+  at the exact reviewed head before the focused guest is registered.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before
   native STOP; the minimal correction removes that second attach while
