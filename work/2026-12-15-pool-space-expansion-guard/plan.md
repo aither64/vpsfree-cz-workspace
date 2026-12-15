@@ -18,8 +18,10 @@ becomes available.
 ## Decisions
 
 - Existing monitoring owns administrator notification.
-- The architect will establish the capacity signal and cutoff based on the
-  existing storage policy and available data.
+- The base already enforces configurable headroom within a managed filesystem.
+  A nested managed filesystem can pass its threshold while the backing zpool
+  falls below the same policy. Apply the existing policy at both levels and
+  preserve normal expansion when both have room.
 
 ## Compatibility and deployment
 
@@ -38,3 +40,8 @@ Verify suppression on a constrained pool, including repeated evaluations and
 absence of transaction and mail side effects. Verify normal expansion with
 headroom and recovery once capacity returns. Run repository quick checks,
 independent review and applicable existing CI.
+
+The existing enforcement VM case uses synthetic usage. Isolate that value from
+periodic reporting within this case and verify the actual stop and shrink
+transactions. The [state](state.md) records component results, local VM checks
+and hosted qualification separately.
