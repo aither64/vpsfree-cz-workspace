@@ -3,13 +3,17 @@
 ## Goal
 
 Assess the light and dark themes after a report of weak dark-mode contrast.
-Improve readability and review how container rounding fits the existing design.
-Show full-page captures of representative pages in both themes.
+Improve contrast in dark mode only. Review container rounding in both themes
+and preserve all other light-mode styling. Show full-page captures from both
+themes. Give dark links a distinct non-blue hue and preserve readable
+contrast on the brighter table, hover and status backgrounds.
 
 ## Approach
 
 - Use GPT-6.3 Astra at xhigh for assessment, implementation and independent review, as requested.
-- Build on the existing PHP theme selectors, CSS tokens and controls. Compare representative text, links, forms, states and section boundaries before and after the edit.
+- Build on the existing PHP theme selectors, CSS tokens and controls. Compare
+  dark text, links, forms and states before and after the edit. Verify light-mode
+  visual parity apart from the shared container corners.
 - Use the existing PHP test fixtures for synthetic preview data and the normal WebUI theme control. Capture entire pages in Chromium at matching viewports.
 
 ## Scope and compatibility
@@ -19,3 +23,10 @@ The feature belongs to the `vpsadmin` PHP WebUI. Preserve account and browser th
 ## Verification
 
 Use repository hooks and applicable WebUI checks, confirm contrast and visual states in both themes, and obtain an independent review of the committed history. Publish the feature branch. Integration requires explicit approval.
+
+The user approved merging `vpsadmin` into `master` after the amber link
+contrast is verified across its actual backgrounds and states. After
+verification and source integration, update channel `vpsadmin` in
+`vpsfree-cz-configuration` to the verified integrated source and merge
+its `master` update. Follow the existing Confctl mapping and verify the
+generated lock and affected service evaluations. Deployment is separate.
