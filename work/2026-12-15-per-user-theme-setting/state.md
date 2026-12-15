@@ -1,5 +1,5 @@
 ---
-lifecycle: archived
+lifecycle: active
 ---
 
 # Per-user vpsAdmin theme
