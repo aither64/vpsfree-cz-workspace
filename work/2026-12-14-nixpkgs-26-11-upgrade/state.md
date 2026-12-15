@@ -54,13 +54,18 @@ red/green, related 213-example and complete 1,633-example daemon checks passed.
 Mandatory review's daemon-side setup-error finding was fixed and the follow-up
 found no remaining issues. Fresh SSH refs bind the exact feature head and leave
 staging unchanged. Automatic RuboCop and RSpec passed. The OS build job in
-CI 49609875523/1 passed on gh-runner2; its dependent test-suite job is now
-running on gh-runner1. A strict read-only SSH audit proved that all three
-self-hosted runners are healthy and occupied. A bounded runner1 liveness check
-showed the exact test log and all twelve QEMUs advancing without OOM or a frozen
-cgroup. The exact provider fixture and frozen focused launcher are ready, but
-the complete reviewed CI result remains an explicit no-VM gate. Observe the
-existing test job until CI 49609875523/1 reaches a successful terminal result.
+CI 49609875523/1 passed on gh-runner2. Its dependent test-suite job ran on
+gh-runner1 and failed after the `Run tests` step; log upload, result summary and
+cleanup all completed successfully. The sole mismatch was `incus/arch#latest`
+unexpectedly succeeding under an inherited stale expected-failure marker that
+current staging already removes; the exact candidate VM stopped normally. The
+lead accepted that result for the frozen provider gate without rebasing to
+staging's newer kernel and inputs. A strict read-only SSH audit proved that all
+three self-hosted runners were healthy and occupied. Repeated bounded runner1
+liveness checks showed the exact test log, QEMUs and executor turnover advancing
+without OOM or a frozen cgroup. The exact provider fixture and frozen focused
+launcher are released for one networking attempt; native monitor registration
+must be reconciled before the command can launch.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -87,7 +92,7 @@ integration remains a separate decision.
 | P, workspace composition | implementer0 | Published and verified | b5ef4d6 on c88847db. Package and all eight checks passed, including installed skill bytes, Pi and provider composition |
 | Direct pin branch review | reviewer0 | Accepted | Sol/xhigh general lane. No blocking or important findings, obsolete history, repeated streams or migrations. Paging check outside existing codex-web CI scope |
 | K, KB runtime fixtures and smoke | implementer3 | Public smoke passed | e02a187 passed strict verification, review and all 54 public smoke assertions on UDP 21249. Final public stop, claim release, service retirement and port guard release proved. Separate managed-page CI remains open |
-| K, managed-page KVM qualification | implementer0 | Exact reviewed CI test running | The reviewed fix and exact provider are ready. CI 49609875523/1 completed its build job; the dependent test job is active on gh-runner1. Focused and full stock KVM runs remain |
+| K, managed-page KVM qualification | implementer0 | Focused corrected-provider run released | CI's sole mismatch was a stale Arch expected-failure marker and the successful VM stopped normally, so the lead accepted the gate. Exact roots and launch gates passed; native monitor registration is being reconciled before one networking attempt. Full stock KVM remains |
 | Y, reusable workspace skill | implementer0 | Implementation accepted | 103e4a8 published. Review fixes, packaged skill and routing checks passed |
 | E, workspace extension | implementer2 | Published and verified | 3cf2ea9. Both KB consumers and quick checks passed with the real legacy receipt shape. Host-migration VM and ordinary flake and devcluster job passed |
 
@@ -762,12 +767,19 @@ draft PR procedure.
   1,633 complete daemon examples, syntax, changed-file RuboCop, diff check and
   hooks passed. Follow-up review found no remaining issue. Exact feature
   publication preserves staging at `038600925`. Automatic RuboCop
-  49609875448/1 and RSpec 49609875597/1 passed; CI 49609875523/1 remains under
-  exact observation. Its build job 152775920396 passed on gh-runner2;
-  dependent test job 152859924214 is running on gh-runner1. A bounded
-  two-sample host check tied the job to its runner process tree and showed the
-  exact test log and all twelve QEMUs advancing without OOM or a frozen cgroup.
-  The full stock KVM acceptance requirement remains open.
+  49609875448/1 and RSpec 49609875597/1 passed. CI 49609875523/1 completed with
+  failure. Its build job 152775920396 passed on gh-runner2; dependent test job
+  152859924214 ran on gh-runner1 from 21:02:05 to 23:35:49 UTC and failed in
+  `Run tests`. Upload, result evaluation, summary and cleanup reached ordinary
+  terminal steps. Bounded host checks tied the job to its runner process tree
+  and showed its log, executor and QEMU workload advancing without OOM or a
+  frozen cgroup through the run. Artifact `16943007098` contains 106 expected
+  parent successes and one unexpected success: `incus/arch#latest`. It ran the
+  nested container and stopped the exact candidate VM with QEMU exit 0 and no
+  signal. The marker predates the cowsql WAL fix and staging `fb66b3bf7` removes
+  it independently. The lead accepted this outcome only for the frozen
+  corrected-provider gate; no CI rerun, rebase or staging substitution is
+  needed. The full stock KVM acceptance requirement remains open.
 - A strict read-only SSH audit at 20:11 UTC verified all three generic
   self-hosted runners. gh-runner1 and gh-runner3 were processing identified
   GitHub jobs. gh-runner2 had cleanly completed the OS build, restarted its
@@ -777,8 +789,8 @@ draft PR procedure.
   headroom remained ample; no OOM, restart loop, GC or admission blocker was
   observed. The exact-head vpsf-status integration job 152677309346 subsequently
   ran on gh-runner3 and passed. The vpsAdminOS dependent test acquired
-  gh-runner1 and remains active. No runner mutation is indicated; observe the
-  existing job.
+  gh-runner1 and later failed its test step after normal runner execution and
+  cleanup. No runner mutation is indicated.
 - The corrected-provider networking preflight selects K `e02a187` and OS
   `37d43a5a` while preserving Linux 6.12.121, initrd, modules, LXC, ruby-lxc,
   services boot/config and all nine networking examples. The candidate and
@@ -794,8 +806,12 @@ draft PR procedure.
   `kb/kvm#networking`; installed `stop.rb` bytes match reviewed `37d43a5a`, and
   service/config attestation found no observer or diagnostic injection. The
   offline launch plan is empty. Frozen launcher `acca27e4…` rechecks those
-  identities, capacity, ports and the UDP lock. CI 49609875523/1 must still pass
-  at the exact reviewed head before the focused guest is registered.
+  identities, capacity, ports and the UDP lock. Fresh registration checks passed
+  with state absent, a zero-byte offline plan and all fixture ports free. The
+  lead released one frozen networking attempt. Operation
+  `d04fe1a2-31b7-4a44-93ac-8515a0ad4bb8` has not received a monitor
+  acknowledgement; its command and state remain absent, so no replacement or
+  direct launch is permitted until that submission is reconciled.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before
   native STOP; the minimal correction removes that second attach while

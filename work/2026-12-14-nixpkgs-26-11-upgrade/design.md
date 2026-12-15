@@ -1369,7 +1369,8 @@ remains mandatory.
   or forced cleanup for acceptance. Prove reaping, destruction and
   release of reservations even on failure. No automatic retry.
 
-No guest launch, integration or deployment is released by this brief.
+Only the focused attempt released below may run. Integration and
+deployment remain outside this brief.
 There is no persisted state, CLI, protocol or mixed-node migration.
 Reverting the daemon with its matching helpers restores prior behavior
 and the shutdown risk. An already blocked helper needs its existing
@@ -1434,30 +1435,37 @@ cache conditions. Account for already available paths by exact identity.
 Only the separate local source-link derivation may change in the combined
 plan. Stop on unexplained drift or missing inputs.
 
-**Preparation may proceed on lead allocation while CI queues.** The
-reviewed daemon and frozen inputs are available independently of OS CI.
-K locks vpsf-status at `29853c36…`, so its separate `3cf4441…` CI supplies
-no input here. The packaged evaluator reproduced the fixture derivation
-and metadata. The host control loaded the original extension once.
+**Preparation passed.** The signed plan used `6jiiqaax…` in place of
+the discarded `hk266mdir…` locator and required no kernel work. Separate
+roots protect locator `mc7wr072…` and fixture `jm4q58cd…`. Native `ls`
+returned only `kb/kvm#networking`. The realized JSON, installed daemon
+and service configuration matched the reviewed packet. The offline
+launch plan was empty. K retains vpsf-status `29853c36…`.
 
-Implementer0 may refresh the signed cache and capacity checks and realize
-only the exact locator and fixture above with the approved dependencies.
-The older combined plan names the discarded `hk266mdir…` locator. Require
-`6jiiqaax…` in its place. Stop on plan drift, unsigned substitutes or
-kernel work. Use separate registered roots, verify both targets and the
-locator's `source` link, and record their ownership and retention through
-qualification. Native `ls` uses a temporary out-link and lists metadata
-without entering the test executor. Require exactly `kb/kvm#networking`,
-one attempt and expected success. Compare the realized JSON and installed
-daemon bytes with the frozen config and reviewed source. Require an empty
-offline launch plan. Do not change pins or reserve guest resources.
+**The lead accepted the exact-provider CI gate for this attempt.**
+vpsAdminOS workflow `49609875523/1` on `37d43a5a…` concluded **failure**.
+Job `152859924214`, artifact `16943007098`, ran 299 scripts across 107
+parents. 106 parents had the expected success. The sole mismatch was
+an unexpected success of `incus/arch#latest`. The script installed
+cowsql 1.15.10-1 and Incus 7.7.0-1, ran the nested container and stopped
+normally. QEMU exited 0 without a signal and the runner destroyed the VM.
+The inherited expectation covered a SQLite WAL failure in cowsql 1.15.9-1.
+Staging commit `fb66b3bf7` independently removed that marker after the
+1.15.9-2 fix. The osctld patch changed neither the test nor its expectation.
+See `evidence/OS-49609875523-attempt-1/`. This disposition supersedes the
+requirement for a green workflow only for the frozen qualification below.
 
-**No VM registration or launch until vpsAdminOS CI `49609875523/1`
-succeeds on the exact `37d43a5a…` head and the lead releases the run.**
-On failure or identity drift park the packet and preserve prior roots.
-After the wait recheck source and output identities, roots, the empty
-plan, capacity and ports before launch. The clean full-parent acceptance
-above still applies.
+**Release one monitored networking attempt under lead coordination.**
+Use implementer0's frozen `run-corrected-networking.sh`, SHA-256
+`acca27e4de702bf32e2c1125328e050fa37e45d4cddda2f93dfbd0cbd14a95a0`,
+on K `e02a187…`, OS `37d43a5a…` and Linux 6.12.121. Keep all pins.
+Do not rebase or substitute staging `a3ddc6dd…`. Recheck identities,
+roots, empty offline plan, fresh state, capacity and ports. Hold the UDP
+10000 lock through teardown. Require all nine examples, both domains,
+the exact config, successful runner and log capture, and both normal
+guest exits. Reconcile reaping, destruction and reservations on every
+outcome. Park on drift or failure and preserve the roots. No retry.
+The separate unmodified 17-example full parent remains required.
 
 ## Downstream consumers, independently releasable
 
