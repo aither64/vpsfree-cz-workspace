@@ -1,0 +1,11 @@
+# A90287 publication guard stop
+
+Reviewed and quick-verified candidate90287f25cd8e2a27b991d9c15b81e9e3e321b61e/tree04801e2bdc8bbf7cdf9b6bf673f5d0093f6d167f remains clean and unpublished. Lead accepted independent four-lane ZERO findings and released exact-guard feature publication, but the fresh canonical SSH fetch found staging moved from77862890714042bca134cc626385ac3b278d8d29 toc421d5ec44b6ca3192d3fa436fbfbe075bf485e4. Feature remains the exact expected0fef04baa6a2c52bfcb07f8e4860fb808f3c188d. The wrapper stopped before push. No newheadCI/capture exists; no rebase/default/root mutation was attempted.
+
+The single incoming commit isc421d5ec “flake: update nixpkgs, nixpkgsContainerStable”. Onlyflake.lock differs (6insertions/6deletions): stableguest4d32->66c with the same accepted66ctuple; default host's existingnixos-26.05 role1a679->d80303f81960ce9fb2a936d5346dc2d84b847b6f, NARsha256-qKfKNbrQdLlr6oLhAnLBy0DauTxLahtUDAolnDLX+2s=. The candidate's user-requirednixos-26.11host66c remains unchanged. This is a read-only delta report, not a newstagingproducteval or rebase. Lead owns guard disposition; do not chase another default or run supersededCI.
+
+Exact receipts ignored at `.gems/a-refresh-20261210/66c-publication-1/`: prepared/fetch/fresh-guard/default-delta.patch/default-role-delta/default-movement. Default-movement SHA2565b3a9311210443cb31002fe1fea4356b791a73a0afbb5f19acb7dd3384b5429d. [Complete current review packet](A-review-nixos2611-66c.md) SHAd6a37fbbdf9039e8d496874a0d5a4dec5c0f4937fc6f35a24e06af6c7a473b75. [Current checkpoint](A-nixos2611-66c-refresh.md). TerminalquickconsumptionSHAcc2521a36772fa7d879b1c51d8bf9125a233fef49ae0443843819dea98b38727.12owners/151paths/NO MIGRATIONS, allnormalhooksPASS; oldrefs/receipts and newRubyroot retained. No command remains.
+
+Portal capture-comparison succeeded: exact7786..90287 with mergebase label; no claim that90287 contains newc421literally. Owner1/5 received the stopped-publication boundary and keep inertruntime/downstreamprep; neither was told90287isremote. Realfinalcapture+strictinspection/qualification/mainCI/tracing/namespace/rolling remain pending publication.
+
+[Session portal](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-01-vpsadminos-nixpkgs-2611/)
