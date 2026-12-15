@@ -1,0 +1,14 @@
+# vpsAdmin service pin verification
+
+Verify that the generated configuration update selects the reviewed VPS storage-refusal fix and that the API and PHP WebUI configurations evaluate. The configuration change is `6a043e00a21b943b2a4b017d1b6170e1d3b79b3a..d0c51cff37a8372db59b88074bc2c1c9e45edc7a`. The lead verified publication and the remote `master` fast-forward to the exact final commit over SSH, then released claim `b946d831-ee9a-4b3b-bd4f-cbe4dc7b467c`. Neither system was built or deployed. [Session state](../../state.md) · [Integrated configuration](https://github.com/vpsfreecz/vpsfree-cz-configuration/commit/d0c51cff37a8372db59b88074bc2c1c9e45edc7a)
+
+The saved locks match the two committed blobs byte-for-byte. The generated `vpsadmin` channel update changed only the revision, NAR hash and timestamp of `vpsadminServices`. Confctl's full-graph ancestry check passed. The new input is `452904723a19c406f746333dc10f8349525223d8` with hash `sha256-JgW2iOF9HsnEmsJim4iAvWu/EPeQpXJzCwOBg3NUgFQ=`. Both machines selected that exact role and revision. [Base lock](base-flake.lock) · [Evaluated lock](final-flake.lock) · [Confctl input](confctl-input.json) · [Source identity](source-identity.json)
+
+| Machine | Native operation and outcome | Results |
+| --- | --- | --- |
+| `cz.vpsfree/vpsadmin/int.api1` | `8d21519a-4543-42de-998f-fa889bb98f42` produced both API derivation paths and verified both inputs before stopping at the WebUI import with exit 1. | [Input](int.api1-input.json) · [Toplevel and automatic rollback](int.api1-derivations.json) |
+| `cz.vpsfree/vpsadmin/int.webui1` | `6ec32f86-cc26-4571-93b1-f876afc5538b` exited 0 after evaluating the remaining WebUI derivations with local and remote builds disabled. It reused the original input receipt. | [Input](int.webui1-input.json) · [Toplevel and automatic rollback](int.webui1-retry-derivations.json) |
+
+The first WebUI evaluation required the missing filtered vpsAdmin source. The offline dry plan and subsequent build named only the exact source-copy derivation. The registered root on the aitherdev daemon store protected that output for the WebUI retry. Store validity, the registered root mapping and the three component revision markers were confirmed before cleanup. [Source-copy identity](webui-source-copy.json) · [Root proof](source-root-before-cleanup.txt) · [Original evaluation script](evaluate-representatives.sh) · [WebUI retry script](retry-webui-evaluation.sh) · [Checksums](SHA256SUMS)
+
+After the lead confirmed both evaluation commands had exited, the ownership and process checks found no remaining consumer. The owned `/tmp/vpsadmin-storage-pin.1GfTlT` directory and the `scratch/vpsadmin-source-452904723-webui-ifd` root link were removed. The output was still valid in the Nix store immediately afterward. [Cleanup verification](cleanup-verification.txt)

@@ -12,8 +12,10 @@ Follow workspace and repository instructions, including initial plan and state, 
 
 ## Affected repositories
 
-- `vpsadmin` only. Start from the current upstream default branch. The API owns
+- `vpsadmin`. Start from the current upstream default branch. The API owns
   the refusal and the WebUI already has creation failure feedback.
+- `vpsfree-cz-configuration`. After feature verification, update the existing
+  `vpsadmin` channel to the integrated vpsAdmin revision.
 
 ## Approach
 
@@ -24,19 +26,30 @@ Follow workspace and repository instructions, including initial plan and state, 
   allocation, authorization, successful creation and unexpected errors intact.
 - Verify with synthetic data. Keep the scope to the necessary API and
   localization changes plus targeted regression coverage.
+- Use a typed storage refusal and the existing action error envelope. Maintain
+  the legacy no-node outcome for callers without create permission and for
+  ordinary placement failures that have no matching node.
 
 ## Decisions
 
 - Full team with four retained implementers. Assign work according to the
   architect's package boundaries and avoid duplicating verification.
-- Publish a feature branch after quick checks and independent review. Default
-  branch integration and deployment are outside the authorized scope.
+- Publish a feature branch after quick checks and independent review. The
+  follow-up message after publication explicitly authorizes conditional default
+  branch integration in both repositories. Prepare the downstream environment
+  during CI and update the pin after source integration. No deployment.
+  The user's wording was “okay, good enough. when verified, update channel
+  vpsadmin in vpsfree-cz-configuration and merge it all.”
 
 ## Compatibility and deployment
 
 - Target the existing application error envelope and WebUI feedback. Expect no
   migration, data conversion, daemon protocol or staged deployment dependency.
   Confirm API schema and generated-client impact against the final diff.
+- Use the configuration repository's existing channel tooling once vpsAdmin
+  `master` contains the verified fix. Check the generated lock change and pin
+  resolution in the affected configuration. Default branch integration does
+  not activate the configuration.
 
 ## Documentation
 
@@ -52,5 +65,6 @@ Follow workspace and repository instructions, including initial plan and state, 
   partial creation or queued work, and preservation of unexpected errors and
   successful creation.
 - Run repository quick checks and independent whole-branch review. Exercise
-  the existing WebUI failure feedback and run applicable integration checks
-  and feature-branch CI.
+  the existing WebUI failure feedback with the Czech member scenario in
+  `webui#vps-user-core` on feature-branch CI. The real API specs cover both
+  explicit and automatic placement, including the English and Czech messages.
