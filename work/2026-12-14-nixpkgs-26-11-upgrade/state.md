@@ -17,10 +17,45 @@ capacity and host multicast corrections, and all its guests and claims were
 retired. The remaining verification is the KB managed-page suite. The final
 hosted attempt ended before GitHub assigned a runner. The local exact-head
 run passed Firewall and GRE, and Guix passed all five examples on
-an isolated retry. KVM reproduced the previously observed node1
-shutdown timeout after all 17 workload examples passed. The focused
-serial diagnostic shut down cleanly. Full stock KVM shutdown remains
-unqualified at the pinned OSVM/guest shutdown boundary. Default
+an isolated retry. The full KVM suite passed all 17 workload examples
+and timed out during node1 shutdown. A one-shot full-workload serial
+diagnostic reproduced the failure at `e02a187` and localized it to
+vpsAdminOS shutdown during pool export, after all six stop commands
+were announced and before pool unregistration. The stalled operation
+is still unidentified. The user resumed the goal and authorized targeted
+investigation and a correction in the owning vpsAdminOS shutdown path.
+The private node1 observer reproduced the stall after all 17 examples
+passed. Four containers completed shutdown. The two containers running
+nested libvirt guests advanced to forced teardown and their helpers
+remained blocked. The OSVM shell received the guest timeout status.
+The focused networking diagnostic reproduced the failure. Both helpers
+were waiting in native LXC stop, while both container init tasks remained
+in PID namespace teardown. A deterministic local control now proves that
+the private namespace census can identify an outside-parent zombie while
+the exact init task waits in `zap_pid_ns_processes`, and that the owner's
+wait releases the namespace init. The one networking-only census run is
+complete: all nine examples passed and the shutdown wait reproduced, but
+a valid empty procfs `children` file triggered a `nil.bytesize` error in the
+private sampler and suppressed the task identities. Both late samples still
+proved two translated task groups in each namespace. The exact EOF failure
+now has an offline regression control. The corrected replacement run identified
+the retained task in both containers: one outside-payload zombie directly
+parented by each forced `kb-lxc-stop` helper while that helper blocks reading
+its Unix result socket. Those zombies keep both namespace init tasks in
+`zap_pid_ns_processes`. The +780 sample retained the same zombie/helper/init
+identities and the run then consumed the ordinary 893-second guest timeout
+reply. The source trace closes the cycle on the fallback's repeated shutdown
+notice: its attach child can become the forced helper's unreaped zombie before
+that helper enters native LXC stop. The exact guest composition, frozen
+helper-pipe and namespace-drain controls, and a focused failing stop spec are
+accepted as the red evidence for a narrowly scoped two-file osctld correction.
+The reviewed correction is published at `37d43a5a`; its focused
+red/green, related 213-example and complete 1,633-example daemon checks passed.
+Mandatory review's daemon-side setup-error finding was fixed and the follow-up
+found no remaining issues. Fresh SSH refs bind the exact feature head and leave
+staging unchanged. Automatic RuboCop and RSpec passed; the OS build/VM
+pipeline remains under exact runtime observation.
+A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
 ## Assigned packages
@@ -38,7 +73,7 @@ integration remains a separate decision.
 | R, security-advisories dev shell | implementer3 | Implementation accepted | 957d1ee published. 399 specs, RuboCop and hooks passed. Review and both feature CI workflows passed |
 | G1, HaveAPI guarded CI | implementer1 | Implementation accepted | d0d57f9 published. Hook, workflow lint, guard fixture and final review passed. Both normal feature CI runs passed |
 | T and G3, Terraform provider | implementer0 | Published and verified | 74df1d1 native provider, helper and corrected integration VM passed |
-| F and G4, status | implementer1 | Published and verified | Native package passed at e39eeb7. Corrected 9df3f22 passed quick checks and the status VM |
+| F and G4, status | implementer2 | Clean corrected head published; final CI pending | 3cf4441 removes the unsupported Intel Mac output/input while preserving Linux and Apple Silicon. Review remediation and exact-head package/asset verification passed; status VM remains |
 | I and G5, IRC bot | implementer1 | Published and verified | Native package/extensions passed at 266ddf9. Corrected 9fceb77 passed RSpec and integration VMs |
 | W, web | implementer0 | Published and verified | Corrected b6dc90d passed package, Composer autoload, and the browser VM |
 | N, notification templates | implementer3 | Implementation accepted | 3b2941e published. Native package, checker and ordinary feature CI passed |
@@ -46,6 +81,7 @@ integration remains a separate decision.
 | P, workspace composition | implementer0 | Published and verified | b5ef4d6 on c88847db. Package and all eight checks passed, including installed skill bytes, Pi and provider composition |
 | Direct pin branch review | reviewer0 | Accepted | Sol/xhigh general lane. No blocking or important findings, obsolete history, repeated streams or migrations. Paging check outside existing codex-web CI scope |
 | K, KB runtime fixtures and smoke | implementer3 | Public smoke passed | e02a187 passed strict verification, review and all 54 public smoke assertions on UDP 21249. Final public stop, claim release, service retirement and port guard release proved. Separate managed-page CI remains open |
+| K, managed-page KVM qualification | implementer0 | Corrected osctld fix published; provider preflight frozen, CI pending | 37d43a5a removes the duplicate notice from the forced helper while preserving graceful and explicit-kill notices. Review remediation, focused red/green, 213 related and 1,633 full daemon examples passed; automatic RuboCop and RSpec passed. Exact-provider and full stock KVM gates remain |
 | Y, reusable workspace skill | implementer0 | Implementation accepted | 103e4a8 published. Review fixes, packaged skill and routing checks passed |
 | E, workspace extension | implementer2 | Published and verified | 3cf2ea9. Both KB consumers and quick checks passed with the real legacy receipt shape. Host-migration VM and ordinary flake and devcluster job passed |
 
@@ -66,8 +102,9 @@ draft PR procedure.
   locks both stable and staging to 26.11, superseding the earlier
   mixed-release staging input. The staging systems were outside this
   initiative's build verification.
-- Terraform and status retain the last Intel Darwin package track.
-  Upstream Pi retains its own Intel Darwin and unstable inputs.
+- Terraform retains the last Intel Darwin package track. Status is dropping
+  its unsupported Intel Mac output and compatibility input. Upstream Pi
+  retains its own Intel Darwin and unstable inputs.
 - The site workspace deliberately matches the CZ host's generic runtime
   `afbdcbe4` and its nested 26.05 input. The site package and standalone
   extension use 26.11. The exact K verifier follow-up is separate from
@@ -152,6 +189,18 @@ draft PR procedure.
   found no Blocking or Important issues, obsolete commits, repeated streams
   or migrations for vpsf-status e39eeb7. Before triggering feature CI's
   self-hosted VM, verify exact kernel and ZFS cache inputs.
+- Reviewer0's final medium-risk review of the later Intel-platform correction
+  at 12708bf found no correctness issue in the final tree, but one Important
+  history issue: the feature series added and then removed the same unsupported
+  fallback without a retained consumer or state boundary. The lead accepted
+  the finding and required consolidation rather than waiving it. Implementer2
+  rewrote only the unmerged feature branch to clean head 3cf4441. Its four
+  commits introduce the final three-platform contract directly and retain the
+  independent provider, guard and fixture changes. The old and new heads have
+  identical tree ae8326532ee2d6ce5196160d8d7eee4e46ff17db, and the lead verified
+  an empty old-to-new diff, clean worktree, exact SSH feature ref and no
+  migrations. No review rerun is required for this deletion-only history
+  remediation; final exact-head build and Integration Tests remain.
 - IRC bot frozen bootstrap 8fb71e00-0995-45bc-8cb1-9030b3eb65f5 hit
   Bundler 4.1.2's required checksum metadata for Nokogiri and Prism
   native release gems. No hook or tests ran. Corrected candidate pending.
@@ -186,6 +235,22 @@ draft PR procedure.
   and [web](https://github.com/vpsfreecz/web/actions/runs/49327740753/attempts/1).
   Read-only actual fixture projections matched signed NixOS kernel and,
   where present, vpsAdminOS kernel/ZFS cache metadata.
+- The user retained Intel Mac support only for Terraform and explicitly
+  removed it from status. The reviewed `vpsf-status` correction 12708bf was
+  consolidated into clean published head 3cf4441 after mandatory review. It removes
+  `x86_64-darwin`, the direct `nixpkgs-26-05-darwin` input and exactly its
+  root lock edge/node; Linux x86-64/ARM64 and Apple Silicon still use the
+  primary 26.11 input. Parse, formatting, exact lock projection, all remaining
+  package/shell evaluations, Go tests, i18n, hooks and the final Nix package
+  build passed. Mandatory final review and exact-head Integration Tests run
+  49582456640/1 remain pending. The obsolete Intel compatibility add/remove
+  stream is absent from the final four-commit feature history. Old head
+  12708bf and run 49579754327/1 remain recorded as superseded evidence only.
+  Exact final package realization passed at 3cf4441: output
+  `/nix/store/74r1pgvkriz5j1l2pprw6f3ghsfaw8sr-vpsf-status-3cf4441`
+  contains the executable and all 13 source-identical public/template assets
+  with no extras. The clean worktree and SSH feature/default refs were
+  reverified after the build.
 - IRC source-gem policy fixed frozen install and all six native
   extension loads. RSpec reproduced one deterministic Ruby stack-label
   test drift. A narrow test-only correction is in progress. One
@@ -487,8 +552,9 @@ draft PR procedure.
   then reproduced the prior node1 stop timeout. The runner's cleanup
   finished. The passive shutdown diagnostic and native logs confirmed
   the boundary described below.
-- Progress response managed-page-kvm-shutdown. Both runs timed out in
-  OSVM's output read for `poweroff -f` before the QEMU reap wait. The
+- Progress response managed-page-kvm-shutdown. Both stock runs timed out in
+  OSVM's output read for `poweroff -f` before the QEMU reap wait, with
+  an empty final read buffer. The
   passive samples show node1 stayed alive with CPU progress and no
   shutdown milestone on its serial console. Both QEMUs were then
   reaped and destroyed through stock cleanup. The focused
@@ -505,9 +571,211 @@ draft PR procedure.
   while the input stayed open. A passive raw read would not reliably
   expose shutdown progress. Neither the focused pass nor absent output
   distinguishes guest container/pool shutdown from virtio reply
-  delivery. The bounded diagnostic is closed. Any further upstream
-  investigation should capture independent shutdown milestones with the
-  full workload and ultimately verify unmodified stock KVM shutdown.
+  delivery. The focused diagnostic is closed. A separately released
+  [full KVM-only diagnostic](design.md#k-one-full-kvm-shutdown-diagnostic),
+  operation c944a816-5d44-4f4c-ad44-70d94da106b9, finished with
+  `runner=1 log=0`. Its exact five-script order reproduced the local
+  failure after all 17 examples passed. The node1 serial trace shows
+  `poweroff -f` entered, `tank` export began and all six container stops
+  were announced. Pool unregistration, runit stage 3 and kernel power-down
+  were absent. The announcements precede each stop call and do not establish
+  completion of any individual stop. The shell timed out after 893.02 s
+  in `replies_consumed`, with a framed guest timeout status `124` in the
+  final read buffer. Both outer QEMUs were TERM-reaped with exit 0 and
+  destroyed. The diagnostic is closed under the one-attempt brief. Its
+  serial trace localizes the failure to guest shutdown before pool
+  unregistration. The underlying operation remains unidentified. Full stock
+  KVM shutdown remains the acceptance check after the shutdown owner resolves
+  the blocker. Implementer0 reconciled the exact evaluator and both QEMU
+  identities, vacant suite and UDP guard locks, and absence of owned
+  listeners, sockets, writable images or mounts. The private serial and
+  shell logs remain under `/tmp/os-test-kb-kvm-full-sideband-e02a187-i0`.
+  The attempt has four registered links to the exact runner, source
+  locator and fixture JSON (the fixture has two links). Keep these and
+  the earlier evidence for the shutdown owner until the owner has taken
+  the evidence or no longer needs the exact reproduction inputs.
+- Progress response managed-page-kvm-shutdown. Published vpsAdminOS
+  staging `4150aa5a` and master `4658d40f` are unchanged. The issue and
+  pull-request search found no matching fix. The terminal milestones
+  and original log hashes are preserved in the private, untracked
+  `evidence/K-49369858354-attempt-1/kvm-full-sideband-terminal.txt`,
+  independent of the temporary runner directory. The next evidence
+  needed from the shutdown owner is which container stops completed
+  and where the export then waited. The full stock acceptance run
+  remains open pending a supported correction.
+- After the goal resumed, remote vpsAdminOS staging advanced to
+  `2d722392`. Its sole change from `4150aa5a` removes the kernel
+  6.12.117 catalog entry. The managed KVM fixture boots 6.12.121.
+  The new staging tip does not change the shutdown code under investigation.
+- The resumed audit rechecked the 16 published release-upgrade refs by SSH.
+  Each matches its clean initiative worktree. The workspace package and
+  skill verification receipt is still terminal with exit 0 at `b5ef4d6`.
+  The private public-launcher receipt still matches its recorded hash and
+  reports a complete 54-assertion smoke. These results remain independent
+  of the shutdown investigation.
+- The private observer and node1 module passed Ruby, Bash and Nix parse
+  checks. Offline evaluation with builders and substitutions disabled
+  produced instrumented fixture derivation `zh7cwpbz9357…`. The packaged
+  re-exec controls and stock-versus-instrumented realization comparison
+  are in progress. This evaluation did not realize a closure or start a guest.
+- Updated controls captured the owning frames for synthetic child-wait
+  and pipe-read stalls. The first signed-cache plan needed ten small
+  local derivations and three substitutions, with the original kernels
+  and initrd. The owner is freezing the observer and checking the final
+  plan before realization.
+- Final preflight admitted seven changed node1 userspace derivations,
+  three unchanged local prerequisites and three signed substitutions.
+  The instrumented fixture preserves the services guest, exact daemon
+  package, kernels, initrd, resources and all five scripts. Combined
+  operation `6ef7d405-c235-43f4-9501-86a3f77e1f70` was registered once,
+  with verified native Luna/low launch receipt. It builds the allowlisted
+  output and runs only after a byte match against the inspected fixture
+  and an empty offline realization plan. The native stop deadline and
+  cleanup are unchanged. Expected prep is 2–5 minutes followed by the
+  recorded 43–73 minute workload window. The fixture realized and
+  the runner dispatched the five scripts in the recorded failure order
+  at 10:38 CET. The live config hash matches the checked output. Node1's
+  serial log confirmed the observer's startup marker. The native monitor
+  owns the running command.
+- All 17 examples then passed. In the first live shutdown snapshot,
+  containers 1, 2, 3 and 6 completed exit cleanup and their stop workers
+  returned. The pool caller is waiting in the stop executor for containers
+  4 and 5. Their workers are in `ContainerControl::Frontend#readline`,
+  each with a direct child in `do_sys_poll`. This is preliminary evidence.
+  Compare the later samples and terminal receipt before choosing a fix.
+- At 420 seconds the same workers had advanced from the graceful helper
+  to the forced `:kill` helper after the payload-freeze barrier. Their
+  replacement children were waiting in `unix_stream_read_generic`. The
+  same worker and child identities were still waiting at 780 seconds.
+  The pending containers hosted the two live nested libvirt domains.
+  The remaining distinction is between the shutdown-notice attach and the
+  native LXC stop request inside the forced helper. Terminal operation
+  `6ef7d405` exited 1 after all five scripts succeeded. The final shell
+  record shows `replies_consumed`, 893.02 s, and framed guest status `124`.
+  The native monitor joined. Implementer0 verified both QEMUs were
+  TERM-reaped and destroyed, helper PIDs were gone, locks and ports
+  were clear and the fixture remains rooted. The compact private
+  evidence is in `evidence/K-osctld-shutdown/terminal-6ef7d405.txt`.
+  The [released brief](design.md#osctld-forced-stop-discriminator)
+  exercises both calls through the real packaged fork and reply pipe. If
+  those controls pass, one networking-only run keeps both active nested
+  guests and labels the actual blocked helper stage. A clean subset would
+  leave the full shutdown regression open.
+- The packaged forced-stop control blocked the real forked helper at
+  both candidate calls in turn. The same PID and start identity exposed
+  distinct labels despite equivalent wait classes. Results and errors,
+  thaw and reap, and label restoration were preserved. The control
+  proves the labels distinguish the calls. The guest preflight is next.
+- The networking selector, candidate fixture and signed allowlisted
+  realization plan passed preflight. Native operation
+  `03ee0bfd-3ba9-4c06-a23b-d767e2793c19` has a verified Luna/low launch
+  receipt and a running launcher process. The one attempt checks nine
+  examples with the original shutdown budgets and both nested-domain
+  cases. The native runner selected only networking at 12:02 CET. The
+  live fixture hash matches the inspected build, and the node1 serial
+  log confirms the updated observer loaded. Qualification still requires
+  the full unmodified suite after the cause is fixed.
+- The networking diagnostic `03ee0bfd` passed all nine examples and
+  reproduced the node1 shutdown timeout. It exited 1 after the shell
+  consumed the guest timeout reply. The terminal wrapper emitted only
+  the startup and shutdown entry markers. The retained node1 console
+  contains both forced-child samples with label `kb-lxc-stop`, at 420
+  and 780 seconds. Both payload samples report `freeze=0 frozen=0
+  populated=0`. Both LXC monitors waited in `do_epoll_wait` and both
+  container init processes remained in `zap_pid_ns_processes`. This
+  places the wait after the notice attach and outside the observed
+  payload freezer wait. The exact namespace task or reference still
+  holding exit open is unresolved. The monitor joined the command.
+  The team is reconciling the attempt and checking the pinned kernel
+  implementation before choosing a correction.
+- Implementer0 reconciled the exact fixture, both domain mappings,
+  both QEMU and all virtiofsd exits, and released locks and ports. The
+  rooted fixture and private logs remain available. The retained logs
+  contain no task inventory for the affected PID namespaces. The pinned
+  source distinguishes the observed allocation-count wait from the
+  earlier direct-child wait. Architect0 verified that the kernel's nsfs
+  PID translation can identify tasks outside the payload and nested
+  namespaces without entering them. A bounded self-only ioctl control
+  passed. The [namespace-drain brief](design.md#osctld-pid-namespace-drain)
+  releases a disposable control for an outside-parent zombie, live thread,
+  deeper namespace and sibling exclusion. The guest sampler is gated on
+  that control and preserves the exact kernel and prior stop path.
+- The corrected disposable census control passed in 0.31 seconds. It
+  identified the exact target namespace init, a live nonleader thread, a
+  descendant namespace and an equal-local-ID sibling that was correctly
+  excluded. The same init task then remained in `zap_pid_ns_processes`
+  beside a zombie linked to its outside owning TID. Withholding the owning
+  wait kept that boundary stable; collecting exit status 37 released the
+  init, and all owned processes joined and disappeared. The exact control,
+  source and log SHA-256 values are retained in the private
+  `evidence/K-osctld-pid-drain` directory. Architect0 independently
+  confirmed that the host control and pinned guest kernels use the same
+  child-reaper handoff and allocation thresholds; the host reports `S`
+  where the guest reports `I`. The classifier is accepted. Implementer0
+  froze the single networking-only guest census packet. The native monitor
+  utility could not admit its replacement-provider watcher; the operation
+  was reconciled and canceled as `canceled-unsent`, proving that it never
+  launched the source command. A fresh Luna/low visible-fallback watcher is
+  now executing the same frozen argv exactly once. Preparation admits only
+  the reviewed node1 userspace derivations and signed substitutes, then
+  requires the exact candidate JSON and an empty offline launch plan before
+  creating the guest state.
+- The visible-fallback census attempt finished once with exit 1. Its exact
+  networking selector passed all nine examples in 1471.38 seconds and then
+  reproduced the stock 893-second guest shutdown timeout. Both +420 and +780
+  samples retained the same forced helpers, monitors and namespace init tasks;
+  each namespace contained two translated task groups with no row race or
+  omission. The sampler nevertheless suppressed their identities because
+  Ruby returns `nil` when a bounded `File.read` reaches EOF on a valid empty
+  procfs `children` file. Architect0 and implementer0 reproduced that exact
+  `view=raced unreadable=1` signature offline. The EOF-normalized sampler now
+  preserves valid empty reads and isolates optional owner failures. A corrected
+  networking attempt passed all nine examples and reproduced the shutdown wait.
+  Its +420 sample matched one zombie in each PID namespace to the same forced
+  `kb-lxc-stop` helper as direct parent. Both zombies are outside the empty
+  payload cgroups; both parents are blocked in `unix_stream_recvmsg`, and both
+  container init tasks remain in `zap_pid_ns_processes`. The +780 repeat
+  retained the same helper, zombie and init identities. The exact selector
+  passed all nine examples, then the wrapper joined with exit 1 after the
+  guest returned the matching 893-second timeout status. The pinned source
+  identifies the fallback's second shutdown notice as the only operation that
+  enters the container PID namespace and creates a direct child of the forced
+  helper before native STOP. The helper then waits for STOP, init waits for the
+  unreaped attach zombie, and the result pipe cannot complete. Architect0
+  released the minimal osctld correction that preserves graceful notices and
+  explicit `--kill --message`. The old source fails the focused stop spec
+  because the fallback receives the already-formatted notice. The corrected
+  guest supplies the real composition twice per container; the frozen
+  fork/reply/reap and namespace-drain controls establish the two mechanisms.
+  Architect0 rejected further simulation of an unobserved native LXC failure
+  arm as non-decision-relevant. Implementer0 committed the two-file correction
+  at `37d43a5a`. Mandatory review found that daemon-side Wall setup errors could
+  still prevent the forced stop; the amended fix handles those errors only in
+  optional notice delivery. Its focused regression, 213 related examples,
+  1,633 complete daemon examples, syntax, changed-file RuboCop, diff check and
+  hooks passed. Follow-up review found no remaining issue. Exact feature
+  publication preserves staging at `038600925`. Automatic RuboCop
+  49609875448/1 and RSpec 49609875597/1 passed; CI 49609875523/1 remains under
+  exact runtime observation.
+  The full stock KVM acceptance requirement remains open.
+- The corrected-provider networking preflight selects K `e02a187` and OS
+  `37d43a5a` while preserving Linux 6.12.121, initrd, modules, LXC, ruby-lxc,
+  services boot/config and all nine networking examples. The candidate and
+  packaged evaluator agree on fixture drv `h3yxdd9z…`; 7,842 of 7,860 recursive
+  derivations are identical. The 18 changed identities are confined to the
+  daemon/node1 userspace and fixture metadata. Both guests deliberately receive
+  the same immutable provider source mount; services does not consume its two
+  changed files. A separate immutable runner snapshot contains only the frozen
+  flake files and the original byte-identical K extension under normal discovery.
+  The packet remains unrealized and unrooted. After CI is green, preparation
+  must recheck signed dry paths, realize/root the exact locator and fixture,
+  prove native script listing and installed daemon bytes, then require an empty
+  offline launch plan before a focused guest can be registered.
+- The resumed source trace rules out the earlier autostart-drain boundary.
+  The duplicate notice is routed through an external forced helper before
+  native STOP; the minimal correction removes that second attach while
+  preserving the public explicit-kill notice through the existing wall
+  command. No kernel, LXC, ruby-lxc or timeout change is in scope.
 - The corrected-port smoke's exact verifier exited 0 at 19:16:40 UTC
   and wrote a completed immutable runtime-smoke receipt with 54
   assertions. It covered guest attestation, member access, lease

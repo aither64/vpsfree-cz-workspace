@@ -3,13 +3,16 @@
 ## Scope clarification
 
 The user has already handled vpsAdmin, vpsAdminOS and both configurations
-and their porting guides. Limit those repositories to read-only checks.
+and their porting guides. Limit their release ports to read-only checks.
 **A, G2, Z1, Z2 and Z3 are withdrawn.** No new pins, generated files,
-commits or channel changes in those projects. The only vpsAdminOS site
+commits or channel changes for those ports. The only vpsAdminOS site
 configuration here is vpsadminos-org-configuration. Treat that as the
-requested vpsadminos-configuration. No downstream package requires new
-work in any of those repositories. Keep the composed runtime aligned with the current
-host contract and record its remaining upstream dependency below.
+requested vpsadminos-configuration. Keep the composed runtime aligned
+with the current host contract.
+
+On resumption the user separately authorized investigation of the
+[osctld shutdown blocker](#osctld-shutdown-investigation) and a targeted
+fix if supported by evidence. This leaves the release ports closed.
 
 The user also corrected the recurring KB storage claim. Charge the
 campaign's own incremental demand and evidenced concurrent commitments.
@@ -25,8 +28,10 @@ Use this session's branches, fresh remote default bases and local instructions.
 Do not modify a default, publish a release, switch a package, activate a
 system, change a peer's branch or start a service as part of this design.
 
-Upgrade active 26.05 source selectors under project control. Keep the existing
-input names, follows graph, owner, fetch type, stable/unstable split, platform
+Upgrade active 26.05 source selectors under project control. As requested,
+keep the direct 26.05 Intel Mac fallback only in terraform-provider-vpsadmin
+and remove Intel Mac support from vpsf-status. Otherwise preserve input
+names, follows graph, owner, fetch type, stable/unstable split, platform
 coverage, public outputs, CLI/API and service contracts. Keep state versions,
 persistent formats, migrations, historical records, compatibility tests,
 supported rollback targets and unrelated dependencies intact. No database or
@@ -667,7 +672,7 @@ the writer open. Both decoded exactly after EOF. A 65,536-byte control
 streamed before EOF. A passive reader on the existing single virtio
 shell therefore cannot reliably expose a short, incomplete shutdown.
 
-**Remaining qualification blocker.** Full managed `kb/kvm#*` shutdown
+**Before the full diagnostic.** Full managed `kb/kvm#*` shutdown
 has no passing stock result on the selected OS. Evidence ends during
 node1's poweroff reply, before reaper wait, with no stage 3 observed.
 Neither a guest shutdown defect nor lost command transport is isolated.
@@ -679,6 +684,765 @@ independent guest shutdown and daemon progress alongside shell framing
 in the same attempt, and require a passing full unmodified run for
 acceptance. No K fixture or provider change is supported by this result.
 Guix's isolated five-example pass and the launcher smoke stand separately.
+
+### K, one full KVM shutdown diagnostic
+
+**Completed by implementer0.** The focused attempt is closed. With all
+prior runs joined, the brief allowed one local parent to determine
+how far guest shutdown gets under the six-container workload. The
+focused run proved the serial output path with just one container.
+A smaller subset loses part of the shared pool state, and the pipe
+control above rules out reliable early progress from a host tap.
+Reproducing the exact local failure order with the same serial hook
+justified one diagnostic outside the page matrix. Prior full runs took
+43–73 minutes. The stock qualification requirement above still applies.
+
+- Use fresh private attempt state and new untracked files under this
+  session's `evidence/`. Preserve the prior harness, logs and roots.
+  Repeat the offline identity and empty realization plan checks in
+  `K-49369858354-attempt-1/verify-kvm-sideband.sh` for K `e02a187`,
+  OS `ecec859f`, the same runner, locator, source input and KVM
+  derivation above. Verify the fixture output SHA-256
+  `7d84c59e2e210aa8129a4e2420c8369f74abf698ed3ab15f9502fcdc81db4458`.
+  Recheck valid rooted outputs, KVM, CPU, RAM, shm, full workload
+  disk capacity and TCP 10022/10443/10122. Keep the exclusive OSVM
+  UDP 10000 guard through cleanup and the native resource reservations.
+  Stop before launch on mismatch, contention or any proposed build.
+- Use `test --fresh --jobs 1 --state-dir "$state_dir" 'kb/kvm#*'`.
+  Match local failure `de89a6b0` in order, with **platform-defaults →
+  storage → libvirt → networking → nfs-locking**. Both native
+  `--test-order` modes shuffle scripts within a parent. Only one of
+  120 permutations reproduces this order. In the process-local Ruby
+  attachment, wrap protected `TestRunner::Executor#fill_queue`, call
+  `super` once and validate the sole pending row before workers start.
+  Require `kb/kvm`, those five names exactly once, one FIFO script
+  worker, one effective attempt per script and ordinary success
+  expectations. Reorder only that row's existing script objects in
+  place. Preserve the runner's selection, examples in defined order,
+  scheduler, state locks, resources, result handling and randomness
+  elsewhere. Never patch global shuffle or edit either repository.
+- Reuse the proven `after_test_run` hook only on success of all five
+  ordered scripts, for node1 alone. Keep the fixed entry marker and
+  redirect the single original `poweroff -f` invocation to ttyS0 with
+  its status and serial-open fallback intact. Preserve virtio shell
+  framing, 900-second deadline, services running until node1 stop,
+  native reaper, forced fallback and destruction. No extra guest
+  commands or timing changes.
+- Before launch, check syntax and exercise the pinned queue without
+  guests. Verify exact order and object identities, reject missing,
+  duplicate, unexpected or multiple-parent inputs and check that
+  unsuccessful tests leave shutdown untouched. Check the PTY and
+  unavailable-console cases for single invocation and status. Bind
+  the checked attachment by digest. Use the normal native monitor
+  for one attempt only, with no retry on any outcome.
+
+Record actual dispatch and completion order, the 2/2/2/9/2 example
+results, container context, marker and last confirmed guest stage,
+shell phase/status, elapsed time, runner exit and both QEMU exits.
+Verify native cleanup, ports and lock release and reconcile owned roots.
+Keep raw logs private. Missing entry or an earlier failure leaves the
+shutdown question open. A stall after entry narrows the boundary to
+the last demonstrated phase. A stop announcement alone cannot identify
+a stuck container. Kernel power-down with a missing shell reply directs
+attention to reply delivery or teardown. Normal exits demonstrate only
+that the full workload can stop under redirection. Forced cleanup
+remains a failure. Report and stop after this parent. No source fix,
+provider change, deployment or further run follows from this brief.
+
+**Result and remaining blocker.** Operation
+`c944a816-5d44-4f4c-ad44-70d94da106b9` used the exact fixture and order
+above. All 17 examples passed. The runner exited 1 after the shutdown
+timeout. Both QEMUs required TERM, were reaped and destroyed. The
+diagnostic is closed.
+
+Node1's console recorded entry, pool and container lock acquisition,
+export **starting** on the single pool `tank`, then all six stop
+announcements from `tank:6` through `tank:1`. No subsequent state-wait,
+daemon disconnect, unregistration, pre-system or runit stage 3 message
+appeared. At 893.02 seconds the shell consumed the matching outer
+status 124 frame (`replies_consumed`). In `osvm/lib/osvm/shell.rb`,
+`execute_command` reserves five seconds for the protocol and two for
+kill escalation from the 900-second budget. The guest timeout fired
+and its reply reached the host before any reaper wait. The earlier
+stock runs retain their own `output_read` results.
+
+At OS `ecec859f`, `Commands::Self::Shutdown` calls
+`Commands::Pool::Export` for the one pool. This run got past
+`pool.begin_stop`, including the autostart drain. In
+`osctld/lib/osctld/auto_stop/plan.rb` each worker announces its
+container **before** `do_stop_ct`. With the default limit of four,
+dispatching all six requires at least two earlier tasks to have
+returned or unwound. Even an exception frees a slot. The count cannot
+identify which stops succeeded. Lines 49–81 in
+`osctld/lib/osctld/commands/pool/export.rb` wait for the stop executor,
+check container states and call `pool.all_stop` (executor and hint
+updater joins) before announcing unregistration. Nothing retained
+distinguishes those waits or identifies a blocked container.
+
+**Owner dependency.** The vpsAdminOS osctld shutdown owner needs
+per-container stop and exit-cleanup outcomes plus executor, state
+check and join progress at this boundary. The relevant shutdown paths
+are unchanged at `4150aa5a`. The KVM test and fixture sources are
+unchanged from `80dcb979`. The final NFS TERM and unmount, other nested
+guests and storage mount establish no fixture fault. Pre-stopping
+containers would remove the failing workload. This concluded the KB
+diagnostic without a fixture change, longer deadline or OS repin.
+
+### osctld shutdown investigation
+
+**Completed by implementer0 in `6ef7d405`.** See the
+[forced-stop findings and next check](#osctld-forced-stop-discriminator).
+The brief below covers the original private observer, preflight, one monitored diagnostic
+and evidence under a new ignored, untracked session `evidence/` directory
+and fresh private runner state. Preserve all earlier files and roots.
+The user permits an evidence-backed shutdown correction. No particular
+production edit is supported yet. Keep project files unchanged for this
+diagnostic. No service restart, host changes, port work or deployment.
+
+**What is missing.** The original console and shell hashes match
+`evidence/K-49369858354-attempt-1/kvm-full-sideband-terminal.txt`.
+The guest disks are gone. The realized daemon's relevant Ruby files
+match `ecec859f` and the same paths are unchanged at staging `2d722392`.
+The shutdown owner releases the admission mutex for the operation.
+Autostop workers use the already acquired container locks via
+`manipulation_lock: 'ignore'`. No lock cycle is established. The
+60-second exit promise alone cannot account for 893 seconds. The
+helper response/read and reap, cleanup, executor drain and joins need
+actual wait evidence. `osctl debug threads ls` reports registered
+`ThreadReaper` clients and exit handlers. The executor creates its
+own unregistered threads. The guest's lock registry is off.
+
+**Single diagnostic change.** Use the installed test framework's
+absolute external `VPSADMINOS_CONFIG` path. Its module sets only
+`runit.services.osctld.environment.RUBYOPT` to require a small
+store-backed Ruby observer. Limit it to the packaged node1 daemon's
+`--no-supervisor` invocation, remove the diagnostic option there before
+child inheritance and install only after the packaged classes load.
+Check the supervisor-to-main exec path. Bundler 2.7.2 can cache the
+preload before the child executes it. Remove only the observer's own
+token from the child's live and saved Ruby options and verify ordinary
+and unbundled helpers inherit no probe. No global method tracing during
+the workload. Emit one fixed ready token on ttyS0 so a missing observer
+is visible early. Arm once in the actual `execute_shutdown` owner,
+after the successful workload, and disarm on return or unwind.
+
+- Use transparent method wrappers for the minimum stage evidence.
+  Associate each `AutoStop::Plan#do_stop_ct` worker with its container,
+  distinguish `Commands::Container::Stop#execute` success/error from
+  completion of the later autostart clear, and record
+  `Container::StopHandler#run` entry, actual
+  `Container::RunConfiguration#fulfil_exit` and handler return/error
+  separately. A stopped state alone does not prove cleanup. Bound
+  `Pool#autostop_and_wait` and `Pool#all_stop` with entry and outcome
+  markers. The gap between them contains the state check. Preserve
+  method visibility, arguments, blocks, original result, exceptions
+  and every call exactly once.
+- While shutdown remains pending, take at most three monotonic
+  snapshots, for example at +45, +420 and +780 seconds. Include
+  the shutdown caller, stop workers, relevant post-stop and exit
+  handlers, executor and hint updater. Use `Thread.list` and bounded
+  source-relative frames with location, status and thread ID. Retain
+  the innermost wait and the first owning call sites. Where a worker
+  awaits a helper, correlate native TID and direct child state/wait
+  channel if available. Include the helper response `readline` at
+  `container_control/frontend.rb:177` as well as process waits. A pipe
+  read alone cannot identify the child operation. Avoid new daemon
+  clients and lock acquisition in the sampler.
+- Use short, bounded nonblocking serial records with elapsed times,
+  synthetic IDs and fixed fields. No raw syslog, command arguments,
+  exception messages, credentials or tenant data. Keep evidence private.
+  Guard by daemon PID, contain observer errors and preserve stock
+  shutdown even if the sink fails. Never wait for a sampler on the
+  shutdown path. A missing sample is a coverage gap.
+
+**Checks before the expensive run.** With the exact Ruby 3.4.13
+binstub and gem environment, verify syntax and loading without daemon
+startup. Exercise workload-inactive, supervisor, child and owner guards,
+successful and raising calls, a deliberately blocked synthetic worker
+and a failed sink. Check the observed ID, wait site, timing bounds and
+unchanged results and errors. Reuse the previous queue and PTY controls
+for unchanged code, retesting changed guards. Verify digests and prior
+joins before creating any new resources.
+
+Repeat the stock offline preflight from `verify-kvm-full-sideband.sh`
+above. Separately evaluate the instrumented JSON using the installed
+`evaluate-tests.nix` in the same environment as the runner. Compare the
+actual plan and JSON to the stock hash above. Allow only the probe,
+node1 service and dependent userspace outputs, including its toplevel,
+squashfs and fixture JSON. Verify unchanged daemon package, kernel,
+initrd, ZFS, services guest, disk definitions, runner, boot parameters,
+resources and test bodies. Check registered roots and exact cached
+outputs. Inspect the dry plan before a bounded userspace build and root
+the result. Stop for unexpected kernel/module or other unrelated builds.
+Require an empty launch plan and verify the actual selected JSON.
+The first connected dry plan included eight changed derivations, two
+existing validators and 252.1 KiB of substitutes. Only node1's toplevel
+and squashfs differed in the JSON. Recheck against the final observer.
+
+**One attempt.** Reuse the full-order harness and node1 serial hook
+from `c944a816` in new files with exact hashes and fresh paths. Preserve
+the same K `e02a187` and OS `ecec859f`, five scripts in the recorded
+order, 17 examples, six containers, worker limits, 900-second deadline,
+service ordering, reaping and fallback. Recheck capacity and guard
+ports as above. Budget 43–73 minutes plus measured preparation. Record
+the last positive per-container and shutdown stages and repeated wait
+locations. Stop after one result, including non-reproduction or a failed
+probe. Prove runner and both guest exits, native destruction, lock and
+port release. Preserve uncertain resources for exact recovery.
+
+**Decision after evidence.** Return the first supported wait chain and
+a minimal regression case to the lead and architect. Distinguish an
+outstanding stop, asynchronous exit cleanup, missing worker completion,
+state verification and either join. A blocked frame alone proves no
+cycle. Require a demonstrated mechanism and a failing focused control
+before selecting a correction. For a supported change, use the relevant
+`osctld/spec/osctld` suites for shutdown, auto-stop, container stop,
+exit handler and executor under the repository's `nix develop .#rspec`
+environment. Follow the osctld native extension setup in
+`.github/workflows/scripts/run-rspec-all.sh`. Preserve cancellation,
+identity, lock ownership, cleanup, error reporting and live-state
+compatibility. No API, persisted format
+or rollout change is planned. Remove the private config and attachment
+by leaving them unset in a fresh attempt. After checks and review,
+qualify the exact corrected provider with the full stock
+`kb/kvm#*` parent, ordinary scheduler, no diagnostic settings, all 17
+examples and both graceful guest exits. A redirected run or forced
+cleanup cannot qualify it. Record the actual script order and any
+remaining gap in reproducing the failing sequence.
+
+### osctld forced-stop discriminator
+
+**Completed by implementer0 in `03ee0bfd`.** See the
+[PID namespace findings and next check](#osctld-pid-namespace-drain).
+
+**Finding at the full workload.** On K `e02a187` and OS `ecec859f`,
+`6ef7d405` passed all five scripts and 17 examples. The private
+fixture SHA-256 was
+`78a771fcfebcbb15ab8868a50c584a10b6167d1b95a11c34b6bda36ac2874675`.
+The console SHA-256 was
+`ff1911750006953d49ad88eadf782905fbd00020f5146091019e641e5bfb7b98`.
+Containers 6 (NFS), 3 (libvirt without a domain), 1 (defaults) and 2
+(storage) fulfilled exit and returned through auto-stop in under 15
+seconds. The two pending workers belonged to 4 (NAT) and 5 (routed),
+the containers with running libvirt domains at the last workload checks.
+
+| Elapsed | Evidence for both workers |
+| --- | --- |
+| 45 s | The parent awaited the graceful reply at `container_control/frontend.rb:177` from `container_control/commands/stop.rb:39`. The children were in `do_sys_poll`. |
+| 420 and 780 s | The same workers awaited new children at `frontend.rb:321` via `stop.rb:56,81`. The forced helpers retained their identities across both samples in `unix_stream_read_generic`. |
+
+The frontend reaped both graceful helpers after unsuccessful results.
+The workers passed the freeze wait and both cancellation call sites.
+They had yet to receive forced results. The pool was waiting for
+these workers. Neither a stuck graceful response, the later exit promise
+nor a pool join explains the late samples. The shell consumed guest
+status 124 at 893.02 seconds. The runner exited 1. Both outer QEMUs
+required TERM and were reaped and destroyed.
+
+**Unresolved call.** The normal shutdown path passes the notice to both
+runners on fallback. When that message is present the forced runner calls
+`ct_wall` before `do_kill`. Attach can wait on Unix sockets. Its flags
+request only personality setup, so the freeze alone does not establish
+that an attach child was frozen. The other candidate is
+`lxc_ct.stop`. In vpsfreecz/lxc `267e7844`, `src/lxc/commands.c`
+lines 1105–1165, the client waits for socket closure. The monitor sends
+the stop signal and on cgroup v2 calls `__cgroup_unfreeze(..., -1)`.
+`src/lxc/cgroups/cgfsng.c` lines 4434–4477 can wait indefinitely for
+a `cgroup.events` notification. A wait channel cannot tell those
+operations apart or prove a missed notification.
+
+**Released brief for implementer0, subject to lead allocation.** Keep all new
+control, observer, runner and evidence files in a fresh ignored,
+untracked session directory and use fresh private attempt state.
+Preserve the previous probe, receipts and roots. Reconcile previous
+resources before reuse. No project edits or automatic retries.
+
+1. Reuse `evidence/K-osctld-shutdown/` packaged controls with daemon
+   creation and host cleanup intercepted. Drive the real stop frontend
+   with a running synthetic container, normal message and a failing
+   graceful result. Stub privileged and guest actions. Keep the actual
+   `fork_runner`, response pipe and runner dispatch. Separately block
+   the notice attach and native stop substitutes briefly on controlled
+   local sockets, release them and prove both labels, correct order,
+   child reap, original results and errors, and label restoration.
+   Check absent notice, successful graceful and shutdown-only paths,
+   unavailable observation and no activation on other calls. Bound
+   the control and collect its own children. This proves classification
+   and the second notice without attributing the guest stall.
+2. Keep the previous arm, environment cleanup and parent-only sampler.
+   Only during the matching inherited `:kill` call in the direct fork
+   child, save and restore its own `/proc/thread-self/comm` in
+   `ensure`. Use fixed labels of at most 15 bytes for `ct_wall`,
+   its attach and the actual LXC stop call. Preserve visibility,
+   arguments, blocks, outcomes and one invocation each. Linux
+   `06c6191d`, `fs/proc/base.c`, allows this same-thread-group write
+   after switching user. Keep all observer errors harmless. No added
+   inherited descriptors, ptrace, signals or control requests.
+3. At the existing bounded samples match each child to the active
+   worker by parent, TID child list and process start identity. Emit
+   only recognized labels, wait class and prior fixed fields. Correlate
+   the actual payload's freeze request, frozen/populated bits, monitor
+   and init state/wait, and any attach child. Use the existing freeze
+   argument and the daemon's cgroup view, without new daemon locks. Where
+   available report whether the matching monitor holds this payload's
+   `cgroup.events` open with an event wait. Bound reads and output.
+   Ambiguity or inaccessible data means unknown. Keep names, paths,
+   arguments, socket data and raw guest logs out of the report.
+4. If the controls distinguish both waits, the smallest faithful
+   guest check uses the pinned runner once at the same pins with
+   `test --fresh --jobs 1 --state-dir "$state_dir" 'kb/kvm#networking'`.
+   It creates both Debian containers, starts both named domains and
+   runs all nine examples. Verify the actual new ID mapping and
+   last known guest states. A direct `--kill -m` on a toy
+   container omits the graceful failure, repeated notice and live
+   domains. The reduced workload omits the other four containers.
+   Confirm the actual graceful-to-forced transition and freeze barrier
+   before comparing stalls. A clean subset leaves the full case open.
+5. Drop the queue override. Verify sole-script selection, successful
+   node1-only arming, PTY and fallback controls. Repeat the previous
+   signed plan, stock fixture comparison, roots, capacity and port
+   guards. Allow only the probe and dependent node1 userspace and
+   fixture changes. Keep Linux 6.12.121, ZFS, initrd, daemon package,
+   services guest, resources and test bodies identical. Require an
+   empty launch plan. Preserve the stock notice, 300-second default,
+   single poweroff, 900-second budget and native cleanup. Budget 2–5
+   minutes preparation and roughly 30–45 minutes monitored, including
+   cluster start and a possible teardown timeout. The networking script
+   took 19.8–21 minutes on an already running cluster.
+   Stop after one result. Preserve hashes and stage evidence, prove
+   runner and both guest exits, destruction and lock/port release, and
+   retain uncertain resources for exact recovery.
+
+**Decision gate.** A repeated notice/attach label localizes a wait
+before the kill. A repeated native stop label requires monitor, init
+and freezer evidence to identify what prevents completion. Neither
+alone authorizes a correction. Require a failing focused regression on
+the actual demonstrated dependency, a passing corrected control and
+a negative control covering the other branch. In
+`osctld/spec/osctld/container_control/commands/stop_spec.rb`, combine
+a failed graceful attempt with a notice and verify the actual forced
+dispatch. A wall fix must still notify the graceful path and allow
+exactly one forced stop. A native stop fix needs the observed monitor
+or init condition in its regression and must work without a message too.
+Preserve timely ordinary
+notifications, shutdown-only refusal, explicit kill and timeout
+fallback, owned cancellation and thaw on failure, monitor progress,
+helper reap, real exit cleanup and error propagation. Never count a
+lost reply or a forced guest teardown as successful shutdown. Apply
+the native checks and review above, then require a fresh, unmodified
+full `kb/kvm#*` on the exact corrected provider, all 17 examples and
+ordinary exits of both guests. No deployment or port changes.
+
+### osctld PID namespace drain
+
+Both censuses are complete. See the [observer correction](#osctld-census-after-an-empty-child-list)
+and [forced-stop fix](#osctld-forced-stop-notice-ownership).
+
+**Result.** In `03ee0bfd` on K `e02a187` and OS `ecec859f`, the single
+`kb/kvm#networking` script passed all nine examples. Container 1 ran the
+NAT domain and 2 the routed domain. Both restarted their domains and
+passed the final workload assertions. Their state during shutdown was
+unsampled. The private receipt is
+`evidence/K-osctld-forced-stop/terminal-03ee0bfd.txt`. The fixture and
+node1 console SHA-256 values are
+`3bd461d3ece76b32a717648d6cd65f46d19542780d77b5697855c27a3201bf7b` and
+`24e2ce0238097df5f334218355c87b38aa7911dc5376e9212b7b94e7163a2d3b`.
+
+Both workers awaited graceful replies at 45 seconds. Both freeze
+barriers returned near 304 seconds. At 420 and 780 seconds each worker
+was waiting at `frontend.rb:321` on the same forced child across samples.
+Both children were in `kb-lxc-stop` and `unix_stream_read_generic`.
+This places them past the second notice. Both monitors were sleeping in
+`do_epoll_wait` with no matching events descriptor seen. Both payloads
+reported freeze, frozen and populated all zero. Both matched init tasks
+were in state `I` at `zap_pid_ns_processes`. No stop completion followed.
+The shell received 124 at 893.04 seconds. The runner exited 1 after
+2,648 seconds. Both outer QEMUs required TERM, were reaped and destroyed.
+The owner verified process exit and lock and port release. No surviving
+record identifies the remaining tasks. The evidence supports neither a
+notice change nor a monitor unfreeze workaround.
+
+**Kernel boundary.** On Linux 6.12.121 `06c6191d104083b0d667f12bc3b7e9df20f2c397`,
+`kernel/pid_namespace.c:170–255` disables allocation, signals remaining
+tasks and repeats `kernel_wait4(-1, ..., __WALL, ...)` to `-ECHILD`.
+The observed idle sleep is the subsequent count wait. The target is
+one PID for a leader or two for a nonleader reaper. The earlier wait
+is interruptible (`kernel/exit.c:1699–1706`). Exit drops cgroup population
+after address space, files and task work but before `exit_notify` reaches
+this wait (`kernel/exit.c:619,942–967`, `kernel/cgroup/cgroup.c:6883–6894`).
+Zero population is consistent with unreaped zombies. It weighs against
+a task still executing in KVM in that measured subtree.
+
+`kernel/exit.c:125–139` and `kernel/pid.c:133–164,346–367` distinguish
+PID allocation from object lifetime. A surviving PID, TGID, process
+group or session attachment can keep a number allocated. Once detached,
+`free_pid` decrements the count, wakes at two or one, and removes the
+entry before the deferred RCU put. An open namespace or PID handle or
+that deferred put alone cannot explain this wait. The source accounts
+for exiting tasks and zombies whose parents are outside the namespace.
+Neither the counter nor a lost wakeup is observable in the prior log.
+
+**Released diagnostic brief for implementer0, subject to lead allocation.**
+Use a fresh ignored, untracked session evidence directory and private
+attempt state. Reuse the previous controls, observer and launch checks.
+Only extend the existing parent sampler and its tests. Preserve the
+previous inputs, state, roots and receipts. No project, kernel, cgroup,
+host policy, service, pin or rollout changes. No guest intervention.
+
+1. At the two existing late samples, follow each matched forced stop,
+   monitor and init. Verify that procfs and the observer use the same
+   PID view. Open the active `/proc/<init>/ns/pid` briefly. Verify the
+   monitor relationship, start ticks and init ↔ 1 round trip. Active
+   membership survives loss of `nsproxy` (`kernel/pid_namespace.c:332–365`).
+   On this x86-64 kernel, `NS_GET_PID_IN_PIDNS` and
+   `NS_GET_PID_FROM_PIDNS` take an integer TID and return the translated
+   TID (`0x8004b708` and `0x8004b706`, `fs/nsfs.c:217–261`).
+   `kernel/pid.c:485–495` compares namespace identity at the target
+   depth, including descendants. The pinned Ruby self-only check passed
+   on the development host. Confirm both directions on the guest.
+2. Walk numeric proc entries inside node1 across cgroups. Translate
+   first, then inspect each matching group and its `task` TIDs, including
+   init's group. Check membership and start identity around reads.
+   Record a compact count and stable rows for non-init tasks. Include
+   state, exiting flag, bounded role class, wait channel, payload
+   relationship, real parent and tracer relationship. Use the verified
+   init depth for the `NSpid`, `NStgid`, `NSpgid` and `NSsid` columns.
+   Deduplicate positive IDs across those columns including init. This
+   is a visible projection only. A group can survive its leader and
+   attachments outside the visible set can escape this projection.
+3. Prioritize a persistent non-init sleeper, a zombie's remaining
+   threads, and any directly implicated external parent or tracer.
+   Where possible match the child to its owning parent TID using the
+   exact child list, and correlate a daemon TID with its Ruby wait.
+   Close namespace descriptors before optional stack reads. Retain
+   only bounded kernel symbols from matched tasks and owners, with
+   start checks and explicit unavailable results. The boot config has
+   stack support. Access still depends on `fs/proc/base.c:458–505`.
+   Emit the census before stacks, in short private nonblocking serial
+   records. Cap entries, elapsed work, bytes and rows. Count omissions,
+   races and truncation. Preserve the existing failure isolation and
+   shutdown timing. No host task scan, namespace entry in the guest,
+   tracing, raw names, command lines, addresses, stack text or new
+   child processes in the observer.
+4. First exercise the same code under packaged Ruby in a disposable
+   local user, mount and PID namespace with matching private procfs,
+   bounded time and guaranteed collection of owned children. Prove a
+   live nonleader thread, descendant translation, sibling exclusion
+   despite equal local IDs and a parent-held zombie. A parent outside
+   the target can create init and another child there, let the child
+   exit, then let init exit while withholding the child's wait briefly.
+   Verify the matched zombie and outside parent, reap the child and
+   verify init can finish. This demonstrates a mechanism only. Check
+   deduplication including a leaderless group, blocked or malformed
+   stack reads, PID races, caps, failed sink and unchanged original
+   controls. Do not spend a VM run on an unproven classifier.
+5. After lead acceptance use at most one monitored attempt of the same
+   networking command and attachment above. Repeat stock JSON and
+   source comparisons, signed plan, userspace-only build allowance,
+   roots, empty launch plan, capacity and port checks. Keep identical
+   kernel, initrd, modules, guests except node1 probe dependencies,
+   runner and workload. Preserve the successful-workload guard, single
+   poweroff, notice, graceful fallback, 900-second budget and native
+   cleanup. Allow a few minutes for preparation and about 45 minutes
+   for the attempt. Inspect the retained console even if the wrapper
+   only shows entry. Report exact hashes, task and owner correlations,
+   coverage, outcome and all joins, destruction and releases. Preserve
+   uncertain resources for exact recovery. Stop after one result.
+
+**Fix gate.** Require the same residual identity or dependency in repeated
+samples. For an outside-parent zombie, exclude surviving group threads
+and establish the responsible wait path. Reproduce the omitted reap
+and prove the owning correction drains it while preserving other
+children, original errors, cancellation and exit cleanup. For a live
+task require its actual blocking frames and a focused regression of
+that dependency. A KVM workload alone does not implicate KVM teardown.
+If only init remains visible, report coverage and the outstanding need
+for actual `pid_allocated`, target and PID attachment evidence before
+proposing a kernel issue. No automatic repeat, timeout change, fixture
+pre-stop, monitor bypass or kernel rebuild. A correction needs a
+separate evidence-backed brief, failing and passing controls, applicable
+native checks and review, then the full unmodified `kb/kvm#*` acceptance
+above with all 17 examples and both ordinary guest exits.
+
+### osctld census after an empty child list
+
+**First census terminal result.** The exact `evidence/K-osctld-pid-drain/`
+fixture on K `e02a187` and OS `ecec859f` had SHA-256
+`e1a7b6023ca5418ddaa2d1828025d6f96bd0c6ffb0cc4a9a7bbeb4d1466271b2`.
+The node1 console SHA-256 was
+`36f60c2e5048b20595edc089e625afa208ca8a8858eaaa534c22a8b13db42680`.
+All nine networking examples passed in 1,471.38 seconds. Shutdown
+consumed the framed 124 reply after 893.02 seconds. The runner exited
+1 after 2,419.26 seconds. Both outer QEMUs required TERM, exited with
+status 0 and were destroyed.
+
+At 420 and 780 seconds the worker, forced helper, monitor and init
+identities matched across samples for each container. Both helpers
+remained in native LXC stop, both monitors in `do_epoll_wait` and both
+inits in `I/zap_pid_ns_processes`. All payload bits were zero. Each
+census counted two translated thread groups, two tasks and two distinct
+projected numbers, with no row omissions, races, truncation or caps.
+The scanner had checked each row's namespace translation, parent and
+start ticks. This supports an additional visible task in each namespace
+at both times. All four final views reported `raced` and one unreadable
+entry. No task or owner row survived to establish the extra task's
+identity, continuity, state, parent or blocking operation.
+
+**Reproduced observer error.** Linux `06c6191d`,
+`fs/proc/array.c:721–787`, emits zero bytes for a thread with no
+children. Ruby 3.4.13 `io.c:3976` returns `nil` for that bounded read.
+The original `Scan#bounded` called `bytesize` on it while checking
+the outside parent's threads. The enclosing error handler marked
+the entire view raced before rechecking the anchor. The isolated
+control reproduced the exact suppression with a nonleader owner
+between two threads with empty child lists. This explains how the
+signature arises. The guest recorded no exception type or owner.
+
+**Corrected probe released for implementer0 subject to lead acceptance.**
+One corrected `kb/kvm#networking` attempt is the smallest demonstrated
+workload that can recover those identities. The disposable control can
+validate the observer but cannot identify the original guest's parent.
+The previous guest no longer exists. Preserve all earlier evidence.
+
+- Use the private `evidence/K-osctld-pid-drain-eof/` packet and fresh
+  state. Treat a successful empty read as zero bytes. Keep missing,
+  denied, truncated and capped inputs distinguishable. Isolate optional
+  owner errors and retain the mandatory final monitor, init and namespace
+  checks. Report a fixed owner class and separate process and thread
+  start ticks. Do not rely on optional stack access.
+- Require the original failure and corrected positive control on the
+  same topology, including outside owner TID, stable reaper, held zombie,
+  owner wait status 37 and all joins. Check a failed owner lookup preserves
+  verified rows and an exhausted budget still reports partial coverage.
+  Retain sibling, descendant, group, error, packaged fork and PTY checks.
+- Before launch reconcile the failed attempt's exits and reservations,
+  freeze and verify packet hashes, compare the actual JSON and signed
+  plan, and repeat the previous capacity, root, port and empty launch
+  checks. Allow only the probe and dependent node1 userspace changes.
+  Preserve the same kernel, scripts, attachment, timings, native
+  fallback and resource ownership. Budget about 40–45 minutes plus
+  preparation. Stop after one monitored result and prove all releases.
+- Compare both late samples against the forced helper, monitor and daemon
+  by identity. Require a stable task, its actual state and owning wait or
+  blocking frames before selecting a correction. For a zombie confirm
+  absence of other group threads, the outside parent and the direct
+  child relationship. Counts or role labels alone cannot assign blame.
+  An incomplete census leaves the cause open. The preceding fix and
+  unmodified full-suite acceptance gates stand. No production change,
+  deployment or additional retry is released.
+
+### osctld forced-stop notice ownership
+
+**Corrected census.** The `evidence/K-osctld-pid-drain-eof/` attempt used
+K `e02a187`, OS `ecec859f`, Linux `6.12.121` and fixture SHA-256
+`8f8b1e3cc49169eacd5eddfad029f2a1a1f560f754455c876d7d52680efdf24d`.
+The console SHA-256 was
+`0cd31181cbb6fea0915fbf942d55da893e842b0b111d42b1a041c952a4589ee4`.
+All nine networking examples passed in 1,526.18 seconds. The shell
+consumed the framed 124 after 893.03 seconds. The parent failed after
+2,472.28 seconds. The runner exited 1. Both outer QEMUs required TERM,
+exited 0 and were destroyed. The operation has joined.
+
+At 420 and 780 seconds the same tasks were present. All four views
+matched with no omissions, races, read errors or caps. Each namespace
+had init and one other single-threaded task. These are node1 PID/start
+ticks, with the zombie's PID inside its container in parentheses.
+
+| Container | Init | Outside stop helper and owning TID | Zombie |
+| --- | --- | --- | --- |
+| 1 | 3365/43056 | 23694/179474 | 23698/179478 (9069) |
+| 2 | 11548/90483 | 23677/179452 | 23681/179456 (8117) |
+
+Each untraced zombie was outside the payload. Its PPid and the parent's
+thread child list matched the helper marked `kb-lxc-stop`, blocked in
+`unix_stream_recvmsg`. Both monitors slept in epoll, both payloads were
+unfrozen and empty, and both inits waited in `I/zap_pid_ns_processes`.
+
+**Why shutdown cannot complete.** On OS `ecec859f`,
+`osctld/lib/osctld/container_control/commands/stop.rb:29–56,90–99,127–131`
+passes the same notice to the graceful runner and the fallback. The new
+fallback process uses `fork_runner`, reserved for work outside the
+container (`frontend.rb:31–40,241–246,283–323`). Its only attach is the
+second `ct_wall` before native stop.
+
+- In LXC `267e7844`, `src/lxc/attach.c:1650,1693,1714`, a transient
+  process selects the container namespaces and clones with `CLONE_PARENT`.
+  Linux `06c6191d`, `kernel/fork.c:2561–2568`, assigns the attached task
+  directly to the transient's parent, the outside helper.
+- A successful PID handoff leads to an exact wait. On negative attach,
+  ruby-lxc `004bf35e`, `ext/lxc/lxc.c:767–784`, exposes no child PID.
+  `runner.rb:95–109` returns failure, which the optional wall ignores.
+  LXC documents lost handoff at `attach.c:1748–1758`. Even after receiving
+  the PID, cleanup switches to it only after a successful transient wait
+  at lines 1832–1851 and 1916–1917. The census proves parentage. The
+  actual attach error remains unknown. Leave liblxc and ruby-lxc intact.
+- STOP creates no child. It waits for the monitor socket to close
+  (`lxccontainer.c:1162–1174`, `commands.c:1105–1165`). The monitor
+  needs init exit (`start.c:421–425,651–663,2186–2199`). Init needs
+  the outside zombie reaped (`kernel/pid_namespace.c:226–255`).
+  Its owner is waiting for STOP and the daemon is waiting for its reply.
+
+**Focused correction released to implementer0 under lead allocation.**
+Use the existing vpsAdminOS worktree on `2026-12-14-nixpkgs-26-11-upgrade`
+at `ecec859f124a3ceb6df0eced42f7d9993f5a54d5` for the regression and
+the isolated correction. Keep the failing spec evidence on that exact source.
+Own only `osctld/lib/osctld/container_control/commands/stop.rb`
+and `osctld/spec/osctld/container_control/commands/stop_spec.rb`.
+Preserve earlier evidence. No other project, kernel, runner, public
+command or fixture changes.
+
+1. Extract the raw message from the local options. Put a formatted notice
+   only in the running graceful `:stop` or `:shutdown` exec runner's options.
+   Do not send a second notice on fallback. No `fork_runner` gets a message.
+2. Preserve `--kill --message` for both `ct stop` and `ct restart`
+   (`osctl.8.md:936–940,969–978`). For a running container with an explicit
+   kill notice, invoke `ContainerControl::Commands::Wall.run!` once with
+   raw text and its normal banner under the existing operation lock.
+   Complete this before forced teardown. Its own exec runner uses a leaf
+   inside the payload and must exit and be reaped before freeze. Skip
+   for absent notices and non-running, freezing or frozen containers.
+   Handle the optional wall's `ContainerControl::Error` locally. Keep
+   native stop and cancellation errors outside that rescue.
+3. Preserve capture, parent thaw, payload freeze, abort, frozen wait,
+   second abort, one external kill, reply and exact helper reap. Always
+   thaw in the existing ensure and prune only on success. Preserve
+   shutdown-only failure, setup diagnostics, exit promises and timeouts.
+   No wait-any, signal policy change, guessed-PID cleanup or global reaper.
+
+**Regression evidence accepted for the two-file fix.** The new spec on
+unchanged `ecec859f` failed exactly at `stop_spec.rb:134` with seed 30708.
+The graceful call had the expected notice. The external `:kill` also
+received that notice alongside `timeout: 60`. See
+`evidence/K-osctld-notice-fix/red-rspec.log`.
+
+The retained `evidence/K-osctld-pid-drain-eof/` controls cover the two
+mechanisms independently. In `forced-control.log` one real forked helper
+called the simulated attach and STOP in sequence, with the original pipe,
+reap and thaw. In `census-control-final.log` the outside owner's wait
+released the actual namespace init from `zap_pid_ns_processes` on host
+Linux 6.18.57. The reaper showed `S` there and `I` in the 6.12.121 guest.
+The guest's `terminal-receipt.txt` ties both mechanisms together for
+both containers at both late samples.
+
+This evidence supersedes the proposed combined synthetic control.
+No such control ran. Injecting a negative attach return would assume
+an unobserved LXC error path. The correction removes the extra attach
+from the stop helper regardless of how the child PID was lost. Keep
+the existing controls as baseline evidence. Guest qualification below
+remains mandatory.
+
+**Checks and acceptance.**
+
+- Require the same failing example to pass on the fix, with one graceful
+  banner, unchanged timeout and one message-free fallback. Cover direct
+  kill notice ordering and failure, no notice, non-running state, graceful
+  success, shutdown-only refusal and stop failure with thaw and no pruning.
+  Preserve exact child waits and unrelated child statuses.
+  Use `nix develop .#rspec` and the osctld native setup in
+  `.github/workflows/scripts/run-rspec-all.sh` for the stop, wall, runner,
+  frontend, lifecycle and shutdown specs, then the complete daemon suite.
+  Check syntax, changed-file RuboCop, `git diff --check` and required
+  hooks. Keep one logical fix with its
+  specs. Report exact base, head, patch, commands, results, remaining
+  limitations and no migrations. Obtain mandatory independent review
+  of the committed change after quick checks and before VM tests.
+- K `e02a187` pins the old OS. For focused qualification use an isolated
+  test composition selecting only the corrected OS on that base through
+  `vpsadmin/vpsadminos`. Verify the runner's actual resolved source,
+  installed daemon bytes and fixture JSON. Keep the original Nixpkgs,
+  LXC, ruby-lxc, kernel `byqc6hi9…` (6.12.121), modules, initrd, services
+  and test bodies. Check the graph and signed build plan before building,
+  root needed outputs and require an empty launch plan. Recheck capacity,
+  ports, previous releases and fresh test state. Stop unexpected kernel
+  work. Cached staging `038600925` selects 6.12.122. Coordinate any
+  rebase or consumer pin with the lead separately. Never silently change
+  the control, stage a KB pin or qualify an unchanged old daemon.
+- Under lead coordination run one monitored `kb/kvm#networking` on
+  the corrected provider. Require all nine examples, both domains
+  exercised and normal shutdown (allow 30–45 minutes). Stop on failure.
+  A test-only source selection proves only that composition. Final
+  acceptance requires the exact reviewed provider in the stock graph
+  and a fresh unmodified `kb/kvm#*` parent, ordinary scheduler, five
+  scripts, 17 examples and both normal guest exits. Record actual order
+  and runner outcome. Allow 43–73 minutes plus measured preparation.
+  No observer, custom ordering, serial hook, pre-stop, changed deadlines
+  or forced cleanup for acceptance. Prove reaping, destruction and
+  release of reservations even on failure. No automatic retry.
+
+No guest launch, integration or deployment is released by this brief.
+There is no persisted state, CLI, protocol or mixed-node migration.
+Reverting the daemon with its matching helpers restores prior behavior
+and the shutdown risk. An already blocked helper needs its existing
+operation's recovery procedure. New code cannot repair it in place.
+
+#### Focused KVM provider and runner source
+
+Accept the single provider selection in
+`evidence/K-corrected-provider-networking/` for focused qualification.
+The private wrapper retains K `e02a1879fc339124be27aecb5b87c5f15e1fe05d`
+and selects reviewed OS
+`37d43a5a48cdc2a89d032d688e965b2707c45672` through both OS aliases.
+The stock and candidate graphs share 7,842 of 7,860 derivations. The
+18 replacements cover osctld, version metadata, node1 userspace and
+the fixture. Require exactly four changed fixture JSON values.
+
+- Only node1's toplevel and squashfs change among boot artifacts. Keep
+  both kernel and initrd pairs, services image, system and configuration,
+  all scripts, test metadata, guest appliance and runtime settings fixed.
+- Both `machines.*.sharedFileSystems.vpsadminos` values move together
+  from `q80wsi8c…` to `v2w3raj5…`. K's `tests/suite/kb/kvm.nix` passes
+  the provider source once. Its `cluster/nix/test.nix` exports the same
+  tree to both machines. The bytes visible at `/mnt/vpsadminos` change
+  on services too. The two changed files are the daemon stop command and
+  its spec. Neither services setup nor the networking script reads them
+  there. Use only the immutable store tree. The virtiofs mount declares
+  `nofail`, with no explicit `ro` option. Splitting the sources would
+  change the fixture contract.
+
+**Released to implementer0 for private packaging and preflight only.**
+Preserve the frozen selection, prior evidence and all roots. The runner's
+embedded `gp828b8a…` was valid on recheck and shares the locked
+`ff8c1669…` Nixpkgs NAR with `plv709pf…`. No source recovery is needed.
+The stock locator points at K with the old OS. The two-file selector
+`s6iqa0rh…` and its `hk266mdir…` locator omit K's services extension.
+Neither qualifies the corrected provider. Use the separate immutable
+snapshot `l49jd937m6b8xqm5xlr19p571qxq1gr8-source` with exactly three
+regular files.
+
+1. Copy the frozen `selection/flake.nix` and `selection/flake.lock`
+   byte for byte. Preserve every input and the existing provider override.
+2. Copy the sole original `tests/runner/extensions/vpsadmin_services.rb`
+   from `a4z9dvbz…` at that same path. Compare the inventory and bytes
+   with the originals, including SHA-256
+   `5f4b4f97cef1eeb7b8f1ad838254d641af31510d7e395588a79d2b49af23cd00`.
+
+Use the existing inner package `qxyk7ra9…/bin/test-runner` with
+`TEST_RUNNER_REPO_ROOT` set to the new snapshot. The outer `s2ximqdv…`
+wrapper hardcodes stock K. No Ruby preload, replacement hook, test config
+or observer. Check the packaged CLI's normal extension discovery twice
+on one instance. Require one machine-class subscriber, tagged services
+resolving to `KbVpsadminServicesMachine` with API helpers and untagged
+node1 retaining `OsVm::VpsadminosMachine`. Listing alone misses this.
+
+Bind the snapshot NAR from `runner-source-metadata.json` to locator
+`6jiiqaax…` and expected output `mc7wr072…`. Require the runner's
+resolver to select that snapshot, the same provider identities,
+`h3yxdd9z5fqminm8zdlzx6ir75a09smz-os-test-kb-kvm.json.drv`, JSON SHA-256
+`2f1aa99be2c076856154ee72cb356bd0ecf09d4ec73b6df6d039b2197281aa1b`,
+the same recursive comparison and unchanged fixture dry plan under equal
+cache conditions. Account for already available paths by exact identity.
+Only the separate local source-link derivation may change in the combined
+plan. Stop on unexplained drift or missing inputs.
+
+No build, root registration, pin edit or guest is released here. Native
+`ls` invokes `nix-build --out-link` even for discovery. At separately
+authorized preparation, protect the new locator under its own root and
+verify its `source` link. Require native `ls 'kb/kvm#networking'` to return
+that sole row with the same environment. Check one attempt and expected
+success in the selected metadata.
+Require the exact realized config, installed fix and empty launch plan
+before the lead releases a guest. On mismatch park this packet with the
+old roots intact. The clean full-parent acceptance above still applies.
 
 ## Downstream consumers, independently releasable
 
@@ -733,21 +1497,30 @@ Do not bypass divergence, rewrite the scheduled target or change a
 provider. This exception is limited to the consumer whose automation
 refreshes the parent.
 
-[Nixpkgs 26.11 release notes](https://github.com/NixOS/nixpkgs/blob/ff8c1669a92f2e940794464130164ea73ed8c9a6/doc/release-notes/rl-2611.section.md#x86_64-darwin-26.11)
-drop `x86_64-darwin`. T and F both export packages and shells there.
-Keep only those existing Intel Mac exports on an explicitly named 26.05
-compatibility input, tracking the last supported series. Leave the primary
-input on the existing follows path for both Linux systems and Apple Silicon.
-Use the same package-set selection for packages and shells, no new platform
-outputs or test runner on macOS. Explain the time-limited upstream support
-in each README. Force all package and shell derivation paths on all four
-platforms. Evaluation alone does not establish a native Darwin build.
-Do not globally replace the Nix input or silently drop a system.
+**Intel Mac support.** [Nixpkgs 26.11 drops `x86_64-darwin`](https://github.com/NixOS/nixpkgs/blob/ff8c1669a92f2e940794464130164ea73ed8c9a6/doc/release-notes/rl-2611.section.md#x86_64-darwin-26.11).
+T and F use the existing 26.11 follows path for `x86_64-linux`,
+`aarch64-linux` and `aarch64-darwin`.
+
+- **T, terraform-provider-vpsadmin** retains `x86_64-darwin` on
+  `nixpkgsIntelDarwin` from the last supported `nixpkgs-26.05-darwin`
+  series. Keep the README support window. Check the provider, `get-token`,
+  default package and both default and examples shells on all four systems.
+- **F, vpsf-status** drops Intel Mac support. Remove `x86_64-darwin` from
+  `systems`. Delete the `nixpkgs-26-05-darwin` input, its `outputs` argument
+  and `packageSetFor`. Import the followed `nixpkgs` for packages and shells.
+  Verify that the regenerated lock removes only the compatibility root
+  edge and node, preserving the provider graph. Require exactly the three
+  systems above in `packages`, `devShells` and `apps`, including removal of
+  the empty Intel app set. List the supported systems in the README.
+
+Force package and shell derivation paths for each supported system. Keep
+the test runner, tests and test metadata on `x86_64-linux` only. Evaluation
+alone does not establish a native Darwin build.
 
 | Package | Files and checks |
 | --- | --- |
 | T, terraform-provider-vpsadmin | Own root lock, flake and platform note, plus G3. Respect isolated `flake: vpsadmin <old9> -> <new9>` commit. Verify Go 1.26, `make test`, `make test-get-token`, package and helper outputs, default and examples shells and VM discovery. After review use `make test-integration` or CI workflows case. No Terraform state, schema, examples, SDK, token operations or real applies. |
-| F, vpsf-status | Own root lock, flake and platform note, plus G4. Use `make hooks`, `go test ./...`, `make i18n-health`, `nix build .#vpsf-status` and post-review status-page integration. Preserve metrics, JSON and asset layout. No production service or monitoring. Report exact head to the lead. |
+| F, vpsf-status | Own root lock, flake and README system list, plus G4. Use `make hooks`, `go test ./...`, `make i18n-health`, `nix build .#vpsf-status` and post-review status-page integration. Preserve metrics, JSON and asset layout. No production service or monitoring. Report exact head to the lead. |
 | I, vpsfree-irc-bot | Own root lock and flake, plus G5. Nixpkgs 26.11's aliases explicitly throw for `ruby_3_3`. Select `ruby_3_4` in both shell and bundlerEnv, verify native extension loading, both Linux systems, package, RSpec and RuboCop. Keep locked gems and gemset aligned, change only demonstrated dependencies. Post-review CI covers irc-basic, irc-github-webhook and vpsadmin-events with fixtures. Never connect to live IRC. |
 | W, web | Own root lock. Evaluate both Linux outputs, run the validator-tests check and build vpsfree-web. Exercise the web integration case after review. Keep PHP dependencies and content intact. |
 | N, vpsfree-notification-templates | Own root lock. The provider implements `lib.notificationTemplates.mkFlake`, including all packages, checks, apps and shells. Validate `nix run .#check`, `nix flake check` and the default package. No template edits or delivery. Use the canonical name once. |
@@ -1258,11 +2031,11 @@ the distinct `nixpkgs-26.11` at `58e53358af`, `nixos-26.11-small`
 at `0f42dccda3` and `release-26.11` at `72cb5afb02`. The latter
 three are different release or evaluation tracks. Use the existing
 NixOS family. There was no matching `nixpkgs-26.11-darwin` branch.
-`nixpkgs-26.05-darwin` remains available at `9338f65de9`. Intel Mac
-support ended in 26.11. The Darwin compatibility edge in Pi is
-`c19db427a1`. Its owner is upstream Pi. Preserve that input and the
-separate unstable Node toolchain. Check T and F independently against
-the last supported Darwin packages.
+Only T retains a direct `nixpkgs-26.05-darwin` input for Intel Macs,
+locked at `9338f65de96e9bbec48f5ca71bdffd197cc3becc`. Verify that F
+has neither the compatibility input nor an Intel Mac output. Upstream
+Pi owns its own Darwin edge at `c19db427a1`. Preserve that edge and its
+separate unstable Node toolchain.
 
 `nixos-unstable` can report 26.05 in old snapshots, including codex,
 Confctl's example and impermanence's `e4bae1bd10`. Other moving
@@ -1287,13 +2060,14 @@ worktree or canonical staging and use the session provider worktree.
 A source fixture pin does not retarget an existing cluster.
 
 For documentation, update the active toolchain and guard instructions
-identified in L and G, new platform notes in T/F, the dated work log in U
-and reusable procedure in Y. Preserve Confctl's illustrative 25.11 to
-26.05 example, historical documentation, guest release names, test
-evidence, persisted `system.stateVersion` and the matching CZ WebUI
-instructions. Preserve `maintenance/2026-11-24-pi-discard` as a fixed
-recovery bridge against workspace `b095ac05`. Avoid version churn in
-unrelated guides, templates and site content.
+identified in L and G, T's Intel Mac support window, F's three supported
+systems, the dated work log in U and reusable procedure in Y. Preserve
+Confctl's illustrative 25.11 to 26.05 example, historical documentation,
+guest release names, test evidence, persisted `system.stateVersion` and
+the matching CZ WebUI instructions. Preserve
+`maintenance/2026-11-24-pi-discard` as a fixed recovery bridge against
+workspace `b095ac05`. Avoid version churn in unrelated guides, templates
+and site content.
 
 ### Read-only ports and rollout tracks
 
@@ -1354,10 +2128,10 @@ handoff. K's direct verifier correction and its fresh smoke are independent
 of those pins within the boundary above. K and the VM consumers use
 already published upstream providers.
 No other in-scope release depends on a new upstream port. G3–G5 share
-their respective consumer windows. Retained P runtime, upstream Pi,
-Intel Mac exceptions, out-of-scope channels, old OS builders and test
-fixtures are deliberate residuals. Record the final graph and any other
-exceptions at the exact reviewed heads. This inventory records design
-evidence. Implementation, review, CI and publication results belong in
-[state.md](state.md). No runtime installation, integration or deployment
-is included.
+their respective consumer windows. Retain P's matched runtime, upstream
+Pi inputs, T's Intel Mac fallback, out-of-scope channels, old OS builders
+and test fixtures. F retains no Intel Mac output or compatibility input.
+Record the final graph and any other exceptions at the exact reviewed
+heads. This inventory records design evidence. Implementation, review,
+CI and publication results belong in [state.md](state.md). No runtime
+installation, integration or deployment is included.

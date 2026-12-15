@@ -8,14 +8,20 @@ future NixOS and nixpkgs release updates and ports.
 
 The user identified vpsfree-cz-configuration, vpsadminos-org-configuration,
 vpsAdmin and vpsAdminOS as previously handled ports. Use their existing
-porting instructions and current source to verify status. Keep those four
-projects read-only for the rest of this initiative. Treat their current
-channel selections and scope as deployment constraints on other updates.
+porting instructions and current source to verify status. Keep the port and
+channel work in those projects read-only. Treat their current channel
+selections and scope as deployment constraints on other updates.
 
 Correct the recurring KB launcher admission error. Trace the source of the
 blanket sparse-growth estimate, base capacity on the campaign and evidenced
 concurrent reservations, and fix any real excess in the owning verifier or
 launcher. Requalify the disposable smoke against the corrected accounting.
+
+The user resumed the initiative to investigate the vpsAdminOS shutdown
+stall in the full managed-page KVM suite. Localize the stalled osctld
+operation and make a targeted correction if supported by the evidence.
+This authorization covers the shutdown dependency. The completed release
+ports remain outside implementation scope.
 
 ## Scope and approach
 
@@ -39,3 +45,6 @@ Compare intended and effective input revisions and inspect lock diffs for
 unrelated churn. Run proportionate project-native checks and record exact
 tested heads. Keep the per-project inventory and deployment applicability in
 this session. Update owning project guidance where active instructions change.
+Qualify any shutdown correction with the full unmodified managed-page
+KVM suite and ordinary guest shutdown. Keep the six-container workload
+and stock timeout as the basis for investigating the regression.
