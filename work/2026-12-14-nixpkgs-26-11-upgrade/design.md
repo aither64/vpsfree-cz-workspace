@@ -1399,7 +1399,7 @@ the fixture. Require exactly four changed fixture JSON values.
   `nofail`, with no explicit `ro` option. Splitting the sources would
   change the fixture contract.
 
-**Released to implementer0 for private packaging and preflight only.**
+**Private packaging and preflight belong to implementer0.**
 Preserve the frozen selection, prior evidence and all roots. The runner's
 embedded `gp828b8a…` was valid on recheck and shares the locked
 `ff8c1669…` Nixpkgs NAR with `plv709pf…`. No source recovery is needed.
@@ -1434,15 +1434,30 @@ cache conditions. Account for already available paths by exact identity.
 Only the separate local source-link derivation may change in the combined
 plan. Stop on unexplained drift or missing inputs.
 
-No build, root registration, pin edit or guest is released here. Native
-`ls` invokes `nix-build --out-link` even for discovery. At separately
-authorized preparation, protect the new locator under its own root and
-verify its `source` link. Require native `ls 'kb/kvm#networking'` to return
-that sole row with the same environment. Check one attempt and expected
-success in the selected metadata.
-Require the exact realized config, installed fix and empty launch plan
-before the lead releases a guest. On mismatch park this packet with the
-old roots intact. The clean full-parent acceptance above still applies.
+**Preparation may proceed on lead allocation while CI queues.** The
+reviewed daemon and frozen inputs are available independently of OS CI.
+K locks vpsf-status at `29853c36…`, so its separate `3cf4441…` CI supplies
+no input here. The packaged evaluator reproduced the fixture derivation
+and metadata. The host control loaded the original extension once.
+
+Implementer0 may refresh the signed cache and capacity checks and realize
+only the exact locator and fixture above with the approved dependencies.
+The older combined plan names the discarded `hk266mdir…` locator. Require
+`6jiiqaax…` in its place. Stop on plan drift, unsigned substitutes or
+kernel work. Use separate registered roots, verify both targets and the
+locator's `source` link, and record their ownership and retention through
+qualification. Native `ls` uses a temporary out-link and lists metadata
+without entering the test executor. Require exactly `kb/kvm#networking`,
+one attempt and expected success. Compare the realized JSON and installed
+daemon bytes with the frozen config and reviewed source. Require an empty
+offline launch plan. Do not change pins or reserve guest resources.
+
+**No VM registration or launch until vpsAdminOS CI `49609875523/1`
+succeeds on the exact `37d43a5a…` head and the lead releases the run.**
+On failure or identity drift park the packet and preserve prior roots.
+After the wait recheck source and output identities, roots, the empty
+plan, capacity and ports before launch. The clean full-parent acceptance
+above still applies.
 
 ## Downstream consumers, independently releasable
 

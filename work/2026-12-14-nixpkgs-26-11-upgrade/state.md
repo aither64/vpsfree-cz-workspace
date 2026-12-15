@@ -767,10 +767,11 @@ draft PR procedure.
   the same immutable provider source mount; services does not consume its two
   changed files. A separate immutable runner snapshot contains only the frozen
   flake files and the original byte-identical K extension under normal discovery.
-  The packet remains unrealized and unrooted. After CI is green, preparation
-  must recheck signed dry paths, realize/root the exact locator and fixture,
-  prove native script listing and installed daemon bytes, then require an empty
-  offline launch plan before a focused guest can be registered.
+  The packet remains unrealized and unrooted. Preparation is released while CI
+  queues: it must recheck signed dry paths, realize and separately root the
+  exact locator and fixture, prove native script listing and installed daemon
+  bytes, then require an empty offline launch plan. CI 49609875523/1 must still
+  pass at the exact reviewed head before any focused guest is registered.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before
   native STOP; the minimal correction removes that second attach while
