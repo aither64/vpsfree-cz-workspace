@@ -1,5 +1,5 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 
 # Per-user vpsAdmin theme
@@ -14,7 +14,7 @@ lifecycle: active
 - [x] Feature integration verification
 - [x] Revised PHP and React profiles requested after screenshot review
 - [x] Integrate vpsAdmin and React, then update and integrate the configuration channel
-- [ ] Observe supplemental hosted vpsAdmin cumulative qualification
+- [x] Observe supplemental hosted vpsAdmin cumulative qualification
 
 ## Integration approval
 
@@ -23,42 +23,41 @@ update channel vpsadmin in vpsfree-cz-configuration and merge it all.”
 This approves `vpsadmin` into `master`, `vpsadmin-webui` into `main` and
 the `vpsadmin` channel update in `vpsfree-cz-configuration` into `master`,
 conditioned on verification. The channel follows the verified integrated
-vpsAdmin revision. Current channel role `vpsadmin` resolves to the
-`vpsadminServices` input, currently pinned to `527fb78ef65121524da11dcdf68f617ececc10ab`.
-Clean detached target worktrees for the two application repositories are
-prepared under `integration-targets/` at the recorded default-branch bases.
+vpsAdmin revision. The channel role `vpsadmin` resolves to the
+`vpsadminServices` input. This session updated its pin from
+`527fb78ef65121524da11dcdf68f617ececc10ab` to
+`3adc0a46982b9ababfc22c580759da6c59e5fed0`.
 
 ## Current checkpoint
 
 The feature and channel update are integrated at the exact reviewed
 revisions. Final-head packaged PHP self-service, same-account browser
-acceptance on both revised WebUIs, all 19 React PR contexts and configuration
-evaluation passed. A supplemental cumulative vpsAdmin run remains queued.
-The registered runtime observer owns its outcome. No repository claims
-remain held.
+acceptance on both revised WebUIs, all 19 React PR contexts, configuration
+evaluation and supplemental vpsAdmin cumulative qualification passed.
+Fresh SSH checks confirmed that vpsAdmin `master` at `1e3980d47` contains
+`3adc0a469`, React `main` equals `15851b6a`, and configuration `master`
+at `2bb6d358` contains `5d8ce6ed`. No repository claims remain held.
+
+## Review and implementation history
 
 The API, PHP and React changes are committed and quick checks passed. The
 [design](design.md) records the account setting and browser override.
 Reviewer0 completed independent review of both complete branch histories
-using the [review packet](review-packet.md). The React corrections are
-committed at `ecedd64f8f3318b95ee2e29ae8072e48066cc780`. The affected-lane
+using the [review packet](review-packet.md). The React corrections first
+landed locally at `ecedd64f8f3318b95ee2e29ae8072e48066cc780`. The affected-lane
 review resolved the original three findings and identified one Important
 idle-timer ownership case and an advisory on focus during a concurrent save.
 Both narrow corrections are in the consolidated final branch. Reviewer0
-cleared the exact final delta. Both feature branches are published and
-integration verification is in progress.
+cleared the exact final delta.
 
 The independently reviewed vpsAdmin head stayed unchanged through the
 React corrections. GitHub API and PHP checks exercise the existing wire
 protocol. The separate joint test uses both UI candidates.
 
 The user requested a profile-only revision after viewing the screenshots.
-Both profile editors now need only the saved choice. PHP will put Theme
-below Language inside the existing form and React will move the preferences
-help into the label column. Keep the quick-picker account reset. React
-profile work is released. The exact live-mounted PHP baseline has been
-released after a passing browser round trip, and the combined-form PHP
-correction is now underway.
+Both profile editors now show the saved choice. PHP puts Default theme
+below Language inside the existing form. React puts preferences help into
+the label column. The account reset is in the quick picker.
 
 Review identified a blocking React issue in standalone mode. If browser
 credentials change before the previous account's profile updates, an account
@@ -66,10 +65,10 @@ theme save can use the wrong credentials. Architect0's
 [correction brief](design.md#review-correction-r--bind-settings-to-the-authenticated-session)
 ties requests to the session that loaded the profile and allows verified
 renewal of the same session. The correction passed 186 focused tests, types
-and quality checks. Longer checks and publication follow review disposition.
+and quality checks before the final follow-up verification.
 
 The review also found that React hid the local reset during an account
-settings read failure. The menu and profile now offer the local reset during
+settings read failure. The quick menu offers the local reset during
 that failure. The advisory on uncertain save feedback is addressed by
 accepting the existing readback only when it confirms the intended canonical
 value in the same session. The request is sent only once.
@@ -153,16 +152,16 @@ platform-operations job reached its one-hour RSpec job limit. The revised
 commit has no API runtime/spec dependencies or declaration changes and
 does not trigger this workflow. The first-head integration attempt finished
 all 37 scripts with one failure in `webui#users-self-service`.
-`webui#theme` and `webui-protocol` passed. Implementer3 is diagnosing the
-failure before the revised PHP head is published. The retained failure shows
-an unmatched GET in the serial journey teardown and omits its path. The
-exact updated self-service scenario needs a packaged rerun with local
-diagnostic evidence if it reproduces.
+`webui#theme` and `webui-protocol` passed. The retained failure shows an
+unmatched GET in the serial journey teardown and omits its path. It did
+not reproduce in the final-head packaged self-service run or the final
+cumulative qualification.
 
 The revised PHP head was pushed over SSH after scoped review and verified
-remotely. The [current-head selected integration](https://github.com/vpsfreecz/vpsadmin/actions/runs/49609497412)
-is registered for runtime observation, attempt 1. Current-head Webui
-PHPUnit and localization passed. The exact branch comparison is captured.
+remotely. The [final-head selected integration](https://github.com/vpsfreecz/vpsadmin/actions/runs/49609497412/attempts/1)
+passed selection, native integration and cumulative qualification on attempt 1.
+Final-head Webui PHPUnit and localization also passed. The exact branch
+comparison is captured.
 
 The first React head was `6242588d9eb69f65e29814847920b907284ab96c`.
 [PR 344](https://github.com/vpsfreecz/vpsadmin-webui/pull/344) now uses the
@@ -233,7 +232,7 @@ wire and API plugin evidence retains its original source attribution.
 
 The verified vpsAdmin head `3adc0a46982b9ababfc22c580759da6c59e5fed0`
 fast-forwarded into remote `master` with ordinary hooks. The repository
-claim was released. The configuration pin will follow this exact head.
+claim was released. The configuration pin follows this exact head.
 
 The verified configuration head `5d8ce6ed8b84e06e9d6af65666d550880bcf5ac7`
 fast-forwarded into remote `master`. The Confctl update changes only the
