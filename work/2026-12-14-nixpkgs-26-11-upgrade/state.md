@@ -53,11 +53,14 @@ The reviewed correction is published at `37d43a5a`; its focused
 red/green, related 213-example and complete 1,633-example daemon checks passed.
 Mandatory review's daemon-side setup-error finding was fixed and the follow-up
 found no remaining issues. Fresh SSH refs bind the exact feature head and leave
-staging unchanged. Automatic RuboCop and RSpec passed; the OS build/VM
-pipeline remains queued without an assigned self-hosted runner. The exact
-provider fixture and frozen focused launcher are ready, but the reviewed CI
-result is an explicit no-VM gate. Work is blocked on external runner capacity;
-Resume after CI 49609875523/1 reaches a terminal result.
+staging unchanged. Automatic RuboCop and RSpec passed. The OS build job in
+CI 49609875523/1 passed on gh-runner2; its dependent test-suite job remains
+queued. A strict read-only SSH audit proved that all three self-hosted runners
+are healthy and currently occupied, including a clean one-shot listener restart
+and immediate next-job pickup on runner2. The exact provider fixture and frozen
+focused launcher are ready, but the complete reviewed CI result remains an
+explicit no-VM gate. Observe the existing jobs until the next eligible runner
+slot and CI 49609875523/1 reaches a successful terminal result.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -84,7 +87,7 @@ integration remains a separate decision.
 | P, workspace composition | implementer0 | Published and verified | b5ef4d6 on c88847db. Package and all eight checks passed, including installed skill bytes, Pi and provider composition |
 | Direct pin branch review | reviewer0 | Accepted | Sol/xhigh general lane. No blocking or important findings, obsolete history, repeated streams or migrations. Paging check outside existing codex-web CI scope |
 | K, KB runtime fixtures and smoke | implementer3 | Public smoke passed | e02a187 passed strict verification, review and all 54 public smoke assertions on UDP 21249. Final public stop, claim release, service retirement and port guard release proved. Separate managed-page CI remains open |
-| K, managed-page KVM qualification | implementer0 | Blocked on self-hosted CI capacity | The reviewed fix and exact provider are ready. CI 49609875523/1 is queued without a runner; focused and full stock KVM runs remain |
+| K, managed-page KVM qualification | implementer0 | Waiting on healthy occupied runner fleet | The reviewed fix and exact provider are ready. CI 49609875523/1 completed its build job; the dependent test job is queued. Focused and full stock KVM runs remain |
 | Y, reusable workspace skill | implementer0 | Implementation accepted | 103e4a8 published. Review fixes, packaged skill and routing checks passed |
 | E, workspace extension | implementer2 | Published and verified | 3cf2ea9. Both KB consumers and quick checks passed with the real legacy receipt shape. Host-migration VM and ordinary flake and devcluster job passed |
 
@@ -759,8 +762,19 @@ draft PR procedure.
   hooks passed. Follow-up review found no remaining issue. Exact feature
   publication preserves staging at `038600925`. Automatic RuboCop
   49609875448/1 and RSpec 49609875597/1 passed; CI 49609875523/1 remains under
-  exact runtime observation.
+  exact runtime observation. Its build job 152775920396 passed on gh-runner2;
+  dependent test job 152859924214 is queued.
   The full stock KVM acceptance requirement remains open.
+- A strict read-only SSH audit at 20:11 UTC verified all three generic
+  self-hosted runners. gh-runner1 and gh-runner3 were processing identified
+  GitHub jobs. gh-runner2 had cleanly completed the OS build, restarted its
+  one-shot listener, skipped GC below its threshold, connected, and accepted
+  another job within eleven seconds. All three services and Nix daemons were
+  active, their cgroups populated, and disk, inode, memory and shared-memory
+  headroom remained ample; no OOM, restart loop, GC or admission blocker was
+  observed. The exact-head vpsf-status integration job 152677309346 and the
+  vpsAdminOS dependent test remain queued because all three eligible slots were
+  occupied. No runner mutation is indicated; observe the existing queue.
 - The corrected-provider networking preflight selects K `e02a187` and OS
   `37d43a5a` while preserving Linux 6.12.121, initrd, modules, LXC, ruby-lxc,
   services boot/config and all nine networking examples. The candidate and
