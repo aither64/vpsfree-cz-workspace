@@ -7,17 +7,252 @@ lifecycle: active
 ## Status
 
 - [x] Scope confirmed
-- [ ] Design and compatibility assessment
-- [ ] Implementation and quick checks
-- [ ] Independent final review
-- [ ] Integration verification and publication
+- [x] Design and compatibility assessment
+- [x] Implementation and quick checks
+- [x] Independent final review
+- [x] Publish both feature branches and open the React PR
+- [x] Feature integration verification
+- [x] Revised PHP and React profiles requested after screenshot review
+- [x] Integrate vpsAdmin and React, then update and integrate the configuration channel
+- [ ] Observe supplemental hosted vpsAdmin cumulative qualification
 
-Next action is architecture investigation and a package brief for API, PHP and
-React. The recommendation is to keep quick controls browser-local.
+## Integration approval
+
+The user wrote in this conversation: “okay, good enough. when verified,
+update channel vpsadmin in vpsfree-cz-configuration and merge it all.”
+This approves `vpsadmin` into `master`, `vpsadmin-webui` into `main` and
+the `vpsadmin` channel update in `vpsfree-cz-configuration` into `master`,
+conditioned on verification. The channel follows the verified integrated
+vpsAdmin revision. Current channel role `vpsadmin` resolves to the
+`vpsadminServices` input, currently pinned to `527fb78ef65121524da11dcdf68f617ececc10ab`.
+Clean detached target worktrees for the two application repositories are
+prepared under `integration-targets/` at the recorded default-branch bases.
+
+## Current checkpoint
+
+The feature and channel update are integrated at the exact reviewed
+revisions. Final-head packaged PHP self-service, same-account browser
+acceptance on both revised WebUIs, all 19 React PR contexts and configuration
+evaluation passed. A supplemental cumulative vpsAdmin run remains queued.
+The registered runtime observer owns its outcome. No repository claims
+remain held.
+
+The API, PHP and React changes are committed and quick checks passed. The
+[design](design.md) records the account setting and browser override.
+Reviewer0 completed independent review of both complete branch histories
+using the [review packet](review-packet.md). The React corrections are
+committed at `ecedd64f8f3318b95ee2e29ae8072e48066cc780`. The affected-lane
+review resolved the original three findings and identified one Important
+idle-timer ownership case and an advisory on focus during a concurrent save.
+Both narrow corrections are in the consolidated final branch. Reviewer0
+cleared the exact final delta. Both feature branches are published and
+integration verification is in progress.
+
+The independently reviewed vpsAdmin head stayed unchanged through the
+React corrections. GitHub API and PHP checks exercise the existing wire
+protocol. The separate joint test uses both UI candidates.
+
+The user requested a profile-only revision after viewing the screenshots.
+Both profile editors now need only the saved choice. PHP will put Theme
+below Language inside the existing form and React will move the preferences
+help into the label column. Keep the quick-picker account reset. React
+profile work is released. The exact live-mounted PHP baseline has been
+released after a passing browser round trip, and the combined-form PHP
+correction is now underway.
+
+Review identified a blocking React issue in standalone mode. If browser
+credentials change before the previous account's profile updates, an account
+theme save can use the wrong credentials. Architect0's
+[correction brief](design.md#review-correction-r--bind-settings-to-the-authenticated-session)
+ties requests to the session that loaded the profile and allows verified
+renewal of the same session. The correction passed 186 focused tests, types
+and quality checks. Longer checks and publication follow review disposition.
+
+The review also found that React hid the local reset during an account
+settings read failure. The menu and profile now offer the local reset during
+that failure. The advisory on uncertain save feedback is addressed by
+accepting the existing readback only when it confirms the intended canonical
+value in the same session. The request is sent only once.
 
 ## Repositories
 
-- `vpsadmin` targets `master`.
-- `vpsadmin-webui` targets `main`.
+- `vpsadmin`: `2026-12-15-per-user-theme-setting` at
+  `3adc0a46982b9ababfc22c580759da6c59e5fed0`, based on
+  `master` `d1c0441950b5e8eca20a3d8f29689af4a83d88da`.
+- `vpsadmin-webui`: `dev/per-user-theme-setting` at
+  `15851b6aec1d47b5e9998b1d212f31550db1c2b6`, based on
+  `main` `7d5866a24e15d63e01f216edc7326cbb277ecb9f`.
+  The clean worktree advanced from its registered creation base to include
+  upstream OAuth appearance and remote console theme changes.
+- `vpsfree-cz-configuration`: `2026-12-15-per-user-theme-setting` at
+  `5d8ce6ed8b84e06e9d6af65666d550880bcf5ac7`, based on
+  `master` `7c990cab1f92c0135a99d7de82112edfa97a90bc`.
+
+Worktrees are under `worktrees/2026-12-15-per-user-theme-setting/`.
+
+| Package | Owner | Status |
+| --- | --- | --- |
+| Design and verification brief | architect0 | Accepted. Existing KB crops exclude the new controls by design. PHP owner will confirm final geometry and labels |
+| vpsAdmin hook preflight | implementer0 | Accepted. Nix Overcommit 0.76 dispatch passed with worktree-owned launchers and unchanged shared hooks |
+| Account theme validation and reference | implementer3 | Accepted at `03bbe4a5773ebc86c4859d7eb33e6b6cf99d57dd`. Hooks and RuboCop passed. First run passed 28 of 29, and the sole failed assertion passed after correction |
+| PHP profile, controls and focused checks | implementer1 | Accepted at `8e443712b0669023eca95c3afbe63c479ad6dd90`. Focused PHPUnit, localization, selector checks and hooks passed |
+| React toolchain preflight | implementer2 | Accepted. Locked Node 24.21.0/npm 11.19.0 and root dependencies ready |
+| React settings and transport | implementer2 | Accepted at `883b340358f2d96ea613b986fb2d5c7224e7e393`. Structural audit passed after simplifying provider and splitting OAuth tests. All 102 focused tests passed |
+| React controls and browser coverage | implementer4 | Accepted at `65f671485cf8086e498271f3290842b59cae45ec`. Focused layout tests, types and applicable audits passed. Preview screenshots available |
+| Joint verification feasibility | implementer0 | Accepted. Installed single/bridge cluster can run both exact worktrees with one real API and synthetic users. Run after review if cached builds and available capacity permit |
+| Whole-branch review evidence | implementer3 | Packet assembled for the exact clean branch heads |
+| Independent final review | reviewer0 | Sol xhigh. All four lanes completed. Focused reruns cleared the React findings. No obsolete history, migrations or repeated update streams. PHP and API had no findings |
+| React authenticated-session correction | implementer2 | Committed at `ecedd64f8f3318b95ee2e29ae8072e48066cc780`. 186 focused tests, typecheck, structural, lint and design/i18n/CSP audits passed |
+| React local reset and shared icon control | implementer4 | Committed at `42aa305527c26e7ee331ccfbef52c5c149e8df08`. Synthetic Chromium checks confirm one row at 320px and local reset during a failed account read with zero writes |
+| PHP screenshots | implementer1 | Accepted at exact PHP head. Ten EN/CS PNGs from the actual PHP app with fixture metadata, desktop and mobile header. Preview retired and scratch removed |
+| Full React profile screenshot | implementer4 | Captured EN/CS at 1440px with synthetic account, saved Light and browser Dark. The note wraps in the shared 256px control column |
+| React idle-expiry ownership | implementer2 | Corrected in `9513cdfd`. 89 focused tests, types and applicable audits passed |
+| React profile focus during save | implementer4 | Focused Chromium desktop/mobile and E2E types passed. Folded into UI commit `d4c1720a` with exact final tree preserved |
+| React Playwright verification | implementer4 | All 90 cases accounted for. Initial preview passed 84, and the six OAuth prepaint cases passed on the unchanged branch in a fresh preview |
+| Isolated shared-account acceptance | implementer0 | All seven exact-head stages passed on the first layout. Cluster retained for the narrow revised-profile follow-up |
+| Revised PHP profile design and implementation | architect0, implementer1 | Reviewed and published `3adc0a46`. Preserves payment fields and valid amount syntax on retry. Focused PHPUnit, hooks and EN/CS captures with the colon passed |
+| Revised React profile and screenshots | implementer4 | Reviewed and published `15851b6a`. Ten focused browser cases, four current captures, types and applicable audits passed. The two screenshot previews were retired |
+| Revised PHP packaged self-service | implementer1 | Passed on the exact final commit after shortening the VM socket path. Full strict journey, zero rejected requests |
+| Revised cross-WebUI browser check | implementer0 | Passed all seven stages at the exact revised heads. Cluster stopped, all 18 owned processes gone. Provider-managed disks and roots retained |
+| Configuration channel update | implementer2, lead | Accepted and merged. The generated lock update is mechanical. Exact source and four API/PHP system and rollback evaluations passed |
+
+The local Nix store retains the React shell at
+`gcroots/react-toolchain-preflight-6af4728c/dev-shell` (registered link
+`dev-shell-1-link`, output
+`/nix/store/jl055g5kc4gl7bb2nlq03adby47vn8ka-nix-shell-env`). Keep that root
+and the React worktree's ignored `node_modules/` through local feature checks.
+
+Both registered React fixture previews on loopback port 4176 finished and
+were retired. They used the session worktree, the rooted Nix environment and
+synthetic test traffic. The PHP fixture previews were also retired. The
+service registry now reports zero temporary services.
+
+Current React synthetic captures are under `react-theme-evidence/` and show
+the shared signed-out picker, signed-in four-icon row and profile setting.
+The full-page screenshots use the committed React UI source. The Vite footer
+shows the preview's startup stamp. The NixOS
+host needed Nix Chromium 152.0.7977.75 because the bundled browser's loader
+was unavailable. Use the same browser with the pinned Playwright wrapper
+for targeted post-review checks.
+
+The API-focused checks used the isolated MariaDB in the repository's Nix API
+shell and the existing `webui_user_setting_spec.rb` file. The focused
+corrected example passed after commit. The shell's logout failed after that
+test returned zero. Use the combined API CI for a clean complete-file result.
+
+The vpsAdmin feature branch was pushed over SSH with its worktree-specific
+hooks. The remote reports `8e443712b0669023eca95c3afbe63c479ad6dd90` and the
+exact comparison is captured. Runtime observers are registered for
+[selected integration](https://github.com/vpsfreecz/vpsadmin/actions/runs/49594062124)
+and [API specs](https://github.com/vpsfreecz/vpsadmin/actions/runs/49594062296),
+both attempt 1.
+Hosted Webui PHPUnit, RuboCop and i18n health passed at the exact vpsAdmin head.
+Both full/core API plugin jobs passed. The full plugin artifact includes all
+29 settings examples. The aggregate failed because the unrelated core
+platform-operations job reached its one-hour RSpec job limit. The revised
+commit has no API runtime/spec dependencies or declaration changes and
+does not trigger this workflow. The first-head integration attempt finished
+all 37 scripts with one failure in `webui#users-self-service`.
+`webui#theme` and `webui-protocol` passed. Implementer3 is diagnosing the
+failure before the revised PHP head is published. The retained failure shows
+an unmatched GET in the serial journey teardown and omits its path. The
+exact updated self-service scenario needs a packaged rerun with local
+diagnostic evidence if it reproduces.
+
+The revised PHP head was pushed over SSH after scoped review and verified
+remotely. The [current-head selected integration](https://github.com/vpsfreecz/vpsadmin/actions/runs/49609497412)
+is registered for runtime observation, attempt 1. Current-head Webui
+PHPUnit and localization passed. The exact branch comparison is captured.
+
+The first React head was `6242588d9eb69f65e29814847920b907284ab96c`.
+[PR 344](https://github.com/vpsfreecz/vpsadmin-webui/pull/344) now uses the
+reviewed profile follow-up `15851b6aec1d47b5e9998b1d212f31550db1c2b6`, pushed
+over SSH and verified remotely. The exact comparison was updated. The
+additive commit records the user correction after the first tested publication.
+Final profile captures are in `react-theme-evidence/profile-layout-follow-up/`.
+Runtime observers are registered for [nonbrowser checks and build](https://github.com/vpsfreecz/vpsadmin-webui/actions/runs/49596567720),
+[Playwright smoke](https://github.com/vpsfreecz/vpsadmin-webui/actions/runs/49596567635),
+and [broad smoke](https://github.com/vpsfreecz/vpsadmin-webui/actions/runs/49596567841)
+on the exact same React head, all attempt 1.
+The nonbrowser and production build workflow, broad browser smoke and
+Playwright smoke all passed at the first React head.
+The local Playwright batch passed 84 cases and missed six OAuth prepaint
+assertions because Vite served a hot-reload URL. All six passed on a new
+preview at the same exact head with the original tracked assertions. The
+combined 90 cases cover Chromium desktop and mobile, including the real
+console renderer. See `react-theme-evidence/final-playwright-6242588d/`.
+On the revised head, ten focused Chromium desktop/mobile cases passed.
+An earlier persistence case exceeded an imposed 25-second local limit and
+passed twice under repository defaults. The unchanged quick, public and console
+inputs retain the first-head verification. Current-head PR checks are
+[CI](https://github.com/vpsfreecz/vpsadmin-webui/actions/runs/49605587969),
+[Playwright smoke](https://github.com/vpsfreecz/vpsadmin-webui/actions/runs/49605587916)
+and [broad smoke](https://github.com/vpsfreecz/vpsadmin-webui/actions/runs/49605587917).
+All three revised-head React PR workflows passed.
+All 19 PR contexts were successful. The reviewed React head
+`15851b6aec1d47b5e9998b1d212f31550db1c2b6` fast-forwarded into remote
+`main` and GitHub reports PR 344 merged at that commit. The repository
+claim was released and the detached target worktree removed.
+
+The joint test's Nix package roots and build log are under
+`gcroots/joint-react-6242588d/`. Frontend and BFF metadata report
+`6242588d9eb69f65e29814847920b907284ab96c` with `dirty: false`. Keep the
+roots through cluster verification and reassess after the activation receipt.
+
+The browser round trip on the first layout passed. Member 2 saved Dark in
+PHP and saw Dark in a fresh React session, then saved Auto in React and saw
+Auto in PHP. Both followed live system appearance. A browser Light override
+survived reload and a switch to member 3, then clearing it revealed that
+member's Auto. Two profile saves each issued one theme PUT. Quick actions,
+reset and other stages issued zero theme or aggregate PUTs.
+The [verification receipt](gcroots/joint-react-6242588d/verification-receipt.txt)
+binds both original exact heads and the applied services system. The first
+round used the prior profile reset. The follow-up will use the quick control
+and combined PHP Save. Keep the 17 GiB session-owned cluster and its roots
+until that check is finished.
+
+The revised exact React package build and its three package checks passed.
+The [revised PHP captures](php-theme-evidence/revised-profile/README.md)
+show Theme directly below Language within one Save form. Their exact-source
+synthetic scenario verified ordinary failure, ordinary success, theme
+failure and theme-only retry. The account theme remains the only new
+preference. The existing React Language control moved its help text and
+received an explicit accessible name and description.
+
+The revised joint browser run passed all seven stages at PHP/API
+`3adc0a46982b9ababfc22c580759da6c59e5fed0` and React
+`15851b6aec1d47b5e9998b1d212f31550db1c2b6`. The two profile saves each
+issued one theme write and zero aggregate or member writes. The other
+stages issued no writes. The packaged PHP retry uses a shorter state path
+because the first local VM could not bind a UNIX socket under its long path.
+That exact-head retry passed the complete packaged self-service scenario in
+255 seconds. The private fixture receipt confirms zero rejected requests.
+The first hosted attempt's unmatched GET did not recur. Exact-head PHP
+checks and joint acceptance cover the revised form. Earlier packaged theme,
+wire and API plugin evidence retains its original source attribution.
+
+The verified vpsAdmin head `3adc0a46982b9ababfc22c580759da6c59e5fed0`
+fast-forwarded into remote `master` with ordinary hooks. The repository
+claim was released. The configuration pin will follow this exact head.
+
+The verified configuration head `5d8ce6ed8b84e06e9d6af65666d550880bcf5ac7`
+fast-forwarded into remote `master`. The Confctl update changes only the
+`vpsadminServices` input revision, timestamp and NAR hash. Nix resolved it
+to `3adc0a46982b9ababfc22c580759da6c59e5fed0` and evaluated
+`int.api1`, `int.api2`, `int.webui1` and `int.webui2` and their rollback
+derivations. The ordinary PHP source import stamped the exact revision.
+The [configuration evaluation receipt](gcroots/config-toolchain-preflight-4b6a2c2d/eval-verified.json)
+records the result. The detached integration worktrees were removed and
+all three feature refs were retained. SSH confirmed each remote default
+equals its registered final head.
+The [revised verification receipt](gcroots/joint-react-15851b6a/verification-receipt.txt)
+also verifies the exact applied service closure, PHP source bytes and packaged
+React source. The [cluster stop receipt](gcroots/joint-react-15851b6a/cluster-stop-receipt.txt)
+confirms shutdown and retention of the four provider disks and applied proof.
+The ten standalone build roots were retired after the consumer check.
+
+[PHP screenshot provenance](php-theme-evidence/README.md) records the exact
+application revision and earlier fixture API metadata. Browser screenshot
+checks exercised the PHP controls and override reset with zero API writes.
 
 [Session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-15-per-user-theme-setting/)

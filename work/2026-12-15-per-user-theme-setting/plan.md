@@ -4,11 +4,25 @@
 
 Add a saved account preference with Auto, Light and Dark. Auto is the default.
 Apply it to the PHP and React WebUIs and allow users to change it in their profile.
+Share the React theme icon control between signed-out and signed-in UI. Fit
+the signed-in account reset into the same row where practical.
+Provide synthetic screenshots of the implemented PHP and React profile and
+quick theme controls.
+
+The user refined the profile layout after viewing the first captures. Both
+profiles show the saved choice by itself, with ordinary save feedback. The
+quick picker retains Use account theme. PHP places the theme directly
+below Language in the same member form. React uses the wider label column
+for UI preferences descriptions. Update the profile captures and retain the
+first full React screenshot as prior-layout evidence. The PHP label ends
+with a colon to match the adjacent localized labels.
 
 ## Affected repositories
 
 - `vpsadmin` owns the account preference and legacy PHP WebUI.
 - `vpsadmin-webui` owns the React WebUI.
+- `vpsfree-cz-configuration` updates its existing `vpsadmin` channel to
+  the verified and integrated vpsAdmin revision.
 - Assess the declared API schema and existing KB contracts before selecting any
   generated-client or KB changes.
 
@@ -23,8 +37,10 @@ existing controls and authentication lifecycle.
 
 Prefer an existing authenticated preference mechanism if it supports validation,
 the default for existing users and both UIs. Specify fallback, rollout order and
-rollback behavior in the design. Prepare feature branches and the React PR for
-review. Default-branch integration requires specific user direction.
+rollback behavior in the design. After verification, integrate the approved
+feature branches, then update and integrate only the `vpsadmin` channel.
+Verify the resulting input identities and remote default branches. See the
+approval recorded in [state.md](state.md).
 
 ## Documentation and testing
 
