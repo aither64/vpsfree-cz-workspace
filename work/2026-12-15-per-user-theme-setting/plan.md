@@ -42,6 +42,14 @@ feature branches, then update and integrate only the `vpsadmin` channel.
 Verify the resulting input identities and remote default branches. See the
 approval recorded in [state.md](state.md).
 
+## React channel follow-up
+
+`newadmin.vpsfree.cz` reports React `7d5866a2`, which predates the signed-in
+theme icons and Use account theme. Update the separate `vpsadmin-webui`
+channel to the already verified `15851b6a` on React `main`. Verify the
+generated lock and evaluate the `int.vpsadmin-webui1` configuration, then
+merge the configuration change into `master`. Deployment is out of scope.
+
 ## Documentation and testing
 
 Record the contract and implementation packages in [design.md](design.md). Use

@@ -1,5 +1,5 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 
 # Per-user vpsAdmin theme
@@ -15,6 +15,10 @@ lifecycle: active
 - [x] Revised PHP and React profiles requested after screenshot review
 - [x] Integrate vpsAdmin and React, then update and integrate the configuration channel
 - [x] Observe supplemental hosted vpsAdmin cumulative qualification
+- [x] Generate the separate `vpsadmin-webui` channel update
+- [x] Independently review and publish the React channel pin
+- [x] Verify the resolved `newadmin` machine configuration
+- [x] Merge the React channel pin into configuration `master`
 
 ## Integration approval
 
@@ -29,6 +33,39 @@ vpsAdmin revision. The channel role `vpsadmin` resolves to the
 `3adc0a46982b9ababfc22c580759da6c59e5fed0`.
 
 ## Current checkpoint
+
+The production React build reports `7d5866a2`, which matches the old
+`vpsadminWebui` pin. The user requested the update and clarified in this
+conversation, “you won't deploy it, but you will merge the change.” The
+authorized follow-up targets only `vpsfree-cz-configuration` `master` and
+the `vpsadmin-webui` channel. Fresh SSH checks confirmed configuration
+`master` `cc22585d` and React `main` `15851b6a`. Implementer2 prepared the pin
+and verified the candidate. Confctl generated `57e292f8` on `cc22585d`.
+Only the selected React input's revision, timestamp and hash changed. Signed
+Overcommit and the whitespace check passed. The hook warned about the generated
+changelog's width. Reviewer0 completed the general, architecture, scope and
+compatibility review at retained Sol/xhigh with no findings, migrations,
+obsolete unmerged work or repeated update streams. The exact branch is
+published, and its comparison is captured against `cc22585d`.
+
+The [lock comparison](gcroots/config-react-channel-15851b6a/lock-scope.json)
+and [machine evaluation](gcroots/config-react-channel-15851b6a/eval-no-ifd.json)
+verified React `15851b6aec1d47b5e9998b1d212f31550db1c2b6` for both frontend
+and BFF, and the system and rollback derivations for `int.vpsadmin-webui1`.
+The source hash and system derivation graph checks passed. The first launcher
+exited before evaluating its unapplied expression. Applying the expression
+explicitly completed evaluation without IFD or a system build.
+
+The lead fast-forwarded configuration `master` to
+`57e292f8b1f5db8eda561a12b1cfabd2e630f29d` over SSH, verified the resulting
+ref and released the repository claim. The first coordination invocation ran
+inside the repository's Nix shell and picked up its incompatible Ruby gem
+paths. It acquired no claim. Running coordination outside the shell while
+keeping Git and hooks in the pinned shell completed the merge. Deployment
+remains with the operator. Existing configuration and React operational docs
+cover the next deployment and rollback.
+
+## Previous delivery
 
 The feature and channel update are integrated at the exact reviewed
 revisions. Final-head packaged PHP self-service, same-account browser
@@ -84,8 +121,8 @@ value in the same session. The request is sent only once.
   The clean worktree advanced from its registered creation base to include
   upstream OAuth appearance and remote console theme changes.
 - `vpsfree-cz-configuration`: `2026-12-15-per-user-theme-setting` at
-  `5d8ce6ed8b84e06e9d6af65666d550880bcf5ac7`, based on
-  `master` `7c990cab1f92c0135a99d7de82112edfa97a90bc`.
+  `57e292f8b1f5db8eda561a12b1cfabd2e630f29d`, based on
+  `master` `cc22585dbc82a70370ce48f9500e996da676203e` for the React pin.
 
 Worktrees are under `worktrees/2026-12-15-per-user-theme-setting/`.
 
