@@ -85,6 +85,14 @@ reproduced the exact pre-journal failure against `9dc522b1`: omitted or false
 Retry response, while true controls recovered. The branch, pins and rollout
 remain held. A browser-only patch and focused red/green evidence are delegated
 under the released design brief without modifying the recovery session.
+Implementer2 completed that private patch against exact `9dc522b1`. The base
+failed all four omitted/false pre-journal recovery cases while retaining both
+true controls; the candidate passed all 64 read-cycle browser tests, syntax and
+the unit browser contract. Patch `revive-retry.patch` has SHA-256
+`dd028d31d19855d8a456c051ea389425acfd86ff5c4d9780a6db27addf42b422`
+and changes only `static/app.js` plus `read_cycle_browser_test.cjs`. Both source
+worktrees and all refs stayed byte-identical. Owner incorporation, commit,
+affected-lane review, corrected pins and rollout remain external dependencies.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -848,7 +856,10 @@ draft PR procedure.
   held because the Important browser defect is unchanged. Architect0's exact
   mocked-browser control proved that omitted/false `journalExpected` performs
   no status read and never reloads after the server has accepted the Retry.
-  A two-file private patch is now delegated under the released design brief.
+  The resulting private two-file patch `dd028d31…` is complete. Its base red
+  cases failed as intended and the patched browser suite passed all 64 tests;
+  no peer ref, pin or runtime changed. Owner incorporation, commit, affected-
+  lane review, corrected pins and rollout remain required.
   The separate full stock five-script/17-example acceptance
   brief is recorded and remains conditional on a successful focused run.
 - The resumed source trace rules out the earlier autostart-drain boundary.

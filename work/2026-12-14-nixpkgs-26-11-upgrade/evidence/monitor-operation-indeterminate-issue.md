@@ -250,6 +250,16 @@ needed: recovery must use the exact nonempty receipt and journal IDs submitted b
 Retry, while retaining the existing kind/receipt/journal identity checks and
 `target_changed` behavior.
 
+The prepared owner patch is
+`evidence/monitor-recovery-revive-fix/revive-retry.patch`, SHA-256
+`dd028d31d19855d8a456c051ea389425acfd86ff5c4d9780a6db27addf42b422`.
+It applies cleanly to exact `9dc522b1` and changes only `static/app.js` and
+`read_cycle_browser_test.cjs`. The exact base failed all four omitted/false
+pre-journal cases while preserving the true controls. The patch passed syntax,
+all 64 read-cycle tests and the unit browser contract. It remains a private,
+uncommitted handoff: the recovery owner must incorporate it, create corrected
+history and pins, and obtain affected-lane review before rollout.
+
 ## Acceptance test
 
 1. Inject a lost/timeout response after each submission phase.
