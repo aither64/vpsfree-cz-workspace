@@ -7,7 +7,7 @@
       url = "github:vpsfreecz/dev-workspace/eabf68d87b6a5b966306577697df735627602094";
       inputs.dev-workspace = {
         url = "github:aither64/dev-workspace/582bfde1c132aee9333466712bd6f3bca0143a0a";
-        inputs.snajpagent.url = "github:vpsfreecz/snajpagent/a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc";
+        inputs.snajpagent.url = "github:aither64/snajpagent/a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc";
       };
     };
   };
