@@ -4,7 +4,7 @@ Eliminate the repeated NIS and Cyrus SQL startup errors on prasiatko.int.vpsfree
 Preserve existing MySQL lookups, SMTP AUTH and delivery. Forward new messages to
 log.int.prg.vpsfree.cz like the NixOS fleet. The user authorized changes on the
 Debian sender and requested a configuration branch for the receiver. The user
-will deploy the receiver. No log.int activation or default-branch integration.
+will deploy the receiver. No log.int activation. Integration is now approved after verification.
 
 ## Approach
 
@@ -33,3 +33,14 @@ saved sender configuration and package state, or the prior logger generation.
 Use the configuration repository's existing log-reader-access and syslog-exporter
 operations guides. Session state owns the individual changes, verification,
 rollback details and deployment handoff.
+
+## Updated instructions
+
+The user subsequently requested merge into the configuration repository's
+default branch after verification, and a recipient acceptance check for
+podpora@vpsfree.cz. The user still owns deployment of log.int. Test the
+envelope only, without sending DATA, and respect the normal greylist delay.
+
+After the envelope check the user explicitly requested one test message
+for their inbox. Send only to the same support address, mark the subject
+as a test and follow the queue ID to server-side delivery.
