@@ -63,30 +63,46 @@ tested revision, matching the documented monitor request shape.
    }
    ```
 
-3. Call the documented caller-scoped status request with no selector:
+3. Call the documented lead status request with the original ID:
 
    ```json
-   {"action":"status"}
+   {"action":"status","id":"d04fe1a2-31b7-4a44-93ac-8515a0ad4bb8"}
    ```
 
    It returns the same `isError:true` indeterminate response instead of an
-   operation state.
+   operation state. Selector-free `{"action":"status"}` also returns the same
+   response, but that form is intended for the registered utility rather than
+   the lead.
 4. Retry `start` unchanged with the same ID. It returns the same response. This
    was repeated; no call produced a registration or launch receipt.
 5. Attempt cancellation with the original ID. `{"action":"cancel","id":"…"}`
    also returns the same indeterminate response. Supplying the schema's
    `operationId` field instead returns `Invalid monitor operation request`.
-6. Repeat `status` after more than seven hours and an explicit user Resume. The
-   response remains unchanged.
+6. Repeat lead status with the ID after more than seven hours and an explicit
+   user Resume. The response remains unchanged.
 
 The shell CLI cannot independently disambiguate the record:
 
 ```text
-$ printf '%s\n' '{"action":"status"}' |
+$ printf '%s\n' '{"action":"status","id":"d04fe1a2-31b7-4a44-93ac-8515a0ad4bb8"}' |
     dev-session monitor status 2026-12-14-nixpkgs-26-11-upgrade \
       --as-is --request-stdin
 error: monitor action requires an exact native caller and session binding
 ```
+
+## Additional recovery diagnosis
+
+A separate read-only recovery investigation found that this requested ID has
+only a retained lock, while an older cancelled-unsent native operation still
+consumes the single watcher slot. The admission/capacity path is therefore able
+to prevent the start, but the same condition also prevents lead `status` and
+`cancel` from returning the durable operation record needed for recovery. This
+explains why the source command never appeared while the MCP action remained
+indeterminate.
+
+The monitor MCP implementation also confirms the intended request split:
+lead status uses `action: "status"` plus `id`; selector-free status belongs to
+the registered utility. Both paths currently fail in this affected state.
 
 ## Local effect reconciliation
 
@@ -138,6 +154,12 @@ TCP 10022/10443/10122, state directories, and retained test resources.
 ## Requested fix
 
 - Persist a submission ledger entry before or atomically with native dispatch.
+- Do not apply new-watcher capacity admission to lead `status` or `cancel` for
+  an existing operation; recovery reads must remain available when the slot is
+  exhausted.
+- Release the watcher-capacity slot when an operation is cancelled before its
+  continuation is sent, or represent that retained state separately from an
+  active watcher.
 - Allow exact-lead status lookup by explicit operation ID in addition to
   caller-scoped status.
 - Return a durable submission phase such as `not_submitted`, `registered`,
