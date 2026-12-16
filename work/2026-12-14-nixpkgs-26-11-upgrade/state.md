@@ -64,8 +64,11 @@ staging's newer kernel and inputs. A strict read-only SSH audit proved that all
 three self-hosted runners were healthy and occupied. Repeated bounded runner1
 liveness checks showed the exact test log, QEMUs and executor turnover advancing
 without OOM or a frozen cgroup. The exact provider fixture and frozen focused
-launcher are released for one networking attempt; native monitor registration
-must be reconciled before the command can launch.
+launcher are released for one networking attempt. Monitor operation
+`d04fe1a2…` has only a retained lock; an older cancelled-unsent preparation
+still consumes the single watcher slot and prevents authoritative by-ID status
+or cancellation. The separate `2026-12-16-native-monitor-recovery` initiative
+is implementing that recovery contract. The source command remains unlaunched.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -92,7 +95,7 @@ integration remains a separate decision.
 | P, workspace composition | implementer0 | Published and verified | b5ef4d6 on c88847db. Package and all eight checks passed, including installed skill bytes, Pi and provider composition |
 | Direct pin branch review | reviewer0 | Accepted | Sol/xhigh general lane. No blocking or important findings, obsolete history, repeated streams or migrations. Paging check outside existing codex-web CI scope |
 | K, KB runtime fixtures and smoke | implementer3 | Public smoke passed | e02a187 passed strict verification, review and all 54 public smoke assertions on UDP 21249. Final public stop, claim release, service retirement and port guard release proved. Separate managed-page CI remains open |
-| K, managed-page KVM qualification | implementer0 | Focused corrected-provider run released | CI's sole mismatch was a stale Arch expected-failure marker and the successful VM stopped normally, so the lead accepted the gate. Exact roots and launch gates passed; native monitor registration is being reconciled before one networking attempt. Full stock KVM remains |
+| K, managed-page KVM qualification | implementer0 | Focused run blocked on monitor recovery | CI's sole mismatch was a stale Arch expected-failure marker and the successful VM stopped normally, so the lead accepted the gate. Exact roots and launch gates passed. Operation `d04fe1a2…` is unlaunched but cannot be authoritatively cancelled while a stale cancelled-unsent watcher consumes capacity. Full stock KVM brief is ready |
 | Y, reusable workspace skill | implementer0 | Implementation accepted | 103e4a8 published. Review fixes, packaged skill and routing checks passed |
 | E, workspace extension | implementer2 | Published and verified | 3cf2ea9. Both KB consumers and quick checks passed with the real legacy receipt shape. Host-migration VM and ordinary flake and devcluster job passed |
 
@@ -810,8 +813,15 @@ draft PR procedure.
   with state absent, a zero-byte offline plan and all fixture ports free. The
   lead released one frozen networking attempt. Operation
   `d04fe1a2-31b7-4a44-93ac-8515a0ad4bb8` has not received a monitor
-  acknowledgement; its command and state remain absent, so no replacement or
-  direct launch is permitted until that submission is reconciled.
+  acknowledgement; its command and state remain absent. Read-only recovery
+  inspection confirms that the ID has only a lock and that an older
+  cancelled-unsent operation consumes the one watcher slot. The monitor's
+  current admission path also prevents lead by-ID status and cancellation in
+  this state. `2026-12-16-native-monitor-recovery` is implementing durable
+  summaries, by-ID status/cancel, pre-launch intent fencing and slot release.
+  No replacement or direct launch is permitted until that repair is verified
+  and rolled out. The separate full stock five-script/17-example acceptance
+  brief is recorded and remains conditional on a successful focused run.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before
   native STOP; the minimal correction removes that second attach while
