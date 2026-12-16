@@ -1,5 +1,14 @@
 # vpsAdmin PHP WebUI theme contrast
 
+## OAuth login follow-up
+
+Apply the amber and cream dark link colors to the API-rendered OAuth login
+form. Inspect the existing theme CSS and login markup to keep the fix scoped
+to the requested form and preserve its light appearance and behavior.
+Use the existing synthetic OAuth renderer and browser fixtures to verify
+explicit Dark, system Dark and Light. Show full-page screenshots before
+integration. This follow-up has its own vpsAdmin feature branch.
+
 ## Goal
 
 Assess the light and dark themes after a report of weak dark-mode contrast.

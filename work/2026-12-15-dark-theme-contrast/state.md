@@ -4,6 +4,27 @@ lifecycle: active
 
 # vpsAdmin PHP WebUI theme contrast
 
+## OAuth login follow-up
+
+The user requested the same dark-theme link improvement in the vpsAdmin API
+OAuth login form and full-page screenshots for confirmation. The earlier
+PHP WebUI and configuration merges are complete. This follow-up is confined
+to the vpsAdmin repository.
+
+- [ ] Confirm scope and implementation brief in the actual OAuth renderer
+- [ ] Implement and verify dark contrast and light parity
+- [ ] Complete independent review and publish the feature branch
+- [ ] Show the full-page screenshots for confirmation
+
+Architect0 owns the design on Astra at xhigh. Implementer1 is preparing the
+real synthetic OAuth screenshot fixture. Implementer0 will implement from
+the scoped brief. The clean feature worktree is
+`worktrees/2026-12-15-dark-theme-contrast/vpsadmin-oauth`, on branch
+`2026-12-15-dark-theme-contrast-oauth` at `59db04ae745cfbc4abde4eb7bac176c35e7b9c1c`.
+The ambient post-checkout hook could not find the signature. The worktree
+and portal registration succeeded, and implementer0 is preparing isolated
+Nix hook dispatch before committing.
+
 [Session portal](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-15-dark-theme-contrast/)
 
 ## Status
