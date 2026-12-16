@@ -1361,16 +1361,16 @@ remains mandatory.
   the corrected provider. Require all nine examples, both domains
   exercised and normal shutdown (allow 30–45 minutes). Stop on failure.
   A test-only source selection proves only that composition. Final
-  acceptance requires the exact reviewed provider in the stock graph
-  and a fresh unmodified `kb/kvm#*` parent, ordinary scheduler, five
+  acceptance requires the same reviewed provider and a fresh
+  unmodified `kb/kvm#*` parent, ordinary scheduler, five
   scripts, 17 examples and both normal guest exits. Record actual order
   and runner outcome. Allow 43–73 minutes plus measured preparation.
   No observer, custom ordering, serial hook, pre-stop, changed deadlines
   or forced cleanup for acceptance. Prove reaping, destruction and
   release of reservations even on failure. No automatic retry.
 
-Only the focused attempt released below may run. Integration and
-deployment remain outside this brief.
+The full parent depends on the focused pass and separate lead dispatch
+below. Integration and deployment remain outside this brief.
 There is no persisted state, CLI, protocol or mixed-node migration.
 Reverting the daemon with its matching helpers restores prior behavior
 and the shutdown risk. An already blocked helper needs its existing
@@ -1466,6 +1466,86 @@ the exact config, successful runner and log capture, and both normal
 guest exits. Reconcile reaping, destruction and reservations on every
 outcome. Park on drift or failure and preserve the roots. No retry.
 The separate unmodified 17-example full parent remains required.
+
+#### Full managed-page KVM acceptance
+
+**Released to implementer0, conditional on focused success.**
+Leave `d04fe1a2-31b7-4a44-93ac-8515a0ad4bb8` fenced until the lead
+reconciles its submission. Absence of state or an acknowledgement gives
+no permission to relaunch. Proceed only after the lead accepts the exact
+focused nine-example pass, normal teardown, terminal join and release of
+its resources. The lead dispatches one separate monitored full attempt.
+Allow 43–73 minutes plus preflight. This estimate sets no new deadline.
+
+**Reuse the frozen composition.** The locator and fixture above resolve
+the whole `kb/kvm` parent. Selection filters scripts at runtime. The
+realized `jm4q58cd…` contains all five scripts, identical to stock K
+`e02a187…` including their metadata. The four JSON differences above
+are the complete allowed delta. This qualifies K with reviewed OS
+`37d43a5a…` on Linux 6.12.121 only. K's published lock still selects
+`ecec859f…`. Keep the three-file `l49jd937…` snapshot. Its two flake
+files select the provider and its sole extra file permits ordinary
+discovery of the byte-identical K services extension. None of the five
+scripts needs another runner file from K. Use the stock inner runner
+and environment above. No rebase, new pin, provider change or rebuild.
+
+**Owner and preflight.** Use new private files under
+`evidence/K-corrected-provider-full/` and an absent, short, private
+attempt directory under `/tmp` with its own runtime directory. Preserve
+the focused packet. Adapt only its host checks, paths, selector and
+result verification. Record the command, launcher hash and operation ID.
+
+- Verify registered protection and store validity for the runner
+  `s2ximqdv…` including `qxyk7ra9…`, source IFD `2pryd751…`, locator
+  `mc7wr072…` with its snapshot and fixture `jm4q58cd…`. Check the
+  exact source, extension, locator and fixture derivations, JSON and
+  installed `stop.rb` hashes against the focused packet. Require an empty
+  offline plan with local jobs, builders, substitution and fallback
+  disabled. Park on missing paths, identity drift or proposed work.
+- The wildcard evaluates all test metadata. Native `ls 'kb/kvm#*'`
+  must return exactly the five paths below once each. Match parent
+  `kb/kvm`, empty test arguments, tag `kb-runtime`, label `kbPage=kvm`,
+  one worker, one effective attempt per script and expected success.
+
+  | Script under `kb/kvm#` | Required examples |
+  | --- | ---: |
+  | `libvirt` | 2 |
+  | `networking` | 9 |
+  | `nfs-locking` | 2 |
+  | `platform-defaults` | 2 |
+  | `storage` | 2 |
+
+- Recheck read/write KVM access, at least 8 CPUs, 16 GiB available RAM,
+  16 GiB free in `/dev/shm` and 80 GiB free on the shared store and
+  state device. These are the prior single-parent admission thresholds.
+  Keep both 4-vCPU, 4096 MiB machines and all disk sizes. Check TCP
+  10022, 10122, 10443 and UDP 10000 free before and after acquiring the
+  exclusive per-user OSVM lock for UDP 10000 under `/var/tmp`. Hold it
+  through native teardown. Preserve the runner's suite lock and native
+  port reservations. Stop on contention.
+
+**One ordinary parent.** Invoke the same packaged `test-runner` once with
+`test --fresh --jobs 1 --state-dir "$state" 'kb/kvm#*'`. Use the default
+scheduler and record its actual shuffled order. Share one machine pair
+across the scripts. No forced order, seed, Ruby preload, runner patch,
+observer, serial redirect, guest override, manual pre-stop or teardown
+change. Preserve in-script polling and command retries, stock virtio
+shell, node1 `poweroff -f`, services `poweroff`, 900-second default,
+native shell margins and reaper waits. No parent or script retry.
+
+**Acceptance and recovery.** Require the actual suite `config.json` link
+to the exact fixture and both logged boot tuples to match it. Verify all
+five named successes, 17 distinct passing examples by script, no skipped
+or pending results, one `expected_success` parent, runner and log capture
+status 0 and a successful terminal monitor join. For each machine require
+normal stop, reaped `qemu_exit` status 0, cleanup `SIGNAL: NONE` and
+destroy. A shutdown timeout, kernel failure or forced QEMU signal fails
+acceptance even if QEMU exits 0.
+Reconcile both PID/start identities, runner and virtiofsd exits, removed
+managed disks and sockets, released locks and clear ports on every outcome.
+If incomplete or uncertain, retain ownership and report the exact gap.
+Keep private logs, config link, hashes, statuses and roots for diagnosis.
+Do not rerun, replace an uncertain operation or clean up evidence.
 
 ## Downstream consumers, independently releasable
 

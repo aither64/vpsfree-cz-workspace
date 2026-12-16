@@ -1,0 +1,162 @@
+# Native monitor start becomes permanently indeterminate
+
+## Summary
+
+A valid `local` operation submitted through
+`mcp__team_reporting_current__monitor_operation` did not return a confirmed
+registration. Every supported recovery path remains indeterminate: caller-scoped
+`status`, an unchanged idempotent `start` retry, and `cancel` using the original
+ID. The source command has never appeared locally, but the client cannot prove
+that the registration was rejected and therefore cannot safely launch a
+replacement without risking a delayed duplicate.
+
+Suggested title:
+
+> Native monitor start enters an unrecoverable indeterminate state; status and cancel cannot resolve the operation ID
+
+Severity: high for exactly-once VM/build/test operations. This blocks work while
+correctly preventing a duplicate launch.
+
+## Environment
+
+- Workspace: `/home/aither/workspace/ai/vpsfree.cz`
+- Session: `2026-12-14-nixpkgs-26-11-upgrade`
+- Exact native lead: `01a27a11-8c24-7672-9245-118e9e172b04`
+- `dev-session current` consistently returns the exact session slug.
+- Tool: `mcp__team_reporting_current__monitor_operation`
+- First observed: 2026-12-15 around 23:50 UTC
+- Reproduced after user Resume: 2026-12-16 07:24 UTC
+
+## Operation
+
+- ID/invocation ID: `d04fe1a2-31b7-4a44-93ac-8515a0ad4bb8`
+- Kind: `local`
+- Revision: `e02a1879fc339124be27aecb5b87c5f15e1fe05d`
+- CWD:
+  `/home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-nixpkgs-26-11-upgrade/evidence/K-corrected-provider-networking`
+- Argv:
+
+  ```json
+  [
+    "bash",
+    "/home/aither/workspace/ai/vpsfree.cz/work/2026-12-14-nixpkgs-26-11-upgrade/evidence/K-corrected-provider-networking/run-corrected-networking.sh"
+  ]
+  ```
+
+The request used a fresh UUID, identical `id` and `source.invocationId`, absolute
+argv/CWD, a bounded brief, cancellation scope, immutable input identity, and the
+tested revision, matching the documented monitor request shape.
+
+## Reproduction
+
+1. From the exact current session lead, call `monitor_operation` with
+   `action: "start"`, the operation above, and a valid `local` source.
+2. Observe the response:
+
+   ```json
+   {
+     "isError": true,
+     "content": [{
+       "type": "text",
+       "text": "Monitor action was not confirmed. Inspect status and retry the unchanged start or report; do not launch another watcher or rerun the command."
+     }]
+   }
+   ```
+
+3. Call the documented caller-scoped status request with no selector:
+
+   ```json
+   {"action":"status"}
+   ```
+
+   It returns the same `isError:true` indeterminate response instead of an
+   operation state.
+4. Retry `start` unchanged with the same ID. It returns the same response. This
+   was repeated; no call produced a registration or launch receipt.
+5. Attempt cancellation with the original ID. `{"action":"cancel","id":"…"}`
+   also returns the same indeterminate response. Supplying the schema's
+   `operationId` field instead returns `Invalid monitor operation request`.
+6. Repeat `status` after more than seven hours and an explicit user Resume. The
+   response remains unchanged.
+
+The shell CLI cannot independently disambiguate the record:
+
+```text
+$ printf '%s\n' '{"action":"status"}' |
+    dev-session monitor status 2026-12-14-nixpkgs-26-11-upgrade \
+      --as-is --request-stdin
+error: monitor action requires an exact native caller and session binding
+```
+
+## Local effect reconciliation
+
+Repeated read-only checks before and after Resume establish:
+
+- `/tmp/os-test-kb-kvm-corrected-37d43a5-i0` is absent.
+- No process matches the launcher or state path (apart from the transient
+  `pgrep` command itself).
+- No new attempt logs or exit-status receipt appeared.
+- The prepared roots and input files remain unchanged.
+- No VM, port reservation, or source command was launched by the client.
+
+This strongly indicates that the command did not start, but it does not prove
+that a durable registration or delayed native continuation cannot still exist.
+The documented exactly-once policy therefore correctly forbids a replacement
+watcher or direct launch.
+
+## Expected behavior
+
+One of these outcomes must be authoritative and durable:
+
+1. `start` succeeds and returns the operation ID, `executionOwner: "native"`,
+   selected utility identity, and launch receipt/state; or
+2. `start` fails before submission and returns a definitive `not_registered`
+   result that permits a new operation; or
+3. `status` resolves the original ID/caller to registered, launching, running,
+   terminal, cancelled, or definitively not found; or
+4. `cancel` durably suppresses any unsent continuation and reports whether a
+   command had already launched.
+
+An acknowledgement timeout may remain an error, but subsequent status/cancel
+must resolve whether the request crossed the submission boundary.
+
+## Actual behavior
+
+- `start`, `status`, and `cancel` all remain indeterminate.
+- No durable receipt or explicit not-found result is available.
+- The client cannot safely retry with a new operation ID.
+- The local command appears unlaunched, yet exactly-once safety requires the
+  work to remain blocked.
+
+## Impact
+
+This blocks the final corrected-provider KVM verification. The command is a
+30–45 minute, resource-owning VM test with fixed ports and a single-attempt
+contract. A duplicate delayed launch could contend for `/dev/kvm`, UDP 10000,
+TCP 10022/10443/10122, state directories, and retained test resources.
+
+## Requested fix
+
+- Persist a submission ledger entry before or atomically with native dispatch.
+- Allow exact-lead status lookup by explicit operation ID in addition to
+  caller-scoped status.
+- Return a durable submission phase such as `not_submitted`, `registered`,
+  `launching`, `launched`, `terminal`, or `cancelled`.
+- Make same-ID `start` retries idempotently return the existing receipt or a
+  definitive pre-submission failure.
+- Make cancel of an unknown ID return an authoritative `not_found`; make cancel
+  of a registered-but-unlaunched operation return `cancelled_before_launch`.
+- Preserve whether native command launch occurred independently from result
+  delivery to the lead.
+- Document which of `id` or `operationId` is valid for cancel, or accept both
+  consistently with the exposed schema.
+
+## Acceptance test
+
+1. Inject a lost/timeout response after each submission phase.
+2. Retry `start` with the same ID.
+3. Query status from the same exact lead, both caller-scoped and by ID.
+4. Cancel before launch and after launch.
+5. Prove that exactly one source command can start and that the caller always
+   obtains an authoritative state or definitive not-found result.
+6. Restart/reconnect the portal and repeat status lookup to prove durability.
