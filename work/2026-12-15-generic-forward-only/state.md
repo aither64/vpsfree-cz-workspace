@@ -4,13 +4,27 @@ lifecycle: active
 
 # confctl forward-only Git inputs
 
+## Consumer pin refresh
+
+- [x] Confirm confctl master at `404450cc62dbdf13a6ab99de7e9d7f4ba15332ad`.
+- [x] Identify the two fleet locks and five workflow pins.
+- [ ] Update and verify each consumer's exact pin.
+- [ ] Publish and verify the consumer branches.
+
+The workspace adapter resolves confctl from the fleet configuration input.
+The bot's repository list identifies subscriptions and carries no confctl
+version. The previous confctl and netboot deliverables are complete.
+
+## Upstream confctl delivery
+
 Generic Git transport support is implemented, reviewed, verified locally and
 published at `03c69d9437c9a1774fca9a4ae7fd54a03d82d7f4`. RSpec and RuboCop
 passed on GitHub. Confctl's `master` was fast-forwarded to the reviewed
 feature head after confirming the netboot failures predate it. The
 separate netboot fix was independently reviewed and passed all eight
 local examples. Remote `master` and the netboot feature branch are at
-`404450cc62dbdf13a6ab99de7e9d7f4ba15332ad`.
+`404450cc62dbdf13a6ab99de7e9d7f4ba15332ad`. All default-branch CI checks passed,
+including all eight carrier netboot examples.
 
 - [x] Read the feature request and confirm the failing guard in confctl.
 - [x] Record the implementation sequence and verification plan.
@@ -23,10 +37,10 @@ local examples. Remote `master` and the netboot feature branch are at
 - [x] GitHub RSpec and RuboCop on the final head.
 - [x] Confirm the netboot failure predates the feature and record merge approval.
 - [x] Fast-forward confctl `master` and verify the exact remote head.
-- [ ] Observe the final feature head's existing integration run.
+- [x] Observe the Git transport head's existing integration run.
 - [x] Diagnose, fix, review and verify the separate carrier netboot failure.
 - [x] Fast-forward confctl `master` to the verified netboot fix and prove the remote head.
-- [ ] Observe the final merged head's default-branch integration run.
+- [x] Observe the final merged head's default-branch integration run.
 
 The affected repository is `vpsfreecz/confctl`. Read-only source inspection
 used upstream `master` at `a5f0d8aa2eb0d46bfc7241524dc2426dd52a4f17`, verified
@@ -72,7 +86,7 @@ runtime monitors registered the following exact attempts.
 | [RSpec](https://github.com/vpsfreecz/confctl/actions/runs/49639302077/attempts/1) | 1 | Passed | `6052ec7a-0125-4db4-bf12-5156ed3f0ac4` |
 | [RuboCop](https://github.com/vpsfreecz/confctl/actions/runs/49639302091/attempts/1) | 1 | Passed | `77257f66-37b4-4db6-8cad-e6d5764eaf36` |
 | [Tests on feature branch](https://github.com/vpsfreecz/confctl/actions/runs/49639302055/attempts/1) | 1 | Canceled while queued as a duplicate | `9449e840-b382-4390-9db6-b461c9509268` |
-| [Tests on master](https://github.com/vpsfreecz/confctl/actions/runs/49660294247/attempts/1) | 1 | Queued | `6cc95e54-4746-4169-bdde-0a0cde94d788` |
+| [Tests on master](https://github.com/vpsfreecz/confctl/actions/runs/49660294247/attempts/1) | 1 | Failed in the same three pre-fix `carrier/netboot` examples | `6cc95e54-4746-4169-bdde-0a0cde94d788` |
 
 Final-head Nix outputs were
 `/nix/store/bscbh94wray8laimqk2j2v6a5fdg3x56-confctl-rspec-03c69d9`
@@ -258,8 +272,10 @@ The approved netboot merge fast-forwarded remote `master` from
 The earlier Git transport head is its direct parent. Normal hooks ran,
 and claim `bddef5b3-c65e-44af-9b01-748162ebdf8c` was released after proof.
 The default-branch RSpec and RuboCop attempts passed. The
-[default-branch integration run](https://github.com/vpsfreecz/confctl/actions/runs/49678881516)
-is queued under runtime operation `07514a36-adbd-421a-b859-61e4da772400`.
+[default-branch integration run](https://github.com/vpsfreecz/confctl/actions/runs/49678881516/attempts/1)
+passed all four suites on `404450c`, including all eight examples in
+`carrier/netboot`. Runtime operation `07514a36-adbd-421a-b859-61e4da772400`
+confirmed the exact run attempt.
 The duplicate feature-branch integration run was canceled while queued.
 
 The final local runner's exact JSON output was
@@ -272,7 +288,7 @@ their registered worktrees were retained.
 The user authorized integration of the separate netboot fix with “when done
 and verified, merge it.” In context, this applies to
 `vpsfreecz/confctl` `master` after the fix is independently reviewed and the
-targeted integration run verifies it. Final head is pending.
+targeted integration run verifies it. Both conditions were met on `404450c`.
 
 Local Nix verification used suite output
 `/nix/store/1raanl6cndbv2230svv993lka6wk33ak-confctl-rspec-fdf3346`

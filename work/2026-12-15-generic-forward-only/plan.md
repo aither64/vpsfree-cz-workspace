@@ -202,3 +202,22 @@ Source references for the plan
 - [Nix 2.35.6 Git fetcher](https://github.com/NixOS/nix/blob/2.35.6/src/libfetchers/git.cc)
 - [Nix 2.35.6 forge archive fetchers](https://github.com/NixOS/nix/blob/2.35.6/src/libfetchers/github.cc)
 - [Nix 2.35.6 tarball fetcher](https://github.com/NixOS/nix/blob/2.35.6/src/libfetchers/tarball.cc)
+## Consumer pin refresh
+
+Update the two fleet configurations' root confctl input and the five
+dependency-update workflow pins to confctl master at
+`404450cc62dbdf13a6ab99de7e9d7f4ba15332ad`. This revision includes the
+verified generic Git transport and carrier netboot fixes.
+
+Use each maintained target branch as the base. For fleet locks, confirm
+channel ownership and update the individual input with its owning tool.
+Check the full lock graph diff for changes outside the confctl input. For
+workflows, update the exact flake revision and its matching documentation
+link. Preserve triggers, permissions, workflow logic, and action references.
+Verify that Nix resolves the new revision and exposes the commands each
+workflow uses. Keep product checks proportional to a dependency-only change.
+
+Publish one focused commit per affected repository on the session feature
+branch. The updates have no schema or state migration and can be reverted
+independently. Default-branch integration and deployment require their own
+authorization.
