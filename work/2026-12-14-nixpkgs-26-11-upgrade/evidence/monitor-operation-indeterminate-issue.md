@@ -260,6 +260,17 @@ all 64 read-cycle tests and the unit browser contract. It remains a private,
 uncommitted handoff: the recovery owner must incorporate it, create corrected
 history and pins, and obtain affected-lane review before rollout.
 
+The owner incorporated the correction as runtime `27fb1af1`, configuration pin
+`eb415222` and tracking-rebased workspace pin `dc1d43f4`. Mandatory follow-up by
+the same reviewer found both original findings resolved and no new finding; the
+final history remains four logical commits with no migration or repeated update
+stream. Exact-head Check run `49751856448/1` passed. The final composed graph
+built the aitherdev host and selected package
+`4lbq3vvddj2v4mk3v47c0gzfivw38qss-dev-workspace-0.2.0`; all 14 native monitor
+acceptance cases passed. These checks do not deploy the runtime. Integration,
+activation and live recovery remain required before using the repaired path on
+the original operation ID.
+
 ## Acceptance test
 
 1. Inject a lost/timeout response after each submission phase.

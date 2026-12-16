@@ -93,6 +93,16 @@ the unit browser contract. Patch `revive-retry.patch` has SHA-256
 and changes only `static/app.js` plus `read_cycle_browser_test.cjs`. Both source
 worktrees and all refs stayed byte-identical. Owner incorporation, commit,
 affected-lane review, corrected pins and rollout remain external dependencies.
+The recovery owner then folded the browser fix into final runtime `27fb1af1`,
+repinned configuration `eb415222` and tracking-rebased workspace `dc1d43f4`.
+Reviewer0's mandatory follow-up found both original findings resolved, no new
+findings, the same four logical commits and no migration or repeated update
+stream. Exact-head Check run `49751856448/1` passed. The composed final graph
+also built the aitherdev host and selected package
+`4lbq3vvddj2v4mk3v47c0gzfivw38qss-dev-workspace-0.2.0`; all 14 native monitor
+acceptance cases passed in 100.22 seconds. Integration, activation and live
+recovery verification remain with the separately approved recovery owner; no
+default branch or deployed profile has changed yet.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -859,7 +869,12 @@ draft PR procedure.
   The resulting private two-file patch `dd028d31…` is complete. Its base red
   cases failed as intended and the patched browser suite passed all 64 tests;
   no peer ref, pin or runtime changed. Owner incorporation, commit, affected-
-  lane review, corrected pins and rollout remain required.
+  lane review, corrected pins and rollout remain required. The owner has since
+  incorporated the correction as `27fb1af1`, with pins `eb415222` and
+  `dc1d43f4`. Mandatory follow-up found no findings, exact-head CI
+  `49751856448/1` passed, and the final composed host/package plus all 14 native
+  cases passed. Integration, activation and live recovery verification remain
+  open; `d04fe1a2…` must not be queried through the old installed runtime.
   The separate full stock five-script/17-example acceptance
   brief is recorded and remains conditional on a successful focused run.
 - The resumed source trace rules out the earlier autostart-drain boundary.
