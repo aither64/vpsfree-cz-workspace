@@ -6,8 +6,8 @@
     vpsfree-dev-workspace = {
       url = "github:vpsfreecz/dev-workspace/eabf68d87b6a5b966306577697df735627602094";
       inputs.dev-workspace = {
-        url = "github:aither64/dev-workspace/582bfde1c132aee9333466712bd6f3bca0143a0a";
-        inputs.snajpagent.url = "github:aither64/snajpagent/a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc";
+        url = "github:aither64/dev-workspace/c83b88916cea529ebaf42193fee3697b5454a89e";
+        inputs.snajpagent.url = "github:aither64/snajpagent/2b177b849d910b9a2857a747448f402af13d73de";
       };
     };
   };
@@ -37,7 +37,7 @@
       piProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-providers.json);
       runtime = vpsfree-dev-workspace.inputs.dev-workspace;
       piWorker = runtime.packages.${system}.pi-worker;
-      managedSnajpagentRevision = "a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc";
+      managedSnajpagentRevision = "2b177b849d910b9a2857a747448f402af13d73de";
       siteConfig = {
         kb = {
           cz = {
@@ -76,6 +76,7 @@
             };
             snajpagentPackage = runtime.packages.${system}.snajpagent;
             snajpagentManagedSessionRevision = managedSnajpagentRevision;
+            snajpagentNativeTeamRevision = managedSnajpagentRevision;
           });
     in
     {
