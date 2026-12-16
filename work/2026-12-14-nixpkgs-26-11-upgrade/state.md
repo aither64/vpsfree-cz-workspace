@@ -68,7 +68,10 @@ launcher are released for one networking attempt. Monitor operation
 `d04fe1a2…` has only a retained lock; an older cancelled-unsent preparation
 still consumes the single watcher slot and prevents authoritative by-ID status
 or cancellation. The separate `2026-12-16-native-monitor-recovery` initiative
-is implementing that recovery contract. The source command remains unlaunched.
+implemented that recovery contract at `96af1183`; its pre-fix regression failed
+and five focused post-fix check groups passed. Repeat archive/revival, pins,
+review and rollout remain before this session can use it. The source command
+remains unlaunched.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -817,10 +820,12 @@ draft PR procedure.
   inspection confirms that the ID has only a lock and that an older
   cancelled-unsent operation consumes the one watcher slot. The monitor's
   current admission path also prevents lead by-ID status and cancellation in
-  this state. `2026-12-16-native-monitor-recovery` is implementing durable
-  summaries, by-ID status/cancel, pre-launch intent fencing and slot release.
-  No replacement or direct launch is permitted until that repair is verified
-  and rolled out. The separate full stock five-script/17-example acceptance
+  this state. `2026-12-16-native-monitor-recovery` committed durable summaries,
+  by-ID status/cancel, pre-launch intent fencing and slot release at `96af1183`.
+  The original regression failed before the change and focused Go checks passed
+  afterward. Its repeat archive/revival path, pins, independent review and
+  rollout remain open. No replacement or direct launch is permitted until that
+  repair is deployed. The separate full stock five-script/17-example acceptance
   brief is recorded and remains conditional on a successful focused run.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before
