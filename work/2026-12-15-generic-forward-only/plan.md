@@ -6,7 +6,7 @@ Use the same Git ancestry policy for `inputs update --forward-only`,
 `inputs channel update --forward-only`, `inputs machine update --forward-only`
 and `inputs check-update`, regardless of how Nix fetched a Git-backed input.
 An unchanged HTTPS Git source on GitLab is the first acceptance case. The one
-affected project is `vpsfreecz/confctl`. This session's requested work is the plan.
+affected project is `vpsfreecz/confctl`.
 
 The verified upstream `master` is `a5f0d8aa2eb0d46bfc7241524dc2426dd52a4f17`.
 In `lib/confctl/inputs/forward_guard.rb`, `ForwardGuard#source` rejects anything
@@ -17,7 +17,14 @@ outside the supported `github.com` lock shape, before Git runs.
 one change at the lock-to-Git boundary. The generic `git` lock carries a Git URL
 and exact revision even when Nix originally received a `git+https` flake reference.
 
-## First patch
+<a id="first-patch"></a>
+
+## Generic Git sources
+
+The published first patch at `fdf3346` covers the reported HTTPS failure.
+The user clarified that generic Git support must span the standard
+transports supported by Nix. The next patch completes transport coverage
+on the same branch and keeps GitHub's exact clone URL and warm mirror reuse.
 
 Keep the existing `github.com` source recognition, validation and exact clone
 URL. confctl already uses ordinary Git for this path. Its performance benefit
@@ -25,19 +32,23 @@ comes from the shared mirror cache. A warm mirror reuses local commits and
 fetches only missing IDs. Keeping `https://github.com/OWNER/REPO` with the
 existing spelling avoids creating a second mirror for GitHub inputs.
 
-Add a sibling resolver for Nix `type = "git"`, selected by the locked type.
-Start with HTTPS Git URLs and cover the reported GitLab case. Resolve the
-existing GitHub path and the generic path to a clone URL, then use the same
+The sibling resolver for Nix `type = "git"` is selected by the locked type.
+Resolve the existing GitHub path and the generic path to a clone URL, then use the same
 mirror and ancestry checks for both. If a recognized source fails validation
 or Git cannot fetch its history, return the existing error. Source dispatch
 does not retry the same input under a different interpretation.
 
-The first patch covers the common resolver and mirror interface in steps 1 and
-2 below, the generic GitLab regression, and the matching documentation.
-Confirm the existing generic changelog URL works for the accepted HTTPS
-input. Other Git transports, native forge expansion and recognized archive
-routes can follow independently. Step 3's additional output plumbing is for
-fetchers whose locks lack a standalone Git clone URL or commit ID.
+The first patch covered the common resolver and mirror interface, the HTTPS
+GitLab regression, and its matching documentation. The current patch extends
+locator validation using the standard transport forms Nix records. Confirm
+that guarded changelogs reuse the same clone URL and that an inaccessible
+repository still fails with an evidence error. Native forge expansion and
+recognized archive routes can follow independently.
+
+Nix may lock an explicit local fetcher attribute as `file:/absolute/path`.
+Normalize it to `file:///absolute/path` for Git and the cache, sharing that
+normalization with changelogs. The raw locked URL remains part of source
+identity. A portable comparison needs an absolute local path.
 
 ## Supported sources
 
@@ -51,7 +62,7 @@ missing history evidence.
 
 | Locked input | How to locate the Git history |
 | --- | --- |
-| `git` | Read the locked Git URL and full commit ID directly. Accept standard HTTPS, SSH, HTTP, Git and unambiguous absolute local Git URLs or paths understood by Git. Handle Nix's `git+` wrapper, and SCP-style SSH only where the actual locked form is unambiguous. Keep host, port, user and repository path significant for generic URLs. Cover GitLab, GitHub, self-hosted forges and ordinary Git servers with the same resolver. |
+| `git` | Read the locked Git URL and full commit ID directly. Support HTTPS, SSH, HTTP, Git, FTP, FTPS and absolute local file URLs, subject to the installed Git's available transports. Treat Nix's `git+` as a wrapper and use Nix's normalized SSH form for SCP-style inputs. Keep the scheme, host, port, user and repository path significant for generic URLs. Cover GitLab, GitHub, self-hosted forges and ordinary Git servers with the same resolver. |
 | `github`, `gitlab`, `sourcehut` | Map the locked host and owner/repository fields to the native Git clone endpoint following the matching Nix fetcher's convention. Use `github.com`, `gitlab.com` and `git.sr.ht` as the respective defaults. Preserve the existing GitHub URL spelling and lack of a `.git` suffix. Validate an explicit forge host and use the exact instance from the lock. Support subgroup paths only where the Nix fields or the direct Git URL represent them unambiguously. |
 | Git-backed `tarball` | Start with exact commit archive routes with a defined Git mapping. Cover GitHub/codeload and GitLab's public commit-archive route. Require the exact repository and immutable commit in the route, and agreement with a separate locked `rev` when supplied. Match the archive format and all non-revision URL components across the two locks. Any additional archive host or route needs a concrete mapping and fixtures before it can enter the supported set. |
 | Other inputs or insufficient evidence | Leave unchanged entries alone. A changed path, generic file or opaque tarball, unresolved indirect input, ambiguous relative Git locator, unsupported transport, or lock without a provable commit and repository yields exit 1. A SHA in a filename, a caller-supplied tarball `rev`, `revCount`, timestamp or NAR/tree hash alone supplies no ancestry evidence. |
@@ -172,6 +183,18 @@ reported input/cache entry and retry from a fresh checkout after restoring
 access. Existing validated candidates left after commit-hook failure retain the
 current recovery behavior. Rolling back the confctl package preserves the lock
 and returns the old source support.
+
+## Carrier netboot CI failure
+
+The user asked this session to own the failure that reproduces on upstream
+`master` and the earlier HTTPS head. The generic Git merge and netboot fix
+are separate. Compare the failed tests and their artifacts to identify the
+first failing component, then fix and verify it in the owning project.
+
+The user authorized local integration tests and interactive debug mode.
+Start with the retained CI logs. If a VM run is needed, use a targeted
+debug run and reuse its guests for the necessary probes. Avoid repeated
+boots during diagnosis.
 
 Source references for the plan
 
