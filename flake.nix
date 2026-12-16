@@ -5,7 +5,10 @@
     nixpkgs.follows = "vpsfree-dev-workspace/nixpkgs";
     vpsfree-dev-workspace = {
       url = "github:vpsfreecz/dev-workspace/eabf68d87b6a5b966306577697df735627602094";
-      inputs.dev-workspace.url = "github:aither64/dev-workspace/27fb1af10869f7a4fb6aa174530854ba8447b34e";
+      inputs.dev-workspace = {
+        url = "github:aither64/dev-workspace/99c969292c844cd3c9c811f18d9bfe5752654967";
+        inputs.snajpagent.url = "github:vpsfreecz/snajpagent/a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc";
+      };
     };
   };
 
@@ -32,7 +35,9 @@
       providerFallbackConfig = import ./config/provider-fallback.nix;
       piModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-models.json);
       piProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-providers.json);
-      piWorker = vpsfree-dev-workspace.inputs.dev-workspace.packages.${system}.pi-worker;
+      runtime = vpsfree-dev-workspace.inputs.dev-workspace;
+      piWorker = runtime.packages.${system}.pi-worker;
+      managedSnajpagentRevision = "a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc";
       siteConfig = {
         kb = {
           cz = {
@@ -69,6 +74,8 @@
                 update-codex = "${workspaceSource}/skills/update-codex";
               };
             };
+            snajpagentPackage = runtime.packages.${system}.snajpagent;
+            snajpagentManagedSessionRevision = managedSnajpagentRevision;
           });
     in
     {
