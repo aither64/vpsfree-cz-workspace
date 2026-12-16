@@ -173,6 +173,57 @@ TCP 10022/10443/10122, state directories, and retained test resources.
 - Document which of `id` or `operationId` is valid for cancel, or accept both
   consistently with the exposed schema.
 
+## Review findings on the first recovery candidate
+
+The first published recovery candidate was reviewed as the exact
+`a6d1257d..4a404a35` range. Its configuration and workspace pins are
+`9646d33e` and `08e8d32d6`. Independent high-risk review found two readiness
+defects; do not roll out this candidate unchanged.
+
+### Blocking: missing-ID cancellation is not owner-scoped
+
+`portal/internal/monitoroperation/recovery.go:73-87` validates the caller as the
+lead of its own session, but the missing-record path at lines 107-136 writes an
+ID-only workspace-wide `.canceled` sidecar. Reservation readers in
+`store.go:386-389` and `observer_service.go:143-146` honor that sidecar without
+matching the prospective owner. A lead authorized for one session can therefore
+cancel a known or mistargeted ID before another session reserves it, durably
+fencing that other lead's delayed start.
+
+Bind a missing-ID cancellation to the validated stable session incarnation and
+exact lead scope. Under the existing ID lock, reservation may honor only a
+revocation whose owner matches the prospective operation. Keep storage or
+validation failures distinct from absence.
+
+Focused regression: create two leads in one workspace. A foreign missing-ID
+cancellation must not fence the intended lead's delayed native start; a
+same-owner cancellation must still fence it after reopening durable state.
+Exercise both native and direct-CI reservation readers.
+
+### Important: lost pre-journal Revive Retry response is not adopted
+
+The retry endpoint accepts the failed receipt and journal ID before a journal
+exists (`portal/internal/web/server.go:3983-3991,4004-4033,4072-4076`). The
+browser submits both identities in `portal/internal/web/static/app.js:5434-5441`,
+but its transport-failure path at lines 5442-5450 skips receipt adoption unless
+the previous failure already set `journalExpected`. The server can finish the
+retry while the still-archived page reports failure and never reloads.
+
+On transport failure, use the submitted receipt and journal identities to adopt
+the retry independently of the previous `journalExpected` flag. Preserve the
+existing unchanged-failure and changed-target handling.
+
+Focused regression: start from a failed pre-journal receipt, drop the accepted
+Retry response, and return the same journal as running then complete (or already
+complete). Assert one current-page reload, no extra retry, and no adoption of a
+different receipt or journal.
+
+The four candidate commits are otherwise logically reviewable, with no obsolete
+history, repeated dependency stream or migration. The retained focused Go,
+archive and browser logs passed, but exact revised-head checks, package checks,
+isolated native acceptance, composed-pin verification and safe rollback remain
+required after remediation.
+
 ## Acceptance test
 
 1. Inject a lost/timeout response after each submission phase.

@@ -70,9 +70,12 @@ still consumes the single watcher slot and prevents authoritative by-ID status
 or cancellation. The separate `2026-12-16-native-monitor-recovery` initiative
 rebased that recovery contract as `996e345b`; its pre-fix regression failed and
 five focused post-fix check groups passed. Follow-up commits `90499b5b` and
-`4a404a35` now repair repeat archival and revival navigation. Pinning, review
-and rollout remain before this session can use it. The source command remains
-unlaunched.
+`4a404a35` repair repeat archival and revival navigation. Configuration pin
+`9646d33e` and workspace pin `08e8d32d6` are published. Mandatory review found
+one Blocking cross-session absent-ID cancellation authorization flaw and one
+Important lost-response flaw in pre-journal Revive Retry recovery. Both owning
+fixes, focused verification and rollout remain before this session can use the
+repair. The source command remains unlaunched.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -825,9 +828,13 @@ draft PR procedure.
   by-ID status/cancel, pre-launch intent fencing and slot release as `996e345b`.
   The original regression failed before the change and focused Go checks passed
   afterward. Follow-up commits `90499b5b` and `4a404a35` repair repeat archival
-  and revival navigation. Pinning, independent review and rollout remain open.
-  No replacement or direct launch is permitted until that repair is deployed.
-  The separate full stock five-script/17-example acceptance
+  and revival navigation. Configuration pin `9646d33e` and workspace pin
+  `08e8d32d6` are published. Reviewer0's mandatory high-risk review of
+  `a6d1257d..4a404a35` found a Blocking owner-scope defect in absent-ID
+  cancellation and an Important lost-response defect in pre-journal Revive
+  Retry recovery. No replacement or direct launch is permitted until both
+  owning fixes, focused verification, affected-lane follow-up and rollout are
+  complete. The separate full stock five-script/17-example acceptance
   brief is recorded and remains conditional on a successful focused run.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before
