@@ -76,6 +76,15 @@ one Blocking cross-session absent-ID cancellation authorization flaw and one
 Important lost-response flaw in pre-journal Revive Retry recovery. Both owning
 fixes, focused verification and rollout remain before this session can use the
 repair. The source command remains unlaunched.
+The recovery owner folded the cancellation correction into `c9a0051d`, with
+repeat-archive `4eb7ea13` and revive-navigation `9dc522b1`; dependent pins
+`a1883465` and `5c90e89d3` select that head. Focused cancellation, host and
+native checks passed, but the browser correction is still absent. Architect0
+reproduced the exact pre-journal failure against `9dc522b1`: omitted or false
+`journalExpected` yielded zero status reads and no reload after a lost accepted
+Retry response, while true controls recovered. The branch, pins and rollout
+remain held. A browser-only patch and focused red/green evidence are delegated
+under the released design brief without modifying the recovery session.
 A clean unmodified full KVM run remains the acceptance check. Default
 integration remains a separate decision.
 
@@ -834,7 +843,13 @@ draft PR procedure.
   cancellation and an Important lost-response defect in pre-journal Revive
   Retry recovery. No replacement or direct launch is permitted until both
   owning fixes, focused verification, affected-lane follow-up and rollout are
-  complete. The separate full stock five-script/17-example acceptance
+  complete. The recovery owner folded the cancellation fix into `c9a0051d`
+  and repinned `9dc522b1` as `a1883465` and `5c90e89d3`; those heads remain
+  held because the Important browser defect is unchanged. Architect0's exact
+  mocked-browser control proved that omitted/false `journalExpected` performs
+  no status read and never reloads after the server has accepted the Retry.
+  A two-file private patch is now delegated under the released design brief.
+  The separate full stock five-script/17-example acceptance
   brief is recorded and remains conditional on a successful focused run.
 - The resumed source trace rules out the earlier autostart-drain boundary.
   The duplicate notice is routed through an external forced helper before

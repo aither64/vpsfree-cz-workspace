@@ -2238,3 +2238,54 @@ Record the final graph and any other exceptions at the exact reviewed
 heads. This inventory records design evidence. Implementation, review,
 CI and publication results belong in [state.md](state.md). No runtime
 installation, integration or deployment is included.
+
+## Monitor recovery dependency — Revive Retry after a lost response
+
+**Confirmed Important.** At read-only `dev-workspace` revision
+`9dc522b121c16903d6d42ccde3c704246579f80f`, the server allocates a journal
+ID before a journal exists. `journalExpected` records observed journal
+progress. A failed receipt can therefore retry with the same two IDs and
+the flag omitted. The server persists the attempt and starts work before
+sending HTTP 202 (`portal/internal/web/server.go` lines 3515–3529, 3729–3747,
+3983–4033 and 4072–4076, `operation_state_test.go` lines 1176–1246).
+`static/app.js` lines 5434–5450 skip status recovery on that old receipt.
+In the mocked browser, all four omitted/false cases below showed “Revive
+failed” with zero status reads even after active session details arrived.
+Both true controls reloaded once. The existing lost-response test drops
+the initial Revive reply and exercises Retry only with a normal reply.
+
+**Ready for lead allocation.** The D owner (`implementer2`) can prepare
+a two-file patch against that exact revision in a private source copy
+under this session's `evidence/`. Return the patch, digest and check results
+to the lead. Only the recovery branch owner incorporates it. Leave peer
+files and refs, this session's published D branch and all pins untouched.
+
+**Browser contract.** Limit edits to `portal/internal/web/static/app.js`
+and `portal/internal/web/read_cycle_browser_test.cjs`. In `retryRevive`,
+retain the nonempty `receiptId` and `journalId` actually submitted. On
+transport or response-body failure call `adoptLifecycleAfterRequestFailure`
+with both IDs regardless of the previous `journalExpected`. Preserve
+pre-submission errors, `target_changed` confirmation and refusal when an
+expected journal is missing. Require Revive and both matching IDs for
+new pre-journal adoption. Keep existing accepted-journal recovery rules
+for replacement receipts. Use the existing status read, receipt-bound
+polling and completion reload. No background work while idle, backend
+change, API change or migration is needed.
+
+**Focused acceptance.** Start with a matching failed receipt. Test both
+status sequences with `journalExpected` omitted and explicitly false. Cover
+a transport failure and an unreadable 202 body. Count two status GETs for
+running → complete and one for already complete. Require exactly one Retry
+POST with both IDs, one in-place reload, no resubmission and no redirect.
+For a foreign kind, different journal, missing or different receipt, or
+unchanged failed or paused receipt, assert no adoption, poll or navigation.
+Keep the true controls. Show the regression failing on the original and
+passing on the patch. From `portal/` with the flake's Node, run
+`node --check internal/web/static/app.js` and
+`node --test internal/web/read_cycle_browser_test.cjs`.
+
+**Hold.** Keep the recovery branch, dependent pins and rollout on hold
+until the owner implements and verifies the fix, supplies corrected history
+and matching pin revisions, and the affected lanes pass independent
+re-review. The separate cancellation finding and fenced K operation retain
+their own gates. This brief authorizes no runtime or lifecycle action.

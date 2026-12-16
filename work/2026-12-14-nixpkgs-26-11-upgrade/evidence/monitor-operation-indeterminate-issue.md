@@ -224,6 +224,32 @@ archive and browser logs passed, but exact revised-head checks, package checks,
 isolated native acceptance, composed-pin verification and safe rollback remain
 required after remediation.
 
+### Status of the first remediation
+
+The owner folded the missing-ID owner-scope correction into monitor commit
+`c9a0051d`, followed by repeat-archive `4eb7ea13` and revive-navigation
+`9dc522b1`. Configuration pin `a1883465` and workspace pin `5c90e89d3` select
+that exact runtime head. Focused cancellation, host and native checks passed.
+This resolves the Blocking finding for its tested scope, but it does not resolve
+the Important browser finding.
+
+At exact `9dc522b1`, `retryRevive` still gates
+`adoptLifecycleAfterRequestFailure` on the previous receipt's
+`journalExpected`. A read-only reproduction with the exact shipped browser code,
+fixture and packaged Node crossed omitted/false `journalExpected` with both a
+running-then-complete status and an already-complete status after an accepted
+Retry response became unreadable. All four cases made zero status reads, showed
+`Revive failed`, scheduled no poll and never reloaded. Matching true controls
+reloaded once. The existing browser test drops the initial Revive response, not
+the accepted Retry response in this state.
+
+The branch, dependent pins and rollout must remain held until the owner applies
+the browser-only correction, the focused regression passes, corrected pins are
+produced and the affected review lanes accept the result. No backend change is
+needed: recovery must use the exact nonempty receipt and journal IDs submitted by
+Retry, while retaining the existing kind/receipt/journal identity checks and
+`target_changed` behavior.
+
 ## Acceptance test
 
 1. Inject a lost/timeout response after each submission phase.
