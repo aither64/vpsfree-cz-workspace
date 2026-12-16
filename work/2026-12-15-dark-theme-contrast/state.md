@@ -1,5 +1,5 @@
 ---
-lifecycle: archived
+lifecycle: active
 ---
 
 # vpsAdmin PHP WebUI theme contrast
