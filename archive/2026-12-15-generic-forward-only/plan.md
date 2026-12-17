@@ -217,6 +217,11 @@ link. Preserve triggers, permissions, workflow logic, and action references.
 Verify that Nix resolves the new revision and exposes the commands each
 workflow uses. Keep product checks proportional to a dependency-only change.
 
+The five workflow pins advance across the change that skips behind-only
+candidates during guarded generation. Adopt that behavior from current
+confctl master and retain strict checking of the final lock in each
+workflow. The two fleet pins already have that behavior.
+
 Publish one focused commit per affected repository on the session feature
 branch. The updates have no schema or state migration and can be reverted
 independently. Default-branch integration and deployment require their own
