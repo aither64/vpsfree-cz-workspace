@@ -302,4 +302,233 @@ was verified with `nix-store --query --roots`. It protects the archive for
 the final OS source check and product verification. The first candidate
 root also remains for the prior diagnostic and recovery evidence.
 
+## GCC 16 plugin backport in Linux
+
+Package K moved the previously qualified OS-layer GCC 16 fix into the Linux
+source. The local dated topic is clean at
+`94fd94e70368d92109f5191be0ca9c37cbf208fd`, tree
+`fa2dab181a30c149c8f7a5961edaa55241e54a23`. Its only parent is the released
+NLM fix `94dbb72c4b3a0c0dff5062e710206b688087d0ad`, tree
+`55cbc2f6b84b872a82545a48f85d1d76489bddfe`. The complete range from peeled
+6.12.122 `d55bde4653692400e0cbb40c5400b295da34bf82` has 52 commits and zero
+merges. Its first 51 commits have the same object IDs and order as the released
+range. `Makefile` still reports 6.12.122 and the NLM repair and all other source
+paths retain their blobs and modes.
+
+The backport preserves Kees Cook's original author and date, subject, body
+and trailers from the local upstream object
+`905c559e51497b8bfdbb68df8be56d2f70f0de8e`. It adds the full upstream reference,
+a context note for 6.12's GCC >= 6 closing `#endif` and the downstream sign-off.
+The upstream code changes and the committed OS patch have identical added and
+removed lines. This generic compatibility backport changes only
+`scripts/gcc-plugins/gcc-common.h` with three added lines and one removed line.
+The mode is `100644` and the blob changes from
+`70c67061cc448b2f0fbdfd7e2961839ae4ea51e0` to
+`a2365b442487c40ea6dd3658d1cf65cfe454f59e`. The applied header matches the
+zero-fuzz result of OS staging `038600925b8137e9d94cc870d6f173da6deabc05`'s
+`os/packages/linux/kernel-specific/6.12.122/gcc-plugins-gcc16.patch`, blob
+`d16c216e9bad91cfb24848a069c7b9c6cc2b15bc`. The changed C++ casts are in the
+debug compatibility wrappers. The STACKLEAK passes, erasure, hardening and
+configuration remain as in the OS patch-backed construction.
+[Upstream commit](https://github.com/torvalds/linux/commit/905c559e51497b8bfdbb68df8be56d2f70f0de8e)
+
+### Effective source equivalence
+
+The rooted 94dbb72c canonical archive was rehashed to
+`sha256-oeFLtGS3Ay70IpatDNymgS4g7tetk6X8oEgx8oW7EXo=`. A streaming archive
+comparison matched all 86,747 Git paths, blob IDs and modes. In isolated
+scratch, the three old archive inputs received the exact bridge, GCC and
+seed patches in their old order. The three corresponding candidate Git blobs
+received only the same bridge and seed patches in order. The patches target
+disjoint files. The GCC hunk and seed patch applied with zero fuzz. The locked
+bridge patch had the same known fuzz 2 and offset 14 in both paths.
+
+| Effective path | Mode | Blob in both pipelines |
+| --- | --- | --- |
+| `net/bridge/br_private.h` | `100644` | `d9205cb9d82da3e2f267c6e2c5c418a1f83cebe9` |
+| `scripts/gcc-plugins/gcc-common.h` | `100644` | `a2365b442487c40ea6dd3658d1cf65cfe454f59e` |
+| `scripts/gen-randstruct-seed.sh` | `100755` | `7bb494dd2e18a077ab6c1938f0a1ef1c08d8f741` |
+
+Bridge patch SHA-256 is
+`53d467696157b4ca71535a3021d8b9d8db3fa765ea2f8db01fbf2e607e6032e5`
+from locked native nixpkgs `ff8c1669a92f2e940794464130164ea73ed8c9a6`.
+Seed patch SHA-256 is
+`cc19d1c516342cd8728b98538819067a6cd0e5d20460a75b85f1e1727812cb03`
+from the exact OS staging tree. After substituting those effective blobs,
+the complete 86,747-entry manifests compare byte for byte, SHA-256
+`10c2fca8255e7da039a0c2274e40c653833757deb9c7ed501e85ef4067bdf75a`.
+The prior exact-OS evaluation establishes the shared patch ordering in both
+kernel and configuration derivations. The OS successor will bind the actual
+new archive and recheck both modes.
+[Prior two-mode evaluation](artifacts/package-c1-gcc16-plugin/final-evaluation.json)
+
+### Quick checks and publication boundary
+
+Reads and Git operations used `GIT_NO_LAZY_FETCH=1` and
+`GIT_NO_REPLACE_OBJECTS=1`. The registered Linux worktree has only sample
+Git hooks and no configured hook override. The backport used normal commits
+with the upstream author and downstream sign-off. An intermediate local
+commit `3d59e4489394a41e8f127bc27eab3348baa70bc9` was amended only to format
+its provenance reference for `checkpatch.pl`. The tree is identical. Whole
+range and incremental `git diff --check`, conflict markers, file and mode
+checks, and ancestry passed. Plain kernel 6.12 `checkpatch.pl` reports the
+same six diagnostics for the exact upstream C++ template casts when run on
+both source diffs. The final commit passes with zero errors and warnings
+when only the confirmed `SPACING` and `COMPLEX_MACRO` false positives are
+suppressed. The one source-only commit has no state or schema migration.
+Earlier plugin compile/load evidence stays attributed to the equivalent patch
+and OS head. This package ran no new compile or product check.
+[Prior plugin evidence](artifacts/package-c1-gcc16-plugin/plugin-smoke-final.log)
+
+The lead published the dated topic over SSH. A fresh exact-ref read before
+prefetch returned the new candidate on `refs/heads/2026-12-14-vpsadminos-kernel-update`,
+`94dbb72c4b3a0c0dff5062e710206b688087d0ad` on `refs/heads/vpsadminos-6.12.122`,
+and no `refs/heads/vpsadminos-6.12.122-2`. The separately released archive
+step used `nix store prefetch-file --json --option download-attempts 1` on
+the canonical URL without unpacking. The first bounded attempt succeeded.
+`nix hash file --sri` independently matched the flat hash
+`sha256-u1n5xcc6x5IHmK2mqRtAPSVRdgVVSeX9NSUJExBm+r0=`. The store object is
+a 247,018,581-byte regular file with mode `0444` at
+`/nix/store/2yd4yr11jl591lhqphp8hjhnszqx5qxh-94fd94e70368d92109f5191be0ca9c37cbf208fd.tar.gz`.
+`nix-store --query --roots` confirmed the session link
+`gcroots/linux-source/linux-94fd94e70368d92109f5191be0ca9c37cbf208fd.tar.gz`.
+[Candidate archive](https://github.com/vpsfreecz/linux/archive/94fd94e70368d92109f5191be0ca9c37cbf208fd.tar.gz)
+
+A streaming comparison of the fetched archive matched the final Git commit's
+86,747 paths, blobs and modes. The bridge and seed from the table above were
+applied to the actual archived inputs. The result matched the complete old
+archive-plus-patches manifest, including the three effective mode and blob
+records above and manifest SHA-256
+`10c2fca8255e7da039a0c2274e40c653833757deb9c7ed501e85ef4067bdf75a`.
+The lead accepted this archive for the OS pin. Final Linux version publication
+follows joint review and product verification.
+[Archive evidence](artifacts/package-k-source-ownership/archive-tree.log)
+
+### Consuming OS source pin
+
+The local vpsAdminOS range is
+`038600925b8137e9d94cc870d6f173da6deabc05..08a124559f26e27a22cf866db7f16e82f297bb9e`.
+It consists of the original docs commit `da2d8055fd8520575a2e9d7a2ce19948cd24b33c`
+and the atomic catalog and checker commit `08a124559f26e27a22cf866db7f16e82f297bb9e`.
+The base, docs and final trees are `9f3dd5212948f1289b95c4dd9694f12f1983c59e`,
+`e3dd48ac57c22353f83e06f7a6b5a69b3416f744` and
+`4edcd1d19dfac44dc01e52ace096fc35e6eda5b3`. The one 6.12.122 build remains r1.
+Its source pins the dated Linux candidate above. The version-owned package
+patch and its marker were removed together. The catalog moved from `100644`
+blob `06dc8a7176ce32f190fe3d46e326a54494b8b7fd` to `100644` blob
+`a8622224088265e8568c01a8bdafc09eb3b2d7e8`.
+
+The checker replaces the spent migration with that exact forward comparison.
+It requires the original private patch and owner blobs and modes and their
+absence from the successor. The retired patch is removed only from this
+build's old protected paths. Other owners and surviving inputs retain normal
+immutability checks. The user confirmed that the exact replaced build was
+unused. No persisted-state or schema migration is required under that premise.
+
+The source-only package realization with all builders disabled returned the
+same rooted flat archive at the same URL with the same byte hash. The fixed
+output derivation is
+`/nix/store/hq04cz238122dccwggm5kl3dgvnr76ar-94fd94e70368d92109f5191be0ca9c37cbf208fd.tar.gz.drv`.
+The root lock and native v2 pin still select
+`ff8c1669a92f2e940794464130164ea73ed8c9a6`, tree
+`/nix/store/plv709pf2qpqbqbzs22ymisasyxryy4k-source`. Rehashing the actual tree
+returned `sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=`. The independent
+fresh unpack attempt hit its transfer limit. Expected-hash prefetch through the
+canonical URL resolved the already present exact tree.
+[Package archive derivation](artifacts/package-o-source-ownership/os-source-derivation.json)
+
+Normal Overcommit hooks, staged and committed comparisons against staging and
+the docs parent, whitespace, the 12 checker tests, the 35 offline retention
+tests, the selected kernel build plan and the ZFS package parity sentinel
+passed. The actual retained private package inventory loses only 6.12.122's
+owner. The known aggregate negative Nix fixture remains outside the focused
+checks. Product verification remains separate from the source ownership proof.
+[OS commit hooks](artifacts/package-o-source-ownership/os-commit.log)
+
+Exact-head metadata matched the stable default, version-only selection and
+explicit r1, with r2 rejected. Ordinary CI retained the corrected built-in
+kernel and both per-version outputs retained their expected alias and cache
+roles. The unstable selection and retained build definitions match staging.
+Both modes preserve the nonblank configuration requests, GCC 16.2.0, binutils
+2.46 and paired ZFS. The plain kernel, both final kernels and their config
+derivations apply bridge then seed. The former private patch is absent from
+those inputs and cache links. The JSON includes the exact config, dev, module,
+provider and toplevel paths. Its SHA-256 is
+`a517b0d2b3e9ec942185541abe4a17de12d122ce4d280fd9dff648a3e2488d26`.
+The new source path changes derivation identities. Generated and installed
+configurations, ABI and signed/guest runtime evidence are pending.
+[Exact OS evaluation](artifacts/package-o-source-ownership/final-evaluation.json)
+
+### OS refresh onto the staging lock update
+
+Staging advanced from `038600925b8137e9d94cc870d6f173da6deabc05` to its direct
+child `a3ddc6dd5cbebc868c5b5947a42d3067076c3a8c`. The sole baseline change
+updates the system, container-stable and unstable nixpkgs inputs in
+`flake.lock`. The refreshed candidate carries that exact lock blob
+`9a03eddb31b00f5f88cd9869513d4bf24e8c6276`.
+
+| Revision | Commit | Tree |
+| --- | --- | --- |
+| Prior staging | `038600925b8137e9d94cc870d6f173da6deabc05` | `9f3dd5212948f1289b95c4dd9694f12f1983c59e` |
+| Prior docs | `8e348bccb4434db18d7b4f0dd063c754d0f63e59` | `e1fe59e9df0fd762d6396b285515048d9e5b674b` |
+| Prior published O | `3ed15b672bd273de48bbf290c18cb7a09f334af7` | `444098f9ee088ade1be4d477ddbd8a4e6f1d9c1a` |
+| Refreshed staging | `a3ddc6dd5cbebc868c5b5947a42d3067076c3a8c` | `c2a79a63841db37913f6f003b0d3e2af62055c17` |
+| Refreshed docs | `8e8664f84a225901fed2570720fa068d9670b4ee` | `e8c5eb75b24215ebf8d466a6c40c3f9484028cae` |
+| Refreshed O | `076f9fd81b54a5b5c9106c84ac09d8ee8f36d4ae` | `aeb985873e0716aaa88c303ac9ec21861ae46166` |
+
+The docs patch, author metadata and message were replayed unchanged. The two
+candidate tips differ only in the inherited lock, 6.12.122 catalog, checker
+and checker fixture. The refreshed feature diff keeps the same two private
+patch-file deletions. The registered refresh branch is clean and its history
+is two commits without merges. The original local and remote topic and its
+verification evidence are preserved at `3ed15b67`.
+[Range comparison](artifacts/package-o-lock-refresh/range-diff.txt)
+
+The catalog's `100644` blob `fa137250d3ecb18ccb84669f8399dce478623977` keeps
+sole r1 and selects the root system edge `root.inputs.nixpkgs → nixpkgs_2`.
+It pins `58ac2f0e900fb9d4929b18f4e4c5864aeabeb978` with unpacked SRI
+`sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=`. Fresh canonical unpacked
+prefetch and an independent hash of the resolved flake input tree
+`/nix/store/pq1cfy9q5cwsa1k02jmvab13cqsv8pr1-source` returned that same SRI.
+The Linux `fetchurl` source-only check with all builders disabled returned
+the previously rooted archive and matched its URL and flat byte hash.
+[Root Nixpkgs prefetch](artifacts/package-o-lock-refresh/nixpkgs-prefetch.json)
+
+The checker permits only the exact staging `06dc8a71` catalog and old evaluated
+native pair to transition to `fa137250` and the refreshed evaluated pair. It
+keeps the original source, deletion, mode and normalized-field constraints and
+the narrow exception for the removed patch in that build's path set. Fixtures
+reject the obsolete destination, obsolete-to-new and reverse transitions and
+wrong, mixed or unchanged evaluated native pairs under the exact catalog blobs.
+Stage and committed comparisons passed against fresh staging and the docs
+parent. Normal hooks passed on both commits. All 12 checker and 35 offline
+retention tests passed. The retained private owner inventory loses only the
+retired package patch's owner. The 23 local documentation links and anchors
+and the affected lock lookup and source examples passed. The temporarily
+missing hook-shell inputs were restored from the configured cache and the
+bounded plan realized only the small shell environment.
+
+Exact-head evaluation passed for both ZFS modes, ordinary CI, version-only
+and explicit r1 selections, r2 rejection, retained build inventory and CI
+input roles. Both modes select the refreshed Nixpkgs source. Their effective
+GCC 16.2.0, binutils 2.46, kernel, config, module and ZFS derivations match the
+prior topic. The configuration requests match staging after removing blank
+lines. The plain, final and configuration paths apply the bridge and seed
+patches, and the CI roles contain no reference to the retired private patch.
+The focused kernel plan evaluated and the ZFS parity sentinel passed.
+
+| Evaluated CI output | Store path |
+| --- | --- |
+| Built-in ZFS | `/nix/store/hmz10hr408cs7mzdb6x4qpjis02knk9d-vpsadminos-system-vpsadminos-26.11.git.076f9fd` |
+| External ZFS | `/nix/store/z0sx8r4gc1h1fslp6irrwk7nck7c1jmc-vpsadminos-system-vpsadminos-26.11.git.076f9fd` |
+| Ordinary | `/nix/store/ii6q8yifb8rww7z0py8z1rpcfgzhy7jp-vpsadminos-system-vpsadminos-26.11.git.076f9fd` |
+
+The exact evaluation receipt SHA-256 is
+`1b13601ae8a7c4922d5a4945e6c6f755884c5c5cbfb7b209f6683f1396d56d95`.
+The prior review, signed outputs and runtime receipts remain bound to
+`3ed15b67`. Package V owns refreshed product comparisons.
+[Exact refresh evaluation](artifacts/package-o-lock-refresh/final-evaluation.json)
+
+[Development session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-14-vpsadminos-kernel-update/)
+
 [Development session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-14-vpsadminos-kernel-update/)

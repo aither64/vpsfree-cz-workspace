@@ -1,5 +1,150 @@
 # Final review packet for Linux 6.12.122 with NLM compatibility repair
 
+## Source ownership correction after the staging lock refresh
+
+See the [refresh brief](design.md#staging-lock-refresh-before-publication),
+[status](state.md), [implementation evidence](linux-replay.md) and
+[verification record](verification.md). The user authorized replacing the
+unused 6.12.122 build in its existing slot and merging the verified
+replacement into vpsAdminOS staging. Keep one selectable build, preserve
+the NLM fix and STACKLEAK, use the Nixpkgs revision that vpsAdminOS itself
+locks, and preserve the original published history and other build entries.
+
+The base for the worktree
+`worktrees/2026-12-14-vpsadminos-kernel-update/vpsadminos-lock-refresh` is
+`a3ddc6dd5cbebc868c5b5947a42d3067076c3a8c`. Its only difference from the
+original reviewed base `038600925` is the inherited `flake.lock` advance.
+The selected root revision is `58ac2f0e900fb9d4929b18f4e4c5864aeabeb978`,
+with NAR hash `sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=`.
+The kernel catalog's literal native Nixpkgs pin must match that root pair.
+The companion case uses OS packaging recipe v2 and the locked ZFS pair.
+
+Linux `d55bde4653692400e0cbb40c5400b295da34bf82..94fd94e70368d92109f5191be0ca9c37cbf208fd`
+retains the independent source review. The head tree is
+`fa2dab181a30c149c8f7a5961edaa55241e54a23`. The exact archive flat SRI is
+`sha256-u1n5xcc6x5IHmK2mqRtAPSVRdgVVSeX9NSUJExBm+r0=`. The new head is
+the original reviewed NLM stack plus one generic GCC 16 STACKLEAK backport.
+The old archive with bridge, GCC and seed patches and the new archive with
+bridge and seed patches produce the same contents and modes at all 86,747
+paths. The original Linux version ref remains at `94dbb72c`; publish
+`vpsadminos-6.12.122-2` after signed product verification.
+
+The final OS range is
+`a3ddc6dd5cbebc868c5b5947a42d3067076c3a8c..076f9fd81b54a5b5c9106c84ac09d8ee8f36d4ae`,
+base tree `c2a79a63841db37913f6f003b0d3e2af62055c17`, head tree
+`aeb985873e0716aaa88c303ac9ec21861ae46166`. Its two commits are:
+
+1. `8e8664f84a225901fed2570720fa068d9670b4ee` reproduces the original
+   reviewed documentation patch.
+2. `076f9fd81b54a5b5c9106c84ac09d8ee8f36d4ae` updates the catalog atomically
+   with the private patch deletion, exact one-way checker rule and negative
+   tests. The checked transition goes from catalog blob
+   `06dc8a7176ce32f190fe3d46e326a54494b8b7fd` to
+   `fa137250d3ecb18ccb84669f8399dce478623977` in the user-confirmed unused
+   slot. Its pin and tests change with the staging lock. The old topic's
+   destination is no longer accepted by this checker.
+
+The new tip differs from `3ed15b67` in only `flake.lock`, the 6.12.122
+catalog, the exact checker rule and its tests. The lock has no diff from
+`a3ddc6dd5`. There are no persisted-state migrations, multiple pins for
+this update, deployment or cross-project consumer changes. The published
+`3ed15b67` topic is a superseded, unmerged build with an earlier Nixpkgs
+root, retained for audit. Its full CI and native receipts keep their
+original provenance. The final signed outputs must match the new topic.
+
+The maintainers' kernel runbook `docs/os/kernel-updates.md` owns the native
+lock procedure, the boundary between upstream source fixes and legitimate
+OS build patches, and the later immutable source publication procedure.
+`skills/update-kernel/SKILL.md` routes authoring to it, and repository
+`AGENTS.md` points to the exact source publication rule. Preserve their
+documentation checks and rerun affected examples with the refreshed lock.
+
+The [quick evaluation receipt](artifacts/package-o-lock-refresh/final-evaluation.json)
+has SHA-256 `1b13601ae8a7c4922d5a4945e6c6f755884c5c5cbfb7b209f6683f1396d56d95`.
+The staged and committed checker passed against the new staging base and
+actual docs parent. The historical destination fails the new checker.
+Overcommit, Nixfmt, 12 checker tests, 35 offline retention tests, 23 docs
+links and anchors, root-source lookup and NAR equality, the focused build
+plan, both locked role evaluations and the ZFS parity sentinel passed.
+The native compiler, archive, kernel, config, module and ZFS build
+derivations match the old receipts, while the OS toplevels and retained
+Nixpkgs source path change. No kernel compilation or guest run was part
+of these quick checks. The verification owner confirmed both normal mode
+graphs and four fixture evaluations with builders and IFD disabled. The
+17 retained kernel, module, config, ZFS and tool roles have a 155-path
+local recursive graph matching the tested basis by path, NAR hash, size
+and references. All seven evaluated guest kernel and initrd paths and
+the fixture scripts match. Their systems and squashfs are new, and the
+pinned runner now starts with `1kqjr58h`. The expected first-push livepatch
+plan has three retained sets, 44 rows, zero affected rows and the same nine
+producer and target identities as current staging. Signed payloads, the
+actual discovery plan and guest boot identities still need verification.
+The [verification comparison](artifacts/package-v-076f9fd8/final-evaluation.json)
+has SHA-256 `2f7402df169fb811872c3c51191511942c706f354c45967303aea34e85017bdc`.
+
+This is high risk because the product is the OS host kernel and its ZFS ABI.
+Require the general, architecture and repetition, scope and proportionality,
+and risk and compatibility lanes from retained reviewer0 using the saved
+settings. The full committed range and quick verification must be available
+before assigning review and before new long verification begins.
+
+## Review packet for the 26.11 Nixpkgs correction
+
+See the [correction design](design.md#correction-after-integration--sole-612122-build-on-os-nixpkgs),
+[plan](plan.md), [status and quick results](state.md), and
+[verification plan](verification.md). The user wants the vpsAdminOS root
+system Nixpkgs pin for newly authored builds, and directed replacement of the
+original undeployed 6.12.122 construction. The final current catalog must
+enumerate 6.12.122 once, with built-in and external ZFS matrix rows.
+
+The vpsAdminOS worktree is `worktrees/2026-12-14-vpsadminos-kernel-update/vpsadminos`.
+The independently reviewed range was
+`a8d9592a713ed5a23a6330a79cf4991d75a76a43..f81916cf03a5316962d0d1f32b15446610378f4d`,
+base tree `0af696da1a6ae8e9ba60f6ca1eac42fc8e468708`, final tree
+`0e628d8dd2a681410d8e83680c155eaea596deff`. It contains:
+
+1. `4727cca7fe0a5cc0b61709c176c3ab9556477632`, the sole catalog replacement,
+   v2 recipe environment and policy, exact forward checker rule and tests, and
+   the nested recipe path in the existing advisory workflow.
+2. `f81916cf03a5316962d0d1f32b15446610378f4d`, the repeatable lock-pin procedure
+   in `docs/os/kernel-updates.md` and the routing/check in `skills/update-kernel/SKILL.md`.
+
+The first commit keeps the matched catalog, recipe and checker in one atomic
+transition. The second is independently meaningful authoring guidance. There
+are no obsolete intermediate pins, repeated update streams, or persisted-state
+migrations. The whole old Linux range remains the reviewed
+`d55bde4653692400e0cbb40c5400b295da34bf82..94dbb72c4b3a0c0dff5062e710206b688087d0ad`,
+tree `55cbc2f6b84b872a82545a48f85d1d76489bddfe`, published on the dated ref and
+`vpsadminos-6.12.122`. Kernel version, source archive and NLM fix, paired ZFS,
+OS lock and other build definitions retain their approved identities. The
+sole new recipe uses root Nixpkgs `ff8c1669a92f2e940794464130164ea73ed8c9a6`
+and the locked unpacked hash. The documented workflow keeps already-authored
+and restored builds immutable. The earlier signed and runtime results describe
+the previous, undeployed 6.12.122 construction. Only current-head build and
+runtime evidence can qualify this replacement.
+
+Quick gates passed: C1 Nixfmt, signed Overcommit and messages, exact staged
+and committed catalog checks, 12 checker cases, ZFS parity sentinel, offline
+evaluations for both modes and selected inputs, override and binding checks,
+build-1 alias and inventory checks, and a one-path workflow comparison.
+Authoring checks passed for the lock expression and rejection cases, prefetch
+and NAR equality, QEMU metadata, 11 shell examples, links, skill validation,
+MkDocs and hooks. The runbook owns the maintainer procedure in the existing
+kernel developer navigation and the skill links to it; this session owns the
+replacement rationale and run evidence. No rollout is in scope. Review risk
+is high because the native build toolchain, kernel/module ABI, and ZFS
+provider change; apply all four lanes with retained independent reviewer0.
+
+Reviewer0 found no Blocking or Important issues. The one Advisory was to reuse
+an existing compatible immutable recipe before adding a new one. The lead
+accepted the one-hunk clarification in the amended documentation commit
+`18d845fab51c746aa24f446d234ab29aca1e22bd`, tree
+`35eb3210542a1adc4d342030c9494f73d43aff6e`. This is the published candidate for
+exact-head builds and guest verification. Both commits remain in order, and C1
+is byte-identical to the reviewed commit.
+
+## Original kernel update review packet
+
 The request was “update vpsadminos stable kernel to 6.12.122. merge when
 verified.” The revised candidate selects 6.12.122 build 1, retains the
 6.12.121 rollback entry and every earlier catalog definition, and leaves
