@@ -19,6 +19,7 @@ in
 assert pkgs.lib.assertMsg (
   builtins.isString servingRevision
   && builtins.match "[0-9a-f]{40}" servingRevision != null
+  && servingRevision == "d51afa5e7a4ac167055d1ac5ba780c37f20c454e"
   && (servingSource.rev or null) == servingRevision
 ) "The portal serving source must match the selected Git revision.";
 assert pkgs.lib.assertMsg ((historyReaderSource.rev or null) == readerRevision)
