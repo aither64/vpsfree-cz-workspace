@@ -37,6 +37,9 @@
       piProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-providers.json);
       piDirectModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-direct-models.json);
       piDirectProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-direct-providers.json);
+      daybreakStartingPreset = pkgs.writeText "daybreak-starting-preset.json" (
+        ''{"schema":1,"model":"gpt-6-sol"}'' + "\n"
+      );
       runtime = vpsfree-dev-workspace.inputs.dev-workspace;
       piWorker = runtime.packages.${system}.pi-worker;
       managedSnajpagentRevision = "3fd5bbef2f160f4ef6cde9072206de9b4bc63056";
@@ -62,7 +65,7 @@
           vpsadminos = ./config/vpsadminos-devcluster.json;
         };
       };
-      package =
+      basePackage =
         (vpsfree-dev-workspace.lib.mkPackage {
           inherit pkgs siteConfig teamConfig;
           coordinationConfig = import ./config/coordination.nix;
@@ -85,6 +88,11 @@
             snajpagentNativeTeamGoalsRevision = managedSnajpagentRevision;
             snajpagentNativeDirectRevision = managedSnajpagentRevision;
           });
+      package = basePackage.overrideAttrs (previous: {
+        postInstall = previous.postInstall + ''
+          install -Dm444 ${daybreakStartingPreset} "$out/share/dev-workspace/daybreak-starting-preset.json"
+        '';
+      });
     in
     {
       packages.${system} = {
@@ -100,13 +108,22 @@
       };
       checks.${system} = {
         provider-fallback-composition =
-          pkgs.runCommand "workspace-provider-fallback-composition-tests" { } ''
-            expected=${pkgs.writeText "workspace-provider-fallback-expected.json" (builtins.toJSON providerFallbackConfig)}
-            actual=${package}/share/dev-workspace/provider-fallback.json
-            cmp "$expected" "$actual"
-            test "$(${pkgs.coreutils}/bin/stat -c %a "$actual")" = 444
-            touch "$out"
-          '';
+          pkgs.runCommand "workspace-provider-fallback-composition-tests" { }
+            ''
+              expected=${pkgs.writeText "workspace-provider-fallback-expected.json" (builtins.toJSON providerFallbackConfig)}
+              actual=${package}/share/dev-workspace/provider-fallback.json
+              cmp "$expected" "$actual"
+              test "$(${pkgs.coreutils}/bin/stat -c %a "$actual")" = 444
+              touch "$out"
+            '';
+        daybreak-starting-preset-composition =
+          pkgs.runCommand "workspace-daybreak-starting-preset-composition-tests" { }
+            ''
+              actual=${package}/share/dev-workspace/daybreak-starting-preset.json
+              cmp ${daybreakStartingPreset} "$actual"
+              test "$(${pkgs.coreutils}/bin/stat -c %a "$actual")" = 444
+              touch "$out"
+            '';
         pi-runtime-composition =
           pkgs.runCommand "workspace-pi-runtime-composition-tests"
             {
