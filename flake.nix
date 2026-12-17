@@ -6,7 +6,7 @@
     vpsfree-dev-workspace = {
       url = "github:vpsfreecz/dev-workspace/eabf68d87b6a5b966306577697df735627602094";
       inputs.dev-workspace = {
-        url = "github:aither64/dev-workspace/1bd7bac4788d7d67de6cbf38fada908e0b3b7201";
+        url = "github:aither64/dev-workspace/d9636654bfcc917fc894ed8a39a80357c51036cf";
         inputs.snajpagent.url = "github:aither64/snajpagent/2b177b849d910b9a2857a747448f402af13d73de";
       };
     };
