@@ -6,8 +6,8 @@
     vpsfree-dev-workspace = {
       url = "github:vpsfreecz/dev-workspace/eabf68d87b6a5b966306577697df735627602094";
       inputs.dev-workspace = {
-        url = "github:aither64/dev-workspace/45aae42358c0c0e4ac6110757d3ee3d2cc5e35b5";
-        inputs.snajpagent.url = "github:aither64/snajpagent/2b177b849d910b9a2857a747448f402af13d73de";
+        url = "github:aither64/dev-workspace/bfabb4118369d9ddaefbfcf8ecafed55a84e8da5";
+        inputs.snajpagent.url = "github:aither64/snajpagent/3fd5bbef2f160f4ef6cde9072206de9b4bc63056";
       };
     };
   };
@@ -35,9 +35,11 @@
       providerFallbackConfig = import ./config/provider-fallback.nix;
       piModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-models.json);
       piProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-providers.json);
+      piDirectModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-direct-models.json);
+      piDirectProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-direct-providers.json);
       runtime = vpsfree-dev-workspace.inputs.dev-workspace;
       piWorker = runtime.packages.${system}.pi-worker;
-      managedSnajpagentRevision = "2b177b849d910b9a2857a747448f402af13d73de";
+      managedSnajpagentRevision = "3fd5bbef2f160f4ef6cde9072206de9b4bc63056";
       siteConfig = {
         kb = {
           cz = {
@@ -68,7 +70,10 @@
           integrationConfig = import ./config/integration.nix;
         }).override
           (previous: {
-            inherit piModelConfig piProviderConfig providerFallbackConfig;
+            inherit piProviderConfig piDirectProviderConfig providerFallbackConfig;
+            piModelConfig = {
+              providers = piModelConfig.providers // piDirectModelConfig.providers;
+            };
             extensions = previous.extensions // {
               skills = previous.extensions.skills // {
                 update-codex = "${workspaceSource}/skills/update-codex";
@@ -77,6 +82,8 @@
             snajpagentPackage = runtime.packages.${system}.snajpagent;
             snajpagentManagedSessionRevision = managedSnajpagentRevision;
             snajpagentNativeTeamRevision = managedSnajpagentRevision;
+            snajpagentNativeTeamGoalsRevision = managedSnajpagentRevision;
+            snajpagentNativeDirectRevision = managedSnajpagentRevision;
           });
     in
     {
@@ -112,6 +119,12 @@
               cmp "$expectedProviders" ${package}/share/dev-workspace/pi-providers.json
               test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-models.json)" = 444
               test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-providers.json)" = 444
+              expectedDirectModels=${pkgs.writeText "workspace-pi-direct-models-expected.json" (builtins.toJSON piDirectModelConfig)}
+              expectedDirectProviders=${pkgs.writeText "workspace-pi-direct-providers-expected.json" (builtins.toJSON piDirectProviderConfig)}
+              cmp "$expectedDirectModels" ${package}/share/dev-workspace/pi-direct-models.json
+              cmp "$expectedDirectProviders" ${package}/share/dev-workspace/pi-direct-providers.json
+              test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-direct-models.json)" = 444
+              test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-direct-providers.json)" = 444
               ${package}/bin/workspace-portal pi-providers validate --package-root ${package}
               test -x ${package}/libexec/vpsfree-dev-workspace-migrate
               catalog=${package}/share/dev-workspace/extensions.json
