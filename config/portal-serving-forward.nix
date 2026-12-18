@@ -11,9 +11,9 @@
 let
   system = "x86_64-linux";
   pkgs = servingSource.inputs.nixpkgs.legacyPackages.${system};
-  servingRevision = "287bb496f08e00a629a74cc5ff0fe166b4ac0d5e";
-  readerRevision = "84b75f1f38b3da6f0d2172c58a992a6e0c2d34cb";
-  writerRevision = "818e80c62557afc49fe7a10dd914990f54c2e908";
+  servingRevision = "87ee3da424eda945c8fed197e4ecd5133f1bb2a6";
+  readerRevision = "1012e4d4d47657e1420882f27105b667c95d9ba7";
+  writerRevision = "f8710c27fc7670f363ef8105ebdccbb4d3d69639";
   servingFlake = import (servingSource.outPath + "/flake.nix");
   forward = servingFlake.outputs (servingSource.inputs // {
     self = servingSource;
