@@ -1,5 +1,7 @@
 {
   servingSource,
+  reconnectSource ? null,
+  reconnectHistoryReaderSource ? null,
   historyReaderSource,
   writerSource,
   runtimePackage,
@@ -12,22 +14,49 @@ let
   system = "x86_64-linux";
   pkgs = servingSource.inputs.nixpkgs.legacyPackages.${system};
   servingRevision = "87ee3da424eda945c8fed197e4ecd5133f1bb2a6";
+  reconnectRevision = "3ee66b7cce97af5cc4eb97f0361ebbe6e0688318";
+  reconnectReaderRevision = "1659bd8bf3a6b492b6c9c11b9af15ccc0406c997";
   readerRevision = "1012e4d4d47657e1420882f27105b667c95d9ba7";
   writerRevision = "f8710c27fc7670f363ef8105ebdccbb4d3d69639";
-  servingFlake = import (servingSource.outPath + "/flake.nix");
-  forward = servingFlake.outputs (servingSource.inputs // {
-    self = servingSource;
-    snajpagent = writerSource;
-  });
+  loadServing = source:
+    (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
+      self = source;
+      snajpagent = writerSource;
+    });
+  forward = loadServing servingSource;
   writerPackage = forward.packages.${system}.snajpagent;
-  readerPackage = import (servingSource.outPath + "/nix/snajpagent-package.nix") {
-    snajpagent = historyReaderSource;
-    inherit system;
-  };
+  makeReader = source: reader:
+    import (source.outPath + "/nix/snajpagent-package.nix") {
+      snajpagent = reader;
+      inherit system;
+    };
+  readerPackage = makeReader servingSource historyReaderSource;
+  reconnectReaderPackage = makeReader reconnectSource reconnectHistoryReaderSource;
   exactRevision = source: revision:
-    builtins.isString revision
+    builtins.isAttrs source
+    && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
+  makeServing = app: reader: revision: pairedPackage: app.lib.mkPackageWithSnajpagent writerPackage {
+    inherit pkgs teamConfig;
+    portalServing = {
+      inherit runtimePackage workspaceName workspaceRoot;
+      historyReader = {
+        package = reader;
+        inherit revision;
+      };
+      freshManagedNew = true;
+    } // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; };
+    snajpagentTerminalAttachRevision = writerRevision;
+    snajpagentCodexEnrollmentRevision = writerRevision;
+    snajpagentManagedNewRevision = writerRevision;
+    snajpagentGatewayTurnsRevision = writerRevision;
+    snajpagentManagedSessionRevision = writerRevision;
+    snajpagentNativeTeamRevision = writerRevision;
+    snajpagentNativeTeamGoalsRevision = writerRevision;
+    snajpagentNativeDirectRevision = writerRevision;
+  };
+  servingPackage = makeServing forward readerPackage readerRevision null;
 in
 assert pkgs.lib.assertMsg (exactRevision servingSource servingRevision)
   "The forward portal serving source must match the selected Git revision.";
@@ -38,24 +67,15 @@ assert pkgs.lib.assertMsg (exactRevision writerSource writerRevision)
 assert pkgs.lib.assertMsg (toString runtimePackage == runtimeRoot)
   "The forward serving declaration requires the original runtime output.";
 {
-  inherit readerPackage writerPackage;
-  servingPackage = forward.lib.mkPackageWithSnajpagent writerPackage {
-    inherit pkgs teamConfig;
-    portalServing = {
-      inherit runtimePackage workspaceName workspaceRoot;
-      historyReader = {
-        package = readerPackage;
-        revision = readerRevision;
-      };
-      freshManagedNew = true;
-    };
-    snajpagentTerminalAttachRevision = writerRevision;
-    snajpagentCodexEnrollmentRevision = writerRevision;
-    snajpagentManagedNewRevision = writerRevision;
-    snajpagentGatewayTurnsRevision = writerRevision;
-    snajpagentManagedSessionRevision = writerRevision;
-    snajpagentNativeTeamRevision = writerRevision;
-    snajpagentNativeTeamGoalsRevision = writerRevision;
-    snajpagentNativeDirectRevision = writerRevision;
-  };
+  inherit readerPackage writerPackage servingPackage;
 }
+// pkgs.lib.optionalAttrs (reconnectSource != null) (
+  assert pkgs.lib.assertMsg (exactRevision reconnectSource reconnectRevision)
+    "The reconnect portal must match the pinned serving-only source revision.";
+  assert pkgs.lib.assertMsg (exactRevision reconnectHistoryReaderSource reconnectReaderRevision)
+    "The reconnect portal requires the exact qualified passive display reader.";
+  {
+    inherit reconnectReaderPackage;
+    reconnectPackage = makeServing (loadServing reconnectSource) reconnectReaderPackage reconnectReaderRevision servingPackage;
+  }
+)
