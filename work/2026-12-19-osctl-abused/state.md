@@ -21,9 +21,9 @@ room for assignments and reports. Session remains on `codex-lb`.
 
 | Package | Owner | Status / next evidence |
 | --- | --- | --- |
-| Design and verification brief | `architect0` | Accepted A-FINAL-1; exact Git blob `60899b9e119b341709e0239a54736b6ae6d1c756` |
+| Design and verification brief | `architect0` | Accepted A-FINAL-1 plus A-BIND-1; amending baseline ownership and regression scope per user correction |
 | P1 Top and libosctl | `implementer0` | Committed; accepted quick-check milestone only; actual P2/P3 joined verification and final review pending |
-| P2 daemon and Prague profile | `implementer1` | Released; own OS packaging and site worktree; join P1 fixture and P3 RPC; report hook/toolchain results |
+| P2 daemon and upstream defaults | `implementer1` | Keep compatible OS work; node24-only site patch superseded and stopped; corrected upstream policy and regression evidence pending |
 | P3 osctld, routing and recovery | `implementer2` | Released, including P3/P4 socket strand; wire/identity fixture available; ACK implementation gate default-off |
 | P4 vpsAdmin relay/backend | `implementer3` | Fully released after A-P4-1; clean export path and durable receipt checks pending |
 | P5 PHP/React/SDKs | `implementer4` | UI work released against schema fixtures; SDK generation waits for clean real P4 export; no release or publish |
@@ -45,8 +45,9 @@ Exact independently verified remote default bases and feature branches are in
 `portal.yml`. All feature checkouts were initially clean. The vpsadminos
 feature branch now contains P1 `3d58f8ff02b334350ab910142fd29af1014e1bba`
 (tree `811ff43df6dec1003bbd3af89c07ec585ab76891`). The site branch contains
-P2 `13d9646ea29f7d565c845fb6c5b5c315b5dcd146` (tree
-`ed9617c33163287a9fbf705dbf53cdbc504fd495`); remaining heads pending.
+superseded P2 `13d9646ea29f7d565c845fb6c5b5c315b5dcd146` (tree
+`ed9617c33163287a9fbf705dbf53cdbc504fd495`), retained as evidence, not a
+review candidate. The intended site diff is empty. Remaining heads pending.
 No application or tracking pushes.
 
 ## Commands run and results
@@ -74,8 +75,8 @@ No application or tracking pushes.
   check. Shared index empty and 37 peer/shared files unchanged per owner.
 - Preliminary P2: 192 daemon examples including P1 fixture replay and child
   fallback; isolated runit compatibility rehearsal passed (not VM switch).
-  The disabled site preset passed normal pinned hooks and exact diff check;
-  no input pin change or confctl node build yet.
+  The disabled site preset passed pinned hooks but was superseded by the user
+  correction. No site build, input pin change or deployment.
   P3: 36 focused examples and positive paired veth read in disposable
   namespaces; not a live routed action or integrated lifecycle proof.
   Preliminary P4: 10 agent, 3 migration and 4 supervisor persistence examples
@@ -83,9 +84,15 @@ No application or tracking pushes.
 
 ## Risks and open questions
 
-Prague qualification depends on real positive independent path health and
-attribution; no evidence means observation-only, not production eligibility or
-proven mitigation. Maintain historical non-continuity and no production claim.
+User correction: the default values belong in upstream vpsAdminOS; node24 is
+the regression case, not the rollout target. One default covers qualified VPS
+hosts across the cluster without node-specific opt-in. Positive independent
+path health and attribution remain mandatory; missing evidence means no action.
+The historical data establishes neither continuity nor production mitigation.
+The pinned Czech/English mail templates append the incident codename to the
+existing article links. Both published pages have `#oomd`, not
+`#network_pressure`; prepare bilingual local candidates and keep the new mail
+link suppressed pending live anchors. No remote KB writes.
 The host root trust boundary and default-off ACK wiring are settled (A-ACK-1).
 Enabling ACK needs joined proof of authenticated publisher both ways, exact
 durable receipt and tombstone behavior. A-BIND-1 has settled P3/P4 managed-unbound

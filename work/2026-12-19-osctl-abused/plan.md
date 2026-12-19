@@ -14,29 +14,35 @@ contracts and package release boundaries.
 
 ## Affected repositories
 
-- `vpsadminos`: libosctl/Top, daemon and compatibility aliases, osctld and CLI,
-  tests, metrics and recovery documentation.
-- `vpsfree-cz-configuration`: Prague profile, policy exclusions, evidence
-  gates and operations documentation. No production configuration activation.
+- `vpsadminos`: libosctl/Top, daemon, common node-independent network defaults,
+  compatibility aliases, osctld and CLI, tests, metrics and recovery docs.
+- `vpsfree-cz-configuration`: no intended feature diff. Existing fleet settings
+  may be checked read-only for overrides; no pins or configuration activation.
 - `vpsadmin`: node relay, supervisor, incident and status storage, HaveAPI,
   schema export and PHP views. Confirm any external localization dependency.
 - `vpsadmin-go-client`, `vpsadmin-rust-client`,
   `vpsadmin-typescript-client`, `vpsadmin-webui`: compatible consumers and
-  React views. Assess KB contract and capture impact; no KB publication.
+  React views. Assess KB contract and capture impact.
+- Prepare Czech and English candidate sections in the existing incident KB
+  pages. Preserve `#oomd`; target `#network_pressure` only once verified on
+  both published pages. No remote staging or publication in this initiative.
 
 ## Approach
 
 Use the separate snajpagent `codex-lb` full team. The architect verifies the
 current contracts and records the design/verification brief before package
 implementation. Five lanes own, respectively, Top/libosctl; the daemon and
-site profile; osctld/routing; backend/relay; clients/WebUIs. Sequence shared
+OS defaults; osctld/routing; backend/relay; clients/WebUIs. Sequence shared
 source, fixture and Git index changes; assess package evidence at exact heads.
 
 ## Decisions
 
 - Preserve existing memory behavior and RTNL safeguards, supervise one Top
   child, and keep network collection bounded and asynchronous inside Top.
-- Implement the pinned Prague gates without tenant exceptions. Historical
+- Use one upstream vpsAdminOS default for applicable VPS hosts. The node24
+  incident is a regression case, not a deployment target or allowlist.
+  Use the design's evidence gates without tenant exceptions; consider stricter
+  values only with evidence the qualifying regression still passes. Historical
   averages validate screening, not five-second continuity or mitigation.
 - Intervene only on one verified interface and path. Inbound auto-enforcement
   requires exclusive owned routes, upstream proof, relief for neighbors and
@@ -53,9 +59,9 @@ source, fixture and Git index changes; assess package evidence at exact heads.
 ## Compatibility and deployment
 
 Use additive schema/status and mixed-version fallback. Sequence compatible
-readers and the supervisor before the relay, then OS components in observation
-mode. Keep enforcement separately gated per direction and disabled by default;
-document independent relief/route prerequisites and rollback. Rollback drains
+readers and the supervisor before the relay. The OS baseline must cover the
+qualified regression without a host-specific override; unqualified paths must
+not act. Document independent relief/route prerequisites and rollback. Rollback drains
 temporary holds and pending reports and preserves durable blocks and memory
 protection; refuse unsafe downgrade. Do not merge any default branch, deploy,
 intervene in live traffic, or publish KB changes.
@@ -63,7 +69,7 @@ intervene in live traffic, or publish KB changes.
 ## Documentation
 
 Keep supported contracts with component docs, operational procedures with OS
-and site docs, and bilingual owner status/help with the existing UI and KB
+docs, and bilingual owner status/help with the existing UI and KB
 workflow. Keep exact revisions, check outcomes and rollout evidence here.
 
 ## Testing plan
