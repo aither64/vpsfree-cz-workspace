@@ -5,6 +5,8 @@
   freshSource ? null,
   freshHistoryReaderSource ? null,
   freshWriterSource ? null,
+  viewerSource ? null,
+  viewerHistoryReaderSource ? null,
   historyReaderSource,
   writerSource,
   runtimePackage,
@@ -24,6 +26,8 @@ let
   freshRevision = "026e483159929e8c11ef8a1874e485a7b36a6d23";
   freshReaderRevision = "44faad01c1de2606bb5bccfb3d1af312ad897221";
   freshWriterRevision = "80ab8c2930d75b7ae40be18dd1e0aeaf15aa491e";
+  viewerRevision = "e5ef3387829c7b681ea4673a754ebb844b17e23f";
+  viewerReaderRevision = "31065cdb6929e100f8fedbf3d6314bf77723030a";
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
@@ -43,7 +47,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, pairedPackage ? null, useOwnWriter ? false }:
+  makeServing = { app, writer, writerRev, reader, readerRev, pairedPackage ? null, primaryPackage ? null, useOwnWriter ? false }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -54,6 +58,7 @@ let
         };
         freshManagedNew = true;
       } // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
+        // pkgs.lib.optionalAttrs (primaryPackage != null) { inherit primaryPackage; }
         // pkgs.lib.optionalAttrs useOwnWriter { useOwnWriter = true; };
       snajpagentTerminalAttachRevision = writerRev;
       snajpagentCodexEnrollmentRevision = writerRev;
@@ -80,6 +85,8 @@ assert pkgs.lib.assertMsg (exactRevision writerSource writerRevision)
   "The forward writer requires the exact qualified Git revision.";
 assert pkgs.lib.assertMsg (toString runtimePackage == runtimeRoot)
   "The forward serving declaration requires the original runtime output.";
+assert pkgs.lib.assertMsg (viewerSource == null || freshSource != null)
+  "The viewer requires the existing fresh primary package.";
 {
   inherit readerPackage writerPackage servingPackage;
 }
@@ -105,15 +112,6 @@ assert pkgs.lib.assertMsg (toString runtimePackage == runtimeRoot)
     fresh = loadServing freshSource freshWriterSource;
     freshWriterPackage = fresh.packages.${system}.snajpagent;
     freshReaderPackage = makeReader freshSource freshHistoryReaderSource;
-  in
-  assert pkgs.lib.assertMsg (exactRevision freshSource freshRevision)
-    "The fresh portal must match the pinned own-writer serving source revision.";
-  assert pkgs.lib.assertMsg (exactRevision freshHistoryReaderSource freshReaderRevision)
-    "The fresh portal requires the exact qualified forward strict and display reader.";
-  assert pkgs.lib.assertMsg (exactRevision freshWriterSource freshWriterRevision)
-    "The fresh portal requires the exact qualified corrected writer.";
-  {
-    inherit freshReaderPackage freshWriterPackage;
     freshPackage = makeServing {
       app = fresh;
       writer = freshWriterPackage;
@@ -123,5 +121,31 @@ assert pkgs.lib.assertMsg (toString runtimePackage == runtimeRoot)
       pairedPackage = servingPackage;
       useOwnWriter = true;
     };
-  }
+    viewerReaderPackage = makeReader freshSource viewerHistoryReaderSource;
+  in
+  assert pkgs.lib.assertMsg (exactRevision freshSource freshRevision)
+    "The fresh portal must match the pinned own-writer serving source revision.";
+  assert pkgs.lib.assertMsg (exactRevision freshHistoryReaderSource freshReaderRevision)
+    "The fresh portal requires the exact qualified forward strict and display reader.";
+  assert pkgs.lib.assertMsg (exactRevision freshWriterSource freshWriterRevision)
+    "The fresh portal requires the exact qualified corrected writer.";
+  { inherit freshPackage freshReaderPackage freshWriterPackage; }
+  // pkgs.lib.optionalAttrs (viewerSource != null) (
+    assert pkgs.lib.assertMsg (exactRevision viewerSource viewerRevision)
+      "The viewer must match the pinned serving source revision.";
+    assert pkgs.lib.assertMsg (exactRevision viewerHistoryReaderSource viewerReaderRevision)
+      "The viewer requires the exact qualified passive history reader.";
+    {
+      inherit viewerReaderPackage;
+      viewerPackage = makeServing {
+        app = loadServing viewerSource freshWriterSource;
+        writer = freshWriterPackage;
+        writerRev = freshWriterRevision;
+        reader = viewerReaderPackage;
+        readerRev = viewerReaderRevision;
+        pairedPackage = servingPackage;
+        primaryPackage = freshPackage;
+      };
+    }
+  )
 )
