@@ -8,12 +8,14 @@ Session: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-19-stable
 
 ## Current gate
 
-The canonical archive GET was rate-limited at 21:09:39 UTC and again after
-cooldown at 21:15:04 UTC on December 19, 2026 (HTTP 429, zero archive bytes,
-no `Retry-After` header). [OS evidence](os-review.md) records the exact source
-and requests. No catalog edit or OS commit. No substitute archive or alternate
-egress. Review the external gate after 22:15:04 UTC, a conservative cooldown,
-not a server ETA; only one normal retry if still appropriate. Runtime monitor shell rejects the native caller binding;
+The canonical archive GET was rate-limited even after a five-minute and a
+one-hour cooldown. Latest response: 22:17:11 UTC on December 19, 2026,
+HTTP 429, zero archive bytes and no `Retry-After` header (GitHub request
+`8B48:298268:3EA35F:4BCFB8:6B27024E`); see [OS evidence](os-review.md).
+No catalog edit or OS commit. No substitute archive or alternate egress, and
+no further retries scheduled. Resume when the normal canonical download is
+available, then verify actual source bytes and continue the gated OS update.
+Runtime monitor shell rejects the native caller binding;
 if no native `monitor_operation` is exposed, use single active-lead exact-attempt
 observation for CI, with no duplicate watcher or assumed idle delivery.
 
