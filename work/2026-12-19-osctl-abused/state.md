@@ -21,9 +21,9 @@ room for assignments and reports. Session remains on `codex-lb`.
 
 | Package | Owner | Status / next evidence |
 | --- | --- | --- |
-| Design and verification brief | `architect0` | Accepted A-FINAL-1 plus A-BIND-1; amending baseline ownership and regression scope per user correction |
+| Design and verification brief | `architect0` | A-FINAL-1, A-BIND-1 and upstream baseline A-BASE-1 accepted; A-BASE-1 design blob `722629596b69b1c5a93c08d4618442271862ca7a` |
 | P1 Top and libosctl | `implementer0` | Committed; accepted quick-check milestone only; actual P2/P3 joined verification and final review pending |
-| P2 daemon and upstream defaults | `implementer1` | Keep compatible OS work; node24-only site patch superseded and stopped; corrected upstream policy and regression evidence pending |
+| P2 daemon and upstream defaults | `implementer1` | A-BASE-1 released; upstream baseline and regression evidence pending; node24-only site patch undone |
 | P3 osctld, routing and recovery | `implementer2` | Released, including P3/P4 socket strand; wire/identity fixture available; ACK implementation gate default-off |
 | P4 vpsAdmin relay/backend | `implementer3` | Fully released after A-P4-1; clean export path and durable receipt checks pending |
 | P5 PHP/React/SDKs | `implementer4` | UI work released against schema fixtures; SDK generation waits for clean real P4 export; no release or publish |
@@ -96,8 +96,10 @@ The pinned Czech/English mail templates append the incident codename to the
 existing article links. Both published pages have `#oomd`, not
 `#network_pressure`. Complete local candidates in `.cache/incident-kb/` add
 only the new section; removing that section yields the exact original bytes.
-Verify renderer and final incident behavior, and keep the new mail link
-suppressed pending both live anchors. No remote KB writes.
+P4 reported eight passing synthetic renders with the pinned template: both
+languages and formats preserve the OOM link and omit the unpublished network
+link. Verify final P4 behavior and both live anchors before enabling the link.
+No remote KB writes.
 The host root trust boundary and default-off ACK wiring are settled (A-ACK-1).
 Enabling ACK needs joined proof of authenticated publisher both ways, exact
 durable receipt and tombstone behavior. A-BIND-1 has settled P3/P4 managed-unbound

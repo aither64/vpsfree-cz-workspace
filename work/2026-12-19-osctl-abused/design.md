@@ -3,9 +3,10 @@
 Session `2026-12-19-osctl-abused`. Requirements: workspace commit
 `5792804c06c166154831f925b83771f10ebf60c0:work/2026-12-18-vps-network-pressure/design.md`
 (blob `fe1a46aba1b121be242d1120310598f017d8073b`, read through line 602),
-plus the user's scope in [plan.md](plan.md). This is a new implementation;
-that brief and session stay read-only. This document fixes cross-package
-contracts, not evidence that the implementation, Prague paths or rollout work.
+plus the user's scope in [plan.md](plan.md). The user's correction (A-BASE-1)
+supersedes the pinned brief's site preset and disabled detector default:
+one upstream baseline, node24 as regression evidence only. The prior session
+stays read-only. This is a contract, not evidence of working deployment paths.
 No deployment, live intervention, production traffic tests, default-branch
 integration, KB publication or router writes. Only synthetic measurements and
 bounded benign traffic inside isolated tests. No payloads or intent attribution.
@@ -21,7 +22,7 @@ peer: remain memory-only, observation-only, unknown or pending as appropriate.
 | Package / owner | Exclusive files and dependencies |
 |---|---|
 | P1 / implementer0 | vpsadminos `libosctl/.../netif_stats.rb`, `osctl/.../cli/top/**`, Top stanza in `cli/app.rb`, Top man page section, `osctld/.../commands/net_interface/list.rb`, corresponding specs and network stream reference. Uses P3 snapshot interface below; missing support never eligible. |
-| P2 / implementer1 | vpsadminos oomd → abused, aliases, packaging, service modules, metrics, detector and replay, site profile in vpsfree-cz-configuration. Consumes P1 stream, P3 controls. |
+| P2 / implementer1 | vpsadminos oomd → abused, aliases, packaging, service modules, upstream baseline, metrics, detector and replay. Consumes P1 stream, P3 controls. No site feature diff. |
 | P3 / implementer2 | vpsadminos osctld identity storage and lifecycle (not list.rb), routing and action guards, journal, operator osctl CLI, isolated OS tests. Supplies P1 snapshot and P2/P4 local controls. |
 | P4 / implementer3 | vpsadmin libnodectld/nodectld, supervisor, core API/DB, mail and schema export, backend tests. Consumes P3 journal. |
 | P5 / implementer4 | vpsadmin `webui/**`, Go/Rust/TypeScript SDK repositories and vpsadmin-webui, KB assessment/candidates, compatibility tests. Regeneration waits for P4 export; integration waits for published TS prerequisite. |
@@ -48,7 +49,7 @@ index, type, veth, etc., **not** enable or a stable owner/run/link tuple.
 `Veth#save` has host_link name/ifindex/IFB/boot/taint, not an incarnation ID.
 
 **Negotiation.** Add only `osctl -j ct top --rate 5 --no-zfs --no-iostat
---no-processes --network-detail teng0,teng1` (rate follows site). `--network-detail`
+--no-processes --network-detail eth0,eth1` (example names only). `--network-detail`
 is a single flag with comma-separated unique physical Linux names (1–15 ASCII
 bytes, letters/digits/underscore/dot/hyphen, not `.` or `..`, no slash, whitespace
 or option prefix; bound to 16). Require JSON, netif on, ZFS/iostat/processes off.
@@ -124,8 +125,8 @@ health from guest quiet. Read actual qdisc backlog in the bounded worker where
 supported. Carrier/error, counter availability and queue/health semantics require
 profile qualification. Provide a bounded, typed input for independent path health
 and passive per-path forwarding counters where needed. Read inside Top's same
-job; no second counter loop. P1 owns reader and proof of coverage, P2 owns site
-selection and provisioning. Require exact path/generation join, complete upstream
+job; no second counter loop. P1 owns reader and proof of coverage, P2 consumes
+only supported sources. Require exact path/generation join, complete upstream
 and unknown population, offload visibility, local exclusion and, for TX, exclusion
 of pure responses/ACKs. No packets, addresses or filtering verdicts. Absent or
 unproved source: null health, empty forwarding with `coverage.forwarding:false`;
@@ -174,7 +175,7 @@ at normal cadence. Post-review join the real P2 child and P3 snapshot in isolate
 OS tests; failure never permits action or prevents memory-only fallback. Rollback
 stops detail consumer first; the old list and Top need no migration.
 
-## P2 — service, memory continuity and Prague profile (settled)
+## P2 — service, memory continuity and upstream baseline
 
 **Migration.** The current OS module runs a single runit `osctl-oomd` service
 waiting for osctld. The site `cluster/cz.vpsfree/nodes/common/all.nix` sets
@@ -193,7 +194,7 @@ package references, runit, migration docs and service tests, not just aliases
 in source. Keep P3's always-on recovery independent of this service.
 
 One long-lived CtTop at configured interval (5 s default). Negotiate P1's exact
-profile when either direction enabled; otherwise use current `--no-netif` args.
+profile for a known bounded path set; otherwise use current `--no-netif` args.
 Old Top rejecting flag or wrong header: diagnose, reap, use verified memory-only
 profile, inhibit network until compatible. Incompatible osctld never use ordinary
 set/restart as fallback. Keep `Controller#valid_header?` epoch/sequence, clocks,
@@ -211,21 +212,29 @@ prioritize memory, invalidate queued network evidence on OOM stop/restart,
 re-check after waiting and reconcile by ID. Never hold a shared queue slot or
 controller lock across route I/O, publication, journal flush or asynchronous RPC.
 
-**Configuration.** `settings.network` disabled by default, `rx` and `tx` each
-`off|observe|enforce`; non-enforcing modes never mutate. A typed, selectable
-Prague preset with the following configurable values must be wired to real
-selection, guards, status and recovery, not hardcoded test/tenant paths. In
-`vpsfree-cz-configuration` `origin/master` `24d5ab39dad1cfc6e078285010e3bc639f3e7d93`,
-`cluster/cz.vpsfree/nodes/prg/node24/module.nix` configures **teng0 and teng1**
-and v4/v6 BGP neighbors. Keep both, count each physical path once, never total
-parent/VLAN, bond/slave, IFB/veth, or combine uplinks. Keep site activation off;
-use an opt-in module/profile with an explicit compatibility guard for old OS.
-No deployment, channel bump, router mutation or inferred route certification.
-Check `configs/vpsadmin/api/incident_escalation.rb` (currently explicit OOMd
-selector) and preserve memory exclusions. P2 provides settings to P3 independent
-of abused being alive (same rendered, trusted policy revision); P3 owns osctld
-implementation and osctld-specific module. Never let a sample choose commands,
-paths, exclusion overrides, duration, route whitelist or attestation.
+**A-BASE-1 — upstream selection.** P2 owns the typed default in vpsAdminOS
+(`os/modules/osctl/{osctl-oomd,network-pressure-options}.nix`, packaged daemon
+policy and supervisor). With the service enabled under either name, no network
+override and normal 5 s cadence, render **`rx:"qualified", tx:"off",
+sink:"managed", uplinks:[], route_profiles:{}, eligible:[], exempt:[],
+interval_s:5, max_age_s:5, max_detection_latency_s:17`** plus v1 values below.
+Use the same baseline on every applicable VPS host. No enabling a service
+that was off, per-node switch, interface/tenant defaults, site module, pin or
+deployment. At site base `24d5ab39dad1cfc6e078285010e3bc639f3e7d93` the common
+legacy service settings above supply no network override. Site net diff zero.
+
+`qualified` is a distinct, enforcing **severe inbound packets only** selector.
+Both validators and Nix apply enforcement cadence/age checks. Only valid on RX
+with TX off, managed sink and empty static uplinks, profiles and eligible list.
+No numerical tightening: the historical averages do not justify it. Use the
+severe thresholds, duration, dominance and guards below; no ordinary fallback.
+Explicit static `off|observe|enforce` keep their rules (active needs named
+uplinks; empty eligible denies all), explicit null disables. Never interpret
+empty lists as wildcards. Unsupported legacy cadence without override remains
+memory-only; do not reject the old service or alter its interval. Old direct
+configs without a matching applied osctld policy cannot authorize anything.
+Preserve memory exclusions and incident semantics. P3 retains policy independent
+of daemon liveness. No sample chooses commands, overrides, timers or authority.
 
 **P2 ↔ P3 settings v1 (A-P23-3).** P2 renders the same parsed object under
 `osctl.abused.settings.network` and `osctld.settings.network_pressure` using
@@ -250,14 +259,71 @@ thresholds:{drops_per_second:10000, packets_per_second:50000, bits_per_second:80
  qualifying_deltas:2, relief_drops_per_second:1000}
 ```
 
-Exact match only, exempt wins. P3 owns `route_profiles` entries and checks
+Exact match only, exempt wins. P3 owns static `route_profiles` entries and checks
 exclusive ingress against actual qualification and current live state, not a
 configuration assertion. Aggregate `netif_hold_status(version:1)` adds
-`uplink_capabilities` keyed by configured name, values `{uplink_ifindex,
+`uplink_capabilities` keyed by exact physical name, values `{uplink_ifindex,
 exclusive_ingress,checked_monotonic_ns,expires_monotonic_ns}`. Require
 `ready:true,inhibited:false`, matching revision/name/ifindex and currently
 valid interval. P2 requires `exclusive_ingress:true` for RX. P3 rechecks at
 mutation. Absent, false, stale, malformed or wrong identity never qualifies.
+
+**A-BASE-1 — qualified runtime join (P3 → P2).** Keep the digest over the
+rendered object alone. P3 supplies runtime evidence independently on the same
+root management socket. No new Top selector, P4 grant fields or event shape.
+
+1. P3 implements the measured BIRD/routed profile reader and live verifier
+   under `osctld/.../net_interface/` (routing requirements below). Use the
+   operator-installed measurement record, not another settings file: fixed
+   `netif-hold-qualification.json` in `RunState::OSCTLD_CONFIG_DIR` under `/run`.
+   Install atomically for this boot only (root:root 0600, regular single-link,
+   no symlinks, strict JSON ≤1 MiB); never synthesize or reuse across boots.
+   P3 owns and documents this private v1 format and repeatable collection from
+   isolated forwarding/withdrawal and restoration measurements and authoritative
+   workload inventory. Match boot, validity interval, actual hardware, driver,
+   counter semantics, peer/path set, routing/guard revision and prefixes; no arbitrary
+   helpers, `enabled` flags, hardcoded attestations or inferred safe routes.
+   The same procedure covers all hosts; evidence is specific to what was
+   measured, not a bespoke host policy. No such production proof is assumed.
+2. Derive positives from **both** the measured, explicitly tenant-only route
+   scope with current operator classification/exclusions **and** local durable
+   A-BIND-1 grants (`admit` and `admin_enabled`, current revision, no fence).
+   Join each to the exact live running routed interface and entire exclusively
+   owned prefix set. Require current inventory tied to that entitlement; a
+   range match, binding, absence of exemptions or link state alone never
+   suffices. Exclude critical, protected, disputed and unknown workloads. No
+   second per-host target allowlist, tenant exception or online API dependency.
+   A-ACK-1 readiness still required; no grant issuance via this reader.
+3. In `qualified` mode add to aggregate `netif_hold_status(version:1)`:
+   `rx_qualification:{boot_id,generation,counter_profile:"rx_dropped_v1",eligible:[target]}`
+   (UUIDs; `target` as in P3). Nonempty unique exact positives, ≤4096; cap
+   full reply at 1 MiB. `uplink_capabilities` covers **all** physical paths
+   exactly once (1–16 distinct names and ifindices), including non-authorizing
+   competitors. No parent/VLAN, bond/slave or IFB/veth double counts. Reject
+   partial, duplicate, malformed or oversized sets, never truncate. Only a true
+   capability on the matching path certifies `rx_dropped` semantics and exclusive
+   external ingress; not RX missed, TX, unrelated links or target ownership.
+   A false competitor cannot win; it must still be measured and ruled out as
+   a source. Require a positive path and eligible winner on that path. Missing
+   proof or any ambiguity/contradiction vetoes, even severe. With no valid join
+   omit `rx_qualification`; never treat overall `ready` as qualification.
+4. Require the same boot, policy, sink, positive set, path identities and
+   generation continuously from before the first delta through dispatch.
+   Live checks expire at the earliest evidence expiry or 10 s after check;
+   `[checked,expires)` on host monotonic clock. Refresh before expiry. Rotate
+   generation on restart, source replacement, gap, revocation or changed facts,
+   including profile, path incarnation, exclusions and grant revisions, not
+   uninterrupted identical renewal. P2 checks fresh authority each delta and
+   at dispatch. Never renew a sample or backfill a gap; discard pending evidence
+   on change. P3 revalidates current sources and generation under mutation locks.
+5. P2 uses bounded asynchronous status discovery, never blocking memory startup
+   or ticks. Pass the complete sorted names to P1's existing `--network-detail`;
+   match ifindices on frames. Without valid authority, stay memory-only and
+   diagnose with bounded retry/backoff. On loss, inhibit immediately; on name
+   set change reap before replacing the child, rebaseline on every stream cut.
+   Avoid restart loops: unchanged names need no respawn for a new generation;
+   keep needed observation for outstanding actions, never credit untrusted
+   windows. No evidence outage delays independent release, reporting or OOM.
 
 **Evidence, rules and timing.** Use only the shared stream for sampled data.
 Require covered, fresh, coincident windows with stable identities (§P1); use
@@ -314,9 +380,9 @@ of this sample stream. Direction below is from the guest perspective.
    proven relief; see deadlines below. Preserve baseline until episode reset.
 
 **Acceptance.** P2 exercises P1 fixture and P3 fake client through actual
-controller, not just a threshold helper. Realistic deterministic historical
-screen (18 Dec 2026 CET, adjacent 30 s counters; *end*, teng1 dropped/s, leader,
-into guest packets/s, share, out packets/s):
+controller, not just a threshold helper. Regression only: node24's two physical
+uplinks (teng0 and teng1); 18 Dec 2026 CET, adjacent 30 s counters (*end*,
+teng1 dropped/s, leader, into guest packets/s, share, out packets/s):
 
 | End | drops/s | VPS | in/s | share | out/s | screen |
 |---|---:|---:|---:|---:|---:|---|
@@ -325,9 +391,10 @@ into guest packets/s, share, out packets/s):
 |12:08:43|427,773|28664|118,520|92.8%|137|severe RX|
 |12:11:43|444,850|28664|122,613|95.2%|162|severe RX|
 
-These post-shaper host veth TX shares are a proxy, from one day/node, not lost
-packet destinations, wire rates, cause, intent, five-second continuity, or proof
-of benefit. No intervention was made. Keep IDs only in historical fixtures.
+These post-shaper host veth TX shares are a proxy. The 30 s observations cannot
+establish adjacent qualifying 5 s deltas, lost packet destinations, exclusive
+ingress, target eligibility, route safety or relief. No intervention was made.
+They screen rates only and **cannot authorize a hold**. Keep IDs in fixtures.
 Replay each separately with **simulated** constant five-second deltas, complete
 population/runner-up assumptions consistent with rounded shares, path, health,
 permission and exclusive route proofs. Exactly one hold after 10 s, none while
@@ -339,8 +406,7 @@ lint, Nix parse/eval both option names and invalid mixes. Compare deadlines and
 one-child supervision during blocked reads and fallback. Expose bounded per-link
 pressure, evidence age, suppression/candidate reasons, holds, recovery latency,
 ineffective relief, report backlog and oldest age; no IP/action-ID labels. After
-review run packaging/service and selected isolated OS plus config builds
-(`confctl build` for touched nodes only, no activation). Verify real P1/P3 and
+review run packaging/service and selected isolated OS checks. Verify real P1/P3 and
 unchanged OOM behavior under load and during rollback.
 
 ## P3 — local authority, recovery and wire contract (settled with P2)
@@ -397,6 +463,11 @@ an unknown result: query exact ID, compare immutable facts, or escalate.
 
 - `netif_hold_status` with `target` and/or `action_id` returns status including
   closed action outcome by ID. `netif_hold` takes `target,expected,action_id,proof`.
+  **A-BASE-1:** only for `qualified`, require additional top-level UUID
+  `qualification_generation` matching the current positive join. Bind it into
+  immutable request equality, not the event. New effects require exact target,
+  path, severe RX packet proof and qualifying rates/share, not static `allows?`.
+  Recognize exact committed replay before fresh checks; no renewed authority.
   Idempotent exact replay returns stored status, never extends time; conflicting
   facts or second ID during hold fail. Check both P2 and P3 share intended
   modes/exemptions/policy revision and age. P2 checks full sampling coverage,
@@ -461,7 +532,7 @@ Blocks survive restart/reboot on the exact owned interface only. Quarantine
 ambiguous continuity, refuse conflicting changes, alert for operator repair.
 
 **Routing.** P3 owns code for an explicit, allowlisted, root-controlled profile
-and live checks; P2 supplies site data. `configs/node/bird.nix` imports selected
+and live checks (A-BASE-1). `configs/node/bird.nix` imports selected
 kernel routes, kernel scan 10 s for BGP, exports non-BGP sources and permits
 graceful restart. Neither topology nor lowering a link proves withdrawal.
 Require eligible routed veth, exact exclusive FIB ownership (including delegated,
@@ -1119,6 +1190,14 @@ rollback risk, documentation and tests in proportion to supported behavior.
   clocks for every boundary in the episode and for suspend/time discontinuity.
   Record actual mutation count, not just detector output. Refuse an expired
   dispatch under lock; ensure unaffected memory actions continue independently.
+  **A-BASE-1:** cross-parse the actual upstream default under both service
+  names, with no site or policy override. Replay the screen above with simulated
+  continuity, then unrelated names/IDs. Join the real P3 evidence reader, grants,
+  status and guarded hold to P2: one hold per positive isolated replay at 10 s,
+  none on the control, missing or stale authority, drift/reuse, protected leader,
+  unmeasured competitor, local traffic, failed routing/relief prerequisites or
+  malformed/old replies. Check renewal, loss between deltas and under lock,
+  replay after expiry, explicit opt-out, static modes and legacy cadence.
 - P3↔P4: test exact JSON fixture with both producer and strict consumer,
   including invalid phase combinations, lost ACK, replay and conflicting IDs.
   Join A-BIND-1 first live/stopped binds and rebinds; reject wrong peer, partial
@@ -1154,8 +1233,7 @@ Do not add production bypasses for test seams. For each required result mark
    memory, missed ticks and dropped detail against the memory-only control.
    Verify one counter read, no partial authority and no overlapping services.
    Exercise mixed daemon/CLI versions, inhibit and capability loss. Build
-   touched packages and representative evaluated site configuration separately;
-   a successful Nix build is neither a VM pass nor target qualification.
+   touched OS packages; a build is neither a VM pass nor target qualification.
 2. **Forwarding (P3 with P2).** Two independently measured guests plus an
    upstream router, both uplinks and a second potential VPS-node next hop.
    Scaled equivalent of the 1 Gbit/s receive shaper, routed IPv4 and IPv6
@@ -1171,7 +1249,13 @@ Do not add production bypasses for test seams. For each required result mark
    traffic, route churn, racing writers and unqualified protocols. Measure
    withdrawal and restoration separately, including convergence, hysteresis
    and flap limits. Link-down, target silence or local FIB alone proves none
-   of this. A fixture-only route oracle does not qualify a routing profile.
+   of this. For A-BASE-1 use the **unchanged shipped baseline**, no site or
+   policy override. Supply separately measured boot/profile and inventory proof
+   through the real reader, plus real binding/relay gates. Exercise the isolated
+   recurrence through P1→P2→P3, including the competing path. Distinguish any
+   synthetic counter deltas from measured forwarding, neighbor relief, actual
+   hold count (one), reporting and restoration. Repeat without proof (zero).
+   A fixture-only oracle, disabled path or test-only profile cannot pass.
 3. **Recovery (P3).** Kill/restart around journal, side effects, result,
    response, provisional commit, expiry and clear; include disk errors, reboot,
    stopped/restarted CT, competing writer, replacement/reused ifindex, changed
@@ -1206,11 +1290,12 @@ by lead; clean up owned resources. Missing native support, unreachable source,
 insufficient topology, unavailable peer/health provider, release dependency or
 untested assertion is a named gap, not substituted with a mocked pass.
 
-### 3. Site prerequisites and rollback (guidance only)
+### 3. Operational prerequisites and rollback (guidance only)
 
 The 18 December samples are observational, not qualification. No current site
 proof of exclusive ingress, pre-shaping forwarding attribution, independent
-health or measured withdrawal is established here. Keep new actions **off**.
+health or measured withdrawal is established here. Do not install evidence or
+enable managed delivery in production. The upstream default grants no authority.
 Independent future approvals are needed for integration, release and operations.
 Compatible migration/readers and supervisor precede relay; osctld precedes Top
 and the renamed service. Preserve OOM behavior throughout. Verify bindings,
@@ -1219,8 +1304,7 @@ Compare observation-only cost and false positives on unaffected nodes, backups,
 migrations, bulk transfers and link faults. Qualify each direction, actual path,
 family, routing policy, independent source and guard revision separately;
 withdraw eligibility on changes. Lab results do not authorize a site certificate.
-Only after those gates would staging then one eligible watched canary per
-policy make sense. Require demonstrated neighbor relief, verified restoration,
+Require demonstrated neighbor relief, verified restoration,
 correct owner reporting and no reviewed healthy-period misfires.
 
 Wrong target, displacement, ineffective action, stale guard, missed report or
