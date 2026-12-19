@@ -1,198 +1,220 @@
-# Isolate synchronous ZFS destruction in nodectld
+# API-assigned ZFS destruction queue — decision and verification brief
 
-**Design and verification brief — sufficient for A–D, subject to lead release.**
-Source: vpsAdmin `13a56ac5269139bdf66dce406d48d9e23a5d5b02`.
-Paths below are relative to that project. This is a plan, not execution evidence.
+**December 19, 2026: API-first design settled. Sufficient for packages A–D.**
+The previous daemon handle classifier, its package releases and remediation work
+are **parked**. Preserve vpsAdmin `67825771e810073e0d76edf50f9d24d943b0e137`
+and both unstaged project drafts. The prior brief is in workspace `b10d118ae`.
+Its checks do not qualify this proposal. Source references below use vpsAdmin
+`13a56ac5269139bdf66dce406d48d9e23a5d5b02` unless otherwise noted.
 
-## Decision
+## Operator decision: new transactions only, daemons first
 
-Give each upgraded daemon a `zfs_destroy` execution queue and an independent
-window of forward candidates. Do not change the stored transaction or its
-producer. A full, paused or backlogged destroy queue must not by itself prevent
-an otherwise eligible receive check or other storage command on a different
-chain from starting. This bounds workers per daemon, not pool I/O, ZFS space
-reclamation, command duration or end-to-end backup time.
+Make the API transaction classes assign `zfs_destroy`. Nodectld must schedule
+by the persisted queue, not infer API policy from transaction handles. Upgrade
+all eligible consumers **before** activating any new writer. Reverse that order
+and drain for downgrade. This is ordered compatibility, not arbitrary version skew.
 
-### Which work moves
+**No migration, backfill, runtime classifier or edits to existing rows.**
+Only newly assigned work is isolated. Previously
+queued or running `storage` destroys keep consuming storage capacity and its
+candidate window. During overlap they can run alongside `zfs_destroy` workers;
+the new limit does not cap that combined total. Stop producing legacy work at
+cutover and let it finish normally. Check remaining old work and progress.
+This prevents recurrence from new backlog but **does not immediately relieve
+an existing storage backlog**. No bounded time to drain is promised.
 
-In `api/models`, `dataset_action.rb` schedules backup work. The
-`transaction_chains/dataset/backup.rb` chain locks source and destination,
-requests a reserved transfer and invokes `Dataset::Rotate` on source and backup.
-Rotation selects old snapshots under the existing retention, backup and
-shared-reference checks. `transaction_chains/snapshot_in_pool/destroy.rb` can
-emit a real snapshot destroy and, when emptied, branch/tree destroys. Explicit
-`Snapshot::Destroy`, `Dataset::RemoveSnapshots`, backup removal and dataset-in-pool
-teardown also reach these operations. There is no reliable prune-only distinction
-on the node. Apply the same rule to the matching steps of all chains, not an
-entire chain or every operation involving a snapshot.
+The operator accepted this transition gap. If consumer coverage is uncertain,
+hold the producers back. No flag, version heuristic or generic queue-validation
+framework. Do not select or route queues using numeric handles in nodectld.
 
-| Forward transaction with persisted `storage` | Effective queue | Reason |
-| --- | --- | --- |
-| `DestroyBranch` 5207, `DestroySnapshot` 5212, `DestroyTree` 5214 | `zfs_destroy` | Direct ZFS destruction, including both snapshot destruction paths and manual deletion. |
-| `DestroyDataset` 5203 | `storage` | `commands/dataset/destroy.rb` calls `Dataset#destroy` with `recursive: false, trash: true`; checks children and hands off to osctl trash. Eventual reclamation is outside this daemon's bound. |
-| `RecvCheck` 5222 and other storage commands | `storage` | Verification reads ZFS state. Do not move clone cleanup (`RemoveClone` 5218), incidental cleanup in unrelated handlers, NoOps or bookkeeping. |
+## Verified assignment and scope
 
-`api/models/transactions/storage/destroy_*.rb` already request `storage`.
-`api/models/transaction.rb` persists the explicit queue override, class queue or
-`general`, in that order. Match the exact stored name, not provenance. Preserve
-non-storage overrides. Keep the API queue allowlist, schema, payloads, signatures,
-priorities (including low-priority backup work), confirmations, reference counts
-and no-op choices unchanged. No migration, backfill, protocol or client change.
+In `api/models/transactions/storage/`, each class below directly subclasses
+`::Transaction` and explicitly calls `queue` on line 5. `Transactions::Storage`
+is a namespace, not a queue-setting base class. The inherited class method
+`Transaction.queue` reads/writes `@queue` on the receiving class, not a shared
+inheritable value (`api/models/transaction.rb:20–49`).
 
-## Runtime contracts
+| File / class | Handle | Base → target class declaration |
+| --- | ---: | --- |
+| `destroy_branch.rb` / `DestroyBranch` | 5207 | `queue :storage` → `queue :zfs_destroy` |
+| `destroy_snapshot.rb` / `DestroySnapshot` | 5212 | `queue :storage` → `queue :zfs_destroy` |
+| `destroy_tree.rb` / `DestroyTree` | 5214 | `queue :storage` → `queue :zfs_destroy` |
+| `destroy_dataset.rb` / `DestroyDataset` | 5203 | Keep `queue :storage`: checks children, then hands off to osctl trash; eventual reclamation is outside nodectld. |
+| `recv_check.rb` / `RecvCheck`, `remove_clone.rb` / `RemoveClone` | 5222, 5218 | Keep `queue :storage`; no transfer, clone, incidental cleanup or NoOp changes. |
 
-Paths here are under `libnodectld/lib/nodectld/`.
+`DatasetAction` → `Dataset::Backup` locks source and destination, requests a
+reserved transfer, then `Dataset::Rotate` on both sides. Retention and shared
+history checks lead to `SnapshotInPool::Destroy` (`api/models/transaction_chains/`),
+which appends 5212 with or without a branch and can append 5207 and 5214 when
+emptied. Explicit snapshot removal, `Dataset::RemoveSnapshots`, branch/tree
+teardown and dataset-in-pool removal also use these real direct ZFS operations.
+No target append site overrides `queue`. `append_or_noop_t` can substitute
+`Transactions::Utils::NoOp` before queue assignment. Preserve all those choices,
+reference counts, priorities, irreversibility, dependencies and confirmations.
 
-1. Register `:zfs_destroy` in `Queues::QUEUES`. Define one frozen
-   `Queues::ZFS_DESTROY_HANDLES = [5207, 5212, 5214].freeze` for Ruby and SQL.
-   `Queues#queue_for` returns `:rollback` first for rollback, then `:zfs_destroy`
-   for `cmd.queue == :storage` and a matching numeric `cmd.type`, otherwise the
-   original queue. Use it for `execute` and `free_slot?`; do not mutate `Command`.
-2. `Daemon#select_commands` currently limits a shared forward window *before*
-   checking active workers, blockers or slots. Routing alone cannot fix starvation.
-   Opt in to the split from `do_commands` only (e.g. a keyword defaulting off).
-   Retain `select_commands(db, limit = nil)` diagnostic behavior even when
-   `RemoteCommands::Get` omits the limit. No widened explicit diagnostic result.
-3. Keep the two forward SQL arms: unfinished local rows of running chains
-   (`done=0`, state 1), with either no predecessor or a joined predecessor with
-   `done=1` (not a new status test). Keep the existing outer grouping by chain
-   and priority **before** partitioning; don't elect another step from the same
-   group. Let `W = @queues.total_limit` (all configured normal and urgent slots,
-   including the new queue). Return at most `W` grouped destroy candidates and
-   `W` grouped others per worker poll. Preserve `priority DESC, id ASC` within
-   each class and across the combined forward result. Use the same handle list
-   and a byte-exact SQL storage comparison: the column collation is insensitive
-   but Ruby symbols are not. Prefer one forward statement with `ROW_NUMBER()`
-   over the grouped result partitioned by this predicate, filtering rank before
-   the final order. Keep the diagnostic query free of ranking fields. Verify on
-   the project's MariaDB fixture. No unbounded fetch, per-row SQL, cursor state,
-   larger fixed shared LIMIT or partitioning after truncation.
-4. Append the existing independently limited rollback query unchanged (state 3,
-   failed successor `done=2`, local predecessor `done=1`, status 1 or 2,
-   priority descending, ID descending). Thus at most `3W` rows reach the worker
-   poll, not `3W` workers. `Db#union` concatenates query results. Preserve invalid
-   row checks, stop checks and the rollback exception to subprocess blocking.
-   This is not a fairness guarantee within a class or a bound on DB rows examined.
-5. Continue using the registry mutex and global same-chain `busy?` guard,
-   `TransactionQueue` open/start-delay checks, priority semaphore and normal/
-   urgent admission. No new thread pool, queue reservation policy or lock path.
-   The existing worker lifecycle reaps and saves before slot reuse; drain waits
-   for workers and child blockers. Preserve signature/option verification,
-   dependency order, failure/keep-going/reversibility semantics, chain progress,
-   rollback and fatal intervention paths. Keep chain resource locks and deferred
-   confirmations under normal chain management; never synthesize success, skip
-   cleanup, retry a destructive step or release a lock to improve throughput.
+`TransactionChain#do_append` passes `opts[:queue]` to `klass.fire_chained`
+(`transaction_chain.rb:359–368,496–508`). `Transaction.fire_chained`
+(`transaction.rb:132–176`) sets `(opts[:queue] || t.class.queue || 'general').to_s`
+before the optional staged save and confirmation block, then constructs signed
+input, marks the transaction waiting and saves. Add `zfs_destroy` to **the
+existing ActiveRecord inclusion list** (`transaction.rb:20–22`) so both saves
+succeed. Retain override precedence. `transactions.queue` is already a non-null
+30-character string (`api/db/schema.rb:1924–1934`); queue is not in the signed
+JSON. No schema, payload, signer, handler or authorization change.
 
-### Transfers
+Declared API assessment: base above through parked head above touched only
+libnodectld and docs. `api/lib/vpsadmin/api/resources/transaction.rb` declares
+no queue input, output or choice; the model allowlist and class defaults
+are internal, not exported declarations. No schema export or generated clients
+indicated. Reassess the complete actual base/head diff before final review.
 
-`Dataset::Backup` passes `send_reservation: true`. For a reserved remote
-`Dataset::Send`, reserve 101 on source `zfs_send` then destination `zfs_recv`;
-receive 5220 at destination, send 5221 at source, then verify 5222 on destination
-**storage**. Release 102 at destination then source, not at stream completion.
-Local send 5223 is unchanged. Keep queue-control commands and targets where they
-are. `utils/queue.rb` looks up the target queue and reserves there, not through
-a new registry-wide wait. Preserve reservation rollback and terminal-chain
-pruning (`Queues#prune_reservations`, state 2 or >=4). No destroy reservation,
-borrowing a transfer token, bypassing a dependency or moving verification onto
-a reserved transfer queue.
+## Why activation order is mandatory
 
-## Independent edit packages
+Source paths here are under `libnodectld/lib/nodectld/` unless qualified.
 
-Owners may develop against these settled contracts once released. Only the
-listed files are in each package. Source and spec paths below are relative to
-`libnodectld/` except project-root `docs/`. Ask the design owner about contract
-changes and the lead before expanding ownership.
+- **YAML is not registration.** `config.rb:314–325,386–392,434–456` merges
+  settings and notifies listeners. `queues.rb:5–26` builds `TransactionQueue`
+  instances only from `Queues::QUEUES`. Old binaries lack `zfs_destroy`. A new
+  YAML key, patch, reload or resize cannot create one; `remote_commands/queue.rb`
+  looks up an existing queue and returns `queue not found` if absent.
+- **Old daemon, new forward row:** `daemon.rb:218–280,313–347` does not filter
+  unknown names; only a nil queue fails its row check. Once eligible, unblocked
+  and not busy, `Command#queue` symbolizes the name (`command.rb:308–310`).
+  `Queues#queue_for` returns it for forward work (`queues.rb:150–156`), so
+  `@queues[queue_for(cmd)].execute(cmd)` at line 45 calls `execute` on nil.
+  `NoMethodError` escapes `Daemon#work` (rescues only `TransactionCheckError`,
+  lines 170–177) and the main loop. The default wrapper reports a crashed child
+  and exits unsuccessfully (`nodectld/lib/nodectld/cli.rb:28,94–186`). Service
+  restart can encounter the same unsaved row again; this can interrupt unrelated
+  work. There is no skip, fallback, handler invocation or automatic completion
+  for that row. Rollback uses `:rollback` first; this does not protect forward work.
+- **Old row, either supported daemon:** `storage` is registered. It runs on
+  storage regardless of handle. Neither startup nor polling changes assignment.
+  **New row, new daemon:** dispatch `zfs_destroy` directly. Old API binaries
+  may read historic rows but their validation rejects saving the new name.
+- **No safe automatic capability inference found.** `node_status.rb:33` sends
+  `NodeCtld::VERSION`; `api/lib/vpsadmin/supervisor/node/status.rb:91` and
+  `api/models/node.rb:268–277` expose last-reported status, not queue support
+  or a promise about a future consumer. Both source revisions report 4.2.1.
+  Use actual registry status plus deployment inventory and a downgrade fence.
 
-| Package / owner | Deliverable, acceptance and focused checks |
+## Consumer contract
+
+Register `:zfs_destroy` and supply `config.rb` implicit defaults `threads: 1`,
+`urgent: 0`, `start_delay: 0`. Keep storage 2+2, transfer queues 3+0 with existing
+90-minute delays. No handle list or remapping in `Queues`, `Command` or SQL.
+Keep rollback-first dispatch and ordinary `TransactionQueue` admission. With
+no destroy reservations, `free_slot?` admits ordinary work below `threads` used
+and urgent work below `threads + urgent`; the default therefore admits **one
+combined active destroy per daemon**, including urgent work. This is not a
+per-pool, cluster or historical-row cap. Shrinking does not preempt workers.
+
+A full or paused queue can monopolize the existing shared SQL LIMIT before
+admission. For worker polls only, keep local unfinished roots and followers of
+`done=1` predecessors in state-1 chains, with the same grouping by chain and
+priority. **After grouping, before truncating**, give each side of the exact
+predicate `BINARY queue = 'zfs_destroy'` up to `W = @queues.total_limit` rows.
+The column collation is case-insensitive; command lookup is exact. Use one
+ranked forward query as in the parked polling structure, replacing the predicate,
+with priority descending then ID ascending within and across both windows.
+Keep the independent rollback window (state 3, reverse ID order), existing
+explicit and omitted-limit diagnostics, stop checks and eligibility rules.
+At most `3W` rows reach a poll; SQL scan cost is not bounded by that number.
+No guarantee against unrelated backlog, blocked chains, exhausted storage slots,
+shared-pool contention or backup duration.
+
+Keep subprocess blockers, registry-wide same-chain exclusion, pause/start delay,
+urgent and semaphore behavior, reap/save, resource locks, failure/rollback and
+fatal intervention unchanged. `Dataset::Send` reserves source `zfs_send` then
+destination `zfs_recv` (101 on `queue`), receives 5220, sends 5221 and verifies
+5222 on destination storage before releasing destination then source (102 on
+`general`, target in payload). Preserve local send, explicit release, reservation
+rollback and terminal pruning. Never bypass these steps for progress.
+
+## Rollout and recovery contract — future authorization only
+
+1. Keep **all** producers on old declarations while rolling out capable daemons.
+   Verify the active queue registry, configured capacity and healthy progress
+   on every possible target, including storage and hypervisor nodes. Fence
+   offline, returning, standby and replacement nodes from old binaries before
+   allowing assignments. If coverage is uncertain, hold producers back.
+2. Only then activate the new API model code in every producer (API instances,
+   scheduler, background tasks and other processes constructing chains). Account
+   for old processes and in-flight commits. Check new persisted queue names,
+   legacy `storage` drain, worker occupancy, verification and transfer releases,
+   failures, locks and pool load. Mixed producers can write both names only with
+   capable consumers. Do not equate no active workers with no queued work.
+3. **Downgrade:** first stop new-name emissions everywhere, including delayed
+   writers, imports and retries. Quiesce in-flight writes; restore storage-writing
+   producers before rolling back consumers. Keep capable daemons running until
+   all chains containing `zfs_destroy` that are staged, queued or rolling back
+   have drained and outstanding failures are accounted for. Inventory persisted
+   rows by node and chain state, including dependency-blocked rows, not just
+   current workers or a limited queue listing. Never downgrade on uncertainty.
+   Drain workers and blockers before restoring old daemon and matching settings.
+4. **Retry/restore fence persists after drain.** Terminal history need not be
+   rewritten, but `remote_commands/chain.rb:147–190` can reset `done/status` and
+   reopen a chain without changing its queue. Do not retry, reopen, replay or
+   restore new-name work onto old daemons. Restore capable consumers first.
+   If a new row reaches an old node, stop further emissions, keep the old
+   consumer out, restore a capable daemon and reconcile interrupted work before
+   resuming. No blind retries, forced unlocks, manual queue edits or fake success.
+
+`nixos/modules/vpsadmin/nodectld/options.nix` passes freeform settings under
+`vpsadmin.nodectld.settings.vpsadmin.queues.zfs_destroy`. Status, controls and
+`exporter.rb` enumerate the registry. Used slots and aggregate `queue_size` are
+not per-queue backlog counts. Old daemons lack the label. Pause both queues to
+pause both classes; resize does not cancel workers, extra urgent slots raise
+the cap, and runtime settings are not persistent. No module or live config edit.
+
+## Released design packages and acceptance
+
+All four packages can be edited in parallel on a **lead-confirmed fresh target**
+from the base, never on the parked branch. Lead confirms worktree and release,
+coordinates index, commits, shared hooks, DB/service setup and long checks.
+Only named owners edit these paths; flag expansion before editing. Paths are
+relative to the project.
+
+| Owner | File boundary and required evidence |
 | --- | --- |
-| D / implementer3 | `lib/nodectld/config.rb`, `spec/support/cfg_helpers.rb`, `spec/nodectld/config_spec.rb`, `docs/transactions.md`, `docs/operations/nodectld.md`. Prove missing and partial YAML settings inherit defaults without altering other queues. Document persisted vs effective behavior, scope, tuning, controls and upgrade/recovery below. Run config spec, check docs against handlers and controls. |
-| A / implementer0 | `lib/nodectld/queues.rb`, `spec/nodectld/queues_spec.rb`, `spec/support/remote_command_helpers.rb` as needed. Register and route, including consistent slot probes. Test all three handles, plain legacy storage rows, negative 5203/5222/unrelated work, non-storage override and rollback precedence, cap/urgent and global same-chain exclusion. Run queues and transaction queue specs. |
-| B / implementer1 | `lib/nodectld/daemon.rb`, `spec/nodectld/daemon_spec.rb`. Implement the worker window. Real SQL tests for grouped eligibility, both dependency arms, exact classifier agreement, wrong node/state, cross-class order/ties, both windows deep including reverse pressure, rollback budget/order and unchanged diagnostics. Run daemon spec. |
-| C / implementer2 | New `spec/nodectld/destroy_queue_spec.rb` only. Real DB poll through admission, drain and transfer reservations as below; use existing helpers and local test setup. Run this spec with A/B specs. |
+| A: implementer0 — producer | `api/models/transaction.rb` and the three target class files above. Existing `api/spec/models/transaction_spec.rb`, `transaction_chains/{dataset/rotate,snapshot_in_pool/destroy,dataset/send}_spec.rb` under the same spec directory as needed. Prove reloaded queues on real prune, direct and branch/tree chains, staged saves, overrides, NoOps and unchanged transfer routes. |
+| B: implementer1 — consumer | `libnodectld/lib/nodectld/{queues,daemon}.rb`, `libnodectld/spec/nodectld/{queues,daemon}_spec.rb`. Registry and queue-only polling. Exercise same handle on legacy/new queues, independent deep windows in both directions, grouped eligibility, ties, rollback, diagnostics, cap, pause and chain exclusion. Inspect SQL plan on fixture. |
+| C: implementer2 — regression | `libnodectld/spec/nodectld/destroy_queue_spec.rb`. Real disposable DB poll and worker admission/drain; use actual producer queue names including 102 on `general`. Demonstrate the progress and reservation proof below. |
+| D: implementer3 — settings and docs | `libnodectld/lib/nodectld/config.rb`, `libnodectld/spec/{support/cfg_helpers,nodectld/config_spec}.rb`, `docs/transactions.md`, `docs/operations/nodectld.md`. Verify defaults/partial overrides; cover assignment, transition limits, controls and both deployment fences. Reassess CI selection with lead before any change to `tests/ci-selection.yml`; preserve parked drafts. |
 
-D defaults and A registry must ship together; B consumes A's constant; C tests
-all three. File edits can proceed independently. Coordinate integration/checks
-and serialized index, hooks and commits through the lead, preferably D → A → B
-→ C. Do not race shell preparation, shared fixtures, generated files or commits.
-The lead owns tracking except this brief and accepts packages. No contract blocker
-remains; SQL cost and behavior on the fixture are checks, not permission to change
-DB support or broaden scope. Report incompatible SQL or unexpected build inputs.
+**Integration and commit order D → B → C → A.** D supplies implicit and
+fixture defaults before B instantiates queues. C can construct persisted fixture
+rows independently but runs against D+B. A tests the real independent producer
+and lands last. B does not need the parked remote-command helper change. No
+schema migration. Recheck all together. Runtime activation is separately gated
+on every target consumer, not merely commit order. Each owner reports exact
+revision, files, commands, results, limitations and handoff to the lead.
 
-### C: decisive regression
+- **Compatibility:** contrast legacy and new queue names on the same operation,
+  verify rollback-first dispatch, and review the unsupported old-daemon case,
+  forward/reverse order, pending-row inventory and historical retry fence above.
+  Confirm no migration, persisted-row edits or handle-based routing/selection
+  anywhere in final branch history. Verify actual stopped/started worker counts
+  for ordinary, urgent, paused, resized and drained queues, not just config.
+- **Decisive test:** hold a destroy worker, queue more than W earlier high-priority
+  `zfs_destroy` rows on distinct chains. Prove a blocked 5222 waits; once eligible,
+  one poll starts it and ordinary storage with free slots while destroy stays full.
+  Retain transfer reservations until verification and release them normally. Vary
+  configured cap, resume and drain each ID exactly once, reclaim slots and check
+  failure/rollback. Separately prove legacy 5212 still uses storage. Use bounded
+  handshakes, not sleeps; no real ZFS or worker-shared raw DB connection.
+- **Quick first:** use `nix develop .#api` (both `VPSADMIN_PLUGINS=all` and
+  `none`) and `nix develop .#libnodectld` for focused `bundle exec rspec` above
+  and scoped RuboCop. Disposable MariaDB only. Check selectors and topic coverage,
+  node source-gem isolation evaluation and dry-runs per project testing guidance,
+  hooks and diff hygiene. Stop on unintended kernel/livepatch or unrelated builds.
+- **Then** independent review of the exact committed branch. Only afterward run
+  monitored longer checks: full libnodectld, prepared source isolation,
+  `admin/nodectld-minimal-watchdog`, `admin/nodectl-read-and-queue-control`,
+  `storage/backup-full-incremental-remote`, `storage/source-rotation-after-backup-prune`,
+  `storage/dataset-snapshot-removal`, `storage/branching-destroy` and applicable
+  interrupted-transfer/complex teardown coverage. Preserve data assertions; port
+  cleanup is not proof of queue release. Record blockers rather than claiming runs.
 
-Use the isolated MariaDB fixture, real `do_commands`, queues and worker admission;
-stub external effects, not selection or capacity decisions. Use bounded handshakes
-and cleanup, not timing sleeps or sharing a raw DB connection across threads.
-
-- Hold one admitted destroy at the default cap. Queue **more than W** earlier,
-  higher-priority eligible destroys on distinct chains with persisted `storage`.
-  Include a lower-priority ordinary storage row and a real-handle 5222 follower.
-  Prove the follower cannot run before its predecessor completes; with both
-  eligible and storage slots free, one poll admits both while destruction is
-  still held, and no extra destroy. Registration without the SQL fix must fail.
-- Hold the transfer reservations through verification; demonstrate unrelated
-  work does not steal them and normal release restores capacity. Exercise the
-  destroy limit at default and configured concurrency across the suite; pause
-  and resume independently. Release workers, repoll/reap and account for all
-  expected IDs exactly once, no overlap above the limit, no stranded slots.
-  Check failure/rollback routing and reserved-slot cleanup with targeted existing
-  specs where applicable. Distinguish testing admission from real ZFS execution.
-
-## Defaults, observability and recovery
-
-Use `config.rb`'s merged `vpsadmin.queues.zfs_destroy` defaults: `threads: 1`,
-`urgent: 0`, `start_delay: 0`. One worker allows progress and caps even urgent
-work at one by default. Extra urgent slots raise the ceiling; increasing threads
-adds concurrent I/O. Keep `storage` at 2+2 and `zfs_send`/`zfs_recv` at 3+0 with
-their 90-minute start delays. Do not change transfer, retention or ZFS settings.
-`nixos/modules/vpsadmin/nodectld/options.nix` passes freeform YAML from
-`vpsadmin.nodectld.settings`; optional overrides go under its
-`vpsadmin.queues.zfs_destroy`. No module or deployed config edits.
-
-`nodectl status`, queue controls and `exporter.rb` enumerate live queues. Check
-effective workers, reservations, slot gauges and command durations for the new
-label. Used slots are not backlog; aggregate `queue_size` and the limited
-`nodectl get queue` transaction listing are not per-lane eligibility counts.
-Old daemons lack this label. Check downstream filters separately on rollout.
-Pausing storage no longer pauses these destroys; control both when necessary.
-Pausing or shrinking does not cancel active work. Runtime resize/config changes
-are not persistent overrides; reload/restart reapplies file settings/defaults.
-
-Future authorized rollout only: drain active work through normal daemon shutdown,
-upgrade one node with defaults, check status, queue progress, failures, locks,
-reservation release and pool load before widening or tuning. Upgrade consumers
-individually; old and new producers both write `storage`. Old consumers process
-pending/new rows without isolation; upgraded ones split both locally. Never emit
-`zfs_destroy` to the DB: older consumers do not register it. No coordinated API
-cutover or pending-row rewrite. If stalled, check pause/start delay, capacity,
-dependencies, blockers and chain failure before resuming the appropriate queue.
-On regression drain, restore previous daemon and config together and verify
-progress back on storage. No manual transaction edits, forced unlocks or replay.
-
-## Verification gates
-
-1. **Quick, before final review.** From project root use the declared shells,
-   e.g. `nix develop .#libnodectld -c bundle exec rspec` with the focused
-   `spec/nodectld/` paths above and relevant worker, command and queue-control
-   coverage. Use only disposable test databases; do not point at live services.
-   Run scoped RuboCop, hook checks and `git diff --check`. Check test selection,
-   source-gem isolation evaluation and dry-runs per `docs/agent-instructions/testing.md`
-   for the actual diff; verify new tests are picked up. Stop on unintended kernel,
-   livepatch or unrelated builds. Missing dependencies are not passing results.
-2. **Exact committed branch.** Owners supply paths, base/head, commands, results,
-   gaps and history/migration provenance (expect no migrations). Reconcile both
-   doc paths with final behavior. After quick checks and all intended commits,
-   independent read-only review of the entire exact branch, including SQL work,
-   failure and compatibility, before long integration. Recheck changes from fixes.
-3. **Longer, monitored after review.** Full libnodectld suite, applicable prepared
-   source-gem checks and packaged tests via `./test-runner.sh test <name>`.
-   Prioritize `admin/nodectl-read-and-queue-control`,
-   `storage/backup-full-incremental-remote`,
-   `storage/source-rotation-after-backup-prune`, `storage/dataset-snapshot-removal`
-   and `storage/branching-destroy`. Include `storage/backup-remote-interrupted-recv`
-   and `storage/dataset-destroy-complex-history` for failure/teardown coverage as
-   applicable. Check existing assertions before claiming coverage: transfer port
-   cleanup alone does not prove token release. Record skipped or blocked checks.
-
-No live queries, incident details, production changes, default-branch merge or
-deployment are part of this design assignment.
+No publication, live queries, deployment or merge are authorized by this brief.

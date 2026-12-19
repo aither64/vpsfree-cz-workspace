@@ -7,22 +7,55 @@ lifecycle: active
 ## Status
 
 - [x] Intake and bounded discovery assignments sent to the selected Full team.
-- [x] Architect-owned design and verification brief accepted; four edit packages released.
-- [x] Implementation and regression tests committed.
-- [x] Exact-head quick checks passed.
+- [x] Revised architect-owned API assignment and verification brief accepted; four edit packages released.
+- [ ] Replacement implementation and regression tests committed.
+- [ ] Replacement exact-head quick checks passed.
 - [ ] Exact branch reviewed independently.
 - [ ] Applicable integration checks and branch publication.
 - Not authorized: default-branch merge, deployment, production changes or live queue actions.
 
 ## Next actions
 
-Run the independent exact-branch review before full Ruby or packaged checks.
-The native `#team` is available; the legacy team-list wrapper returns HTTP 409.
-Assigned retained read-only `reviewer0` in the native room after quick checks,
+The operator confirmed daemon-first, API-second activation and explicitly ruled
+out changes to existing rows on December 19, 2026. The API transaction classes
+assign `zfs_destroy` when creating new rows. Nodectld uses the persisted queue
+name alone. No migration, backfill, runtime handle classifier or new activation
+framework. Old daemons cannot register a new queue with YAML and can crash on an
+unknown name. Keep writers on `storage` until all consumers recognize the new
+queue; reverse with a drain and a retry/reopen fence. Existing destroys remain
+on `storage` and may still delay ordinary work until they finish.
+
+Implement in parallel on the clean replacement branch; sequence shared index
+and normal hooks D → B → C → A. Complete fresh focused checks and final review.
+The native `#team` is available; the legacy team-list wrapper returned HTTP 409.
+
+| Package | Owner | Status |
+| --- | --- | --- |
+| Design and verification brief | architect0 | Revised design accepted |
+| D: Queue settings/defaults, config specs, documentation and hook setup | implementer3 | Released |
+| B: Queue registry and persisted-queue poll windows | implementer1 | Released |
+| C: MariaDB-backed scheduler and reservation regression | implementer2 | Released |
+| A: API allowlist, destroy class defaults and producer specs | implementer0 | Released |
+
+## Parked design (historical)
+
+Do not advance the old daemon-classifier approach. Parked branch, both drafts,
+and test evidence are not inputs to the replacement. Assigned retained
+read-only `reviewer0` in the native room after quick checks on that design,
 using saved `gpt-6.2-sol` / `xhigh`. Risk is high because the change schedules
 destructive node work and affects mixed-version operations. The exact branch
 review covers General, Architecture and repetition, Scope and proportionality,
-and Risk and compatibility; no reviewer findings have been received yet.
+and Risk and compatibility. Review completed on `67825771e810073e0d76edf50f9d24d943b0e137`
+with no Blocking or runtime correctness findings for that design. Those
+findings and test results are historical; they do not validate the API-first
+redesign. The reviewer confirmed no obsolete commits, repeated update streams
+or migrations in the parked range.
+
+| Review finding | Disposition and owner |
+| --- | --- |
+| Important, General: affected CI did not select backup-prune or interrupted receive coverage. | Implementer1's `tests/ci-selection.yml` draft is parked unstaged. Reassess coverage against the replacement design. |
+| Important, Risk/compatibility: service stop does not ensure a drain; the wrapper and service have kill deadlines. | Implementer3's `docs/operations/nodectld.md` draft is parked unstaged. Retain the finding for the replacement rollout plan. |
+| Advisory, Risk/compatibility: output cap does not cap rows ranked; synthetic 2,000-group polls were 76–85 ms vs 49–50 ms at W=8. | Accepted as a rollout risk, not a backup-duration claim; check representative polling cost before any later rollout. |
 Managed worktree admission was unavailable; the exact worktree was created
 with local Git under the prescribed path and recorded in the portal manifest.
 The operator docs received the writing pass. All four commits passed normal
@@ -30,14 +63,6 @@ Overcommit hooks in the declared root Ruby shell with a clean nested Bundler
 environment. During A's first interrupted attempt, Overcommit retained two
 unstaged B files; B recovered both tested blobs independently and verified
 their committed identities without changing the stash.
-
-| Package | Owner | Status |
-| --- | --- | --- |
-| Design and verification brief | architect0 | Accepted |
-| A: Runtime destroy routing and queue specs | implementer0 | Committed `ebbd4f62d25f0b470a227f97fd2b99b3600ef1d5`; handed off to B |
-| B: Separate worker candidate windows and SQL specs | implementer1 | Committed `67f38fab6038bde1ba527c0cbe3b0d02648894fb`; handed off to C |
-| C: MariaDB-backed scheduler and reservation regression | implementer2 | Committed `67825771e810073e0d76edf50f9d24d943b0e137`; exact-head focused Ruby check passed |
-| D: Queue defaults, config specs, documentation and hook preparation | implementer3 | Committed `7a5fe876fc2252292e5e7d63196f6256cc386146`; handed off to A |
 
 ## Documentation
 
@@ -47,9 +72,12 @@ their committed identities without changing the stash.
 
 - vpsAdmin: `worktrees/2026-12-19-vpsadmin-snapshot-destroy-queue/vpsadmin`,
   branch `2026-12-19-vpsadmin-snapshot-destroy-queue`, base
-  `13a56ac5269139bdf66dce406d48d9e23a5d5b02`, local head
-  `67825771e810073e0d76edf50f9d24d943b0e137` (not published;
-  repository entry recorded in `portal.yml`).
+  `13a56ac5269139bdf66dce406d48d9e23a5d5b02`, reset via a new worktree at
+  that exact base (not published; repository entry remains in `portal.yml`).
+- Parked (unpublished): sibling worktree `vpsadmin-parked-daemon-classifier`,
+  branch `2026-12-19-vpsadmin-snapshot-destroy-queue-parked-daemon-classifier`,
+  head `67825771e810073e0d76edf50f9d24d943b0e137`. The two unstaged drafts
+  were preserved; diff blob `2868921ef42658218c1165d5056d681e57166382`.
 
 ## Commands run
 
@@ -57,7 +85,7 @@ their committed identities without changing the stash.
 - Fetched workspace and vpsAdmin `master` over SSH; the workspace tracking
   branch contains its remote base.
 
-## Results
+## Historical checks (parked branch only)
 
 - The exact committed head passed 100 focused Ruby examples (seed 27323,
   Ruby 3.4.12, disposable MariaDB 11.4.13). The first attempt stopped before
