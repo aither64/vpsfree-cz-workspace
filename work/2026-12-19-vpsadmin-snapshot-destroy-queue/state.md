@@ -7,7 +7,7 @@ lifecycle: active
 ## Status
 
 - [x] Intake and bounded discovery assignments sent to the selected Full team.
-- [ ] Architect-owned design and verification brief accepted.
+- [x] Architect-owned design and verification brief accepted; four edit packages released.
 - [ ] Implementation and regression tests committed.
 - [ ] Quick checks passed; exact branch reviewed independently.
 - [ ] Applicable integration checks and branch publication.
@@ -15,26 +15,32 @@ lifecycle: active
 
 ## Next actions
 
-Register the vpsAdmin worktree, then release independent edit packages from the
-architect's brief. The native `#team` is available; the legacy team-list
-wrapper returns HTTP 409 for this session.
+Coordinate focused checks and serialized project commits in D → A → B → C
+order. The native `#team` is available; the legacy team-list wrapper returns
+HTTP 409.
+Managed worktree admission was unavailable; the exact worktree was created
+with local Git under the prescribed path and recorded in the portal manifest.
+Implementer3 owns preparing the declared Overcommit signature; the lead will
+edit the draft operator docs before the D commit.
 
 | Package | Owner | Status |
 | --- | --- | --- |
-| Design and verification brief | architect0 | Assigned |
-| Destroy routing and persisted compatibility discovery | implementer0 | Assigned |
-| Daemon scheduling and eligibility discovery | implementer1 | Assigned |
-| Regression-test placement and assertions discovery | implementer2 | Assigned |
-| Settings, modules, monitoring and docs discovery | implementer3 | Assigned |
+| Design and verification brief | architect0 | Accepted |
+| A: Runtime destroy routing and queue specs | implementer0 | Released |
+| B: Separate worker candidate windows and SQL specs | implementer1 | Released |
+| C: MariaDB-backed scheduler and reservation regression | implementer2 | Released |
+| D: Queue defaults, config specs, documentation and hook preparation | implementer3 | Released |
 
 ## Documentation
 
-- [Design and verification brief](design.md), pending.
+- [Design and verification brief](design.md).
 
 ## Repositories
 
 - vpsAdmin: `worktrees/2026-12-19-vpsadmin-snapshot-destroy-queue/vpsadmin`,
-  branch `2026-12-19-vpsadmin-snapshot-destroy-queue` (registration pending).
+  branch `2026-12-19-vpsadmin-snapshot-destroy-queue`, base
+  `13a56ac5269139bdf66dce406d48d9e23a5d5b02` (local checkout ready;
+  repository entry recorded in `portal.yml`).
 
 ## Commands run
 
