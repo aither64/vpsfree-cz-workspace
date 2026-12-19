@@ -44,7 +44,9 @@ Session-only linked worktrees under `worktrees/2026-12-19-osctl-abused/`.
 Exact independently verified remote default bases and feature branches are in
 `portal.yml`. All feature checkouts were initially clean. The vpsadminos
 feature branch now contains P1 `3d58f8ff02b334350ab910142fd29af1014e1bba`
-(tree `811ff43df6dec1003bbd3af89c07ec585ab76891`); remaining heads pending.
+(tree `811ff43df6dec1003bbd3af89c07ec585ab76891`). The site branch contains
+P2 `13d9646ea29f7d565c845fb6c5b5c315b5dcd146` (tree
+`ed9617c33163287a9fbf705dbf53cdbc504fd495`); remaining heads pending.
 No application or tracking pushes.
 
 ## Commands run and results
@@ -72,6 +74,8 @@ No application or tracking pushes.
   check. Shared index empty and 37 peer/shared files unchanged per owner.
 - Preliminary P2: 192 daemon examples including P1 fixture replay and child
   fallback; isolated runit compatibility rehearsal passed (not VM switch).
+  The disabled site preset passed normal pinned hooks and exact diff check;
+  no input pin change or confctl node build yet.
   P3: 36 focused examples and positive paired veth read in disposable
   namespaces; not a live routed action or integrated lifecycle proof.
   Preliminary P4: 10 agent, 3 migration and 4 supervisor persistence examples
@@ -84,9 +88,11 @@ attribution; no evidence means observation-only, not production eligibility or
 proven mitigation. Maintain historical non-continuity and no production claim.
 The host root trust boundary and default-off ACK wiring are settled (A-ACK-1).
 Enabling ACK needs joined proof of authenticated publisher both ways, exact
-durable receipt and tombstone behavior. Managed-unbound discovery is an open
-P3/P4 contract clarification assigned to architect0. P5 real-schema join remains
-a dependency. No final review, long isolated runs or overall acceptance, and no
+durable receipt and tombstone behavior. A-BIND-1 has settled P3/P4 managed-unbound
+discovery and serialized bind/replay semantics; implementation and joined proof
+remain. P4 may prepare the official clean schema export from a private checkpoint
+to unblock P5; final-head export and comparison remain required. No final review,
+long isolated runs or overall acceptance, and no
 default merge, production deployment, live traffic intervention or KB publication.
 
 ## Cleanup

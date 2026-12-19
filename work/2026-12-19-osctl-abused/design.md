@@ -421,9 +421,9 @@ an unknown result: query exact ID, compare immutable facts, or escalate.
   Supply `osctl` status, release by ID, inhibit and audited clear online or with
   control plane offline. Ordinary enables, changing policy or stopping abused
   cannot clear a block. No remote clear in v1.
-- `netif_hold_bind` (`target,expected,previous_epoch,binding_revision,admin_enabled,admit`) managed
-  synchronization only: compare-and-swap local placement under lock; previous
-  epoch must be exact, target epoch authoritative from P4. Reject replacement
+- `netif_hold_discover` and `netif_hold_bind` are managed synchronization only
+  (exact v1 inputs and proofs in A-BIND-1 below). Compare-and-swap local
+  placement under lock; target epoch authoritative from P4. Reject replacement
   when unresolved. Persist `admin_enabled` as a separate managed parent gate;
   AND it with local link intent at use, never write it over that intent. It is
   not an instruction to enable. Serialize admin transitions;
@@ -557,12 +557,79 @@ mapping across relay restart; ambiguity, invalid journal or missing proof
 inhibits new admission. No dependence on online refresh while binding remains
 valid. A missing first binding forbids protection, not ordinary old-node use.
 
-`netif_hold_bind` CASes previous epoch and exact local UUID/run/link/config;
-allow `expected:null` only after independently establishing stopped state,
-never to admit an unverified run. Accept strictly increasing revision or exact
-idempotent repeat; reject late changes, bump config generation on change. Return
-status. Add `binding_revision,admin_enabled,admit` to managed status (nullable
-for unbound/local). `admit:false` fences **new** actions, never drops prior
+**A-BIND-1 — first bind and resynchronization.** Use the root-only management
+socket and host-root trust boundary below for **both** commands, managed mode
+only. Verify peer credentials; no caller identity, override, user-control or
+remote passthrough. Strict bounded `{cmd,opts}` and one final reply; reject
+duplicates, extra/missing fields, coercions and unsupported versions. Exact
+`opts` and success `response` objects, using P3 types and limits:
+
+```
+netif_hold_discover {version:1,pool,id,name,kind}
+  → {version:1,pool,id,name,kind,interface_id,config_generation,
+     previous_epoch,previous_revision,expected}
+netif_hold_bind {version:1,target,kind,config_generation,previous_epoch,
+                 previous_revision,expected,binding_revision,admin_enabled,admit}
+  → status
+```
+
+Discovery is read-only. Echo the exact selector after matching one local member
+(`kind` is OS `routed|bridge` for DB `veth_routed|veth_bridge` respectively).
+Return only already durable `interface_id` and `config_generation` UUIDs and the
+current durable grant/fence pair (epoch UUID, positive binding revision). Both
+prior fields are explicit null **only** for a proven never-bound managed identity;
+lost, partial or corrupt records are errors. No creation, repair, local epoch,
+caller-supplied run facts or nullable epoch in `target`, Top or actions. P1 still
+returns no usable snapshot before binding. Discovery confers no eligibility.
+
+At discovery and **again** at bind, take `ct.manipulate` directly, then the live
+lease or forced stopped probe below, then registry and localized object locks.
+Recheck CT, pool, membership, kind, durable identity, configuration, prior pair,
+taint and lifecycle after waits and through publication. Serialize with start,
+stop, reconfiguration and link callbacks, including `ct.starting` from the LXC
+pre-start hook outside normal command locking. Never fork/wait for LXC under the
+registry lock. Contention, transition, ambiguity, timeout, taint or drift is an
+error, **not** a stopped result or a fallback from failed live verification.
+
+- **Live:** require the same current running init lease, positive PID and proc
+  start ticks, liveness, boot, unique host veth claim, generation, peer and IFB
+  checks as for a guarded live identity. Return and compare the entire
+  `expected = {boot_id,init_pid,init_start_time_ticks,veth,ifindex,link_generation,config_generation}`.
+  Its config must equal the outer UUID. This proof has **no epoch**; only binding
+  may use it with an unbound identity. All action and route gates still apply.
+- **Stopped:** require fresh `ContainerControl::Commands::State.run!(ct, force: true)`
+  reporting `:stopped` with no init, consistent stopped lifecycle, no retained,
+  starting or retiring run/lease, and `validate_container_host_links_released!`
+  under registry lock. Neither a cached state, nil PID, missing cgroup nor absent
+  snapshot suffices. Require `expected:null` and `admit:false`; compare the
+  outer config even here. Return unknown/unverified runtime status, retain
+  restrictions. Opening needs a new live CAS. Bridge is inventory/fence only
+  (`admit:false`), never an action candidate.
+
+P4 joins a **fresh complete** authenticated supervisor inventory for the VPS to
+the exact local interface set. Enumerate names/kinds locally, discover each,
+recheck the set, reject missing, extra, duplicate, unsupported or changed rows.
+Under VPS serialization revalidate node, owner, placement, membership, UUIDs,
+prior grants and pending transitions. Persist the pending grant and root relay
+mapping plus exact request before dispatch. Copy discovery fields unchanged;
+`target` uses its pool/id/name/interface UUID and the supervisor's non-null epoch
+(same for grant updates, fresh for new entitlement). P4 supplies the newer
+revision and boolean parent/admission gates. Confirm against that node, request,
+grant and still-current inventory under serialization before making the mapping
+authoritative for projection. Lost or conflicting results stay pending for
+reconciliation; never infer a grant, discard history or wait on RPC in a DB lock.
+
+Under lock, **before** comparing pre-bind values, recognize an exact repeat of
+the durably saved complete last request only if its committed grant is still
+current. Return its bind result without effects, rotation, revision advance,
+renewal or fresh status credit; never reopen a fence. Otherwise require exact
+prior pair, selector, UUID, config and independent matching live/stopped proof,
+and a strictly increasing revision. Reject conflicting, superseded or unprovable
+retries; rediscover and reconcile current status. Commit request, grant, rotated
+config and result recoverably before success. Add `binding_revision,admin_enabled,admit`
+to managed status (nullable for unbound/local).
+
+**Fencing.** `admit:false` fences **new** actions, never drops prior
 obligations. Persist and verify the fence under the mutation lock **before**
 a control-plane operation can invalidate ownership. Serialize with in-flight
 operations and require no unresolved protection/episode, verified final state
@@ -1054,6 +1121,10 @@ rollback risk, documentation and tests in proportion to supported behavior.
   dispatch under lock; ensure unaffected memory actions continue independently.
 - P3↔P4: test exact JSON fixture with both producer and strict consumer,
   including invalid phase combinations, lost ACK, replay and conflicting IDs.
+  Join A-BIND-1 first live/stopped binds and rebinds; reject wrong peer, partial
+  inventory, unknown stop, residual claim, racing start, reconfigure/replace,
+  stale prior pair or config and fenced replay. Lose the reply across restart
+  after rotation: one commit, no fresh credit. Prove no unbound Top/action path.
   P4→P5: compare actual API discovery/role responses, DB authorization and
   generated-client outputs with expected contracts. Handwritten mocks can
   test presentation; they cannot establish RPC, routing, auth or delivery.
