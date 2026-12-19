@@ -17,13 +17,13 @@ let
   system = "x86_64-linux";
   pkgs = servingSource.inputs.nixpkgs.legacyPackages.${system};
   servingRevision = "87ee3da424eda945c8fed197e4ecd5133f1bb2a6";
-  reconnectRevision = "d61d083d2ba02272f2f2391e266ed9d8776f4f82";
-  reconnectReaderRevision = "c12f5d7182c46583340bbb43c295fb6fddc74ea3";
+  reconnectRevision = "b5468ee666134c8cf1faa80cff4cc5e28633a253";
+  reconnectReaderRevision = "a586eed756b80cd2291b182a0281193d72d3e8f1";
   readerRevision = "1012e4d4d47657e1420882f27105b667c95d9ba7";
   writerRevision = "f8710c27fc7670f363ef8105ebdccbb4d3d69639";
-  freshRevision = "c58de1921232a56c433a119e9f596a9799db9c16";
-  freshReaderRevision = "fb235d24be1d323b2654a353806270376499ee89";
-  freshWriterRevision = "4b807ecf82496e2460489300ac34350e788a5008";
+  freshRevision = "dd2242a5272d1cf37cfb342a8e530eb03130b4a5";
+  freshReaderRevision = "44faad01c1de2606bb5bccfb3d1af312ad897221";
+  freshWriterRevision = "80ab8c2930d75b7ae40be18dd1e0aeaf15aa491e";
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
