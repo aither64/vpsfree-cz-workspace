@@ -501,6 +501,72 @@ an unknown result: query exact ID, compare immutable facts, or escalate.
   never trust a late binding to override newer local disablement. Standalone
   nodes instead require explicit local audit mode and local policy.
 
+**A-RESTART-1 — lost replies and startup (P2/P3).** An idle aggregate, a
+lookup miss, socket close or proof expiry cannot exclude a late request. Keep
+one durable authority: P3 issues the existing `action_id` instead of P2 minting
+it. No second P2 store, change to hold/status payloads or P4 dependency. Add
+one **mutating** root management RPC (same strict framing, ≤1 MiB, one reply):
+
+```
+netif_hold_reconcile {version:1}
+  → {version:1,result,admission_seq,request,action_status,next_action_id}
+```
+
+- Extend P3's **node-wide** `HoldIntentStore` in `HoldJournal` with a versioned
+  slot: `admission_seq` (nonwrapping signed 64-bit count), latest admitted ID
+  and one unspent ID (nullable UUIDs). Explicit first provisioning on
+  proven virgin storage starts at `(0,null,null)`. Never auto-initialize on
+  absence. Keep the latest full immutable hold request and corresponding
+  intent/outcome addressable by ID through release, ACK, rotation and restart;
+  advance the head only on new admission, preserving earlier obligations.
+  Before serving admissions on every P3 start, invalidate outstanding issuance
+  durably, check journal continuity and all pools, recover effects and service
+  overdue work. Missing expected state, potential rollback, corruption, unknown
+  format or unconfirmed durability inhibits holds; alert and require verified
+  recovery, not a reset. After rename confirm file and directory durability
+  under lock before trusting visible state. Refuse unsafe downgrade.
+- Use **one node-wide writer lock** for rotation and admission. In a single
+  transaction reconcile revokes any unspent ID, snapshots the head and optionally
+  installs a never-reused random UUID as `next_action_id`, atomically; reply
+  only after fsync. `result:clean` requires proven count zero and explicit null
+  `request,action_status`. `result:recorded` requires positive count, exact full
+  `netif_hold` opts and matching verified historical status by ID (original
+  target and expected tuple, not current target status). Validate the recorded
+  shape including proof and any qualification generation, not its freshness.
+  Unresolved `applying`/`releasing`, unverified effects or
+  contradictions are errors: no usable ID. Recovery reconciles by ID against
+  live state, never repeats a disable. Rotation never erases an admitted record.
+- Issue only when startup is complete, ready, uninhibited, no trial reserved,
+  and clean or **verified** `released|cleared` (no residual obligation),
+  `failed|superseded` only after verified safe resolution, or verified `blocked`
+  (durable; slot free, restriction remains). Else `next_action_id:null`, including
+  `held|provisional`; continue observation and independent recovery. An ID is
+  not permission. For every new hold, after waits and under the mutation guards
+  below, recheck all gates and compare the outstanding UUID. Consume it, advance
+  count/head and commit exact `applying` intent together **before effects**.
+  Rotation first rejects the late hold; admission first exposes that intent to
+  recovery. Exact admitted replay remains read-only, mismatches fail. No legacy
+  unissued-ID path; incompatible peers cannot arm holds.
+- P2 `NetworkLane`/client reconciles asynchronously on enforcing startup and
+  after any send attempt. Never mutate in observe/off/dry-run. One worker, one
+  outstanding attempt: remember the returned count/head and bind the ID once to
+  the complete request before any bytes can leave. On lost reply query exact
+  status by ID then reconcile even on miss; never resend the hold. Only a
+  **subsequent committed rotation** with unchanged count and immutable head
+  proves non-admission of that pending ID. A single increment requires that
+  exact request and verified outcome. Any other change or conflicting evidence
+  stays inhibited. After P2 death no cursor is needed: the first rotation fences
+  all unconsumed IDs and returns the last admission, even if already closed.
+  Clean startup needs one exchange, not a timeout or a guessed prior ID.
+- Accept only the current call's strict reply. On timeout, unsupported or bad
+  response, disarm holds only, retain unresolved facts and retry reconciliation
+  with bounded backoff. A lost or late rotation may stale an ID, never restore
+  it. After a successful null issuance poll read-only until release/readiness,
+  then reconcile again. Only arm on a newly issued ID; discard all candidate
+  samples from before receipt of that reply, require a new full
+  window and recheck aggregate, trial slot, policy, authority, episode and all
+  exclusions at dispatch. Never reset history or delay OOM, expiry or reports.
+
 **Mutation critical section.** Reserve one trial per node, including provisional,
 using a serialized admission and a durable marker; scan/reconcile all participating
 pools before admission. Do not retain reservation locks while awaiting container
@@ -1198,6 +1264,14 @@ rollback risk, documentation and tests in proportion to supported behavior.
   unmeasured competitor, local traffic, failed routing/relief prerequisites or
   malformed/old replies. Check renewal, loss between deltas and under lock,
   replay after expiry, explicit opt-out, static modes and legacy cadence.
+  **A-RESTART-1:** join P2 client/lane and P3 command/journal with a temporary
+  socket, fake clock and crash barriers. Check clean first start, prior closed
+  head, active and blocked outcomes, missing/corrupt state, unsynced rename,
+  lost/reordered reconciliation, and delayed hold on **both** sides of rotation.
+  Restart either daemon before intent, after fsync, after effect and after close
+  before reply. Assert zero effects for fenced IDs, at most one for an admitted
+  ID, exact recovery or continued inhibit, no replay timer/trial/report changes,
+  no stale-window reuse, no mutations in observe/dry-run and timely memory work.
 - P3↔P4: test exact JSON fixture with both producer and strict consumer,
   including invalid phase combinations, lost ACK, replay and conflicting IDs.
   Join A-BIND-1 first live/stopped binds and rebinds; reject wrong peer, partial
