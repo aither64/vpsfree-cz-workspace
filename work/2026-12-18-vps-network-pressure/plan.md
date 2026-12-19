@@ -1,16 +1,20 @@
-# Protect co-tenants during network overload
+# Design osctl-abused and hand off implementation
 
-Design a node-local response for incoming and outgoing overload. Compare
-extending osctl-oomd with a separate service. Decide how to identify a VPS
-despite shaping, verify network relief, restore access after 60 seconds,
-handle recurrences and deliver incident reports during management outages.
+Protect co-tenants against incoming and outgoing network floods while keeping
+the current memory policy. Use one continuous ct top child, confirm pressure
+and identify a dominant interface despite shaping. Calibrate against the
+18 December 2026 node24.prg incident. Allow five verified automatic restores,
+starting after 60 seconds. Leave the interface disabled after a sixth
+effective intervention until an administrator clears it.
 
-Study vpsAdminOS, vpsAdmin and the site routing configuration as read-only
-references. Reconcile the proposal with today's node24.prg measurements.
-Cover upgrades, recovery, administrator intent and reporting to the correct
-owner. Use the coordination design brief for implementers and operators.
-Keep the proposal separate from product documentation until implementation.
+The [design](design.md) covers vpsAdminOS, the Prague configuration, vpsAdmin,
+generated clients and the React and PHP frontends. It specifies reliable owner
+reports and effective network status, compatibility, isolated verification,
+rollout order and rollback. Validate source references and the historical
+rate screen here. Leave implementation, product documentation, quick checks,
+review and integration tests to the new team.
 
-Verify against existing code paths and representative counter intervals.
-Specify tests and rollout criteria for a future implementation. No production
-intervention, changes to applications, branch publication or deployment.
+At the user's request, start a separate managed snajpagent session on codex-lb
+using the installed full-team preset with five implementers. Supply the issue,
+evidence, decisions and exact brief. Confirm submission and the live roster.
+No production intervention, merge, deployment or KB publication.
