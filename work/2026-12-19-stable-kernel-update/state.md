@@ -6,6 +6,17 @@ lifecycle: active
 
 Session: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-19-stable-kernel-update/
 
+## Current gate
+
+The canonical archive GET was rate-limited at 21:09:39 UTC and again after
+cooldown at 21:15:04 UTC on December 19, 2026 (HTTP 429, zero archive bytes,
+no `Retry-After` header). [OS evidence](os-review.md) records the exact source
+and requests. No catalog edit or OS commit. No substitute archive or alternate
+egress. Review the external gate after 22:15:04 UTC, a conservative cooldown,
+not a server ETA; only one normal retry if still appropriate. Runtime monitor shell rejects the native caller binding;
+if no native `monitor_operation` is exposed, use single active-lead exact-attempt
+observation for CI, with no duplicate watcher or assumed idle delivery.
+
 ## Status
 
 - [x] Scope and conditional merge approval recorded in [plan.md](plan.md).
