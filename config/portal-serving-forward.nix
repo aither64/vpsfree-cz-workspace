@@ -14,8 +14,8 @@ let
   system = "x86_64-linux";
   pkgs = servingSource.inputs.nixpkgs.legacyPackages.${system};
   servingRevision = "87ee3da424eda945c8fed197e4ecd5133f1bb2a6";
-  reconnectRevision = "70ca71018c8a5506c7e778b242838390b05d3ae5";
-  reconnectReaderRevision = "b273b23ef97a53f8861315efeb15eab1ac5ebd06";
+  reconnectRevision = "80a01ddbea5371164b2717d6aaffac704677ec7a";
+  reconnectReaderRevision = "a586eed756b80cd2291b182a0281193d72d3e8f1";
   readerRevision = "1012e4d4d47657e1420882f27105b667c95d9ba7";
   writerRevision = "f8710c27fc7670f363ef8105ebdccbb4d3d69639";
   loadServing = source:
