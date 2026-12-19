@@ -17,11 +17,11 @@ let
   system = "x86_64-linux";
   pkgs = servingSource.inputs.nixpkgs.legacyPackages.${system};
   servingRevision = "87ee3da424eda945c8fed197e4ecd5133f1bb2a6";
-  reconnectRevision = "d61d083d2ba02272f2f2391e266ed9d8776f4f82";
+  reconnectRevision = "5c073ec75e954e777be13cb26063f9cf825fa8ea";
   reconnectReaderRevision = "c12f5d7182c46583340bbb43c295fb6fddc74ea3";
   readerRevision = "1012e4d4d47657e1420882f27105b667c95d9ba7";
   writerRevision = "f8710c27fc7670f363ef8105ebdccbb4d3d69639";
-  freshRevision = "c58de1921232a56c433a119e9f596a9799db9c16";
+  freshRevision = "46770ab82c460106f96c70df35408bc2a2b697c8";
   freshReaderRevision = "fb235d24be1d323b2654a353806270376499ee89";
   freshWriterRevision = "4b807ecf82496e2460489300ac34350e788a5008";
   loadServing = source: nativeSource:
