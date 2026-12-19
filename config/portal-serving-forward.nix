@@ -21,7 +21,7 @@ let
   reconnectReaderRevision = "c12f5d7182c46583340bbb43c295fb6fddc74ea3";
   readerRevision = "1012e4d4d47657e1420882f27105b667c95d9ba7";
   writerRevision = "f8710c27fc7670f363ef8105ebdccbb4d3d69639";
-  freshRevision = "04deaf4c1a71ff01d9f1bdd992764f2e56907711";
+  freshRevision = "1b62214d68e06ec840ebc1b4f21857bc3fae3915";
   freshReaderRevision = "fb235d24be1d323b2654a353806270376499ee89";
   freshWriterRevision = "4b807ecf82496e2460489300ac34350e788a5008";
   loadServing = source: nativeSource:
