@@ -6,7 +6,7 @@ Restore authenticated silence creation on both configured Alertmanager peers whe
 
 ## Approach
 
-Trace the deployed configuration path, authentication contract and relevant history. Implement the smallest correction that preserves authentication, the hostname matcher, and both endpoint attempts. Do not send live silence requests, reboot hosts, change credentials, or deploy as part of local verification.
+Trace the deployed configuration path, authentication contract and relevant history. Implement the smallest correction that preserves authentication, the hostname matcher, and peer failover. Do not send live silence requests, reboot hosts, change credentials, or deploy as part of local verification.
 
 ## Compatibility and deployment
 
