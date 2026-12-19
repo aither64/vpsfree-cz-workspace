@@ -25,16 +25,15 @@ no downstream version ref exists yet. Initial tracking commit: `2ce7005c1`.
 | Package | Owner | Status | Next dependency |
 | --- | --- | --- | --- |
 | Design and verification brief | architect0 | Accepted | [Design](design.md) |
-| Linux replay and OS catalog selection | implementer0 | Executing; at 20:57 UTC, 35/52 preserved and remaining replay moved to isolated non-promisor scratch after a Git stall; OS hook trust and independent root pin prefetch passed | Exact committed candidate and quick evidence, then independent final review |
+| Linux replay and OS catalog selection | implementer0 | Linux replay complete at 21:03 UTC: 52/52 unchanged; candidate `3a5b415a9f267ea289cb5b208c2f5ffe9f1ec1df` verified on the dated preparation branch only; [correspondence](linux-review.md). OS pin in progress. | Exact committed OS candidate and quick evidence, then independent final review |
 | Verification logistics | implementer1 | Accepted; all three focused cases are selected by normal stable push CI | Prove executed cases from exact attempt logs; push CI drops successful per-test raw logs, so plan a cache-first focused `zfs/boot-modes` evidence capture if raw guest/provider provenance cannot be recovered; expand only for other uncovered proof |
-| Repository registration diagnosis | implementer2 | Read-only: confirmed selected helper refuses before repository lookup, even for an existing branch | Check compatibility of serving/CLI generations before any registration mutation |
+| Repository registration diagnosis | implementer2 | Live serving package accepts the exact session; both worktrees adopted and confirmed at their unchanged clean heads at 21:07 UTC | Confirm claim client, then no claim until final verified integration |
 
 Both project worktrees are under `worktrees/2026-12-19-stable-kernel-update/`
 (`linux` and `vpsadminos`), each on the eponymous dated topic from the exact
 respective commit above. No source was integrated or deployed. Lead retains
-final Linux publication and OS integration; publish only the Linux dated topic
-for archive access before review. Legacy roster returns HTTP 409; use the native
-Team room. Managed worktree admission is unavailable on this backend; lead
-created exact-base worktrees via ordinary Git under administrative recovery,
-verified their identity and did not edit backend metadata. OS post-checkout hook
-requires trust setup in its Nix environment; no hooks may be skipped.
+final Linux publication and OS integration; only the dated Linux preparation
+ref has been published. The profile helper refused native admission; the live
+portal package's public CLI adopted both existing worktrees without changing
+branches, heads, or Git status. No backend metadata was edited by hand. The OS
+Overcommit trust setup passed in its Nix environment; hooks stay enabled.
