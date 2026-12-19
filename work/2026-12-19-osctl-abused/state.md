@@ -45,9 +45,12 @@ Exact independently verified remote default bases and feature branches are in
 `portal.yml`. All feature checkouts were initially clean. The vpsadminos
 feature branch now contains P1 `3d58f8ff02b334350ab910142fd29af1014e1bba`
 (tree `811ff43df6dec1003bbd3af89c07ec585ab76891`). The site branch contains
-superseded P2 `13d9646ea29f7d565c845fb6c5b5c315b5dcd146` (tree
-`ed9617c33163287a9fbf705dbf53cdbc504fd495`), retained as evidence, not a
-review candidate. The intended site diff is empty. Remaining heads pending.
+superseded P2 `13d9646ea29f7d565c845fb6c5b5c315b5dcd146` and its clean
+inverse `43a952cebadf5ba82d5381fe23defb444a847d2e`, with the exact base
+tree `fc70e4a7411d149aa9cba06e431b1d525da64cd9` and zero net diff. That
+history is local evidence, not a deliverable. The vpsAdmin feature branch
+contains PHP quick-check checkpoint `2f90e8458460c4a76539d92fcf9eeac85f69544f`.
+Remaining heads pending.
 No application or tracking pushes.
 
 ## Commands run and results
@@ -91,14 +94,17 @@ path health and attribution remain mandatory; missing evidence means no action.
 The historical data establishes neither continuity nor production mitigation.
 The pinned Czech/English mail templates append the incident codename to the
 existing article links. Both published pages have `#oomd`, not
-`#network_pressure`; prepare bilingual local candidates and keep the new mail
-link suppressed pending live anchors. No remote KB writes.
+`#network_pressure`. Complete local candidates in `.cache/incident-kb/` add
+only the new section; removing that section yields the exact original bytes.
+Verify renderer and final incident behavior, and keep the new mail link
+suppressed pending both live anchors. No remote KB writes.
 The host root trust boundary and default-off ACK wiring are settled (A-ACK-1).
 Enabling ACK needs joined proof of authenticated publisher both ways, exact
 durable receipt and tombstone behavior. A-BIND-1 has settled P3/P4 managed-unbound
 discovery and serialized bind/replay semantics; implementation and joined proof
-remain. P4 may prepare the official clean schema export from a private checkpoint
-to unblock P5; final-head export and comparison remain required. No final review,
+remain. P4's two identical official preparatory exports at private checkpoint
+`830a57cc3b08f9715e6bce4cca40f181f8a6d2ea` unblock P5 generation; final-head
+export and comparison remain required. No final review,
 long isolated runs or overall acceptance, and no
 default merge, production deployment, live traffic intervention or KB publication.
 
