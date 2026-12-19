@@ -25,7 +25,9 @@ no downstream version ref exists yet. Initial tracking commit: `2ce7005c1`.
 | Package | Owner | Status | Next dependency |
 | --- | --- | --- | --- |
 | Design and verification brief | architect0 | Accepted | [Design](design.md) |
-| Linux replay and OS catalog selection | implementer0 | Executing; released 20:49 UTC | Exact committed candidate and quick evidence, then independent final review |
+| Linux replay and OS catalog selection | implementer0 | Executing; at 20:57 UTC, 35/52 preserved and remaining replay moved to isolated non-promisor scratch after a Git stall; OS hook trust and independent root pin prefetch passed | Exact committed candidate and quick evidence, then independent final review |
+| Verification logistics | implementer1 | Accepted; all three focused cases are selected by normal stable push CI | Prove executed cases from exact attempt logs; push CI drops successful per-test raw logs, so plan a cache-first focused `zfs/boot-modes` evidence capture if raw guest/provider provenance cannot be recovered; expand only for other uncovered proof |
+| Repository registration diagnosis | implementer2 | Read-only: confirmed selected helper refuses before repository lookup, even for an existing branch | Check compatibility of serving/CLI generations before any registration mutation |
 
 Both project worktrees are under `worktrees/2026-12-19-stable-kernel-update/`
 (`linux` and `vpsadminos`), each on the eponymous dated topic from the exact
