@@ -5,8 +5,13 @@ deployment here.
 
 ## Required procedure routing
 
-Read applicable procedures in full before acting. Links and summaries do not
-count. Paths are relative to this file. Reuse reads until changes or context loss.
+Before acting, read each applicable guide's common rules and the sections that
+govern the current work, including affected interfaces and compatibility.
+Defer unrelated project, platform and integration sections until they apply.
+Read the applicable identity, privacy, permission and recovery requirements in
+full. Read the full procedure for lifecycle and package transitions, deployment,
+integration, production access and administrative recovery. Paths are relative
+to this file. Reuse unchanged guidance while it is available in context.
 Recheck routes when scope or phase changes. Report unreadable guidance and
 follow the recovery rule.
 
@@ -123,22 +128,16 @@ identification still apply.
   checks and deployment waits use fresh Luna/low utilities under the skill's
   ownership, cancellation and visible-fallback rules. Watchers are not team members.
   Respect instructions not to await CI.
-- Follow the selected mode and retained lead instructions. Solo leads and leads
-  in Lead and reviewer sessions investigate, design and implement
-  without automatic specialists; the latter retain an independent reviewer.
-  Lead-designed leads own design and delegate execution;
-  Full-team leads delegate investigation, design and execution under
-  [Site team roles](docs/agent-teams.md), including substantive instructions,
-  configuration, technical docs, diagnosis, checks and evidence. Follow its
-  triage and acceptance stopping rules; return substantive gaps to their owner.
-  Team changes require explicit user direction. Before each substantive team
-  work item, check the live same-session
-  roster with `dev-session team list <verified-slug> --as-is`. Add `--compact`
-  where supported. Use saved addresses,
-  purposes and access; verify workspace-write before assigning edits. If access or
-  session identity fails, resolve that failure rather than taking over delegated
-  work. Report owners, assess results, and keep tracking and short coordination
-  steps yourself. Never invent members or use another session's roster.
+- Follow the selected mode and saved instructions in [Site team roles](docs/agent-teams.md).
+  Full-team leads delegate substantive work, including instructions, docs and
+  checks. Lead-designed leads own design and delegate execution. Solo and
+  Lead and reviewer leads investigate, design and implement.
+  Team changes require explicit user direction. Before each new substantive
+  allocation, check the same-session roster with
+  `dev-session team list <verified-slug> --as-is` (add `--compact` where supported).
+  Use saved addresses, purposes and access. Verify workspace-write before
+  assigning edits. If access or identity fails, resolve that failure rather than
+  taking over delegated work. Return substantive gaps to their owner.
 - Cross-session cooperation uses `session_communication` between leads only after
   the user explicitly approves the exact pair in either chat or Settings →
   Communication. Record chat approval's wording and message reference. Permission
@@ -147,15 +146,12 @@ identification still apply.
   Preserve recipient constraints/settings; follow
   [lead communication](docs/agent-teams.md#communication-between-sessions).
 - The selected design owner records the design and verification brief in
-  `work/<slug>/design.md` before substantive implementation, as required by
-  [Site team roles](docs/agent-teams.md). Cover scope, interfaces, invariants,
-  compatibility, deployment and recovery, acceptance criteria, and quick/longer
-  checks. Architects may edit assigned design documents and prototypes;
-  implementers execute assigned packages from architect-owned or lead-owned briefs.
-  Route material design deviations through the lead. A bounded small edit may
-  use a direct lead brief without a separate design document; this does not
-  change the selected mode's execution ownership. Preserve retained instructions
-  and the current collaboration mode.
+  `work/<slug>/design.md` before substantive implementation. Follow the
+  [release requirements](docs/agent-teams.md#release-a-sufficient-package).
+  Architects may edit assigned design documents and prototypes. Assigned
+  implementers execute packages from architect-owned or lead-owned briefs. A bounded
+  small edit may use a direct lead brief within the saved mode. Route material
+  design deviations through the lead.
 - Use the dev-session-documentation skill for substantive work, and the
   dev-session-handoff skill after material changes/review/status requests. Keep
   tracking and the portal manifest current and include the stable session URL.
@@ -164,13 +160,11 @@ identification still apply.
 
 ## Lead progress and branch readiness
 
-At the end of every lead turn, report current phase, completed work, remaining
-work, blockers or material risks, and next action as a compact checklist.
-Report material milestones in long turns and integrate member reports. Follow
-verification's delivery checkpoints and batch limits; address progress-observer
-concerns at the next safe boundary. Distinguish implementation, local checks,
-independent review, deployment and readiness. Update the `state.md` phase checklist
-when phases change, under the normal tracking-commit cadence.
+Keep one current summary in `state.md` with links to owner results. Report
+material milestones, blockers and requested updates. Distinguish implementation,
+local checks, independent review, deployment and readiness. Follow verification's
+delivery checkpoints and address progress-observer concerns at the next safe
+boundary.
 
 Before declaring an unmerged branch ready, apply the
 [Git procedure's complete-history, migration and pre-merge checks](docs/agent-instructions/git.md#final-branch-history-and-merge-readiness)
@@ -178,7 +172,8 @@ and mandatory-change-review.
 
 ## Compatibility And Deployment
 
-Before every feature, read the full [project requirements](docs/agent-instructions/projects.md).
+Before every feature, read the [project requirements](docs/agent-instructions/projects.md)
+for the affected projects, interfaces and compatibility.
 Only approved merges need repository claims; follow the Git procedure.
 For machine reservations/release, follow [machine retention](docs/coordination.md#machine-retention).
 

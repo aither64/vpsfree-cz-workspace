@@ -261,7 +261,7 @@
                 .teams.solo.roles.team_lead.model == "gpt-6.2-sol" and
                 .teams.solo.roles.team_lead.purpose == "lead" and
                 (.teams.solo.roles.team_lead.instructions | contains("Investigate, design and edit application code yourself without automatic specialists")) and
-                (.teams.solo.roles.team_lead.instructions | contains("End each turn with a compact checklist")) and
+                (.teams.solo.roles.team_lead.instructions | contains("Report material milestones, blockers and requested updates")) and
                 .teams.delegated.max_open_agents == 5 and
                 .teams.delegated.initial_member_counts.implementer == 2 and
                 .teams.delegated.design_owner == "designer" and
@@ -270,8 +270,8 @@
                 .teams.delegated.roles.team_lead.allowed_efforts == ["high", "xhigh"] and
                 .teams.delegated.roles.team_lead.model == "gpt-6.2-sol" and
                 .teams.delegated.roles.team_lead.effort == "high" and
-                (.teams.delegated.roles.team_lead.instructions | contains("End each turn with a compact checklist")) and
-                (.teams.delegated.roles.team_lead.instructions | contains("Use available implementers for independent work")) and
+                (.teams.delegated.roles.team_lead.instructions | contains("Keep one current state summary")) and
+                (.teams.delegated.roles.team_lead.instructions | contains("Park blocked dependencies and use available implementers for independent work")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("do not take over delegated application edits")) and
                 (.teams.delegated.roles.team_lead.instructions | contains("full base-to-head series")) and
                 .teams.delegated.roles.designer.model == "gpt-6.3-astra" and
@@ -333,7 +333,13 @@
                   contains("Adding, replacing or reconfiguring team members requires explicit user direction")
                 )) and
                 ([.teams[] | select(.roles.implementer)] | all(
-                  .roles.implementer.instructions | contains("architect-owned or lead-owned design and verification brief for substantive work")
+                  .roles.implementer.instructions |
+                    contains("architect-owned or lead-owned design and verification brief for substantive work") and
+                    contains("only after a confirmed reporting outage") and
+                    contains("Verify session identity, current sender and recipient authority, and the agreed Git-ignored and untracked destination") and
+                    contains("Follow sensitive-data rules") and
+                    contains("An authorization refusal alone does not establish an outage") and
+                    contains("Keep the same ID for uncertain delivery retries")
                 )) and
                 .teams.delegated.roles.observer.purpose == "general" and
                 .teams.delegated.roles.observer.access == "read_only" and

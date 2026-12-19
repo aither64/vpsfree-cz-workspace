@@ -77,8 +77,7 @@ and verification brief before substantive implementation. Full-team architects
 write that brief. The brief lives in
 `work/<slug>/design.md`; implementers accept either owner's brief. A bounded
 small edit may use a direct lead brief without a separate design document;
-execution ownership still follows the selected mode. Leads report a compact
-progress checklist at the end of every turn and integrate member reports.
+execution ownership still follows the selected mode.
 
 Full-team leads coordinate and communicate with the user. The architect owns
 substantive investigation and design and identifies independent implementation
@@ -99,9 +98,13 @@ approval authority and claim-release requirements remain unchanged.
 Fallback to lead investigation/design or execution requires both a verified roster
 genuinely lacking the relevant purpose and authorization within saved instructions.
 An absent design file or pending deliverable does not establish that exception.
-Busy, unready, blocked or inaccessible members require resolving or explicitly
-parking the dependency rather than taking their assignments. Do not add or
-replace members without explicit user direction.
+Resolve or explicitly park a blocked dependency with its owner. Give safely
+independent work to an authorized peer with confirmed capacity. If the same
+work must move, follow [administrative recovery](coordination.md#administrative-recovery).
+Preserve drafts, exclude competing or resumable writers, and settle uncertain
+effects before continuing. Keep the transfer explicit and preserve original
+operation IDs without replay. Adding or replacing members requires explicit
+user direction.
 
 For initial triage, read enough to state a bounded question, deliverable, owner
 and acceptance condition, then assign it. Technical uncertainty can itself be an
@@ -132,8 +135,10 @@ the reason is recorded. Independent reviewers retain their saved effort.
 Use the verified same-session roster and its saved purposes, settings and access
 before allocating substantive work. Prefer `team list --compact` when the
 installed command supports it. Omit the flag for full instructions and
-presets. Read fresh data for each allocation. Each package names its owner, deliverable and
-file boundary, dependencies, acceptance criteria, checks and required evidence.
+presets. Read fresh roster data and check saved write access for each new
+substantive allocation. Routine clarifications stay within that allocation
+while identity, access and scope remain current. Each package names its owner,
+deliverable and file boundary, dependencies, acceptance criteria, checks and evidence.
 Assignments also name the same-session peers available for routine clarification.
 The lead retains scope, priority, allocation, acceptance, user reporting and
 approval-bound integration/deployment coordination.
@@ -141,16 +146,15 @@ approval-bound integration/deployment coordination.
 Implementers own complete packages through diagnosis, assigned source, tests,
 technical documentation/instructions, configuration, preparing and running quick
 checks, commits and follow-up fixes, including review findings. They prepare
-evidence with the work: changed-file inventory,
-exact base/head revisions, check commands/results, known gaps and whole-branch
-history/migration provenance. One existing implementer may assemble repository
+evidence with the work: changed-file inventory, exact base/head revisions,
+check commands/results, known gaps and history/migration provenance. One
+existing implementer may assemble repository
 evidence as a bounded package after capacity is confirmed. This does not add a role
 or independent review: the lead checks final packet completeness and invokes
 the mandatory-review skill; the independent reviewer remains read-only.
 Missing evidence, check failures and review findings return to the package owner
-for diagnosis, applicable checks, corrections and revised evidence. The lead
-ensures the complete branch history/migration inventory and any consolidation
-are supplied, rather than recreating or repairing that analysis in delegated modes.
+under the same brief while the contract still holds. Route material contract
+changes through the lead.
 Long or uncertain verification keeps the monitor skill's execution/observation
 ownership. Watchers do not diagnose, modify, retry or deploy; the appropriate
 implementation/design owner diagnoses observed failures and proposes the next
@@ -192,9 +196,10 @@ Substantive implementation starts when its sufficient brief is recorded in
 `work/<slug>/design.md` by the selected design owner, or under the existing
 direct-lead-brief exception for a bounded small edit. The brief must establish:
 
-- Files, interfaces, supported behavior, acceptance criteria and checks.
-- Relevant authority, data-integrity, compatibility and recovery invariants;
-  unresolved decisions cannot invalidate this package.
+- Files, interfaces, supported behavior, acceptance criteria, quick checks and
+  any applicable longer checks.
+- Relevant authority, data-integrity, compatibility, deployment and recovery
+  requirements. Unresolved decisions cannot invalidate this package.
 - Satisfied dependencies or demonstrated safe independence, with explicit
   ownership and sequencing for conflicting files and shared mutable resources.
 
@@ -228,11 +233,16 @@ link and the action needed. Always send the final result, even to a busy
 lead. A delivery receipt leaves acceptance with the lead.
 
 Scope, consequential design revisions, overlapping ownership and approval-bound
-actions still go through the lead. Report blockers promptly and send an explicit
-completion report through `report_to_lead` with exact revision, checks, gaps and
-the next dependency. A finished turn is not automatically forwarded to the lead.
-Avoid per-command permission requests and acknowledgments within an assigned
-package.
+actions still go through the lead. Report blockers promptly and send one explicit
+result through `report_to_lead` with exact revision, checks, gaps and the next
+dependency. Use the private handoff once after a confirmed reporting outage.
+Independently verify session identity and confirm from the current same-session
+roster that the sender and recipient are still authorized for the report. Verify
+that the agreed private destination is Git-ignored and untracked, and follow the
+[sensitive-session rules](agent-instructions/sessions.md#sensitive-sessions).
+An authorization refusal alone does not establish an outage. Honor explicit
+reporting directions and keep the original message ID for any uncertain
+delivery retry.
 
 Each implementer executes one package at a time. Roster `ready` means initialized,
 not available for another package. Before allocating the next, the previous
@@ -257,26 +267,12 @@ feature-work scheduling locks.
 
 ### Keep status and evidence compact
 
-Keep one package table in the existing plan/state, linking the design and evidence
-rather than duplicating them. For example:
-
-| Package / deliverable and files | Owner | Dependencies / acceptance and checks | Status / blocker | Evidence / next report |
-| --- | --- | --- | --- | --- |
-| B: workflow docs | implementer1 | Accepted brief; instruction check | Executing; commit window follows A | Diff/check results; report when reviewable |
-
-Use `blocked`, `ready to assign`, `executing`, `ready for acceptance` and `accepted`
-as human-maintained status, separate from runtime roster state. Record meaningful
-transitions when available: contract ready, assigned, started, reviewable and
-accepted. Unknown timestamps stay unknown. Explain blocked intervals and the
-dependency that releases them; include verification start/finish/results when
-relevant. Existing reports and state suffice; do not add per-command documents,
-status polls or commits. Follow the ordinary tracking cadence.
-
-Assess milestone elapsed time, dispatch and acceptance delay, rework, ownership
-conflicts and required checks. Compare comparable scope and phases, respecting
-coverage gaps and unclassified intervals. Do not target equal role clocks, sum
-overlapping member durations as elapsed time or claim speedup without a baseline.
-These records are an operating convention, not runtime telemetry or a scheduler.
+Keep one current state summary with owners, material milestones, blockers
+and their release conditions. Link the design and owner results. Record timing
+when it explains a decision or check result. Assemble full branch history and
+migration evidence once per final branch, updating affected evidence as needed.
+The lead checks packet completeness for independent review. Use the existing
+tracking cadence.
 
 ## Review and retained instructions
 

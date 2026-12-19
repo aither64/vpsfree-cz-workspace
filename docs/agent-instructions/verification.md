@@ -64,16 +64,11 @@ investigation without new evidence, unexplained churn and settled independent
 work withheld for optional exploration remain actionable. An extension needs a
 concrete reason and next observable result.
 
-Use one implementer for narrow work unless independent execution packages justify
-more. Give complete packages with acceptance criteria; avoid per-command releases
-and repeated status documents. Follow the [package workflow](../agent-teams.md#package-workflow)
-for release boundaries, evidence ownership, capacity and same-repository sequencing.
-Keep its triage/acceptance stopping rules: substantive diagnosis, check preparation,
-evidence assembly and follow-up fixes remain with the assigned owner. Watchers
-observe under the monitor skill; the appropriate implementation/design owner
-diagnoses failures and proposes the next check. The lead checks completeness and
-coordinates acceptance and authority-sensitive actions without repeating unchanged
-passing checks or recreating the owner's evidence.
+Follow the [package workflow](../agent-teams.md#package-workflow) for ownership,
+capacity, evidence and acceptance. Link each owner's collected results once
+from current state. Watchers observe under the monitor skill. The
+assigned implementation or design owner diagnoses failures and proposes the
+next check.
 
 Independent review starts with scope and proportionality before detailed
 hardening, even when an internal design already approved the mechanism. Prefer
@@ -232,12 +227,10 @@ available in the current shell, run it through Nix, for example
 and resolve failures instead of leaving CI for the user to chase.
 Successful checks, review, and CI are verification evidence, not permission to
 merge or push feature content to a default branch; follow the Git approval gate.
-Before calling an unmerged feature branch ready, give the independent reviewer
-its complete cleaned base-to-head commit series, final diff, and migration
-provenance under the mandatory-change-review workflow. Require explicit
-conclusions on obsolete history and migration lineage, including "no migrations"
-when applicable.
-Record findings and remaining deployment limits in the initiative state.
+For final readiness, use the [complete branch evidence](git.md#final-branch-history-and-merge-readiness)
+already assembled for the independent reviewer. Keep the base-to-head series,
+final diff and migration conclusions, including "no migrations" when applicable.
+Link findings and remaining deployment limits from the current state summary.
 
 Let fresh GitHub-hosted checks run as usual. Before rebasing or pushing into
 costly self-hosted integration workflows, assess needed coverage, existing runs,

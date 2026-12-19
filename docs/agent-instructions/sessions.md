@@ -12,8 +12,8 @@ Use these paths consistently:
 - `worktrees/<yyyy-mm-dd-slug>/<project>`: per-initiative feature worktree.
 - `work/<yyyy-mm-dd-slug>/plan.md`: durable plan, affected repositories,
   compatibility notes, and decisions.
-- `work/<yyyy-mm-dd-slug>/state.md`: current status, branch names, commands
-  run, test results, open questions, and cleanup notes.
+- `work/<yyyy-mm-dd-slug>/state.md`: current status, branches, open questions,
+  and links to verification and cleanup evidence.
 - `notes/`: durable development notes, troubleshooting tips, and reusable
   lessons that should survive beyond one initiative. Store each lesson in its
   own file to reduce conflicts between concurrent Codex instances.
@@ -195,8 +195,8 @@ architect-owned or lead-owned briefs.
 Adding, replacing or reconfiguring members requires explicit user direction.
 Use the [package workflow](../agent-teams.md#package-workflow) for complete
 ownership, sufficient release briefs, direct technical clarification, capacity
-and conflict sequencing. Keep its compact package status/timeline in the existing
-plan/state; link evidence rather than adding repeated status documents.
+and conflict sequencing. Keep its current summary and evidence links in the
+existing state.
 Routine planning, investigation, findings, session tracking and evidence alone
 never trigger automatic review. Explicitly requested earlier review is advisory
 and does not replace final review of the completed, committed substantive
@@ -204,16 +204,11 @@ deliverable after quick checks and before long integration tests. Completed
 substantive documentation and configuration deliverables remain in scope.
 
 Keep the current decision, revision, owner, blocker and next action at the
-top of `state.md`. Link to evidence. During recovery, start with that summary
-and the user's constraints. For routine progress, read changed sections,
-focused diffs and bounded logs. Expand when scope, conflicts or acceptance
-require more context. Required procedures still apply in full.
-
-Keep a phase checklist in `state.md` and update it when its state changes. The
-lead reports a compact progress checklist at the end of every turn, including the current
-phase, completed and remaining work, blockers or material risks, and next
-action. This does not add a tracking-only commit for each turn; use the cadence
-above.
+top of `state.md`. During recovery, start with that summary and the user's
+constraints. For ordinary work, read the common and applicable sections
+under the [root routing rules](../../AGENTS.md#required-procedure-routing).
+Use changed sections, focused diffs and bounded logs for routine follow-ups.
+Expand when scope, conflicts or acceptance require more context.
 
 After material changes, review checkpoints, or user-requested status updates,
 use `~/.codex/skills/dev-session-handoff/SKILL.md`. Save useful files directly
