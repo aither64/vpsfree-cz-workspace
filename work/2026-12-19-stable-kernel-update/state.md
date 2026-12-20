@@ -140,6 +140,24 @@ monitor admission requires a native caller binding unavailable here; use a
 bounded lead read on a timer. The user suggested `cache.int`; since all
 runner copies were already verified and CI was active, use normal CI cache
 publication and verify availability rather than a duplicate direct write.
+At 13:25 UTC built-in job `156208975407` passed on runner 2, including
+closure build, cache copy, and mode-profile creation. At 13:31 UTC standard
+CI job `156208966702` was still building the OS closure. Submitted only the
+cancelled external job `156208975999`; GitHub accepted and exact-head attempt
+3 shows external job `156231548746` running on runner 2. Built-in success is
+retained. VM and external cache-availability evidence remain pending.
+At 13:37 UTC implementer1 verified the built-in toplevel
+`/nix/store/y5l4k1qjwf3w9pqifha6s0jpivs39175-vpsadminos-system-vpsadminos-26.11.git.07623ab`
+and all 736 signed narinfos and NAR HEADs in its reference graph from the
+configured cache. The exact Linux archive is a direct reference; its cache
+availability is now established at the signed metadata/HEAD level (not a
+cold substitution or fresh payload hash). Signed inventory SHA-256:
+`73e7fa41c34e6e8b2ad0d25264112c446098563be881a963de6e6c393d85a400`.
+Exact built-in job log SHA-256 `d1833e33a635610f85f7f463bd83bd14ee8c16a4c74582ed237e257f27cd301f`;
+lines 198–218 copied 20 paths including the archive and toplevel, and lines
+219–230 show the dated `-kernel-6.12.123-r1-builtin-zfs` profile update.
+No separate upload to `cache.int` is needed. External and boot evidence are
+still outstanding; no independent direct reading of the profile was made.
 
 ## Status
 
