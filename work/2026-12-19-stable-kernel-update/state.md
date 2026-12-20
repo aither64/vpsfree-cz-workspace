@@ -156,8 +156,18 @@ cold substitution or fresh payload hash). Signed inventory SHA-256:
 Exact built-in job log SHA-256 `d1833e33a635610f85f7f463bd83bd14ee8c16a4c74582ed237e257f27cd301f`;
 lines 198–218 copied 20 paths including the archive and toplevel, and lines
 219–230 show the dated `-kernel-6.12.123-r1-builtin-zfs` profile update.
-No separate upload to `cache.int` is needed. External and boot evidence are
-still outstanding; no independent direct reading of the profile was made.
+No separate upload to `cache.int` is needed. At 13:36 UTC external job
+`156231548746` (attempt 3) passed on runner 2, including closure
+`/nix/store/ks03qqbp3a1a1smn9cm1liv4c702bi5d-vpsadminos-system-vpsadminos-26.11.git.07623ab`,
+cache copy and its dated `-kernel-6.12.123-r1-external-zfs` profile update.
+Exact job log SHA-256 `8e5fa3984b5f8e48570dd0c13263e13fddaf2100ee8aef29a4b1bb0709587359`;
+lines 189–207 show the cache copy, lines 208–217 the profile invocation.
+At 13:50 UTC the configured cache served signed narinfo and matching NAR HEADs
+for all 732 referenced paths, including the exact archive, external ZFS
+provider and Linux module tree. Signed inventory SHA-256:
+`96ae841e2337ff2b20cce43f28467cd3e7af47199a253938eb23b60903997fa8`.
+Neither profile was read directly. Metadata checks are not payload reads,
+cold substitutions or boot evidence. Boot qualification is still outstanding.
 
 ## Status
 
