@@ -7,6 +7,8 @@
   freshWriterSource ? null,
   viewerSource ? null,
   viewerHistoryReaderSource ? null,
+  successorSource ? null,
+  successorWriterSource ? null,
   historyReaderSource,
   writerSource,
   runtimePackage,
@@ -28,6 +30,8 @@ let
   freshWriterRevision = "80ab8c2930d75b7ae40be18dd1e0aeaf15aa491e";
   viewerRevision = "f42acdb64dac1278d8ba1cc8f653fdb602895a52";
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
+  successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
+  successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
@@ -47,7 +51,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, pairedPackage ? null, primaryPackage ? null, useOwnWriter ? false }:
+  makeServing = { app, writer, writerRev, reader, readerRev, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -59,6 +63,7 @@ let
         freshManagedNew = true;
       } // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
         // pkgs.lib.optionalAttrs (primaryPackage != null) { inherit primaryPackage; }
+        // pkgs.lib.optionalAttrs (previousPrimaryPackage != null) { inherit previousPrimaryPackage; }
         // pkgs.lib.optionalAttrs useOwnWriter { useOwnWriter = true; };
       snajpagentTerminalAttachRevision = writerRev;
       snajpagentCodexEnrollmentRevision = writerRev;
@@ -87,6 +92,8 @@ assert pkgs.lib.assertMsg (toString runtimePackage == runtimeRoot)
   "The forward serving declaration requires the original runtime output.";
 assert pkgs.lib.assertMsg (viewerSource == null || freshSource != null)
   "The viewer requires the existing fresh primary package.";
+assert pkgs.lib.assertMsg (successorSource == null || viewerSource != null)
+  "The successor requires the existing viewer and its passive reader.";
 {
   inherit readerPackage writerPackage servingPackage;
 }
@@ -145,6 +152,29 @@ assert pkgs.lib.assertMsg (viewerSource == null || freshSource != null)
         readerRev = viewerReaderRevision;
         pairedPackage = servingPackage;
         primaryPackage = freshPackage;
+      };
+    }
+  )
+  // pkgs.lib.optionalAttrs (successorSource != null) (
+    let
+      successor = loadServing successorSource successorWriterSource;
+      successorWriterPackage = successor.packages.${system}.snajpagent;
+    in
+    assert pkgs.lib.assertMsg (exactRevision successorSource successorRevision)
+      "The successor portal must match the pinned serving source revision.";
+    assert pkgs.lib.assertMsg (exactRevision successorWriterSource successorWriterRevision)
+      "The successor writer must match the exact qualified native revision.";
+    {
+      inherit successorWriterPackage;
+      successorPackage = makeServing {
+        app = successor;
+        writer = successorWriterPackage;
+        writerRev = successorWriterRevision;
+        reader = viewerReaderPackage;
+        readerRev = viewerReaderRevision;
+        pairedPackage = servingPackage;
+        previousPrimaryPackage = freshPackage;
+        useOwnWriter = true;
       };
     }
   )
