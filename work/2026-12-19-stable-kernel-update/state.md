@@ -110,8 +110,36 @@ There was no external connection, lock change, build, or boot test. The local
 fallback requires exact-pin recovery and a disk/headroom check before even a
 cache-only boot test; it cannot replace the normal CI profiles. No runner
 upload, credential change, rerun, final publication, or merge was performed.
-The latest direct instruction was token-first; get direct confirmation before
-switching to exact-object runner provisioning.
+At 12:09 UTC the user explicitly authorized copying the verified archive to
+all runners and proceeding. At 12:16–12:17 UTC implementer0 registered only
+the exact flat FOD on all six site-bound Actions runners using strict SSH and
+normal Nix import after verifying the bytes. On each host, the `github-runner`
+identity independently verified daemon registration and the pinned flat SRI
+with substitutes and builders disabled. No credentials, trust, config, or
+source pins changed. Runners 1–3 accept generic jobs; runners 4–6 are
+livepatch-only. The org inventory API was unavailable to the current identity;
+site bindings and each running listener established the six-host fleet.
+Receipts: `/tmp/stable-6.12.123-runner-copy.AakPqg/runner{1..6}.txt`.
+Runner 3 was at 61% disk use; the site runs pressure GC at 60% before
+listener restarts. Temporary exact-object roots on generic runners are needed
+through qualification; release only the session-owned roots after terminal
+jobs. No permanent GC settings change.
+
+At 12:20 UTC all three generic runners had verified temporary direct links
+at `/nix/var/nix/gcroots/vpsadminos-2026-12-19-stable-kernel-update-ci-6.12.123-implementer0-AakPqg`.
+Root identities are in `retain-add-runner{1..3}.txt` under the receipt directory.
+The Nix query on runner 3 reported pruning one unrelated stale indirect link
+whose previous CI target was absent; no existing root was deliberately changed.
+Avoid root scans at cleanup; verify and remove only the three owned links.
+At 12:21 UTC standard CI build and dependents (`50605701443`) and the exact
+built-in-ZFS job (`50605701382`) reached attempt 2. Wait until the kernel run
+is terminal, then rerun the specific 6.12.123 external-ZFS job (attempt-1 job
+`156150528194`) if the built-in job succeeds; do not rerun unrelated kernels.
+Use attempts and job results, not the aggregate matrix conclusion. Runtime
+monitor admission requires a native caller binding unavailable here; use a
+bounded lead read on a timer. The user suggested `cache.int`; since all
+runner copies were already verified and CI was active, use normal CI cache
+publication and verify availability rather than a duplicate direct write.
 
 ## Status
 
