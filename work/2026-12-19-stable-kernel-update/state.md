@@ -14,9 +14,16 @@ already in the shared Nix store:
 Lead confirmed it is a regular 247066523-byte file, registered in Nix as a
 fixed-output object, with independently matching flat SHA-256
 `sha256-L2QtUa+UTFAjVgPHKfh/b/C88Xz8oONxFDcAOVGAzN4=`. No new download is
-needed. Implementer0 resumed the OS pin package and must confirm exact
-archive/tree correspondence and actual package-source realization before
-review or qualification. Previous GitHub 429s and the canonical archive
+needed. A bounded streaming comparison also matched all 86,687 files, 62
+symlinks, 5,764 directories and executable modes to Linux tree
+`bd6c7c3ec76536a5db33d3a468ceffec81b04846`; the archive PAX commit matches.
+Implementer0 resumed the OS pin package and must confirm actual package-source
+realization before review or qualification. Fresh SSH reported `staging` at
+`47ca0a9d3129705f86b268d3abed86e5f1d6b65a`, a one-commit fast-forward that only
+changes `flake.lock`. Lead approved advancing the clean OS topic and binding
+the new entry to refreshed root nixpkgs `278fc0985ac9e8660f513971a9192699f0b63dd1`
+(NAR `sha256-UgwRsfGoNoMjKFOyAY/xWPsF2XcxUUAt54h///W4ceU=`). Recheck effective
+patch inputs and quick gates on that base before review. Previous GitHub 429s and the canonical archive
 contract are recorded in [OS evidence](os-review.md); no fallback source or
 recipe change was used.
 
