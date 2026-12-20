@@ -1,20 +1,21 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 
 # osctl-abused design and implementation handoff
 
-The lead prepared the revised [design and verification brief](design.md)
-on 19 December. Next, launch the separate implementation session through
-the workspace portal and confirm the preset and initial request. The
-historical rates support detection. Actual path identity, continuity and
-upstream relief still require isolated tests before automatic action.
+The [implementation session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-19-osctl-abused/)
+is running with the [design and verification brief](design.md) from
+5792804c06c166154831f925b83771f10ebf60c0. The incoming lead and architect
+own implementation planning and verification. This coordination handoff is
+complete. Historical rates support detection. Actual path identity, continuity
+and upstream relief require isolated tests before automatic action.
 
 - [x] Compare OOMd and network paths, inspect Top and vpsAdmin and record evidence.
 - [x] Specify one Top instance, five trial restores, a persistent sixth
   intervention, durable reporting and effective VPS and interface status.
 - [x] Check pinned sources, rate calculations and design consistency.
-- [ ] Hand off the committed brief to a new snajpagent full team with five
+- [x] Hand off the committed brief to a new snajpagent full team with five
   implementers on codex-lb. Confirm session and team state.
 
 ## Evidence and limits
@@ -56,3 +57,20 @@ The brief supersedes the earlier sampler split, three-intervention schedule
 and deferred status API. No application edits, schema export, UI copy,
 product documentation, independent review, CI or deployment in this
 coordination initiative. Implementation must follow each project's workflow.
+
+## Handoff verification on 19 December
+
+The live HTTPS portal accepted the complete request for
+`2026-12-19-osctl-abused` and reported ready on the first saved attempt.
+Verified an exact match to the initial brief, provider codex-lb, backend
+snajpagent and the delegated_5 preset. The compact live team listing showed
+the architect and all five implementers ready with workspace write access,
+plus the observer and reviewer ready with read-only access. The active lead
+conversation contained the issue, goals and pinned design reference, along
+with an agent response. The portal design download matched the local file.
+The early direct socket submissions created no reservation. See the
+[portal transport note](../../notes/dev-workspace/2026-12-19-snajpagent-session-creation.md).
+
+The new team owns all implementation tests and its own records. No default
+branch integration, production changes, deployment or publication authorized.
+The portal manifest for this design remains coordination-only.
