@@ -8,20 +8,18 @@ Session: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-19-stable
 
 ## Current gate
 
-The canonical archive GET was rate-limited even after a five-minute and a
-one-hour cooldown. Latest response: 22:17:11 UTC on December 19, 2026,
-HTTP 429, zero archive bytes and no `Retry-After` header (GitHub request
-`8B48:298268:3EA35F:4BCFB8:6B27024E`); see [OS evidence](os-review.md).
-No catalog edit or OS commit. No substitute archive or alternate egress, and
-no further retries scheduled. Resume when the normal canonical download is
-available, then verify actual source bytes and continue the gated OS update.
-At 00:20 UTC on December 20, architect0 found no supported in-repo recovery:
-`docs/os/kernel-updates.md` requires the full-SHA archive-byte hash and source
-realization, `os/packages/linux/packages.nix` fixes the URL, and the entry
-checker/recipe policy do not permit an entry-specific URL override. A separate
-source contract would widen this update and require its own design and checks.
-Fresh SSH checks at 00:19 UTC found staging and the Linux preparation ref
-unchanged, with no OS preparation push or named Linux version ref.
+On December 20 at 08:46 UTC the user supplied the verified canonical archive
+already in the shared Nix store:
+`/nix/store/0b47jkyg0y8cvk1d45j99glx7qdvla6g-3a5b415a9f267ea289cb5b208c2f5ffe9f1ec1df.tar.gz`.
+Lead confirmed it is a regular 247066523-byte file, registered in Nix as a
+fixed-output object, with independently matching flat SHA-256
+`sha256-L2QtUa+UTFAjVgPHKfh/b/C88Xz8oONxFDcAOVGAzN4=`. No new download is
+needed. Implementer0 resumed the OS pin package and must confirm exact
+archive/tree correspondence and actual package-source realization before
+review or qualification. Previous GitHub 429s and the canonical archive
+contract are recorded in [OS evidence](os-review.md); no fallback source or
+recipe change was used.
+
 Runtime monitor shell rejects the native caller binding;
 if no native `monitor_operation` is exposed, use single active-lead exact-attempt
 observation for CI, with no duplicate watcher or assumed idle delivery.
