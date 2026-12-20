@@ -38,8 +38,18 @@ on `vpsfreecz/vpsadminos`, head `07623ab1cf40f75aac80a815ccce15a31774a5e0`:
 | Workflow | Workflow ID | Run ID | Attempt | Evidence target |
 | --- | --- | --- | --- | --- |
 | CI (push) | 162100852 | 50605701443 | 1 | OS closure and actual execution of the three named tests |
-| Build all kernel versions | 166670010 | 50605701382 | 1 | 6.12.123 r1 external job 156150528194 and built-in job 156150528225 |
+| Build all kernel versions | 166670010 | 50605701382 | 1 | Failed: built-in job 156150528225 at `Build selected kernel/revision/ZFS closure` (09:15 UTC); external job 156150528194 cancelled |
 | Livepatch qualification | 418457006 | 50605701394 | 1 | Discovery completed; no livepatch job selected, not boot evidence |
+
+At 09:18 UTC, implementer0 accepted read-only diagnosis of the failed kernel
+job. The authenticated attempt-1 log records its first causal error at
+09:15:27 UTC: HTTP 429 in the exact fixed-output Linux archive derivation
+(`xmk4aink…`, expected `0b47jkyg…`), then the built-in closure loses that
+dependency. No observed archive hash mismatch, patch failure, or compilation
+failure. External mode was cancelled before runner/steps. The owner is
+checking a documented way to reuse the existing archive bytes for runners.
+No rerun, ref or configuration changes authorized. Separate OS CI is active;
+no boot evidence yet.
 
 ## Status
 
