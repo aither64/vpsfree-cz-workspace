@@ -85,6 +85,14 @@ refs and resume only required exact-head jobs, preserving valid evidence;
 check both mode-specific closures/cache profiles and the executed boot/test
 evidence before final publication or integration.
 
+At the user's request, implementer0 tried the authenticated archive API first
+on December 20. The configured `gh` credential got HTTP 302 at 09:50:58 UTC;
+the normal request to `codeload.github.com` timed out before response headers.
+No complete payload or matching hash, so no successful token workaround.
+Both known runners rejected the configured noninteractive SSH login; their
+Actions service credentials remain unverified. No credentials were transferred,
+no store upload occurred, and no CI was retried.
+
 ## Status
 
 - [x] Scope and conditional merge approval recorded in [plan.md](plan.md).
