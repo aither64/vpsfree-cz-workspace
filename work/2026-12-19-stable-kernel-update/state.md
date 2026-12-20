@@ -46,10 +46,25 @@ job. The authenticated attempt-1 log records its first causal error at
 09:15:27 UTC: HTTP 429 in the exact fixed-output Linux archive derivation
 (`xmk4aink…`, expected `0b47jkyg…`), then the built-in closure loses that
 dependency. No observed archive hash mismatch, patch failure, or compilation
-failure. External mode was cancelled before runner/steps. The owner is
-checking a documented way to reuse the existing archive bytes for runners.
-No rerun, ref or configuration changes authorized. Separate OS CI is active;
-no boot evidence yet.
+failure. External mode was cancelled before runner/steps. Authenticated
+attempt-1 job log retained by implementer0 in
+`/tmp/stable-6.12.123-ci-50605701382-attempt1.HuBd0m/` (raw SHA-256
+`b886daf36aa42fe94a38094dbe746fbef72880a8763d9dbfd87bfff11203d3fa`).
+The exact-source public cache narinfo returned 404 at 09:20:28 UTC from the
+workstation; this is not a read of runner stores.
+
+Architect decision `arch-resource-7`: standard OS CI can copy the exact archive
+as a closure dependency, and both kernel modes overlap with that workflow.
+At 09:25 UTC it was still in persistent activation, with build/copy pending.
+No parallel local build or kernel-matrix rerun. Check exact trusted archive
+availability after actual copy. If normal CI cannot provide it, require approved
+cache/runner owner provisioning of the existing exact flat fixed output to
+eligible runner stores (verify cold substitution with builders disabled and
+flat hash), or confirmed recovery of canonical retrieval. Do not change source
+URL, pin, recipe, trust config, or final ref to bypass the dependency. If CI
+ends without coverage, a bounded intentional local build can add missing proof
+under verification and GC-root rules, but cannot replace both normal kernel
+cache profiles or trusted availability. No boot evidence yet.
 
 ## Status
 
