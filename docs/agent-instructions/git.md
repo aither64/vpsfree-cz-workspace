@@ -22,6 +22,29 @@ requests notify their retained session; independent work can continue meanwhile.
 Older selected packages and retained operations keep their installed recovery
 workflow. A busy merge resource does not restrict feature development.
 
+## Local handoff and review
+
+Develop and commit feature changes in the initiative's portal-registered
+worktree by default, including changes to the workspace itself. Use a scratch
+checkout only for temporary hook setup or validation. If a commit is made
+there, bring that exact commit back to the registered branch without disturbing
+unrelated working-tree or index changes. A commit left only in scratch is not a
+deliverable.
+
+Before reporting the work as locally delivered or requesting final review,
+verify that the registered worktree's `HEAD` is the exact intended commit.
+Capture the exact comparison for that handoff:
+
+```sh
+dev-session worktree capture-comparison <slug> <name> --as-is \
+  --base <base-sha> --head <head-sha>
+```
+
+Confirm that the portal's Repositories tab shows the intended base and head.
+If the transfer or verification is blocked, report the exact revision and
+blocker rather than claiming delivery. A local handoff does not require a push,
+CI, or a merge; it does not replace the required pre-merge comparison capture.
+
 ## Published branches and pull requests
 
 Ordinary workspace projects use published development branches. Do not create or
