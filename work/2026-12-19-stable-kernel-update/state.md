@@ -31,12 +31,22 @@ Runtime monitor shell rejects the native caller binding;
 if no native `monitor_operation` is exposed, use single active-lead exact-attempt
 observation for CI, with no duplicate watcher or assumed idle delivery.
 
+At 09:08 UTC December 20, lead pushed and confirmed the reviewed OS head on
+the dated preparation branch only. Qualification is running in GitHub Actions
+on `vpsfreecz/vpsadminos`, head `07623ab1cf40f75aac80a815ccce15a31774a5e0`:
+
+| Workflow | Workflow ID | Run ID | Attempt | Evidence target |
+| --- | --- | --- | --- | --- |
+| CI (push) | 162100852 | 50605701443 | 1 | OS closure and actual execution of the three named tests |
+| Build all kernel versions | 166670010 | 50605701382 | 1 | 6.12.123 r1 external job 156150528194 and built-in job 156150528225 |
+| Livepatch qualification | 418457006 | 50605701394 | 1 | Discovery completed; no livepatch job selected, not boot evidence |
+
 ## Status
 
 - [x] Scope and conditional merge approval recorded in [plan.md](plan.md).
 - [x] Design and upstream/downstream provenance: see [design.md](design.md).
 - [x] Source and OS candidate; quick checks ([OS evidence](os-review.md)).
-- [ ] Independent final review: reviewer0 (saved Sol/xhigh), high risk; general, architecture, scope, risk lanes. Assigned 08:59 UTC for exact pair below.
+- [x] Independent final review: reviewer0 (saved Sol/xhigh), high risk; general, architecture, scope, risk lanes. Exact pair below, accepted 09:07 UTC December 20. No Blocking or Important findings; no obsolete history, repeated topic dependency updates, or migrations. Advisory accepted: bind CI case/boot/provider evidence to exact run attempt; use cache-first focused fallback only for missing evidence. Local archive reuse does not prove CI fetchability.
 - [ ] Product qualification and exact Linux source publication proof.
 - [ ] Fast-forward vpsAdminOS `staging` and prove remote inclusion.
 - Deployment: outside scope.
@@ -54,15 +64,15 @@ exists. Initial tracking commit: `2ce7005c1`.
 | Package | Owner | Status | Next dependency |
 | --- | --- | --- | --- |
 | Design and verification brief | architect0 | Accepted | [Design](design.md) |
-| Linux replay and OS catalog selection | implementer0 | Linux replay complete at 21:03 UTC: 52/52 unchanged; candidate `3a5b415a9f267ea289cb5b208c2f5ffe9f1ec1df` verified on the dated preparation branch only; [correspondence](linux-review.md). OS pin in progress. | Exact committed OS candidate and quick evidence, then independent final review |
+| Linux replay and OS catalog selection | implementer0 | 52/52 Linux patches unchanged; [correspondence](linux-review.md). Exact OS pin and quick evidence accepted; independent final review complete. | Product qualification on the exact pair |
 | Verification logistics | implementer1 | Accepted; all three focused cases are selected by normal stable push CI | Prove executed cases from exact attempt logs; push CI drops successful per-test raw logs, so plan a cache-first focused `zfs/boot-modes` evidence capture if raw guest/provider provenance cannot be recovered; expand only for other uncovered proof |
 | Repository registration diagnosis | implementer2 | Live serving package accepts the exact session; both worktrees adopted and confirmed at their unchanged clean heads at 21:07 UTC | Confirm claim client, then no claim until final verified integration |
 
 Both project worktrees are under `worktrees/2026-12-19-stable-kernel-update/`
 (`linux` and `vpsadminos`), each on the eponymous dated topic from the exact
 respective commit above. No source was integrated or deployed. Lead retains
-final Linux publication and OS integration; only the dated Linux preparation
-ref has been published. The profile helper refused native admission; the live
+final Linux publication and OS integration; only the dated preparation refs
+have been published. The profile helper refused native admission; the live
 portal package's public CLI adopted both existing worktrees without changing
 branches, heads, or Git status. No backend metadata was edited by hand. The OS
 Overcommit trust setup passed in its Nix environment; hooks stay enabled.
