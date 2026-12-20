@@ -9,6 +9,8 @@
   viewerHistoryReaderSource ? null,
   successorSource ? null,
   successorWriterSource ? null,
+  successorViewerSource ? null,
+  successorViewerHistoryReaderSource ? null,
   historyReaderSource,
   writerSource,
   runtimePackage,
@@ -32,6 +34,8 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
+  successorViewerRevision = "d5ed4e9441325bee1133efab6585e10f1b450db6";
+  successorViewerReaderRevision = "3f057398210dca5121b66ed39ce5f4636b411ff3";
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
@@ -51,7 +55,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
+  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -59,7 +63,7 @@ let
         historyReader = {
           package = reader;
           revision = readerRev;
-        };
+        } // pkgs.lib.optionalAttrs readerNativePlain { nativePlain = true; };
         freshManagedNew = true;
       } // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
         // pkgs.lib.optionalAttrs (primaryPackage != null) { inherit primaryPackage; }
@@ -94,6 +98,8 @@ assert pkgs.lib.assertMsg (viewerSource == null || freshSource != null)
   "The viewer requires the existing fresh primary package.";
 assert pkgs.lib.assertMsg (successorSource == null || viewerSource != null)
   "The successor requires the existing viewer and its passive reader.";
+assert pkgs.lib.assertMsg (successorViewerSource == null || successorSource != null)
+  "The successor viewer requires the existing successor writer package.";
 {
   inherit readerPackage writerPackage servingPackage;
 }
@@ -159,13 +165,6 @@ assert pkgs.lib.assertMsg (successorSource == null || viewerSource != null)
     let
       successor = loadServing successorSource successorWriterSource;
       successorWriterPackage = successor.packages.${system}.snajpagent;
-    in
-    assert pkgs.lib.assertMsg (exactRevision successorSource successorRevision)
-      "The successor portal must match the pinned serving source revision.";
-    assert pkgs.lib.assertMsg (exactRevision successorWriterSource successorWriterRevision)
-      "The successor writer must match the exact qualified native revision.";
-    {
-      inherit successorWriterPackage;
       successorPackage = makeServing {
         app = successor;
         writer = successorWriterPackage;
@@ -176,6 +175,33 @@ assert pkgs.lib.assertMsg (successorSource == null || viewerSource != null)
         previousPrimaryPackage = freshPackage;
         useOwnWriter = true;
       };
-    }
+    in
+    assert pkgs.lib.assertMsg (exactRevision successorSource successorRevision)
+      "The successor portal must match the pinned serving source revision.";
+    assert pkgs.lib.assertMsg (exactRevision successorWriterSource successorWriterRevision)
+      "The successor writer must match the exact qualified native revision.";
+    { inherit successorPackage successorWriterPackage; }
+    // pkgs.lib.optionalAttrs (successorViewerSource != null) (
+      let
+        successorViewerReaderPackage = makeReader freshSource successorViewerHistoryReaderSource;
+      in
+      assert pkgs.lib.assertMsg (exactRevision successorViewerSource successorViewerRevision)
+        "The successor viewer must match the pinned serving source revision.";
+      assert pkgs.lib.assertMsg (exactRevision successorViewerHistoryReaderSource successorViewerReaderRevision)
+        "The successor viewer requires the exact qualified passive Room reader.";
+      {
+        inherit successorViewerReaderPackage;
+        successorViewerPackage = makeServing {
+          app = loadServing successorViewerSource successorWriterSource;
+          writer = successorWriterPackage;
+          writerRev = successorWriterRevision;
+          reader = successorViewerReaderPackage;
+          readerRev = successorViewerReaderRevision;
+          readerNativePlain = true;
+          pairedPackage = servingPackage;
+          primaryPackage = successorPackage;
+        };
+      }
+    )
   )
 )
