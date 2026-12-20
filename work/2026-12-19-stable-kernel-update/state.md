@@ -99,6 +99,20 @@ shell under that identity, `gh` is absent from both system and account-profile
 PATHs; this does not establish whether an Actions job receives a token. No
 runner-side archive request, credential transfer, or store write was made.
 
+At 10:16 UTC both relevant Actions runs were still terminal on attempt 1.
+The local Linux archive is still valid and GC-rooted. Local qualification
+preflight found working KVM but a shared store/scratch filesystem at 89%
+usage, above its 75% GC pressure threshold, and the previous kernel and CI
+derivations are no longer in the store. A network-isolated evaluation at
+10:18 UTC on the clean exact OS head stopped on the missing locked nixpkgs
+input `278fc0985ac9e8660f513971a9192699f0b63dd1` (see [OS evidence](os-review.md)).
+There was no external connection, lock change, build, or boot test. The local
+fallback requires exact-pin recovery and a disk/headroom check before even a
+cache-only boot test; it cannot replace the normal CI profiles. No runner
+upload, credential change, rerun, final publication, or merge was performed.
+The latest direct instruction was token-first; get direct confirmation before
+switching to exact-object runner provisioning.
+
 ## Status
 
 - [x] Scope and conditional merge approval recorded in [plan.md](plan.md).
