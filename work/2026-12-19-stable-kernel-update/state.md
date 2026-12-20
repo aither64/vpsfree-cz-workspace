@@ -37,7 +37,7 @@ on `vpsfreecz/vpsadminos`, head `07623ab1cf40f75aac80a815ccce15a31774a5e0`:
 
 | Workflow | Workflow ID | Run ID | Attempt | Evidence target |
 | --- | --- | --- | --- | --- |
-| CI (push) | 162100852 | 50605701443 | 1 | OS closure and actual execution of the three named tests |
+| CI (push) | 162100852 | 50605701443 | 1 | Failed: job 156150403563 at `Build toplevel closure`; cache copy and test job 156158058537 skipped |
 | Build all kernel versions | 166670010 | 50605701382 | 1 | Failed: built-in job 156150528225 at `Build selected kernel/revision/ZFS closure` (09:15 UTC); external job 156150528194 cancelled |
 | Livepatch qualification | 418457006 | 50605701394 | 1 | Discovery completed; no livepatch job selected, not boot evidence |
 
@@ -64,7 +64,26 @@ flat hash), or confirmed recovery of canonical retrieval. Do not change source
 URL, pin, recipe, trust config, or final ref to bypass the dependency. If CI
 ends without coverage, a bounded intentional local build can add missing proof
 under verification and GC-root rules, but cannot replace both normal kernel
-cache profiles or trusted availability. No boot evidence yet.
+cache profiles or trusted availability. Standard OS CI could not seed the
+cache: its authenticated log shows the same exact source derivation failed
+with HTTP 429 on `gh-runner1.int.vpsadminos.org` at 09:33:17 UTC; the
+kernel job hit the same error on runner2 at 09:15:27 UTC. Earlier standard
+checks, including ZFS package parity, passed, but the closure dependency
+failed and cache copy, profile update and VM tests were skipped. Standard
+attempt-1 logs retained by implementer0 at
+`/tmp/stable-6.12.123-ci-50605701443-attempt1.NeZzto/` (raw SHA-256
+`b1fb7cc8e2ccd5810d843dc888d89cc1c1c87ac43558860ed3df3d34971916b7`).
+Fresh SSH read at 09:37 UTC: dated refs match both candidates, `staging`
+still `47ca0a9d…`, final Linux version ref absent.
+
+**External dependency:** an authorized cache/runner owner must make the
+user-supplied flat fixed-output object available and confirm exact-path,
+flat-hash substitution with builders disabled from an eligible cold runner
+store, or canonical archive retrieval must be confirmed working for the
+runners. No blind retries. Once source availability is confirmed, refresh
+refs and resume only required exact-head jobs, preserving valid evidence;
+check both mode-specific closures/cache profiles and the executed boot/test
+evidence before final publication or integration.
 
 ## Status
 
