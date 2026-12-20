@@ -35,17 +35,21 @@ observation for CI, with no duplicate watcher or assumed idle delivery.
 
 - [x] Scope and conditional merge approval recorded in [plan.md](plan.md).
 - [x] Design and upstream/downstream provenance: see [design.md](design.md).
-- [ ] Source and OS candidate; quick checks (implementer0).
-- [ ] Independent final review.
+- [x] Source and OS candidate; quick checks ([OS evidence](os-review.md)).
+- [ ] Independent final review: reviewer0 (saved Sol/xhigh), high risk; general, architecture, scope, risk lanes. Assigned 08:59 UTC for exact pair below.
 - [ ] Product qualification and exact Linux source publication proof.
 - [ ] Fast-forward vpsAdminOS `staging` and prove remote inclusion.
 - Deployment: outside scope.
 
-vpsAdminOS origin default was verified as `staging` at
-`f3f47a6fb74ac453e390240d8c70af6493448ee8`. It selects 6.12.122 build 1,
-Linux `94fd94e70368d92109f5191be0ca9c37cbf208fd` (52 linear downstream patches).
-Upstream final `v6.12.123` peels to `013075f5de70b3c9e3d12bd3fd15e18faad91552`;
-no downstream version ref exists yet. Initial tracking commit: `2ce7005c1`.
+The original vpsAdminOS default `staging` head was
+`f3f47a6fb74ac453e390240d8c70af6493448ee8`; refreshed parent is
+`47ca0a9d3129705f86b268d3abed86e5f1d6b65a` (still 6.12.122 build 1). The
+clean one-commit vpsAdminOS candidate is `07623ab1cf40f75aac80a815ccce15a31774a5e0`.
+Previously packaged Linux was `94fd94e70368d92109f5191be0ca9c37cbf208fd`
+(52 linear downstream patches). Upstream final `v6.12.123` peels to
+`013075f5de70b3c9e3d12bd3fd15e18faad91552`; exact replay candidate is
+`3a5b415a9f267ea289cb5b208c2f5ffe9f1ec1df`. No final downstream version ref
+exists. Initial tracking commit: `2ce7005c1`.
 
 | Package | Owner | Status | Next dependency |
 | --- | --- | --- | --- |
