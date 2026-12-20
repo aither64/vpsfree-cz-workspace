@@ -15,6 +15,13 @@ HTTP 429, zero archive bytes and no `Retry-After` header (GitHub request
 No catalog edit or OS commit. No substitute archive or alternate egress, and
 no further retries scheduled. Resume when the normal canonical download is
 available, then verify actual source bytes and continue the gated OS update.
+At 00:20 UTC on December 20, architect0 found no supported in-repo recovery:
+`docs/os/kernel-updates.md` requires the full-SHA archive-byte hash and source
+realization, `os/packages/linux/packages.nix` fixes the URL, and the entry
+checker/recipe policy do not permit an entry-specific URL override. A separate
+source contract would widen this update and require its own design and checks.
+Fresh SSH checks at 00:19 UTC found staging and the Linux preparation ref
+unchanged, with no OS preparation push or named Linux version ref.
 Runtime monitor shell rejects the native caller binding;
 if no native `monitor_operation` is exposed, use single active-lead exact-attempt
 observation for CI, with no duplicate watcher or assumed idle delivery.
