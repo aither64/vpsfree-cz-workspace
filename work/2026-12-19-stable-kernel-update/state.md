@@ -93,6 +93,12 @@ Both known runners rejected the configured noninteractive SSH login; their
 Actions service credentials remain unverified. No credentials were transferred,
 no store upload occurred, and no CI was retried.
 
+After the user specified `root`, strict SSH succeeded on both runners. The
+active Actions listener runs as `github-runner` (UID 994) on each. In a clean
+shell under that identity, `gh` is absent from both system and account-profile
+PATHs; this does not establish whether an Actions job receives a token. No
+runner-side archive request, credential transfer, or store write was made.
+
 ## Status
 
 - [x] Scope and conditional merge approval recorded in [plan.md](plan.md).
