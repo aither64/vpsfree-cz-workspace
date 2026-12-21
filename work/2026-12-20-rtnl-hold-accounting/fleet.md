@@ -41,3 +41,20 @@ not direct runtime verification. An explicit boot override can change it.
 - Test profiles combine these ranges and overshoot the sampled traffic.
   They simulate concurrent callers and busy unrelated tasks, without
   reproducing all threads, tenant processes or kernel paths.
+
+## Seven-day cross-check
+
+Ending at the same time, ten-minute samples of summed running containers
+still peaked at 346. Five-minute maxima reached 45,561 processes on node23
+and 135,192 threads on node25. The highest five-minute rate was 159.45/s on
+node24. This supports the paced and burst workload choices. The two busy
+readers deliberately stress generic mutex calls. The VM does not reproduce
+the task census, number of physical cores or scheduler contention.
+
+Prometheus increase of rtnl_watchdog_overdue_probes_total over seven days
+estimated 1125 on node25, 500 on node24, 439 on node21 and 391 on node23.
+Several smaller hosts also crossed the deadline. Counts are probes, not
+independent incidents. Scraped last duration reached 20.55s on node21,
+16.00s on node24 and 9.40s on node25. The central log peak of 11.95s on
+node25 illustrates what the sampled last duration misses. Neither the
+overdue counter nor the wait histogram identifies the owner.

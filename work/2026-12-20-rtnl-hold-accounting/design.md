@@ -64,3 +64,14 @@ Filter before any helper or shared write. Other mutex callers now pay a probe
 dispatch cost during the window. Measure unrelated seq_file reads with two
 busy workers on four CPUs and document this cost. Stop result updates by
 clearing the deadline and rejecting captures with an in-flight writer.
+
+## Timing granularity discovered in real guests
+
+vpsAdminOS deliberately rounds BPF ktime reads in non-initial user namespaces
+to 5ms by default (os/modules/config/tunables.nix and downstream Linux
+65feb0c6fad58). Both real containers acquired the mutex twice and measured
+zero total for those short dump calls. Keep the protection intact. Surface
+the configured clock quantum and per-row zero durations. For long holds,
+sum conservative per-hold lower bounds after subtracting one quantum with
+saturation at zero. Do not rank short holds by nominal nanoseconds or infer
+precise cutoff timestamps. Test actual container rounding and the lower bound.

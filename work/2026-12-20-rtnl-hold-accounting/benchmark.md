@@ -1,0 +1,92 @@
+# Cost of on-demand RTNL attribution
+
+## What we measured
+
+The [fleet survey](fleet.md) covers 12 hosts, including the node with the
+most VPS, the one with the highest measured lock traffic and six configured
+for hybrid cgroups. The existing histogram misses calls that the compiler
+inlines. Treat the observed rates as a starting point for the load test.
+
+On vpsadminos `02fd5980dd9b2b1434abe74c051053a1c0114987`, run
+`./test-runner.sh test 'rtnl-hold#*'`. Each test uses a hybrid and a unified
+guest with four vCPUs and 4 GiB each. Each profile runs off, on, on, off.
+An enabled window lasts five seconds. Two other workers repeatedly read
+`/proc/self/stat` for 3.5 seconds to keep the guest busy and exercise
+unrelated mutexes. The load generator issues real non-dump RTM_GETLINK
+requests, one caller per simulated VPS in a nested cgroup. The burst
+sends 160 requests per caller with no pacing.
+
+The inventory walks host-managed cgroups once. It stops at each container
+root. The BPF program looks up the current task's ancestors only on RTNL
+acquisition. These operations need no scan of the host's 35,000 processes.
+The generic mutex probes still run their address check across unrelated
+workloads while attached. Total mutex activity and scheduling contention
+can dominate cost. The guests don't reproduce the production process
+count, CPU topology or tenant mix, and Prometheus lacks a fleet-wide
+count of all mutex calls.
+
+## Results on the published commit
+
+Two full runs passed on both guest modes. All 461,568 requests issued by
+the synthetic callers during capture were accounted for, with the expected
+counts for each caller and no overwritten holds. Of these, 442,880 were
+unpaced. Each profile has eight baseline and eight enabled windows. Entries
+show **off → on** medians across windows. CPU is the mean per request in
+each window. Latency columns use within-window percentiles. All times in
+the table are microseconds.
+
+| Target requests/s | Callers | CPU/request | Median latency | p99 latency | Other CPU/read |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 30 | 60 | 185.55 → 193.89 | 125.83 → 144.75 | 432.06 → 355.25 | 9.65 → 10.43 |
+| 70 | 200 | 186.35 → 195.28 | 119.36 → 139.96 | 494.73 → 413.29 | 9.72 → 10.38 |
+| 230 | 346 | 171.21 → 150.98 | 109.43 → 112.85 | 473.22 → 354.26 | 9.64 → 10.48 |
+| 430 | 346 | 119.92 → 135.75 | 83.84 → 99.84 | 275.48 → 311.43 | 9.69 → 10.48 |
+| Burst | 346 | 18.39 → 21.51 | 9.30 → 12.45 | 80.17 → 81.64 | 9.21 → 10.16 |
+
+- The most consistent signal was the CPU cost of unrelated reads. Across
+  51.5 million reads the median window cost rose from 9.64 to 10.36 µs
+  (+7.6%). Comparing each off window with its adjacent on window gave 36
+  increases in 40 pairs. The median paired increase was 7.2%, with the
+  middle half between 4.7% and 12.0%.
+- At 430/s, median CPU/request rose 13.2% and median latency rose 16 µs.
+  All eight unpaced pairs showed higher CPU/request and median latency
+  during capture. Ratios of the burst medians increased by 17% and 34%.
+- Across 40 captures, collector process CPU including startup and reporting
+  was 376 ms at the median (282–1978 ms). Median time to attachment was
+  275 ms (207–1704 ms). Probe execution costs in other tasks are additional.
+- Timing varied widely. Individual p99 values reached 11.3 ms off and 40.0 ms
+  on. One read loop measurement reached 90 µs/read and some reported costs
+  declined with capture, including caller CPU at 230/s. The burst completed
+  faster in some traced windows despite higher CPU/request. Keep the outliers
+  and avoid conclusions about throughput, tail improvements or small deltas.
+  These numbers cannot predict a whole-node overhead percentage.
+
+### Ownership and clock checks
+
+A deliberately blocked caller waited behind a 445–472 ms hold. All four
+guests charged the stall to the original owner even after migration. The
+waiters held the mutex for only 14–18 µs after acquiring it. An unfinished
+hold appeared separately with the correct owner. A capture started after
+acquisition could see only an unmatched unlock.
+
+Synthetic callers run in the initial user namespace. In each real BusyBox
+container, a separate `ip link show` produced two holds, both timed at zero.
+vpsAdminOS rounds BPF time down to 5 ms in those namespaces. A short hold
+can also register a full tick. Use counts for frequency, `min_total_ns`
+for a conservative duration estimate and `active` for holds still open.
+Repeated short holds can escape the lower bound. Time spent waiting on
+another resource while holding RTNL still counts against its owner.
+
+## Recommendation
+
+Keep the tool off normally. Start with a 5–10 second diagnostic when
+watchdog delays persist. Collect a second sample after a cooldown if the
+incident continues. Before any automated use, compare system CPU, request
+latency and watchdog health during and outside capture on a canary in each
+hierarchy. Record attach time, unknown owners and pairing errors. Do not
+freeze a VPS on this evidence alone.
+
+Raw local samples are `bench-vm4-{1,2}.json` and `bench-vm5-{1,2}.json`.
+Suffix 1 indicates hybrid and 2 unified. The per-window timing definitions
+are in `tests/suite/rtnl-hold/README.md`. The two earlier exploratory runs
+used older revisions and are excluded.
