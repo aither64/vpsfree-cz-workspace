@@ -34,8 +34,8 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "96b5c459e534737054928a52ff8d48cc35a9e0e5";
-  successorViewerReaderRevision = "fce8cadf93f0a74239ece1b052fae2e66fbee8b4";
+  successorViewerRevision = "e41885c627ae12e7512c96859e4635224c738feb";
+  successorViewerReaderRevision = "0e56d97ba9265b8e692bd1457b0891eaf182f58c";
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
