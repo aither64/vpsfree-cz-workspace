@@ -129,11 +129,10 @@ the reason is recorded. Independent reviewers retain their saved effort.
 
 ## Package workflow
 
-Use the verified same-session roster and its saved purposes, settings and access
-before allocating substantive work. Prefer `team list --compact` when the
-installed command supports it. Omit the flag for full instructions and
-presets. Read fresh data for each allocation. Each package names its owner, deliverable and
-file boundary, dependencies, acceptance criteria, checks and required evidence.
+Use the [roster check](#roster-checks) for the current team and verify saved
+purposes, settings and access before allocating substantive work. Each package
+names its owner, deliverable and file boundary, dependencies, acceptance
+criteria, checks and required evidence.
 Assignments also name the same-session peers available for routine clarification.
 The lead retains scope, priority, allocation, acceptance, user reporting and
 approval-bound integration/deployment coordination.
@@ -155,6 +154,26 @@ Long or uncertain verification keeps the monitor skill's execution/observation
 ownership. Watchers do not diagnose, modify, retry or deploy; the appropriate
 implementation/design owner diagnoses observed failures and proposes the next
 check while the lead coordinates dependencies and acceptance.
+
+### Roster checks
+
+Run `dev-session team list <verified-slug> --as-is` from the authorized operator
+context for each allocation. Use `--compact` where supported and
+omit it for full instructions and presets.
+
+A lead inside an automatic Snajpagent Full team uses the retained same-team
+participants. For each allocation, use a fresh `irc_state` to verify the joined
+`#team` channel and the exact recipient nick. Use separately established saved
+role, purpose and access to decide who may take the package. Verify capacity
+separately. If the join, nick or saved assignment authority is missing or
+conflicts, report the specific hold and preserve the work.
+
+Use the current `channel:<id>` target and the recipient's exact `@nick` in a
+regular `irc_send` message. An HTTP 409 from the operator roster command reports
+a refused roster read. Use the native Room state for connectivity. Use the
+addressed peer reply to confirm the response. While a reply is pending, leave
+delivery of the original send to the native runtime and continue other work.
+Existing members keep their retained instructions, settings and authority.
 
 ### Optional documentation editor package
 
@@ -208,19 +227,24 @@ become available; it need not return to lead execution.
 ### Clarification, capacity and delivery
 
 Route routine technical clarification directly between the assigned architect
-and implementers, or between implementers working on an agreed interface. With
-the verified slug, own/peer addresses and a fresh message UUID in the variables
-below, use the existing same-session transport:
+and implementers, or between implementers working on an agreed interface.
+Peers inside an automatic Snajpagent Full team use the
+[native Room route](#roster-checks) for clarifications and assignments.
+
+In contexts authorized to use the Team CLI, use the existing same-session
+transport with the verified slug, sender and recipient addresses, and a fresh
+message UUID.
 
 ```sh
 dev-session team assign "$verified_slug" --as-is --from "$own_address" \
   --to "$peer_address" --message-stdin --message-id "$message_id"
 ```
 
-Supply the text on stdin and identify it as `clarification/current package` or
-`next package`. Use a new stable message ID for each message; retry uncertain
-delivery with the same ID, exact text and options. Preserve sender binding and
-session identity checks. Routine clarification does not require a lead relay.
+For CLI assignments, supply the text on stdin and identify it as
+`clarification/current package` or `next package`. Use a new stable message ID for
+each message and retry uncertain delivery with the same ID, exact text and
+options. Preserve sender binding and session identity checks. Routine
+clarification does not require a lead relay.
 Use the same direct reporting rules with goals on or off. Keep routine
 progress and failures you can fix in your own record. Escalate a dependency
 on another owner immediately. Include what changed, a revision or evidence

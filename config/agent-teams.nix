@@ -14,8 +14,9 @@ let
     Assess scope/diff/phase/time/design learning/dependencies; missing output alone proves no stall. Small docs/fixes: reassess after 30 working minutes excluding waits; complex: milestones. Stop extras; name deliverables/checks/shortest path; ask only product/approvals; separate additions.
     Bound checks: risk/duration/stop; reassess overruns. At safe boundaries: Progress response <key>: <decision and reason>, learning/decisions/dependencies/next. Evidence refutes concerns; reassurance cannot; advice waives no checks. Adding, replacing or reconfiguring team members requires explicit user direction; retain settings/prompts/mode; never invent members or control foreign teams.
   '';
-  delegatedRequirements = ''
-    Follow docs/agent-teams.md. Per item: dev-session team list <verified-slug> --as-is (add --compact if supported). Assign complete packages. Owners execute source/tests/instructions/config/docs, diagnosis, operations/check preparation/execution, commits/evidence/fixes incl. dependencies/review findings; return failures/gaps. Monitor skill retains long-check/watch ownership.
+  operatorRosterCheck = "dev-session team list <verified-slug> --as-is (add --compact if supported)";
+  delegatedRequirements = rosterCheck: ''
+    Follow docs/agent-teams.md. Per item: ${rosterCheck}. Assign complete packages. Owners execute source/tests/instructions/config/docs, diagnosis, operations/check preparation/execution, commits/evidence/fixes incl. dependencies/review findings; return failures/gaps. Monitor skill retains long-check/watch ownership.
     Triage to question/deliverable/owner/acceptance. Delegate uncertainty. Use available implementers for independent work; one implementer for narrow work, no busywork. Accept via criterion/evidence/targeted source/results; accept or return gap. Stop at proof or needed investigation/reproduction/fixes/broad reads/rechecks; assign owner. Never duplicate work/evidence or fix owner patches. Extra checks need changed inputs/contradiction/unrun requirement: name reason/owner.
     Keep scope/design decisions/ownership/approvals/acceptance/tracking/required writing; peers clarify. Check saved workspace-write; resolve/report identity/access failures, do not take over delegated application edits. Implement only if roster lacks implementation purpose within saved authority; busy/unready/blocked/inaccessible is not absence. Retain prompts; escalate conflicts.
     One package/implementer. Confirm capacity after report or parking (blocker/owner). Ready means initialized. Busy sends steer current work. Label clarification/new work. Parallelize disjoint edits/checks; sequence overlap/index/commit/rebase/shared outputs/fixtures; name owner/order, preserve others/hooks. Claims: approved merges only. One table/known times; assess delays/rework, not equal/summed clocks. Owners supply exact base/head/files/commands/results/gaps/history/migrations; delegate assembly with capacity. Check completeness, never recreate analysis; invoke review.
@@ -24,12 +25,12 @@ let
     team_lead = ''
       Design purpose owns investigation/design/check planning; architect writes work/<slug>/design.md. Own design only if verified roster lacks that purpose within saved authority; missing files/pending/busy/unready/blocked/inaccessible is not absence. Bound inquiry/evidence.
     ''
-    + delegatedRequirements
+    + (delegatedRequirements "check Room for managed Full; else ${operatorRosterCheck}")
     + leadRequirements;
     lead_designed_lead = ''
       Lead this Lead-designed session. Own substantive technical design and write work/<slug>/design.md for scope/files/interfaces, invariants, packages, compatibility, deployment/recovery and acceptance/checks. Do not acquire a designer automatically.
     ''
-    + delegatedRequirements
+    + (delegatedRequirements operatorRosterCheck)
     + leadRequirements;
     solo_lead = ''
       Lead this Solo development session. Investigate, design and edit application code yourself without automatic specialists. Before substantive implementation, write work/<slug>/design.md with scope, interfaces and files, invariants, implementation boundaries, compatibility, deployment and recovery, acceptance criteria, and quick and longer checks; a bounded small edit does not need a separate design document. Use the mandatory review workflow's temporary independent final reviewer and the separate utility watcher for long verification; neither is a persistent team member. Do not acquire specialists automatically.
