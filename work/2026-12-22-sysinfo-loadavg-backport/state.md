@@ -27,9 +27,9 @@ selection changes, or 6.18 issue.
 | B: stable build-2 catalog | implementer1 | Parked on exact flat archive and approved index window | Immutable build 1/default/ZFS; exact build-2 inputs, both ZFS modes quick checks |
 | Registered worktree admission | lead | Linux registered; OS clean and unregistered | No shared trust changes; resume only with supported admission and bounded trust |
 | Private validation clone | implementer1 (setup) | Isolation, pinned signatures, and actual post-checkout verified; no shared changes | Exact OS base `fd0b5d58a9f9a97dc168c6d71bde8816a269a31e`, tree `d04ed5aa30d5695a94fc3b4837807d620cc5da60`; retained ID :141; not registered |
-| C: 6.12.122.1 native first patch | implementer3 | Canonical patch verified; exclusive private validation window released subject to setup handoff | Batch, target page, sole nav edit, hooks and quick checks; combined discovery later |
-| D: 6.12.113.8 | implementer4 | Read-only prep released; OS checkout pending | Existing stack compatibility additionally requires exact .113.6/.7 evidence |
-| E: 6.12.120.2 | implementer0 | Read-only prep released; OS checkout pending | Preserve exact .120.1; compatibility additionally requires independent predecessor evidence |
+| C: 6.12.122.1 native first patch | implementer3 | Scratch-only commit `99c4d2378c6d0d66a785b9ec2705a81197b26e70`; all four Git commit hook exits 0 | Exact-commit configured producer eval, canonical payload and strict docs checks passed; no registered handoff |
+| D: 6.12.113.8 | implementer4 | Exclusive scratch window after C's release at 13:16 UTC | Existing stack compatibility additionally requires exact .113.6/.7 evidence |
+| E: 6.12.120.2 | implementer0 | Draft ready; awaiting exclusive window after D | Preserve exact .120.1; compatibility additionally requires independent predecessor evidence |
 | Independent final review | reviewer0 (preset) | Not released | Exact committed heads, quick checks passed, full history/diff/migration evidence |
 
 ## Accepted evidence
