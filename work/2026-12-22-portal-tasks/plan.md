@@ -1,0 +1,18 @@
+# Session tasks in the portal
+
+Build an internal tracker for the operator and agents. Support Codex and Snajpagent only.
+Use a private per-workspace SQLite store scoped to stable sessions, outside Git.
+Deliver the shared store and CLI, a Tasks tab with milestones, ownership, filters and
+history, native tools, separate owner-only and explicit delivery operations, and cross-session
+read access. Keep peer requests on existing authorized communication routes. Use existing
+team communication for reports. Do not start a scheduler, import historical checklists, change
+Pi or alter any public project workflow. No internal references in project commits.
+
+Base dev-workspace on the published Snajpagent portal work, track the moving base and
+replay only our changes when the branches converge. Investigate the native Snajpagent
+tool path and add native support in the matching fork if needed. Keep workflow guidance
+with its owning component. Document usage in dev-workspace docs for operators and agents.
+Keep native goals and execution independent. Older packages must leave task state
+intact. Preserve data through archive and revival, isolate forks and reused slugs.
+Check storage, permissions, native tool behavior, dispatch and UI on disposable data,
+then review and run integration checks. No deployment or default branch integration requested.
