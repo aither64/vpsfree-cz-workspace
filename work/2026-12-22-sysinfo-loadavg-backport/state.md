@@ -20,15 +20,16 @@ selection changes, or 6.18 issue.
 
 | Package | Owner | Status | Acceptance / next evidence |
 | --- | --- | --- | --- |
-| Design | architect0 | A/B and livepatch source contracts accepted | `design.md`, exact predecessor/resource gates; D/E owners pending capacity |
+| Design | architect0 | A/B and livepatch source contracts accepted | `design.md`, exact predecessor/resource gates |
 | Fleet inventory | implementer0 | Accepted | 13/13 active production hosting nodes matched; API and both monitoring replicas agree |
-| Predecessor reconciliation | implementer0 | Assigned | Read-only proof of installed .113.6/.7 and .120.1 identities/receipts, or supported isolated qualification path |
-| A: stable Linux source | implementer2 | Committed; quick checks passed; exact comparison captured | Head `22b531a15b21fb6631fecb059e1684163570d626`; dated candidate ref SSH-verified at 12:38:51 UTC; exact archive flat hash pending (HTTP 429 on first fetch) |
-| B: stable build-2 catalog | implementer1 | Released; A archive and registered worktree pending | Immutable build 1/default/ZFS; exact build-2 inputs, both ZFS modes quick checks |
-| Registered worktree admission | implementer4 (diagnosis delivered); architect0 (recovery decision) | Linux registered; OS partial checkout clean and unregistered | Exact checkout-hook provider or owner-approved scoped recovery; no hook bypass or shared hook changes |
-| C: 6.12.122.1 native first patch | implementer3 | Canonical patch verified against exact .122 source; OS checkout pending | Batch, target page, sole nav edit, and combined clean-head discovery |
+| Predecessor reconciliation | implementer0 | Read-only evidence accepted; compatibility gaps parked with lead | Both loaded .113 `.1` variants (8 legacy, 2 canonical), .6/.7 and .120.1 observed; no exact qualification or production byte binding |
+| A: stable Linux source | implementer2 | Committed; quick checks passed; exact comparison captured | Head `22b531a15b21fb6631fecb059e1684163570d626`; dated candidate ref SSH-verified at 12:38:51 UTC; canonical archive retry hit codeload HTTP 429 at 12:57:09 UTC; no reset advertised or archive bytes |
+| B: stable build-2 catalog | implementer1 | Parked on exact flat archive and approved index window | Immutable build 1/default/ZFS; exact build-2 inputs, both ZFS modes quick checks |
+| Registered worktree admission | lead | Linux registered; OS clean and unregistered | No shared trust changes; resume only with supported admission and bounded trust |
+| Private validation clone | implementer1 (setup) | Isolation, pinned signatures, and actual post-checkout verified; no shared changes | Exact OS base `fd0b5d58a9f9a97dc168c6d71bde8816a269a31e`, tree `d04ed5aa30d5695a94fc3b4837807d620cc5da60`; retained ID :141; not registered |
+| C: 6.12.122.1 native first patch | implementer3 | Canonical patch verified; exclusive private validation window released subject to setup handoff | Batch, target page, sole nav edit, hooks and quick checks; combined discovery later |
 | D: 6.12.113.8 | implementer4 | Read-only prep released; OS checkout pending | Existing stack compatibility additionally requires exact .113.6/.7 evidence |
-| E: 6.12.120.2 | Pending capacity (proposed implementer0) | Source contract accepted | Existing stack compatibility additionally requires exact .120.1 evidence |
+| E: 6.12.120.2 | implementer0 | Read-only prep released; OS checkout pending | Preserve exact .120.1; compatibility additionally requires independent predecessor evidence |
 | Independent final review | reviewer0 (preset) | Not released | Exact committed heads, quick checks passed, full history/diff/migration evidence |
 
 ## Accepted evidence
@@ -69,19 +70,30 @@ build revisions.
   The clean residual is not registered. The pinned stock Overcommit template
   does not match the installed UTF-8-patched template and would rewrite the
   shared hooks. Do not retry with stock, skip the hook, or alter shared hooks.
-  Recovery design will assess an isolated compatible provider that runs the
-  exact failed hook before normal reattachment; no shared updates approved.
+  The prepared provider matches the installed hook bytes, but configuration
+  verification also requires missing signatures in a Git common config shared
+  by 45 worktree entries. Do not write common trust or replay the hook there.
+- Private recovery preparation may validate the normal installed and signed
+  hooks in one stand-alone exact-base clone. Setup is disposable, not canonical
+  admission or delivery. Only the lead may release subsequent serialized
+  candidate commit windows. No remote pushes, transfer, final review, or long
+  tests from the scratch clone. Once setup is accepted, retain exact location,
+  immutable base/head and receipt identifiers privately for recovery.
 - The existing loadavg suite's common test module defaults to unstable. Use
   an explicit per-run stable build-2 or exact-livepatch selector and prove
   the actually booted artifact; do not alter the shared harness for this run.
-- .113.7 and .120.1 fleet release strings do not prove predecessor receipt
-  identity/qualification. This gates successor qualification, not candidate
-  authoring. No production writes or test resources.
+- Observed loaded predecessor module names, current/booted OS source metadata,
+  and both .113 `.1` variants. Neither loaded ELF bytes nor exact load-time
+  generation and release qualification are proven. .113 canonical depth five
+  and .120 no qualified depth remain unchanged; .113.6 historical development
+  receipts do not qualify .113.7 or the deployed variant. Treat both variant
+  paths separately. No production writes or test resources.
 
 ## Next
 
-Restore the registered trees via supported admission, release settled livepatch
-briefs, and sequence vpsAdminOS writers. Require committed quick-check evidence
-and independent review before starting long builds/isolated validation.
+Prove private clone isolation and active hooks, then sequence scoped vpsAdminOS
+candidate work when its inputs are ready. Keep canonical admission and exact
+transfer gated. Require registered committed heads, quick-check evidence and
+independent review before starting long builds/isolated validation.
 
 Session portal: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-22-sysinfo-loadavg-backport/
