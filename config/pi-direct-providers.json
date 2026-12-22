@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "catalog": {
+    "schema": 1,
+    "providers": [
+      {
+        "id": "openai",
+        "label": "Codex subscription",
+        "native_id": "openai-codex",
+        "runtime_config_ref": "builtin"
+      }
+    ],
+    "accounts": [
+      {
+        "ref": "openai-codex",
+        "provider_id": "openai",
+        "credential_ref": "canonical",
+        "credential_key": "openai-codex",
+        "auth_kind": "oauth"
+      }
+    ],
+    "models": [
+      {
+        "kind": "physical",
+        "provider_id": "openai",
+        "id": "gpt-6-luna",
+        "label": "GPT-6-Luna",
+        "thinking_levels": ["low"],
+        "inputs": ["text", "image"],
+        "tools": true,
+        "evidence_ref": "pi-1.5.2-builtin-openai-codex"
+      },
+      {
+        "kind": "physical",
+        "provider_id": "openai",
+        "id": "gpt-6-sol",
+        "label": "GPT-6 Sol",
+        "thinking_levels": ["low", "medium", "high", "xhigh", "max"],
+        "inputs": ["text", "image"],
+        "tools": true,
+        "evidence_ref": "pi-1.5.2-builtin-openai-codex"
+      },
+      {
+        "kind": "physical",
+        "provider_id": "openai",
+        "id": "gpt-6.2-sol",
+        "label": "GPT-6.2-Sol",
+        "thinking_levels": ["high", "xhigh"],
+        "inputs": ["text", "image"],
+        "tools": true,
+        "evidence_ref": "codex-0.177.3-embedded-models"
+      },
+      {
+        "kind": "physical",
+        "provider_id": "openai",
+        "id": "gpt-6.3-astra",
+        "label": "GPT-6.3-Astra",
+        "thinking_levels": ["xhigh"],
+        "inputs": ["text", "image"],
+        "tools": true,
+        "evidence_ref": "codex-0.177.3-embedded-models"
+      }
+    ],
+    "routes": [
+      {
+        "provider_id": "openai",
+        "account_ref": "openai-codex",
+        "model_id": "gpt-6-luna",
+        "state": "available",
+        "reason_code": "configured_compatible",
+        "evidence_ref": "pi-1.5.2-builtin-openai-codex"
+      },
+      {
+        "provider_id": "openai",
+        "account_ref": "openai-codex",
+        "model_id": "gpt-6-sol",
+        "state": "available",
+        "reason_code": "configured_compatible",
+        "evidence_ref": "pi-1.5.2-builtin-openai-codex"
+      },
+      {
+        "provider_id": "openai",
+        "account_ref": "openai-codex",
+        "model_id": "gpt-6.2-sol",
+        "state": "available",
+        "reason_code": "configured_compatible",
+        "evidence_ref": "codex-0.177.3-embedded-models"
+      },
+      {
+        "provider_id": "openai",
+        "account_ref": "openai-codex",
+        "model_id": "gpt-6.3-astra",
+        "state": "available",
+        "reason_code": "configured_compatible",
+        "evidence_ref": "codex-0.177.3-embedded-models"
+      }
+    ]
+  },
+  "default": {
+    "chain": [
+      {
+        "provider_id": "openai",
+        "account_ref": "openai-codex",
+        "model_id": "gpt-6-luna",
+        "thinking": "low"
+      }
+    ],
+    "budget": {
+      "max_extra_attempts": 0,
+      "max_hops": 0
+    },
+    "fallback_on": [],
+    "subscription": "standard"
+  }
+}
