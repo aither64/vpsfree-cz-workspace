@@ -16,3 +16,7 @@ Keep native goals and execution independent. Older packages must leave task stat
 intact. Preserve data through archive and revival, isolate forks and reused slugs.
 Check storage, permissions, native tool behavior, dispatch and UI on disposable data,
 then review and run integration checks. No deployment or default branch integration requested.
+
+The user also requested priorities. Use high, normal (default) and low. Show the
+highest priority ready items first, preserve creation order for ties, and let leads
+choose when to dispatch. No automatic preemption or change to running work.
