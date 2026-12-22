@@ -20,3 +20,7 @@ then review and run integration checks. No deployment or default branch integrat
 The user also requested priorities. Use high, normal (default) and low. Show the
 highest priority ready items first, preserve creation order for ties, and let leads
 choose when to dispatch. No automatic preemption or change to running work.
+
+The follow-up adds reusable session labels, parent tasks with progress, and
+short DEV-<id> references. Make the reference check part of the pre-merge
+procedure. Check every commit, including content removed in later commits.

@@ -3,7 +3,82 @@ lifecycle: active
 ---
 # Portal tasks
 
-Lead owns design and execution. Implementation, review and feature publication
+Lead owns design and execution. Enhancements published on the feature
+branches. Portal ada29936e, site 8922b0d0e, native 9bda1549 unchanged.
+Ready on the reviewed bases, awaiting merge approval.
+[Check 51196445764/1](https://github.com/aither64/dev-workspace/actions/runs/51196445764/attempts/1)
+passed essential application contracts and session creation smoke on ada29936e.
+No merge or deployment. Recheck the combined portal and writer before
+integration. [Session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-22-portal-tasks/).
+The [extended brief](design.md) covers labels, subtasks and the pre-merge
+check. No valid team thread in this tracking-only initiative. Current
+combined base remains 9d3d6bf50 while the next joined app is being assembled.
+
+- [x] Follow-up scope and design
+- [x] Follow-up implementation
+- [x] Follow-up local checks and independent review
+- [x] Publish verified revisions
+- [x] Portal CI
+- [ ] Rebase onto the agreed integration inputs and land when approved
+
+The [grouped task list](enhancements.png) and [editor with progress](subtask-editor.png)
+show real local data during review. The local list now shows both milestones
+and all eleven items completed. Verified the last task history and latest
+note after closing it. No change to the installed package or primary writer.
+
+### Follow-up checks
+
+High risk for persisted state, native schemas and the merge check.
+The same independent reviewer, gpt-6.2-sol xhigh /root/review from the
+default delegated catalog, covers all four lanes. Review ranges
+9d3d6bf50..6264a0d41, a3b672cd..9bda1549 unchanged and 8f0697ebe..e5bdbba39.
+The last range is based on current shared master and must exclude
+unpublished tracking history when the guidance is published.
+
+- Kept a single migration from 1 to 2. Version 1 was used by this initiative
+  for seven local items and history, never merged, released or deployed.
+  Upgrade keeps their numeric IDs, populates last notes and prevents the
+  prototype from discarding new fields. New databases start at version 2.
+  The local CLI read the original seven items and created a new milestone
+  and five more items. The parent reported two out of two complete. Both
+  dependencies released the final verification task.
+- Focused task, native, protected browser and CLI tests passed. Use the
+  Ruby suite entry point for NullTmux. The browser test waits for the
+  reopened editor before checking the saved, normalized labels. Site
+  instructions passed 11 tests with 243 assertions on the shared base.
+- General Important finding on priority order. Make the grouped list
+  optional and preserve the ready queue by default. Mounted Chrome verifies
+  both views and adding a blocker update. Blocking native reply size
+  finding. Check the encoded response, shorten list previews and keep
+  receipts and history when escaped metadata needs the compact reply.
+  Covered large notes, labels and descriptions without losing stored text.
+  The reviewer checked these corrections on 3cec84e10. No obsolete
+  commits, repeated pin or generated streams, or extra migrations.
+- Three additional Important findings. Reject an editor when a parent
+  now belongs to a different milestone. Require the version 1 prototype
+  to finish its calls and stop before upgrade, including CLI users. It
+  checked the version before starting the write transaction. No concurrent
+  prototype client during this local upgrade. Force Git to inspect files
+  marked -diff and prove it with a disposable checked-in attribute.
+  Folded the direct fixes into 151114d1b and ada29936e.
+- [Final local run](enhanced-quick.log) passed the six focused Go packages,
+  Chromium mobile and mounted tests, portal build, Ruby (4 tests, 68 assertions)
+  and syntax checks. The [operator guide](https://github.com/aither64/dev-workspace/blob/ada29936eccbd7ed8ab19369e9bdd81f45aba9d8/docs/session-tasks.md)
+  documents the upgrade, history and compact tool replies. The
+  [CLI guide](https://github.com/aither64/dev-workspace/blob/ada29936eccbd7ed8ab19369e9bdd81f45aba9d8/docs/dev-sessions.md#check-for-internal-task-references)
+  describes the exact-range check. Site Git instructions require it before
+  merging. No hooks installed. The unchanged native writer takes the shared
+  schema from its supervisor. Still no live paired qualification.
+- The site guidance range-diff on 6394db464 is unchanged. The final tree
+  matches the one tested against public master (11 tests, 243 assertions).
+  Retained the original published first commit, excluded 72 unrelated
+  local commits and fast-forwarded the feature branch only. Rebase onto
+  local master again when integrating. The new reference checker passed
+  on all three final ranges. SSH and portal Repositories match all heads.
+
+### First delivery
+
+Implementation, review and feature publication
 complete. Portal e02d05519, site guidance baf5120df and native 9bda1549
 are ready on their reviewed bases, awaiting merge approval. [Portal CI](https://github.com/aither64/dev-workspace/actions/runs/51175524320/attempts/1)
 passed both essential application contracts and session creation smoke.

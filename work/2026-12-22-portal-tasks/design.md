@@ -29,3 +29,33 @@ dependency release, competing edits, silent assignment vs send, refusal/unknown 
 archive and fork boundaries, real browser controls and native schema/caller checks. Use focused
 Go, Ruby, Node and native checks on fixtures first, independent high-risk review of committed
 ranges, then longer integration checks. Keep deployment and integration separate.
+
+## Labels, parent tasks and internal references
+
+The lead owns this follow-up. Extend the existing Go item and common native
+schema for Codex and Snajpagent. No new channel or native binary change.
+Labels are trimmed, case-insensitive, comma-separated in the editor and
+string arrays in JSON. Reuse labels from the list. Keep labels and hierarchy
+edits with the lead and operator. One level of subtasks under a task, bug or
+feature. Inherit the parent's milestone at read time. Reject missing parents,
+cycles, nested subtasks and conflicting milestones. Show counts from all
+children except dropped items, independently of filters. Keep acceptance
+manual and dependencies independent. Build the counts in one list pass.
+Use the existing editor, filters and list buttons. No new reads or polling.
+
+Keep stable numeric keys. Return DEV-<id> for display and lookup and show
+references in assignments, search, hierarchy and dependencies. Use session
+plus the local reference for peers. Keep examples free of real tokens.
+Keep existing version 1 rows readable. Protect new item fields with a
+database version fence so the prototype cannot silently erase them. Leave
+the database in place on rollback and resume with the matching package.
+
+Add a read-only dev-session worktree check for the exact target and feature
+commits. Scan messages and added lines per commit, including intermediate and
+merge commits. Require it before integration in the site Git procedure. The
+site runs ordinary fast-forward Git directly, so avoid hooks, UI background
+scans and reliance on a possibly different Repositories comparison base.
+Check the CLI against disposable histories and all three delivery ranges.
+Run focused native schema, storage, lifecycle, real browser and site checks,
+then independent review before final publication and CI. Keep the passing
+combined portal base until the newer message-mode series converges.
