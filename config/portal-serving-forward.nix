@@ -40,8 +40,8 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "7ddd12884df7b8384901104a3a93dac547bace54";
-  successorViewerReaderRevision = "6e5946ded608756dd15f6cd114fc1e569aeeca00";
+  successorViewerRevision = "687723133d00edd5307803609fe6b6c8675ebcbf";
+  successorViewerReaderRevision = "772dc353cb2302694d826c2cd382071cebc0e3d0";
   newPrimaryRevision = "78963c9e223031871d260a2ff79c713764a3974b";
   newPrimaryWriterRevision = "a3b672cd62b73af1f699eda0de2512473da174ed";
   newPrimaryReaderRevision = "0cca80ce3670c2f8e26af0cedc19803fb18e8b6e";
@@ -66,7 +66,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, primaryHistoryReader ? null, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
+  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, readerEarlier ? false, primaryHistoryReader ? null, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -76,7 +76,8 @@ let
           revision = readerRev;
         } // pkgs.lib.optionalAttrs readerNativePlain { nativePlain = true; }
           // pkgs.lib.optionalAttrs readerReadSteps { readSteps = true; }
-          // pkgs.lib.optionalAttrs readerSessionTiming { sessionTiming = true; };
+          // pkgs.lib.optionalAttrs readerSessionTiming { sessionTiming = true; }
+          // pkgs.lib.optionalAttrs readerEarlier { earlier = true; };
         freshManagedNew = true;
       } // pkgs.lib.optionalAttrs (primaryHistoryReader != null) { inherit primaryHistoryReader; }
         // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
@@ -248,6 +249,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           readerNativePlain = true;
           readerReadSteps = true;
           readerSessionTiming = true;
+          readerEarlier = true;
           pairedPackage = servingPackage;
           primaryPackage = if useNewPrimary then newPrimaryPackage else successorPackage;
         };
