@@ -11,6 +11,12 @@
   successorWriterSource ? null,
   successorViewerSource ? null,
   successorViewerHistoryReaderSource ? null,
+  newPrimarySource ? null,
+  newPrimaryWriterSource ? null,
+  newPrimaryHistoryReaderSource ? null,
+  newPrimaryViewerHistoryReaderSource ? null,
+  newPrimaryReadSteps ? false,
+  newPrimarySessionTiming ? false,
   historyReaderSource,
   writerSource,
   runtimePackage,
@@ -34,8 +40,13 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "59a6c2e82fec815ea088aa1907d6b688f35c0c0b";
-  successorViewerReaderRevision = "0e56d97ba9265b8e692bd1457b0891eaf182f58c";
+  successorViewerRevision = "e9523cb51e3963b38fb66705c65467d78c614beb";
+  successorViewerReaderRevision = "6e5946ded608756dd15f6cd114fc1e569aeeca00";
+  newPrimaryRevision = "f787ed2af510157a9b36cef65d3539ad8281b665";
+  newPrimaryWriterRevision = "9c72674329bfbc3a7530fc1f15dca93f27d12fdc";
+  newPrimaryReaderRevision = "0cca80ce3670c2f8e26af0cedc19803fb18e8b6e";
+  newPrimaryViewerReaderRevision = "4dff61b1f024810e52199f642c9423afde116e45";
+  useNewPrimary = newPrimarySource != null;
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
@@ -55,7 +66,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
+  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, primaryHistoryReader ? null, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -63,9 +74,12 @@ let
         historyReader = {
           package = reader;
           revision = readerRev;
-        } // pkgs.lib.optionalAttrs readerNativePlain { nativePlain = true; };
+        } // pkgs.lib.optionalAttrs readerNativePlain { nativePlain = true; }
+          // pkgs.lib.optionalAttrs readerReadSteps { readSteps = true; }
+          // pkgs.lib.optionalAttrs readerSessionTiming { sessionTiming = true; };
         freshManagedNew = true;
-      } // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
+      } // pkgs.lib.optionalAttrs (primaryHistoryReader != null) { inherit primaryHistoryReader; }
+        // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
         // pkgs.lib.optionalAttrs (primaryPackage != null) { inherit primaryPackage; }
         // pkgs.lib.optionalAttrs (previousPrimaryPackage != null) { inherit previousPrimaryPackage; }
         // pkgs.lib.optionalAttrs useOwnWriter { useOwnWriter = true; };
@@ -100,6 +114,13 @@ assert pkgs.lib.assertMsg (successorSource == null || viewerSource != null)
   "The successor requires the existing viewer and its passive reader.";
 assert pkgs.lib.assertMsg (successorViewerSource == null || successorSource != null)
   "The successor viewer requires the existing successor writer package.";
+assert pkgs.lib.assertMsg (builtins.all (source: (source != null) == useNewPrimary)
+  [ newPrimaryWriterSource newPrimaryHistoryReaderSource newPrimaryViewerHistoryReaderSource ]
+  && (!useNewPrimary || successorViewerSource != null))
+  "The new primary requires the original N application, writer and reader and its dedicated viewer reader.";
+assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBool newPrimarySessionTiming
+  && (!(newPrimaryReadSteps || newPrimarySessionTiming) || useNewPrimary))
+  "The N viewer reader capabilities require the exact new primary graph.";
 {
   inherit readerPackage writerPackage servingPackage;
 }
@@ -184,23 +205,54 @@ assert pkgs.lib.assertMsg (successorViewerSource == null || successorSource != n
     // pkgs.lib.optionalAttrs (successorViewerSource != null) (
       let
         successorViewerReaderPackage = makeReader freshSource successorViewerHistoryReaderSource;
+        selectedWriterSource = if useNewPrimary then newPrimaryWriterSource else successorWriterSource;
+        newPrimaryApp = loadServing newPrimarySource newPrimaryWriterSource;
+        newPrimaryWriterPackage = newPrimaryApp.packages.${system}.snajpagent;
+        newPrimaryReaderPackage = makeReader newPrimarySource newPrimaryHistoryReaderSource;
+        newPrimaryViewerReaderPackage = makeReader successorViewerSource newPrimaryViewerHistoryReaderSource;
+        newPrimaryHistoryReader = {
+          package = newPrimaryViewerReaderPackage;
+          revision = newPrimaryViewerReaderRevision;
+        } // pkgs.lib.optionalAttrs newPrimaryReadSteps { readSteps = true; }
+          // pkgs.lib.optionalAttrs newPrimarySessionTiming { sessionTiming = true; };
+        newPrimaryPackage = makeServing {
+          app = newPrimaryApp;
+          writer = newPrimaryWriterPackage;
+          writerRev = newPrimaryWriterRevision;
+          reader = newPrimaryReaderPackage;
+          readerRev = newPrimaryReaderRevision;
+          pairedPackage = servingPackage;
+          previousPrimaryPackage = successorPackage;
+          useOwnWriter = true;
+        };
       in
       assert pkgs.lib.assertMsg (exactRevision successorViewerSource successorViewerRevision)
         "The successor viewer must match the pinned serving source revision.";
       assert pkgs.lib.assertMsg (exactRevision successorViewerHistoryReaderSource successorViewerReaderRevision)
         "The successor viewer requires the exact qualified passive Room reader.";
+      assert pkgs.lib.assertMsg (!useNewPrimary || (
+        exactRevision newPrimarySource newPrimaryRevision
+        && exactRevision newPrimaryWriterSource newPrimaryWriterRevision
+        && exactRevision newPrimaryHistoryReaderSource newPrimaryReaderRevision
+        && exactRevision newPrimaryViewerHistoryReaderSource newPrimaryViewerReaderRevision))
+        "The new primary and both N readers must match the exact qualified revisions.";
       {
         inherit successorViewerReaderPackage;
         successorViewerPackage = makeServing {
-          app = loadServing successorViewerSource successorWriterSource;
-          writer = successorWriterPackage;
-          writerRev = successorWriterRevision;
+          app = loadServing successorViewerSource selectedWriterSource;
+          writer = if useNewPrimary then newPrimaryWriterPackage else successorWriterPackage;
+          writerRev = if useNewPrimary then newPrimaryWriterRevision else successorWriterRevision;
+          primaryHistoryReader = if useNewPrimary then newPrimaryHistoryReader else null;
           reader = successorViewerReaderPackage;
           readerRev = successorViewerReaderRevision;
           readerNativePlain = true;
+          readerReadSteps = true;
+          readerSessionTiming = true;
           pairedPackage = servingPackage;
-          primaryPackage = successorPackage;
+          primaryPackage = if useNewPrimary then newPrimaryPackage else successorPackage;
         };
+      } // pkgs.lib.optionalAttrs useNewPrimary {
+        inherit newPrimaryPackage newPrimaryWriterPackage newPrimaryReaderPackage newPrimaryViewerReaderPackage;
       }
     )
   )
