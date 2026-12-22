@@ -40,7 +40,7 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "67ca31adb7788a18e945ebab1d648441904192d3";
+  successorViewerRevision = "ff125efc6a4216adead24972336976ee1648e224";
   successorViewerReaderRevision = "772dc353cb2302694d826c2cd382071cebc0e3d0";
   newPrimaryRevision = "78963c9e223031871d260a2ff79c713764a3974b";
   newPrimaryWriterRevision = "a3b672cd62b73af1f699eda0de2512473da174ed";
@@ -93,6 +93,14 @@ let
       snajpagentNativeTeamGoalsRevision = writerRev;
       snajpagentNativeDirectRevision = writerRev;
     };
+  daybreakBluePolicy = pkgs.writeText "daybreak-starting-preset.json" (
+    ''{"schema":2,"model":"gpt-6-sol","codexPolicy":"blue-v2","offerCodex":false}'' + "\n"
+  );
+  withDaybreakBluePolicy = package: package.overrideAttrs (previous: {
+    postInstall = previous.postInstall + ''
+      install -Dm444 ${daybreakBluePolicy} "$out/share/dev-workspace/daybreak-starting-preset.json"
+    '';
+  });
   servingPackage = makeServing {
     app = forward;
     writer = writerPackage;
@@ -239,7 +247,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
         "The new primary and both N readers must match the exact qualified revisions.";
       {
         inherit successorViewerReaderPackage;
-        successorViewerPackage = makeServing {
+        successorViewerPackage = withDaybreakBluePolicy (makeServing {
           app = loadServing successorViewerSource selectedWriterSource;
           writer = if useNewPrimary then newPrimaryWriterPackage else successorWriterPackage;
           writerRev = if useNewPrimary then newPrimaryWriterRevision else successorWriterRevision;
@@ -252,7 +260,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           readerEarlier = true;
           pairedPackage = servingPackage;
           primaryPackage = if useNewPrimary then newPrimaryPackage else successorPackage;
-        };
+        });
       } // pkgs.lib.optionalAttrs useNewPrimary {
         inherit newPrimaryPackage newPrimaryWriterPackage newPrimaryReaderPackage newPrimaryViewerReaderPackage;
       }
