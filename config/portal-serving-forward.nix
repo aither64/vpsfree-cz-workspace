@@ -40,7 +40,7 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "e9523cb51e3963b38fb66705c65467d78c614beb";
+  successorViewerRevision = "2bd10816e8a66c53a116b254ac1d2d6990a70861";
   successorViewerReaderRevision = "6e5946ded608756dd15f6cd114fc1e569aeeca00";
   newPrimaryRevision = "f787ed2af510157a9b36cef65d3539ad8281b665";
   newPrimaryWriterRevision = "9c72674329bfbc3a7530fc1f15dca93f27d12fdc";
