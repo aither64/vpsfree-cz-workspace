@@ -40,10 +40,10 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "2bd10816e8a66c53a116b254ac1d2d6990a70861";
+  successorViewerRevision = "e11f6368939dda79b2fed7770edfe75ef30e13af";
   successorViewerReaderRevision = "6e5946ded608756dd15f6cd114fc1e569aeeca00";
-  newPrimaryRevision = "f787ed2af510157a9b36cef65d3539ad8281b665";
-  newPrimaryWriterRevision = "9c72674329bfbc3a7530fc1f15dca93f27d12fdc";
+  newPrimaryRevision = "78963c9e223031871d260a2ff79c713764a3974b";
+  newPrimaryWriterRevision = "a3b672cd62b73af1f699eda0de2512473da174ed";
   newPrimaryReaderRevision = "0cca80ce3670c2f8e26af0cedc19803fb18e8b6e";
   newPrimaryViewerReaderRevision = "4dff61b1f024810e52199f642c9423afde116e45";
   useNewPrimary = newPrimarySource != null;
