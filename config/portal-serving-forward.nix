@@ -34,8 +34,8 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "59a6c2e82fec815ea088aa1907d6b688f35c0c0b";
-  successorViewerReaderRevision = "0e56d97ba9265b8e692bd1457b0891eaf182f58c";
+  successorViewerRevision = "c50f6b2ecc2aa039d5b7ef17a20e1132fd363bb0";
+  successorViewerReaderRevision = "1b467cd44f00581d993615a720e6689496513af6";
   loadServing = source: nativeSource:
     (import (source.outPath + "/flake.nix")).outputs (source.inputs // {
       self = source;
@@ -55,7 +55,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
+  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -63,7 +63,9 @@ let
         historyReader = {
           package = reader;
           revision = readerRev;
-        } // pkgs.lib.optionalAttrs readerNativePlain { nativePlain = true; };
+        } // pkgs.lib.optionalAttrs readerNativePlain { nativePlain = true; }
+          // pkgs.lib.optionalAttrs readerReadSteps { readSteps = true; }
+          // pkgs.lib.optionalAttrs readerSessionTiming { sessionTiming = true; };
         freshManagedNew = true;
       } // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
         // pkgs.lib.optionalAttrs (primaryPackage != null) { inherit primaryPackage; }
@@ -198,6 +200,8 @@ assert pkgs.lib.assertMsg (successorViewerSource == null || successorSource != n
           reader = successorViewerReaderPackage;
           readerRev = successorViewerReaderRevision;
           readerNativePlain = true;
+          readerReadSteps = true;
+          readerSessionTiming = true;
           pairedPackage = servingPackage;
           primaryPackage = successorPackage;
         };
