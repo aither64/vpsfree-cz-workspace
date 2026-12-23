@@ -84,6 +84,34 @@
       };
       devShells.${system}.default = pkgs.mkShell {
         inputsFrom = [ (package.override { doCheck = true; }) ];
+        shellHook = ''
+          # mkShell runs this after the inherited hooks. Use the physical
+          # directory of an ordinary shell opened at the workspace root.
+          if _vpsfree_operator_path="$(
+            coreutils=${pkgs.coreutils}/bin
+            workspace_root=$(pwd -P) || exit 1
+            state="''${DEV_WORKSPACES_STATE-$HOME/.local/state/''${DEV_WORKSPACES_NAMESPACE-dev-workspaces}}"
+            profile=$("$coreutils/realpath" -e -- "''${DEV_WORKSPACES_PROFILE-$state/profile}") || exit 1
+            public=$("$coreutils/readlink" -- "$HOME/bin/dev-session") || exit 1
+            [[ -d "$profile" && "$profile" == /nix/store/* ]] || exit 1
+            [[ "$public" =~ ^/nix/store/[^/]+/bin/dev-session$ && -x "$public" && ! -L "$public" ]] || exit 1
+            prior=$(type -P dev-session) || exit 1
+            [[ $("$coreutils/realpath" -e -- "$prior") == "$public" ]] || exit 1
+
+            key=$(printf '%s\0' "$workspace_root" "$profile" "$public" | "$coreutils/sha256sum") || exit 1
+            selection="$state/operator-tools/''${key%% *}"
+            [[ -L "$selection" ]] || exit 1
+            tools=$("$coreutils/realpath" -e -- "$selection") || exit 1
+            [[ "$tools" =~ ^/nix/store/[a-z0-9]{32}-vpsfree-cz-a-service-tools$ ]] || exit 1
+            tool_path="$tools/share/dev-workspace/session-tools"
+            [[ $("$coreutils/realpath" -e -- "$tool_path") == "$tool_path" ]] || exit 1
+            [[ -f "$tool_path/dev-session" && -x "$tool_path/dev-session" && ! -L "$tool_path/dev-session" ]] || exit 1
+            printf '%s\n' "$tool_path"
+          )" 2>/dev/null; then
+            export PATH="$_vpsfree_operator_path''${PATH:+:$PATH}"
+          fi
+          unset _vpsfree_operator_path
+        '';
       };
       apps.${system}.workspace-host = {
         type = "app";
