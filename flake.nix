@@ -5,7 +5,7 @@
     nixpkgs.follows = "vpsfree-dev-workspace/nixpkgs";
     vpsfree-dev-workspace = {
       url = "github:vpsfreecz/dev-workspace/13cb192d2679b3bd41c526ccd904f14357b9e862";
-      inputs.dev-workspace.url = "github:aither64/dev-workspace/27fb1af10869f7a4fb6aa174530854ba8447b34e";
+      inputs.dev-workspace.url = "github:aither64/dev-workspace/8ae3bd9db9bba8db37f218cd4924ba9139f9f72b";
     };
   };
 
@@ -32,6 +32,8 @@
       providerFallbackConfig = import ./config/provider-fallback.nix;
       piModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-models.json);
       piProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-providers.json);
+      piDirectModelConfig = builtins.fromJSON (builtins.readFile ./config/pi-direct-models.json);
+      piDirectProviderConfig = builtins.fromJSON (builtins.readFile ./config/pi-direct-providers.json);
       piWorker = vpsfree-dev-workspace.inputs.dev-workspace.packages.${system}.pi-worker;
       siteConfig = {
         kb = {
@@ -63,7 +65,10 @@
           integrationConfig = import ./config/integration.nix;
         }).override
           (previous: {
-            inherit piModelConfig piProviderConfig providerFallbackConfig;
+            inherit piProviderConfig piDirectProviderConfig providerFallbackConfig;
+            piModelConfig = {
+              providers = piModelConfig.providers // piDirectModelConfig.providers;
+            };
             extensions = previous.extensions // {
               skills = previous.extensions.skills // {
                 update-codex = "${workspaceSource}/skills/update-codex";
@@ -105,6 +110,12 @@
               cmp "$expectedProviders" ${package}/share/dev-workspace/pi-providers.json
               test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-models.json)" = 444
               test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-providers.json)" = 444
+              expectedDirectModels=${pkgs.writeText "workspace-pi-direct-models-expected.json" (builtins.toJSON piDirectModelConfig)}
+              expectedDirectProviders=${pkgs.writeText "workspace-pi-direct-providers-expected.json" (builtins.toJSON piDirectProviderConfig)}
+              cmp "$expectedDirectModels" ${package}/share/dev-workspace/pi-direct-models.json
+              cmp "$expectedDirectProviders" ${package}/share/dev-workspace/pi-direct-providers.json
+              test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-direct-models.json)" = 444
+              test "$(${pkgs.coreutils}/bin/stat -c %a ${package}/share/dev-workspace/pi-direct-providers.json)" = 444
               ${package}/bin/workspace-portal pi-providers validate --package-root ${package}
               test -x ${package}/libexec/vpsfree-dev-workspace-migrate
               catalog=${package}/share/dev-workspace/extensions.json
