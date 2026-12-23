@@ -80,8 +80,10 @@ module DevWorkspaceDeploymentContract
       end
 
       portal = workspace['portal']
+      portal_site_keys = site.keys - ['snajpagentRuntime']
       unless workspace['schema'] == 2 && portal.is_a?(Hash) &&
-             site.keys.sort == %w[aliases hostName wildcardHost] &&
+             portal_site_keys.sort == %w[aliases hostName wildcardHost] &&
+             site.fetch('snajpagentRuntime', {}).is_a?(Hash) &&
              portal['hostname'] == site['hostName'] && portal['aliases'] == site['aliases']
         raise Error, 'workspace registration and aitherdev portal identity differ'
       end
