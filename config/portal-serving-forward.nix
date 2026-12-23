@@ -17,6 +17,7 @@
   newPrimaryViewerHistoryReaderSource ? null,
   newPrimaryReadSteps ? false,
   newPrimarySessionTiming ? false,
+  rebasedOwnSource ? null,
   rebasedWriterSource ? null,
   rebasedOwnReaderSource ? null,
   rebasedViewerReaderSource ? null,
@@ -43,12 +44,13 @@ let
   viewerReaderRevision = "78c111e8bb37f412a6ae7506d280442535c55ac0";
   successorRevision = "6d765bf56ce8884620240937663076ebc2224cb9";
   successorWriterRevision = "971f0d543f2f57be5fece21a7ee12e5d96af6906";
-  successorViewerRevision = "0833737cd5702a492a2ae5a56e0fe24d1e0ed318";
+  successorViewerRevision = "31979611ebaad7b5290f5f49bf4969124e9508ea";
   successorViewerReaderRevision = "772dc353cb2302694d826c2cd382071cebc0e3d0";
   newPrimaryRevision = "78963c9e223031871d260a2ff79c713764a3974b";
   newPrimaryWriterRevision = "a3b672cd62b73af1f699eda0de2512473da174ed";
   newPrimaryReaderRevision = "0cca80ce3670c2f8e26af0cedc19803fb18e8b6e";
   newPrimaryViewerReaderRevision = "4dff61b1f024810e52199f642c9423afde116e45";
+  rebasedOwnRevision = "0833737cd5702a492a2ae5a56e0fe24d1e0ed318";
   rebasedWriterRevision = "37f4aa8e64a0edfd12699b4f91c4ceda49e6be26";
   rebasedOwnReaderRevision = "7a03f41c7fb1129846c28603ab0490b9dbc352e7";
   rebasedViewerReaderRevision = "6b462bdd4cefe0b86967c838567cc26349e9d824";
@@ -132,11 +134,12 @@ assert pkgs.lib.assertMsg (successorSource == null || viewerSource != null)
 assert pkgs.lib.assertMsg (
   if useRebased then
     useNewPrimary && successorViewerSource != null
+    && exactRevision rebasedOwnSource rebasedOwnRevision
     && exactRevision rebasedWriterSource rebasedWriterRevision
     && exactRevision rebasedOwnReaderSource rebasedOwnReaderRevision
     && exactRevision rebasedViewerReaderSource rebasedViewerReaderRevision
-  else rebasedOwnReaderSource == null && rebasedViewerReaderSource == null
-) "The rebased New selection requires exact R writer and two readers above retained N.";
+  else rebasedOwnSource == null && rebasedOwnReaderSource == null && rebasedViewerReaderSource == null
+) "The rebased New selection requires the exact R app, writer and two readers above retained N.";
 assert pkgs.lib.assertMsg (successorViewerSource == null || successorSource != null)
   "The successor viewer requires the existing successor writer package.";
 assert pkgs.lib.assertMsg (builtins.all (source: (source != null) == useNewPrimary)
@@ -233,7 +236,9 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
         newPrimaryApp = loadServing newPrimarySource newPrimaryWriterSource;
         newPrimaryWriterPackage = newPrimaryApp.packages.${system}.snajpagent;
         newPrimaryReaderPackage = makeReader newPrimarySource newPrimaryHistoryReaderSource;
-        newPrimaryViewerReaderPackage = makeReader successorViewerSource newPrimaryViewerHistoryReaderSource;
+        newPrimaryViewerReaderPackage = makeReader
+          (if useRebased then rebasedOwnSource else successorViewerSource)
+          newPrimaryViewerHistoryReaderSource;
         newPrimaryHistoryReader = {
           package = newPrimaryViewerReaderPackage;
           revision = newPrimaryViewerReaderRevision;
@@ -249,10 +254,10 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           previousPrimaryPackage = successorPackage;
           useOwnWriter = true;
         };
-        rebasedApp = loadServing successorViewerSource rebasedWriterSource;
+        rebasedApp = loadServing rebasedOwnSource rebasedWriterSource;
         rebasedWriterPackage = rebasedApp.packages.${system}.snajpagent;
-        rebasedOwnReaderPackage = makeReader successorViewerSource rebasedOwnReaderSource;
-        rebasedViewerReaderPackage = makeReader successorViewerSource rebasedViewerReaderSource;
+        rebasedOwnReaderPackage = makeReader rebasedOwnSource rebasedOwnReaderSource;
+        rebasedViewerReaderPackage = makeReader rebasedOwnSource rebasedViewerReaderSource;
         rebasedOwnPackage = makeServing {
           app = rebasedApp;
           writer = rebasedWriterPackage;
@@ -270,7 +275,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           sessionTiming = true;
         };
         selected = if useRebased then {
-          app = rebasedApp;
+          app = loadServing successorViewerSource rebasedWriterSource;
           writer = rebasedWriterPackage;
           writerRev = rebasedWriterRevision;
           primary = rebasedOwnPackage;
