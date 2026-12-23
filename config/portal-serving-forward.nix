@@ -22,6 +22,7 @@
   rebasedOwnReaderSource ? null,
   rebasedViewerReaderSource ? null,
   ordinaryNew ? null,
+  ordinarySuccessor ? null,
   lastingRecovery ? null,
   historyReaderSource,
   writerSource,
@@ -77,7 +78,7 @@ let
     && builtins.isString revision
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
-  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, readerEarlier ? false, primaryHistoryReader ? null, savedNHistoryReader ? null, savedRHistoryReader ? null, aServiceWriter ? null, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, useOwnWriter ? false, recovery ? null }:
+  makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, readerEarlier ? false, primaryHistoryReader ? null, savedNHistoryReader ? null, savedRHistoryReader ? null, aServiceWriter ? null, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, ordinaryPredecessors ? [], useOwnWriter ? false, recovery ? null }:
     app.lib.mkPackageWithSnajpagent writer {
       inherit pkgs teamConfig;
       portalServing = {
@@ -97,6 +98,7 @@ let
         // pkgs.lib.optionalAttrs (pairedPackage != null) { inherit pairedPackage; }
         // pkgs.lib.optionalAttrs (primaryPackage != null) { inherit primaryPackage; }
         // pkgs.lib.optionalAttrs (previousPrimaryPackage != null) { inherit previousPrimaryPackage; }
+        // pkgs.lib.optionalAttrs (ordinaryPredecessors != []) { inherit ordinaryPredecessors; }
         // pkgs.lib.optionalAttrs (recovery != null) { inherit (recovery) recoveryPackage updateHost; }
         // pkgs.lib.optionalAttrs useOwnWriter { useOwnWriter = true; };
       snajpagentTerminalAttachRevision = writerRev;
@@ -151,6 +153,8 @@ assert pkgs.lib.assertMsg (successorViewerSource == null || successorSource != n
   "The successor viewer requires the existing successor writer package.";
 assert pkgs.lib.assertMsg (ordinaryNew == null || useRebased)
   "Ordinary New requires retained R above N, H and D.";
+assert pkgs.lib.assertMsg (ordinarySuccessor == null || (ordinaryNew != null && lastingRecovery == null))
+  "The ordinary successor requires the existing S owner without a recovery selection.";
 assert pkgs.lib.assertMsg (lastingRecovery == null || ordinaryNew != null)
   "Lasting recovery requires the ordinary S owner above retained R.";
 assert pkgs.lib.assertMsg (builtins.all (source: (source != null) == useNewPrimary)
@@ -340,9 +344,10 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           inherit (ordinaryNew) appSource appRevision writerSource ownReaderSource viewerReaderSource aServiceWriter;
           app = loadServing appSource writerSource;
           writer = app.packages.${system}.snajpagent;
+          ordinaryOwnReader = makeReader appSource ownReaderSource;
           ordinaryNewOwnPackage = makeServing {
             inherit app writer writerRev aServiceWriter;
-            reader = makeReader appSource ownReaderSource;
+            reader = ordinaryOwnReader;
             readerRev = ownReaderRev;
             pairedPackage = servingPackage;
             previousPrimaryPackage = rebasedOwnPackage;
@@ -380,7 +385,46 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
         {
           inherit ordinaryNewOwnPackage;
           ordinaryNewViewerPackage = withDaybreakBluePolicy true (makeServing ordinaryViewerArgs);
-        } // pkgs.lib.optionalAttrs (lastingRecovery != null) (
+        } // pkgs.lib.optionalAttrs (ordinarySuccessor != null) (
+          let
+            inherit (ordinarySuccessor) source revision writerSource savedOwnerRoot;
+            nextWriterRevision = "4007e3928ebc4a248815b7f3af4d13d73a1cceb0";
+            nextApp = loadServing source writerSource;
+            nextWriter = nextApp.packages.${system}.snajpagent;
+            ordinarySuccessorOwnPackage = makeServing {
+              inherit aServiceWriter;
+              app = nextApp;
+              writer = nextWriter;
+              writerRev = nextWriterRevision;
+              reader = ordinaryOwnReader;
+              readerRev = ownReaderRev;
+              pairedPackage = servingPackage;
+              previousPrimaryPackage = ordinaryNewOwnPackage;
+              ordinaryPredecessors = [{
+                package = ordinaryNewOwnPackage;
+                writerRevision = writerRev;
+              }];
+              useOwnWriter = true;
+            };
+          in
+          assert pkgs.lib.assertMsg (
+            builtins.attrNames ordinarySuccessor == [ "revision" "savedOwnerRoot" "source" "writerSource" ]
+            && appRevision == "75af1a5b042b5cd52d2ea6aefd9ac1f187deac76"
+            && savedOwnerRoot == ordinaryNewOwnPackage.outPath
+            && exactRevision source revision && revision != appRevision
+            && source.inputs.codex-web.outPath == appSource.inputs.codex-web.outPath
+            && exactRevision writerSource nextWriterRevision
+          ) "The ordinary successor requires the exact same-lane S owner, SDK, app and selected native source.";
+          {
+            inherit ordinarySuccessorOwnPackage;
+            ordinarySuccessorViewerPackage = withDaybreakBluePolicy true (makeServing (ordinaryViewerArgs // {
+              app = nextApp;
+              writer = nextWriter;
+              writerRev = nextWriterRevision;
+              primaryPackage = ordinarySuccessorOwnPackage;
+            }));
+          }
+        ) // pkgs.lib.optionalAttrs (lastingRecovery != null) (
           let
             inherit (lastingRecovery) host proof helperSource;
             lastingSource = lastingRecovery.appSource;
