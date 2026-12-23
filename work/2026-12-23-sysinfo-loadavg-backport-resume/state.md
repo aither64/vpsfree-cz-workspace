@@ -11,18 +11,20 @@ The saved plan, design, state and manifest were read in their working-tree form.
 - [x] Read saved handoff and identify the fresh same-session team.
 - [x] Check Git writers and pending tracking operations; no matching active writer or pending tracking sync found at initial inspection. Recheck before each mutation window.
 - [x] Verify the saved linear livepatch chain and compare it with the local staging preimage. Its 19 paths do not collide. Changed upstream livepatch validation and fixtures require fresh checks after transfer.
-- [ ] Reconcile the retained source-tool and docs changes; verify normal OS worktree admission and replay the candidate commits.
+- [x] Reconcile the retained source-tool and docs changes; accept the saved archive, its fixed-output identity, and the selected lock binding for preparation.
+- [ ] Verify normal OS worktree admission and replay the candidate commits.
 - [ ] Prepare exact local heads and run combined quick checks.
 - [ ] Independently review the complete committed changes.
 - [ ] Run focused isolated build and runtime qualification.
 
 | Package | Owner | Current status |
 | --- | --- | --- |
-| Successor design and release boundaries | architect0 | Designing; owns only successor design tracking |
-| Staging, livepatch chain and transfer plan | implementer1 | Reconciliation accepted; verifying a normally hooked OS admission path |
-| Verified archive and retained wrapper | implementer2 | Read-only receipt and applicability check |
-| Focused r2 and C/D/E qualification plan | implementer3 | Read-only harness and capacity planning |
-| Consumer docs preimages | implementer4 | Read-only reconciliation |
+| Successor design and release boundaries | architect0 | Settled in [design](design.md); the runtime route remains a preflight requirement |
+| Staging, livepatch chain and transfer plan | implementer1 | Exact-base fixture checkout and commit passed with ordinary hooks. The managed launcher and hook use incompatible Ruby environments if run with the same gem path; prove separation before trying admission. |
+| v3 recipe and explicit build-2 catalog consumer | implementer0 | Isolated preparation released; no OS application |
+| Verified archive and retained wrapper | implementer2 | Receipt accepted; isolated wrapper preparation released, including exact-integer approval validation |
+| Focused r2 and C/D/E qualification plan | implementer3 | Read-only planning; runner metadata and launch resolve the loadavg case differently, so both need an exact r2 selection check before realizing a guest |
+| Consumer docs | implementer4 | Preimages accepted; isolated preparation released; final examples depend on actual consumer and wrapper |
 
 ## Next
 
