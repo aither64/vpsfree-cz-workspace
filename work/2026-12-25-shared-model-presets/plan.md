@@ -2,10 +2,14 @@
 
 ## Proposed behavior
 
-For new sessions, configure all three backends to use the same Standard and
-Daybreak model choices for each role. Keep each backend free to select a
-different preset through configuration. A future upgrade to a supported model
-should take one edit to the shared preset.
+Prioritize Codex and Snajpagent. Use one workspace setting for each Standard
+and Daybreak model, with optional per-backend overrides. A future upgrade to
+a supported model should take one edit to the shared preset.
+
+Keep Pi work small. Include Pi if the shared resolver and straightforward
+catalog entries are enough. If Pi needs dedicated runtime changes or extended
+investigation, keep its current preset as an explicit override and record
+the gap. Pi must keep working, but upgrading it can wait.
 
 | Role family | Standard, unchanged | Daybreak |
 | --- | --- | --- |
@@ -42,21 +46,19 @@ without changing how a backend validates access.
    and their Standard and Daybreak IDs in `config/model-presets.nix`. Reference
    them from `config/agent-teams.nix` and package the same choices for the
    runtime and paired portal in `flake.nix` and
-   `config/portal-serving-forward.nix`. Assign the same value to all three
-   backend settings here. Allow any one assignment to point to a different
-   value. Keep role, effort and headcount in the existing team catalog.
+   `config/portal-serving-forward.nix`. Use the shared value by default and
+   allow each backend to override it. Keep role, effort and headcount in
+   the existing team catalog.
 2. **Make the runtime consume those settings.** In `dev-workspace`, extend
    the existing package policy and `portal/internal/teamruntime` resolver to
    accept role-specific choices from configuration. Resolve the appropriate
    preset for each backend before applying a lead override. Use the same
    resolved roles in the existing New session preview, supported CLI starts,
    validation, saved request and actual launch. Remove fresh-start assumptions
-   about specific model names from Pi projection, Snajpagent admission, and
-   browser code. Each adapter still checks its own provider capabilities. Do
-   not silently substitute another model, program or backend.
-3. **Enable the target models.** Add verified subscription model descriptors,
-   thinking levels and routes to Pi's direct catalog in
-   `config/pi-direct-{models,providers}.json`. In `vpsfree-cz-configuration`,
+   about specific model names from Snajpagent admission and the existing
+   browser controls. Each adapter still checks its own provider capabilities.
+   Do not silently substitute another model, program or backend.
+3. **Enable the Snajpagent models.** In `vpsfree-cz-configuration`,
    extend Aitherdev's `snajpagent-direct.nix` subscription and private IRC
    gateway menus for Sol/high, Sol/xhigh and Astra/xhigh. Adjust the runtime's
    menu validation to accept those declared additions while checking the
@@ -70,7 +72,8 @@ without changing how a backend validates access.
    the readers for pending operations. Update the site operator guide and
    remove the obsolete alias from active examples. Document the shared
    settings and override path for maintainers in `docs/agent-teams.md` and
-   the supported selection behavior in the runtime's portal and Pi guides.
+   the supported selection behavior in the runtime's portal guide. Update
+   Pi guidance only if its behavior changes.
 
 ## Compatibility and rollout
 
@@ -97,10 +100,12 @@ without changing how a backend validates access.
 
 ## Acceptance
 
-- In a fixture, change one shared model ID and verify all three backends
-  pick it up. Override one backend and verify the other two stay unchanged.
-  Compare preview, saved choices and launched model/effort for every
-  supported team, including Solo, multiple implementers and the Astra reviewer.
+- In a fixture, change one shared model ID and verify that each backend using
+  the default picks it up and an explicit override stays unchanged.
+  For Codex and Snajpagent, compare preview, saved choices and launched
+  model/effort for each supported team, including Solo, multiple implementers
+  and the Astra reviewer where available. For Pi, use the existing catalog
+  and preset checks. Skip a separate Pi rollout or live test campaign.
 - Check Standard, explicit lead overrides, missing model or effort, missing
   Daybreak access and private IRC compatibility. Exercise saved legacy
   selections, retry after a settings change and refusal by incompatible
@@ -112,3 +117,39 @@ without changing how a backend validates access.
   recovery tests, and host evaluation. Verify the actual provider catalog
   before rollout. After an authorized activation, check fresh session starts,
   portal health and continuity of existing conversations.
+
+## Additional request for running workers
+
+After the first reviewed release, separate a running Direct worker's message
+and same-provider settings checks from the model offers for new launches.
+Use the worker's existing launch record when the latest menu differs. Keep
+the original choices, provider and access checks. Avoid changing the native
+protocol, saved configuration or worker processes. Verify additive and
+removed choices and reject mismatched workers and different credential
+sources. Retain the current primary for the viewer-only reconnect.
+
+## Delivery previews
+
+Use the existing right-side dismiss icon on settled unsent messages. Keep drafts and server evidence intact. Reconcile previews on chat display by exact identity, preserving separate identical messages and pending work. Cover both paths in browser tests. Keep the existing package and rollback procedure.
+Also cover the Snajpagent citation display and Copy message in the portal guide and tests.
+
+Preserve ordinary Send previews on tab reload. Explain the wait when
+an active turn prevents delivery. Keep statuses free of message text,
+preserve original delivery intent and rely on worker receipt proof.
+
+## Active turn and room follow-up
+
+Investigate the delayed plain Send and team room failures.
+Preload the joined room while Conversation is visible. Reuse its signed
+messages during refresh without waiting on the filter click. Avoid a
+second background poller. Prevent a transient lack of activity data
+from presenting an idle Send for an active turn. Keep existing accepted
+messages and delivery mode intact. No live steer, replay or interruption.
+
+## Model switches
+
+Restore compacted conversation access immediately. Expand fresh gateway
+and subscription launches using the listed models for each provider.
+Use gpt-6.1-sol for Standard Sol. Keep existing work running, verify
+deployment on Aitherdev, then integrate the final heads. Test the actual
+provider change paths including restrictions in the installed writer.
