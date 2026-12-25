@@ -11,6 +11,10 @@ leaves the provider and model unchanged and stops the turn. You can still
 select Daybreak when starting a session. Snajpagent handles gateway
 availability separately.
 
+A paired viewer with an explicit empty rule list also blocks new automatic
+switches when the user profile still has the old policy. Keep the profile
+available to recover operations already in progress.
+
 See the runtime's [provider documentation](https://github.com/aither64/dev-workspace/blob/master/docs/codex-providers.md)
 for the authoritative transaction and recovery contract.
 

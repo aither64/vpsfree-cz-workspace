@@ -1,4 +1,5 @@
 let
+  inherit (import ./model-presets.nix) standard;
   purposes = {
     team_lead = "lead";
     designer = "design";
@@ -70,7 +71,7 @@ let
     };
 
   solLead = mkRole {
-    model = "gpt-6.2-sol";
+    model = standard.sol;
     effort = "high";
     allowed_efforts = [
       "high"
@@ -82,7 +83,7 @@ let
   };
 
   designer = mkRole {
-    model = "gpt-6.3-astra";
+    model = standard.astra;
     effort = "xhigh";
     allowed_efforts = [
       "high"
@@ -94,7 +95,7 @@ let
   };
 
   implementer = mkRole {
-    model = "gpt-6.2-sol";
+    model = standard.sol;
     effort = "xhigh";
     allowed_efforts = [
       "high"
@@ -106,7 +107,7 @@ let
   };
 
   reviewer = mkRole {
-    model = "gpt-6.2-sol";
+    model = standard.sol;
     effort = "xhigh";
     behavior = "reviewer";
     lifetime = "session";
@@ -114,7 +115,7 @@ let
   };
 
   observer = mkRole {
-    model = "gpt-6.2-sol";
+    model = standard.sol;
     effort = "xhigh";
     behavior = "general";
     lifetime = "session";
@@ -227,7 +228,7 @@ rec {
           instructions = defaultInstructions.lead_reviewed_lead;
         };
         reviewer = reviewer // {
-          model = "gpt-6.3-astra";
+          model = standard.astra;
         };
       };
     };

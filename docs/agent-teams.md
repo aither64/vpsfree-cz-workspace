@@ -1,5 +1,22 @@
 # Site team roles
 
+Edit [model presets](../config/model-presets.nix) to change the Standard
+or Daybreak model for Sol or Astra. Codex and Snajpagent share the
+Daybreak choices by default. To change only one backend, set its
+`overrides` entry, for example `snajpagent = { sol = "another-model"; };`.
+Pi keeps its own single model until its direct subscription catalog
+supports both role models.
+
+Before selecting a new model, check subscription access and the efforts
+used by each role. Snajpagent teams also need the same model and effort
+in Aitherdev's private IRC menu. Deploy compatible readers and provider
+menus before offering the preset. Keep them available for saved sessions
+and retries when withdrawing an offer. For a paired portal, build the viewer and
+the primary writer with the same presets. The viewer supplies the Codex
+policy, the primary writer supplies the Snajpagent policy and the user
+profile supplies the Pi model. Older primary writers keep the profile's
+single model.
+
 The installed catalog comes from [`config/agent-teams.nix`](../config/agent-teams.nix).
 Each role has a compact identifier for member addresses, a purpose for routing,
 and instructions for its Codex thread. The `mkRole` helper derives purpose from

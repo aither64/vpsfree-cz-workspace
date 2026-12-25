@@ -79,7 +79,9 @@ let
     && builtins.match "[0-9a-f]{40}" revision != null
     && (source.rev or null) == revision;
   makeServing = { app, writer, writerRev, reader, readerRev, readerNativePlain ? false, readerReadSteps ? false, readerSessionTiming ? false, readerEarlier ? false, primaryHistoryReader ? null, savedNHistoryReader ? null, savedRHistoryReader ? null, aServiceWriter ? null, pairedPackage ? null, primaryPackage ? null, previousPrimaryPackage ? null, ordinaryPredecessors ? [], useOwnWriter ? false, recovery ? null }:
-    app.lib.mkPackageWithSnajpagent writer {
+    let
+      mapped = (app.lib.daybreakStartingPolicySchema or 2) == 3;
+      package = app.lib.mkPackageWithSnajpagent writer ({
       inherit pkgs teamConfig;
       portalServing = {
         inherit runtimePackage workspaceName workspaceRoot;
@@ -109,11 +111,18 @@ let
       snajpagentNativeTeamRevision = writerRev;
       snajpagentNativeTeamGoalsRevision = writerRev;
       snajpagentNativeDirectRevision = writerRev;
-    };
-  withDaybreakBluePolicy = offerCodex: package:
+    } // pkgs.lib.optionalAttrs mapped {
+      providerFallbackConfig = import ./provider-fallback.nix;
+    });
+    in if useOwnWriter && mapped then withDaybreakBluePolicy app true package else package;
+  withDaybreakBluePolicy = app: offerCodex: package:
     let
+      # Retained viewers need their original schema and exact output path.
       policy = pkgs.writeText "daybreak-starting-preset.json" (
-        ''{"schema":2,"model":"gpt-6-sol","codexPolicy":"blue-v2","offerCodex":${if offerCodex then "true" else "false"}}'' + "\n"
+        if (app.lib.daybreakStartingPolicySchema or 2) == 3 then
+          (import ./model-presets.nix).policy offerCodex
+        else
+          ''{"schema":2,"model":"gpt-6-sol","codexPolicy":"blue-v2","offerCodex":${if offerCodex then "true" else "false"}}'' + "\n"
       );
     in package.overrideAttrs (previous: {
       postInstall = previous.postInstall + ''
@@ -318,7 +327,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
         "The new primary and both N readers must match the exact qualified revisions.";
       {
         inherit successorViewerReaderPackage;
-        successorViewerPackage = withDaybreakBluePolicy false (makeServing {
+        successorViewerPackage = withDaybreakBluePolicy selected.app false (makeServing {
           inherit (selected) app writer writerRev;
           primaryHistoryReader =
             if useRebased then rebasedHistoryReader else if useNewPrimary then newPrimaryHistoryReader else null;
@@ -384,7 +393,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
         ) "Ordinary New requires the exact app, SDK, writer, readers and guarded service companion.";
         {
           inherit ordinaryNewOwnPackage;
-          ordinaryNewViewerPackage = withDaybreakBluePolicy true (makeServing ordinaryViewerArgs);
+          ordinaryNewViewerPackage = withDaybreakBluePolicy app true (makeServing ordinaryViewerArgs);
         } // pkgs.lib.optionalAttrs (ordinarySuccessor != null) (
           let
             inherit (ordinarySuccessor) source revision writerSource savedOwnerRoot;
@@ -417,7 +426,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           ) "The ordinary successor requires the exact same-lane S owner, SDK, app and selected native source.";
           {
             inherit ordinarySuccessorOwnPackage;
-            ordinarySuccessorViewerPackage = withDaybreakBluePolicy true (makeServing (ordinaryViewerArgs // {
+            ordinarySuccessorViewerPackage = withDaybreakBluePolicy nextApp true (makeServing (ordinaryViewerArgs // {
               app = nextApp;
               writer = nextWriter;
               writerRev = nextWriterRevision;
@@ -464,7 +473,7 @@ assert pkgs.lib.assertMsg (builtins.isBool newPrimaryReadSteps && builtins.isBoo
           ) "Lasting recovery requires the same lane's H/D sources and the measured writer and reader roles.";
           {
             inherit lastingRecoveryOwnerPackage lastingRecoveryUpdateHost;
-            lastingRecoveryViewerPackage = withDaybreakBluePolicy true (makeServing (ordinaryViewerArgs // {
+            lastingRecoveryViewerPackage = withDaybreakBluePolicy targetApp true (makeServing (ordinaryViewerArgs // {
               app = loadServing lastingSource writerSource;
               recovery = {
                 recoveryPackage = lastingRecoveryOwnerPackage;
