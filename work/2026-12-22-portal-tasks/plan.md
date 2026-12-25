@@ -24,3 +24,12 @@ choose when to dispatch. No automatic preemption or change to running work.
 The follow-up adds reusable session labels, parent tasks with progress, and
 short DEV-<id> references. Make the reference check part of the pre-merge
 procedure. Check every commit, including content removed in later commits.
+
+## Dec 25 · Live installation
+
+The user clarified that review requires both the UI and native agent tools.
+Ship the portal and verify it against this list. Qualify an ordinary
+Snajpagent writer for new sessions alongside all retained owners. Check
+the actual Codex registration and caller path. Preserve the running teams
+and their conversations. Use the existing host update and serving contracts.
+Record any live constraint separately from local integration results.

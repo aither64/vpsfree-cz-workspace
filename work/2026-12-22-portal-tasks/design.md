@@ -59,3 +59,39 @@ Check the CLI against disposable histories and all three delivery ranges.
 Run focused native schema, storage, lifecycle, real browser and site checks,
 then independent review before final publication and CI. Keep the passing
 combined portal base until the newer message-mode series converges.
+
+## Dec 25 · UI review on Aitherdev
+
+Rebase only tracker changes onto the merged selections. Keep the public
+site history separate from shared tracking. Use the existing confctl channel
+and nested runtime pin. Preserve host 391, profile 385, stable CLI, old
+writers, worker supervisors and archive guard when the application-only
+change permits. Build the portal against the incumbent pairing with the
+new runtime assets. Keep the native tool optional for separately qualified
+writers. Do not mix in new worker selection or an unrelated host upgrade.
+
+Check exact inputs, store roots, asset routes, mounted page, native tools
+and session creation. Independently review the rebased source and activation
+before using the current typed machine claim procedure. Verify current
+claim, service, sockets, worker and input continuity. Keep old roots and
+original attempt records for recovery. Verify the served Tasks page and
+read the actual local list. Hold ownership until integration and verification.
+
+## Dec 25 · Native delivery
+
+The requested end state also includes both native tools. Measure the exact
+Linux writer and test_store and run installed history, fork, Direct, room,
+fallback, file and task checks with the retained passive readers. For new
+sessions use the ordinary successor mechanism only with that evidence. Keep
+the existing writer ahead of its own predecessor for saved sessions, including
+the durable composer. Preserve recovery and update fences. Never launch a
+second copy against a live session. After a new writer has created state,
+retain its exact owner and recover forward. Confirm receipt and owner
+continuity before and after each change.
+
+Codex must resolve the actual caller through the native App Server. Test tool
+discovery and progress against a disposable workspace. Inspect the selected
+host contract and running registration before changing it. Preserve all
+existing tool policies and active work. A served tab or a CLI call alone
+cannot establish that registration succeeded. Keep the paired deployment
+independent from any required Codex maintenance.

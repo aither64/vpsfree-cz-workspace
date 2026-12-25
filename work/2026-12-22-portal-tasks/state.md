@@ -3,6 +3,59 @@ lifecycle: active
 ---
 # Portal tasks
 
+## Dec 25 · Rebase and Aitherdev UI review
+
+[Session and Tasks](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-22-portal-tasks/?tab=tasks).
+Lead owns the rebase, deployment and verification. Tracking-only initiative
+continued by user request. The installed CLI has no retained lead here.
+User confirmed both native tools are in scope. Existing workers retain
+their packages. No merge approval.
+
+- [x] Rebase and publish the four feature branches
+- [x] Quick tests and qualification of the native writer and decoder
+- [x] Align the site and configuration, check deployment and private references
+- [ ] Independent review of final changes, full build and CI
+- [ ] Claim Aitherdev, verify, reconnect and admit new sessions
+- [ ] Confirm the UI and both native paths, then user review
+
+Published c4bf0c7c..717957e30 for dev-workspace and d69bcfd8..5232b58b
+on the Snajpagent portal fork. Site 1e29b0d8..810a6b631 uses public ancestry
+only. Configuration 69a2ac46..ad922002 regenerated with confctl, after
+restoring the locked local hook dependencies and running the checkout hook.
+One final pin per consumer. No node switch. Source hash
+`sha256-EIX6sLMuMeYsU2TaWCNlJ55dfBuweL8KOLHL71xFgio=` agrees on both sides.
+Site contract and 17 tests with 268 assertions passed. The history check
+found no internal identifiers in any proposed commit in all four ranges.
+
+At 8dbce995 standalone Sol/xhigh review25, high risk across all four lanes,
+found two Important issues. Invalidate retired requests and use the paired
+task helper on a retained host. Fixed in 66de1629a and bb979cd2d and tested
+with mounted Chromium, focused Go and Ruby. Subsequent cd2b337f4 and
+717957e30 include paired Codex registration and a qualified Snajpagent
+successor. Focused serving, CLI and tool tests passed. Review25 cleared the runtime and flagged passive viewer CLI wording in
+the final series. The narrow documentation correction b377283c9 is published
+and inspected against the dispatch rules. Both consumer locks stay on
+717957e30, the exact application being built. The prior [CI run](https://github.com/aither64/dev-workspace/actions/runs/51765625840/attempts/1)
+failed the unchanged one slow page case in Codex message discovery under
+load. Same backfill and one fresh check, response 503 with no submission.
+Three isolated runs passed. [Replacement run](https://github.com/aither64/dev-workspace/actions/runs/51769443992/attempts/1).
+
+The original portal package build and activation rehearsal passed without a
+live change. The new build preserves 391, runtime 385, stable CLI, archive
+guard and team catalog. Inputs under gcroots/pair-717957e30 use the
+installed package set, paired authority, saved owners 4007e392 then
+2b541f31 and their predecessors, matching readers and SDK 025d8b23.
+The Linux writer and test_store in gcroots/native-5232b58b passed isolated
+qualification with both readers, Direct, fallback, files, goals, fork,
+room and task tests. Use the unmodified stock negative file fixture.
+The earlier workaround is upstream. Keep ownership and recovery roots
+through integration and while any installed pair depends on them.
+The package watcher read the coordination HEAD instead of the application
+SHA and stopped before execution. Lead verified the exact application
+worktree and NAR and took over direct monitoring.
+
+## Dec 23 · Initial feature branches
+
 Lead owns design and execution. Enhancements published on the feature
 branches. Portal ada29936e, site 8922b0d0e, native 9bda1549 unchanged.
 Ready on the reviewed bases, awaiting merge approval.
