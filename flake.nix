@@ -123,6 +123,7 @@
             expected=${pkgs.writeText "workspace-provider-fallback-expected.json" (builtins.toJSON providerFallbackConfig)}
             actual=${package}/share/dev-workspace/provider-fallback.json
             cmp "$expected" "$actual"
+            ${pkgs.jq}/bin/jq -e '.rules == []' "$actual"
             test "$(${pkgs.coreutils}/bin/stat -c %a "$actual")" = 444
             touch "$out"
           '';
