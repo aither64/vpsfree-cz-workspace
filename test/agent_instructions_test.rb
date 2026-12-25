@@ -135,8 +135,8 @@ class AgentInstructionsTest < Minitest::Test
     core = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8').gsub(/\s+/, ' ')
     teams = File.read(File.join(ROOT, 'docs/agent-teams.md'), encoding: 'UTF-8').gsub(/\s+/, ' ')
 
-    assert_includes(core, '`gpt-6.2-sol`')
-    assert_includes(teams, 'model = "gpt-6.2-sol";')
+    assert_includes(core, '`gpt-6.1-sol`')
+    assert_includes(teams, 'model = "gpt-6.1-sol";')
     assert_includes(core, 'GPT-6.3 Astra/xhigh')
     assert_includes(teams, '`gpt-6.3-astra`')
     refute_includes(core, 'gpt-6-sol')

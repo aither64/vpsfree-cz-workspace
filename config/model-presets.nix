@@ -1,6 +1,6 @@
 let
   standard = {
-    sol = "gpt-6.2-sol";
+    sol = "gpt-6.1-sol";
     astra = "gpt-6.3-astra";
   };
   daybreak = {
