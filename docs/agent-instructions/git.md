@@ -239,6 +239,14 @@ the mandatory-change-review skill. The reviewer must independently assess
 consolidation and any retained boundary; a mechanical-content review exemption
 does not exempt commits from whole-branch history assessment.
 
+Keep internal task references such as `DEV-<number>` out of project history.
+Before integration, check every proposed commit message and added line,
+including intermediate commits. When the package supports it, run
+`dev-session worktree check-task-refs <repository-path> <base-sha> <head-sha>`
+with the full target and feature commit IDs. On older packages inspect the
+same range manually. Resolve failures before merging and repeat the check
+if either revision changes. Capture the comparison separately.
+
 Immediately before an approved merge, the lead checks the current complete
 base-to-head series and final diff against the final review. Confirm that
 superseded updates were consolidated and any retained updates have the required

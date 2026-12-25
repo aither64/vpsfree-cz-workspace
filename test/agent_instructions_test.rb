@@ -27,6 +27,18 @@ class AgentInstructionsTest < Minitest::Test
     end
   end
 
+  def test_session_startup_routes_both_backends_to_tasks
+    core = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8')
+    sessions = File.read(File.join(ROOT, 'docs/agent-instructions/sessions.md'), encoding: 'UTF-8')
+    teams = File.read(File.join(ROOT, 'docs/agent-teams.md'), encoding: 'UTF-8')
+
+    assert_includes(core, '](docs/agent-teams.md#session-tasks)')
+    assert_includes(core, '`session_tasks`')
+    assert_includes(core, '`host_session_tasks`')
+    assert_includes(sessions, '](../agent-teams.md#session-tasks)')
+    assert_match(/^## Session tasks$/, teams)
+  end
+
   def test_feature_merge_needs_explicit_user_direction
     core = File.read(File.join(ROOT, 'AGENTS.md'), encoding: 'UTF-8')
     git = File.read(File.join(ROOT, 'docs/agent-instructions/git.md'), encoding: 'UTF-8')

@@ -1,14 +1,10 @@
 # vpsFree.cz Development Workspace
 
-Coordinate independent vpsFree.cz repositories, worktrees, compatibility and
-deployment here.
-
 ## Required procedure routing
 
-Read applicable procedures in full before acting. Links and summaries do not
-count. Paths are relative to this file. Reuse reads until changes or context loss.
-Recheck routes when scope or phase changes. Report unreadable guidance and
-follow the recovery rule.
+Read applicable procedures in full before acting. Paths are relative to this
+file. Reuse reads until changes or context loss. Recheck routes when scope
+or phase changes. Report unreadable guidance and follow the recovery rule.
 
 | Before this activity | Read |
 | --- | --- |
@@ -55,6 +51,10 @@ identification still apply.
   a separate initiative unless the user explicitly selects this session. Read other
   sessions, including sensitive content, as read-only reference by default.
   Follow [session reads](docs/agent-instructions/sessions.md#reading-other-sessions).
+- For substantive work use [Tasks](docs/agent-teams.md#session-tasks) when
+  available (`session_tasks` in Codex, `host_session_tasks` in Snajpagent).
+  All leads, solo included, list tasks on start or resume and create or
+  update items before work or dispatch. Record progress and blockers.
 - Keep the shared checkout on master. Use an initiative worktree for workspace
   features; coordination records may be committed on shared master. Preserve
   unrelated files/index changes and stage only owned paths. Never use a
@@ -218,14 +218,12 @@ the skill defines catalog fallback, lanes, findings and recording.
 
 ## Rule Precedence
 
-This AGENTS.md governs workspace orchestration, tracking, worktrees, SSH remotes,
-cross-project planning and compatibility. Repository-local AGENTS.md controls
-its repository's structure, style, commands, generated files, releases, hooks,
-branches, PRs, commits and tools. Follow local content rules while preserving
-workspace tracking, compatibility and SSH remotes, subject to the workspace
-administration exception above. Derive commands from that
-repository's instructions, manifests and CI; never apply another repository's
-rules or commands.
+This file governs workspace orchestration, tracking, worktrees, SSH remotes,
+cross-project planning and compatibility. Subject to workspace administration,
+each repository's AGENTS.md governs its content, structure, style, commands,
+generated files, releases, hooks, branches, PRs, commits and tools. Derive
+commands from its instructions, manifests and CI. Never import another
+repository's rules or commands.
 
 ## Storage retention
 

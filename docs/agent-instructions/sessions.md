@@ -121,6 +121,11 @@ Lost browser revive success/journal evidence cannot be certified by repair.
 
 ## Planning And Tracking
 
+Once you verify the session, follow the [Tasks workflow](../agent-teams.md#session-tasks)
+for substantive work. Check existing items before planning or delegating.
+Use Tasks for current assignments and progress. Keep decisions and verification
+evidence in the session records below.
+
 Start each requested feature or fix by identifying the affected projects. Some
 features span multiple repositories; plan the cross-repository shape before
 editing any one component.

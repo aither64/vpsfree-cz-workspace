@@ -127,6 +127,62 @@ and allows high/xhigh. Substantive design and implementation use xhigh, with hig
 allowed for a bounded simple unit when
 the reason is recorded. Independent reviewers retain their saved effort.
 
+## Session tasks
+
+Use the current session's Tasks list for substantive work, even a single
+bug fix. Skip simple questions and trivial edits. Use `session_tasks` in
+Codex or `host_session_tasks` in Snajpagent. If the tool is unavailable,
+record the limitation and continue with the usual session records. Keep
+the plan, decisions and verification evidence there in either case.
+
+**Leads, including solo leads**
+
+1. On start or resume, call `{"action":"list"}` before work or delegation.
+   Pass `nextOffset` as `offset` to read more. Update a matching item or
+   use `create` if none exists. Capture new bugs and requests as they
+   arrive, even during a long turn. Use `update` with the latest `id` and
+   `version`. On conflict, read the item again.
+2. Within the user's request, use `list` with `ready=true` to find the
+   highest-priority unblocked work. Respect dependencies, existing owners
+   and member availability. Priorities run from Highest to High, Normal
+   (default), Low and Lowest. A priority change leaves ongoing work alone.
+3. Follow the [package workflow](#package-workflow) and the selected mode.
+   Full-team leads organize work, assign it and accept results. The architect
+   investigates and designs. Implementers execute their packages. Solo leads
+   track and do their own work. A task grants no extra authority.
+4. When delegating, save the owner first. Saving sends no notification.
+   Deliver the assignment once using `send` if `notifyVia` is `send`,
+   Team controls for `team`, or an addressed mention in the team room for
+   `room`. Check uncertain delivery before retrying.
+5. Check the list after each result and before handoff. Record review
+   findings, return gaps to their owners and mark accepted work `done`.
+   Close completed milestones separately. When asked to execute, continue
+   until the requested work is complete or every remaining item is blocked.
+   An empty ready list can still mean work is underway or awaiting review.
+   Respect user pauses and scope limits. An idle lead needs a turn to resume.
+
+**Task owners and reviewers**
+
+Task owners set `status` to `doing` when starting and add a `note` for
+meaningful progress. When blocked, set `status` to `blocked` and explain
+what would unblock you in the same update. On delegated work, check your
+assignment first, then submit finished work as `review` and report the result
+to the lead for acceptance. If you cannot edit an item, send the update to
+the lead. Reviewers stay read-only and report findings to the lead.
+
+**Organizing and sharing work**
+
+Group related tasks under a milestone with a concrete goal. Use one level
+of child milestones or subtasks when useful. Parent milestone progress
+and filters include child milestones' tasks. Use labels for shared topics
+and `depends` for prerequisites. A parent alone imposes no ordering.
+
+Refer to items as `DEV-<id>` locally or `<slug>/DEV-<id>` between sessions.
+Read a peer's list with `session` set to its slug. Request changes through
+[approved lead communication](#communication-between-sessions). Each lead
+controls their own list. Keep internal IDs and notes out of project files,
+commits and public issues or pull requests.
+
 ## Package workflow
 
 Use the verified same-session roster and its saved purposes, settings and access
