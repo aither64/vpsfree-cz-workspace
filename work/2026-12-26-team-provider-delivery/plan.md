@@ -14,4 +14,4 @@ recovery, settings round trips, next inputs and reads. Document the contract
 in the runtime guide, keep incident and activation details here. Run focused
 tests, review, packaging and live checks. Deploy on Aitherdev with rollback
 roots and integrate verified changes under the user's request to deploy
-and merge all changes. Do not send messages on the user's behalf.
+and merge all changes. Resume only the three named sessions as requested.
