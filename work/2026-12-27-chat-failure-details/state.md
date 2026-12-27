@@ -18,7 +18,7 @@ asked to complete the affected update.
 - [x] Reproduce pre-stop failure and design a compatible repair.
 - [x] Implement and check the update and chat behavior.
 - [x] Verify both pins and review complete ranges.
-- [ ] Run integration, build, deploy and verify the requested update.
+- [x] Run integration, build, deploy and verify the requested update.
 - [ ] Integrate, release claims and confirm CI.
 
 Inspected native source, installed deployment and read-only state. Managed
@@ -103,3 +103,66 @@ The advisory on additional native wire fixtures is covered in part by
 the two read-only real journal checks. The fixed entry and frame limits
 were inspected and synthetic corruption and cut cases pass. A counting
 fixture remains optional. The approval covers the three verified heads.
+
+## Verified rollout on Aitherdev
+
+All four source packages passed two packaged replay tests each. Paired
+serving and supervisor admission, both site checks and confctl generation
+2026-12-27--23-37-02 passed. GitHub run 52181258706 attempt 1 passed.
+Rechecked the deployment contract against both locks. Refetched the three
+bases and tips and compared every diff with the review packet. No new
+changes, task references, duplicate updates, migrations or obsolete steps.
+Final series for the authorized fast-forwards follow.
+
+~~~
+dev-workspace 5c14eaede2629b46bd34ae61813915fa51766a2b..635210d026d3da7a2decb535f6b42274817d1630
+635210d02 portal: show recent terminal response failures in managed chat
+00cdbc3c8 snajpagent: resume teams with a missing first chat projection
+workspace dd25ab3abe743bd661ee2c6ff2dfb63012e6fcba..816913ad4fd76d3823189a3c749f75b219cc2fcd
+816913ad4 workspace: select the Snajpagent replay and chat error repairs
+vpsfree-cz-configuration abad9737830b1bbaa9ba66c09a61fe04bb619ebc..f38cc0a6bd7b360d1931d201a32c05e3f351597c
+f38cc0a6 aitherdev: explain the update writer compatibility boundary
+0b6234ee inputs: set devWorkspace to 635210d0
+218c051e aitherdev: authorize the repaired Snajpagent update target
+~~~
+
+Machine claim b69aa259-8776-4ced-8ebb-e283b6b60ba0. Rechecked the previous
+inventory including the newly updated osctl session. Only the generated
+update helper rule changed on the host. Preserved all authority files and
+the system profile. Activated the viewer via the user service, reloaded
+the Tasks server and verified socket PID 2838702, health, static assets,
+13 cohorts, nine supervisors, 75 workers and all 126 intake records across
+the switch. The deployment uses Snajpagent 8ac06ab1b4c867e4dbd4455118727f95ed6c833b
+with the reviewed runtime patch on the new target. Store paths follow.
+
+~~~
+helper /nix/store/61rc9fkj9nm6pi5mairm9vqlkdx9v7vn-workspace-snajpagent-update-host
+primary /nix/store/ac6dwbw1yi3sy9f72iqrnmbipmjjggia-dev-workspace-0.2.0
+repaired /nix/store/d57fam7i1px15rc6p8ar7wf7l1ky8cyw-snajpagent-0.99.9-8ac06ab1
+sources /nix/store/40q9a05xqbvpgbfgwdc6q550ij9cxvjb-dev-workspace-0.2.0 /nix/store/3kpq3gnycdh5k0r1zm49ka3ljcl0gaia-dev-workspace-0.2.0 /nix/store/d321b6087vp2vsy6ahz0l1qf9rphnr45-dev-workspace-0.2.0 /nix/store/93zs10cj956z5gigm1yri8df1mvbg340-dev-workspace-0.2.0
+target /nix/store/2n3fyy3g4k3lsp299q1k6iy11jx290zw-dev-workspace-0.2.0
+verifier /nix/store/yfr8b602dfyz5v03v6ggr58k948x0998-snajpagent-room-verifier-0.99.9-8ac06ab1
+viewer /nix/store/jql86b88j7mkykywmgbj9r60hjkbh5wx-dev-workspace-0.2.0
+host /nix/store/6gm6mim6bnv02n6bid9y4948a6nx0y4k-nixos-system-aitherdev-26.11.20261223.a70507a
+~~~
+
+Retained the previous viewer 554cxmgsr26qipnn52bycl4dz7jkvaxd and host
+generation 8r864iz9rjxjlc8p3kf8fjcx59d7xkkc. Recovery files are under
+the initiative administrative recovery root in recovery/activation-ysz26io7
+and /root/sudoers-before-<machine claim>. Use the deployed viewer after
+adoption. Do not revert to the old writer.
+
+The supported update of 2026-12-23-vpsadmin-snapshot-destroy-queue-resume
+completed at 22:48:41 UTC in 158 seconds. No forced interruption or
+resubmission. Verified all eight new processes on the repaired binary,
+original sessions and identical journal prefixes, saved member settings,
+released status and enabled Room. A CLI query during the restart returned
+409 while the operation held the team. The same read after completion
+returned the full roster. Also rechecked the nine owners and journal
+prefixes for 2026-12-23-osctl-abused-resume. It uses the preceding
+8ac06ab1 package. All four teams passed native and CLI settings reads,
+browser history, live model menu and Room verification. Both requested
+teams showed Send and 12 model options including gpt-6.1-sol. NFS and
+cluster retained their workers. Their Room paging had no duplicates.
+Browser assertions matched one actual chat error each for snapshot
+(request 10, 9.1 seconds) and cluster (request 23, 68.9 seconds).
