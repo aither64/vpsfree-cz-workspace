@@ -99,6 +99,105 @@ refusal and both versions of the journal in private recovery storage.
 A read-only trial verified the compatibility check on the real rejected
 record, with the original immutable hash. No worker was stopped.
 
+### Review of the first real retries
+
+Review by the same independent catalog reviewer upgrade_review on
+gpt-6.2-sol/xhigh covered all four lanes on eb4a71980, a3f3693d3
+and 9aac8b6d. High risk due to shutdown and durable recovery. Architecture
+and scope passed. The general and compatibility review found two issues.
+
+- A later hard refusal after a peer history refusal could fail to save.
+  Count only the last issued refusal as terminal and never retry a hard
+  refusal. Cover the two-peer sequence and repeated projection refusal.
+- Review flagged the lack of ordinary Revive after a native history
+  refusal. This team already lacks a recovery point. The original owner
+  rejected the exact request before the new reader ran and won't issue
+  another one. The user explicitly requires completing both archives.
+  Apply the existing cold archive contract. Archive can preserve an idle
+  team without direct coverage, as exercised on master by
+  TestArchiveMixedRoomRetiresColdButRevivesOnlyWithOneCoveredRevision.
+  Require independent native checks before and after Stop. Keep the
+  actual refusal. Do not authorize Revive or claim the user approved
+  relaxing any proof. Document the restriction under Shutdown and
+  retained content in docs/session-archive-recovery.md. Direct recovery
+  can use the retained raw journals and Git heads. Ordinary Revive
+  requires evidence these workers cannot supply.
+
+Before shutdown, saved and verified nine independent byte copies of
+the sealed Sysinfo journals (132238925 bytes) with checksums under the
+private recovery root in archives/2026-12-23-sysinfo-loadavg-backport-resume/
+sealed-history. Its gcroots/native-app holds the original application
+3kpq3gny. Keep it, the instance, the refusal, the compatible verifier
+and all saved worktrees through recovery. No database migrations.
+Both consumers carry one consolidated pin. Exact published bases,
+feature refs, clean detached targets and complete history checks passed.
+
+### Verified serving change
+
+Range-diff after direct review remediation changes only the refusal
+validation, regression and operator restriction in the owning commit.
+Focused TestArchiveRoom, TestArchiveMixedRoom and the read-only original
+retry passed. The first new fixture had mixed coverage without a
+credential revision. Corrected its cold lead to match the established
+fixture. CI run 52129017715 passed on eb4a71980. The replacement head
+is on run 52130306904. Ruby 22 runs and 300 assertions passed. The
+focused Go archive, monitor, CLI, goal and lock checks passed. The CLI
+and portal retry now share the same reader and package selection.
+
+Published branches, clean detached bases, captures and deployment
+contract match the complete final ranges. The Nix viewer, site policy
+checks and confctl build of Aitherdev passed. The site omits work and
+archive in its clean sparse worktree. Only the serving portal changed,
+from jnl4pz2r to 8y4q58ff under banner2 on the local Nix store. Keep
+banner, banner-verifier, the older applications and backups including
+recovery/activation-c825gkqv. Both versions of the optional profile
+switch inventory rejected the pending schema-6 archive's required null
+retained_thread_id. This was a viewer-only repair. Confirmed the journal
+and sidecar byte-for-byte against the independently checked originals
+before and after the change. No runtime profile switch. User unit, task
+MCP reload, generation selection and health passed. All 84 workers, 10
+supervisors, 405 attempts and 120 intake rows unchanged. Real browser
+probes on NFS and cluster-kernel each retained 100 visible messages
+through an injected 503 and recovered on 200. No error or success banner.
+See banner/{assess6,batch2,activate2,live-browser3}.log.
+
+dev-workspace be419162151fb9fb420919da2b8e5dc8cb2b432b..2b4556be3ef8f74683742199c02e6b568cf6367b
+2b4556be3 archive: use the same paired readers before and during retirement
+0ff8af947 portal: finish retiring an idle Room without a history page
+dc8feddae session: keep the archive receipt stable through shutdown
+ef763622e monitor: size archive checks for the retained utility inventory
+e72604aab portal: verify managed Room archive at the native journal boundary
+1e98ccfb3 monitor: retire a canceled launch with an empty native project
+719c2b45a portal: hide routine restart success on the session page
+3e6be5123 portal: keep the conversation visible when a read lock is busy
+workspace 81ffd66467952640f4471e0fa04a8946c98c26ef..1b4015d82254810d25a4cb0ceba2e29f67496900
+1b4015d82 workspace: update chat refresh and archive recovery
+vpsfree-cz-configuration b76850f38016698df40f1c052a9235ff846cc729..8c76a0f9001a2714ed70e9b843f9f6028236d227
+8c76a0f9 inputs: set devWorkspace to 2b4556be
+
+### Sysinfo complete
+
+Portal receipt 9f45832161da8edb21143c74908c2711d1acf0d9e85fef38d78174fde7e074d5
+finished on attempt 3 with the original journal. The authorized retry
+matched the old and canonical forms of the same frozen fields. Three
+workers prepared and six reported the specific protected history error.
+The verifier checked each writer before and after the host stopped. All
+nine byte copies still match the stopped journals. The system service
+is inactive. Verified all four original Git heads in private archive
+refs. No pending journal. Authenticated HTTPS reports complete.
+
+The unrelated local and remote master histories had already diverged,
+which prevented the normal deferred tracking commit. The profile's sync
+transaction ran under its ordinary locks and hooks with the additional
+local recovery guard in banner/private/local-tracking.rb. Restrict it to
+these two original archive IDs after completion and to local tracking.
+Require unchanged destination digest, no competing operation or staged
+paths, and no remote commit on either tracking path. No remote tracking
+push or shared rebase. No receipt edits. The installed sync mechanism
+committed ee9248adc and reports synced. No unrelated changes entered
+that commit. The retained journals and original native application remain
+in place. Revive cannot restart this team on its original evidence.
+
 ## Refresh the model choices on upgrade
 
 **Complete on 2026-12-27.** The lead verified the refresh on Aitherdev
