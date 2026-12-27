@@ -166,3 +166,19 @@ teams showed Send and 12 model options including gpt-6.1-sol. NFS and
 cluster retained their workers. Their Room paging had no duplicates.
 Browser assertions matched one actual chat error each for snapshot
 (request 10, 9.1 seconds) and cluster (request 23, 68.9 seconds).
+
+## Integration proof
+
+Fast-forwarded the three reviewed branches with separate claims in clean
+detached worktrees. Verified each non-force push remotely and released
+its claim. A fresh SSH read confirmed these master tips again after all
+three pushes. The deployed portal, binary, policy and package checks
+still pass. No unresolved host operation. The master workflow for
+dev-workspace is run 52183851144 attempt 1 on the same SHA as the
+successful feature run.
+
+~~~
+workspace 2d8c4d0f-ea53-44f8-8c31-6d0c75894a70 816913ad4fd76d3823189a3c749f75b219cc2fcd
+dev-workspace 37551505-c876-472f-94a1-8e1b731030b6 635210d026d3da7a2decb535f6b42274817d1630
+vpsfree-cz-configuration 983ecfb3-1840-499e-bd4e-b17c5b1cd56b f38cc0a6bd7b360d1931d201a32c05e3f351597c
+~~~
