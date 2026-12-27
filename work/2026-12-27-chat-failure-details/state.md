@@ -1,9 +1,19 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 # Chat failures and restart repair
 
 [Session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-27-chat-failure-details/)
+
+Both requested sessions are on Snajpagent 0.99.9-8ac06ab1. The repaired
+portal is live on Aitherdev. Three approved master pushes and all claim
+releases are verified. The master run passed. No operator action.
+See the [verified rollout](#verified-rollout-on-aitherdev) and
+[integration proof](#integration-proof). The
+[runtime guide](https://github.com/aither64/dev-workspace/blob/635210d026d3da7a2decb535f6b42274817d1630/docs/snajpagent-runtime-host.md)
+covers the error display and update checks. The
+[Aitherdev runbook](https://github.com/vpsfreecz/vpsfree-cz-configuration/blob/f38cc0a6bd7b360d1931d201a32c05e3f351597c/docs/operations/snajpagent-runtime-aitherdev.md)
+covers the exact update destination and recovery boundary.
 
 Solo, threadless recovery initiative. No current identity, Tasks tool or roster.
 The worktree registrations and bases are in portal.yml. The shared checkout
@@ -19,7 +29,7 @@ asked to complete the affected update.
 - [x] Implement and check the update and chat behavior.
 - [x] Verify both pins and review complete ranges.
 - [x] Run integration, build, deploy and verify the requested update.
-- [ ] Integrate, release claims and confirm CI.
+- [x] Integrate, release claims and confirm CI.
 
 Inspected native source, installed deployment and read-only state. Managed
 private diagnostics retain a class and sometimes an HTTP status. There is
@@ -182,3 +192,17 @@ workspace 2d8c4d0f-ea53-44f8-8c31-6d0c75894a70 816913ad4fd76d3823189a3c749f75b21
 dev-workspace 37551505-c876-472f-94a1-8e1b731030b6 635210d026d3da7a2decb535f6b42274817d1630
 vpsfree-cz-configuration 983ecfb3-1840-499e-bd4e-b17c5b1cd56b f38cc0a6bd7b360d1931d201a32c05e3f351597c
 ~~~
+
+Machine release was confirmed after integration. The three temporary
+integration checkouts, standalone test roots and scratch source copies
+were removed. Feature branches and registered worktrees remain. Retained
+the deployed viewer, host generation, operational backups and existing
+predecessor roots. The shared master checkout had unrelated edits and
+divergent local history, so integration used the isolated targets above.
+
+Master run [52183851144](https://github.com/aither64/dev-workspace/actions/runs/52183851144)
+attempt 1 succeeded on 635210d026d3da7a2decb535f6b42274817d1630.
+Essential application contracts and session creation smoke passed.
+Three manual extended jobs were skipped. Neither consumer had a workflow
+on its exact commit. Rechecked the merged heads and clean registered
+worktrees. All requested work is complete.
