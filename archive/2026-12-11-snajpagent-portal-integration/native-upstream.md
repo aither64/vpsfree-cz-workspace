@@ -370,3 +370,244 @@ scratch was removed, and the new evidence and binaries occupy 72,495,104
 allocated bytes. No journal migration or protocol change is required.
 Mixed-login replacement and installed guest acceptance were outside this
 focused batch.
+
+## Supervised IRC room admission
+
+Private final head `2b80e1565607b4482365e306e45595b51d6b6c3b` on
+`a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc` makes unaddressed room chat
+passive at each supervised native writer. Before the fix, both the host and
+peer could enqueue the same line. Native endpoint and nickname resolution
+now precede the passive decision on each writer.
+The change preserves room history, Send receipts, addressed work and
+ordinary TCP admission. It follows generic native stream custody and needs
+no portal policy, new protocol or journal migration. The recorded upstream
+common base is `1d241d34`. Applicability at a refreshed upstream tip remains
+unverified.
+Reviewer0 found no Blocking or Important issues at `c3ae7f63`. The final
+fold changes only the manual's `/steering` paragraph from that review head.
+Pinned rendering and style checks passed.
+[Original review and diagnostic proof](/tmp/sj-passive-room.tiCOdb6i/review.md) ·
+[Final complete patch](/tmp/sj-passive-room-manual.9xKoognW/complete.patch) ·
+[Rendered paragraph](/tmp/sj-passive-room-manual.9xKoognW/steering-render.txt)
+
+The exact detached reproduction with app `2402ccb3` went from two extra
+provider calls, one per writer, to zero. The permanent red and green,
+managed IRC suite and ordinary hosted controls are retained. The twelve
+refusals in installed run 8279 remain unattributed.
+[Count comparison](/tmp/sj-passive-room.tiCOdb6i/counts.verified) ·
+[Installed evidence](registered-installed-6994d7bb.md#fixed-gateway-team-irc-verification-on-2402ccb3-and-b8b0a250)
+
+The diagnostic relink at `c3ae7f63` deliberately carries the base stamp
+`0.99.9-a78fe113`. Its binary hash and source tree identify the offline
+proof. After review and release, lock the exact accepted native source for
+the matching app and observer. Select its canonical Linux package and
+match the full locked revision wherever terminal attach, Codex enrollment,
+managed New, gateway turns or managed session has an explicit revision
+selector. Both IRC writers must use that qualified executable. The
+normal native build must report its own revision-derived stamp
+(`0.99.9-2b80e156` if this head is selected). Bind the literal native
+executable link and hash, the five markers emitted by the existing package
+proofs, and the matching observer to the new qualification receipt. The
+managed-session marker depends on the other four proofs. Marker bytes attest
+their contracts. The native revision and package receipt identify the
+implementation. Qualification and installation of this successor remain
+pending.
+[Diagnostic binary receipt](/tmp/sj-passive-room.tiCOdb6i/relink.sha256) ·
+[Prior exact qualification](/tmp/sj-cohort-2402ccb3.dNsRYiC3/qualification.handoff.json)
+
+An `a78fe113` writer still uses its original supervised room admission
+and can wake on unaddressed chat beside a corrected writer. Mixed writer
+behavior has no qualification. Keep the earlier package for recovery and
+exclude mixed writers from the passive-room cohort. The separate public
+History hold after a private message leaves member Archive and live
+Delete without the required current protected page and Revive without
+the covered seal. Hold the installed cohort while the architect resolves
+that dependency.
+[Private-message evidence](/tmp/sj-irc-dm-history.FARnX5N1/result.md) ·
+[Lifecycle dependency](state.md)
+
+## Supervised IRC private replies
+
+A standalone supervisor needs to let an operator ask an agent privately
+and reopen the conversation after releasing the streams. An older
+supervised owner could admit the query as coding input. That shared turn
+also prevented the owner from proving a protected public History cut for
+replacement. In `538b8a2dd1d907f94240b7a9e41da1c11274d626` (tree
+`dd8757513d3533f6d5382ea78ed8033817cb3cd3`), the native owner keeps the
+query in the participant's existing journal and gives the agent a separate
+reply-only request. The only action sends a masked NOTICE to the captured
+sender. Withdrawal fences delivery, cancels the request and drains it
+before the owner can attest idle. The owner uses native stream custody,
+the exact local query and retained key masks. An SV/1 consumer can negotiate
+`irc_private_v1` and use `irc_read` with integer `retained: 1` for the
+operator's own query. A successful reply echoes the mode. The consumer
+supplies its own authorization.
+Ordinary TCP query admission and steering, supervised room mentions and
+delivery receipts keep their existing behavior. The journal remains readable
+by processes running under the same workspace account.
+
+The pinned Linux detached fixture used two native owners and loopback fake
+gateways. Both managed controls passed in 28.143 seconds, and the final
+two-owner run with exact wire assertions passed in 17.735 seconds. It
+verified reply-only requests, recipient delivery, cancellation during a held
+response, masked reads after withdrawal, and terminal and SV/1 reads after a
+verified Resume. The later coding turn kept its protected public History.
+Its history and IRC state tools omitted private rows. The prior
+native fixture failed at the expected query admission flags. Four ordinary
+query controls and seven runnable history-helper cases passed. The optional
+transport variant accounted for 32 skips. The manual and Unreleased entry
+document the new behavior. The offline proof covers the fixed key-only
+profile. Upstream-tip applicability and installed Archive, Revive and live
+Delete acceptance remain unverified.
+[Joined evidence, commands and full patch](/tmp/sj-irc-participant-0.Iata6yjt/result.md)
+
+### Current native series and update scope
+
+This section preserves the evidence at the private-reply checkpoint. The
+[published successor](#published-supervised-irc-contribution) records the final
+reviewed native series.
+
+The range `1d241d340564b7543c8d352419fc6ac181e4d570..538b8a2d` has 62
+commits. The first 56 through `31fd3cd8` are covered by the [contribution
+inventory](#native-contribution-inventory) and the [ordered
+series](/tmp/sj-native-upstream.pey0HH/range.final). The six successors,
+in order, are `749d7934` (successive Resume), `7e2704dd` (bounded
+structured-pair proof), `19813e17` (sealed Fork restore), `a78fe113`
+(restored field protection), `2b80e156` (passive supervised rooms) and
+`538b8a2d` (private queries). Each earlier check retains the source identity
+recorded in its corresponding section.
+
+The [persisted-state inventory](#persisted-state-and-readers) still governs
+ordinary JSONL, native core v6 and optional protected projections, and the
+mandatory feature bits on new Fork and goal-work journals. The range requires
+compatible readers where those bits apply. The private IRC commit uses the
+existing `irc_event_v2` records and adds an optional SV/1 read capability.
+The range requires no journal migration or backfill. Earlier input-bearing
+private queries retain their protected History hold. Keep the prior
+qualified package and its recovery refs for the cuts it already supports.
+Older supervised writers can expose private query records to coding history,
+so both Team writers need the matched native package for private IRC.
+
+The local executable remains at
+`/tmp/sj-irc-participant-0.Iata6yjt/snajpagent-final`, SHA-256
+`9b4a853dcf2b8e61cb4d6fdd9672a3728144e39a558b2bd52eff45ef1e6bf296`,
+with the diagnostic stamp `0.99.9-2b80e156`. Retain it through acceptance.
+The pinned build shell remains under the existing
+`gcroots/mixed-proof.sgCI8bdK/stock-shell-1-link` root.
+The source is held by
+`refs/keep/2026-12-11-snajpagent-irc-participant-0/{base,final}`.
+Qualification of this head requires the revision-derived stamp
+`0.99.9-538b8a2d`, the exact executable identity and all five existing
+package markers. Use the same qualified revision across both IRC writers,
+the native client and each explicit selection for attach, enrollment, managed
+New, gateway turns and managed-session, with the matching app and observer.
+The earlier production-rendered refusal used a fixed INI with a
+subscription stanza. Runtime `95593d55` restores the dedicated fixed Team
+renderer and exact-digest recovery. Final pairing is owned by implementer5.
+[Renderer comparison](/tmp/sj-irc-participant-0.Iata6yjt/runtime-selection.md) ·
+[Pairing record](irc-participant-5.txt)
+
+## Published supervised IRC contribution
+
+On December 16 at 16:27 UTC, the native Team branch on `aither64/snajpagent`
+advanced by fast-forward from `538b8a2dd1d907f94240b7a9e41da1c11274d626`
+to `7c0b40491fc14e6e9f7c7f085e1c04124a5953b9`, tree
+`39fe5377aa9f317d7f57c2d3f94c0827348ed31b`. SSH readback confirmed the
+published head, fork master `1d241d34` and managed branch `a78fe113`.
+GitHub Actions listed no run for the published SHA. The 62 commits
+through `538b8a2d` retain the evidence above. The three commits below
+bring the full range from fork master to 65 commits.
+[Published branch](https://github.com/aither64/snajpagent/tree/2026-12-11-snajpagent-portal-integration-team) ·
+[Complete range](https://github.com/aither64/snajpagent/compare/1d241d340564b7543c8d352419fc6ac181e4d570...7c0b40491fc14e6e9f7c7f085e1c04124a5953b9) ·
+[Publication and consolidation evidence](/tmp/sj-fullteam16-9.md#ssh-feature-publication-on-december-16)
+
+| Commit | Upstream use |
+| --- | --- |
+| [`c38abb2d`](https://github.com/aither64/snajpagent/commit/c38abb2d16726ec88a4dfbfb891a72989035cd14) | A Linux supervisor can attach several agent/operator pairs to one native room. A member can reconnect without closing other pairs or discarding shared history. Version 1 retains its single-pair contract. |
+| [`7da9bd26`](https://github.com/aither64/snajpagent/commit/7da9bd26fcc92273a4abc402b7bffbcf03334bb4) | A supervisor can hold a committed lead input until the room is ready and start peers without synthetic input. Typed peer History and Resume carry the launch evidence. Digest-bound developer instructions persist through tools, compaction and Resume. |
+| [`7c0b4049`](https://github.com/aither64/snajpagent/commit/7c0b40491fc14e6e9f7c7f085e1c04124a5953b9) | Independently supervised contact rooms keep separate history and withdrawal. Session labels distinguish peers with the same IRC nickname. Delivery uses the exact channel target and authenticated endpoint custody. |
+
+The combined review accepted the native series without source changes.
+The final tree matches retained `c9633c15` exactly. Earlier private
+iterations and the range comparison remain in the publication evidence.
+The series uses the existing journal format and requires no migration
+or backfill. Legacy v1 and input-bound History remain supported.
+Earlier opaque contact records remain readable. Fresh labeled contacts
+require matching v2 owners and supervisor support.
+[IRC custody and contact reference](https://github.com/aither64/snajpagent/blob/7c0b40491fc14e6e9f7c7f085e1c04124a5953b9/design/irc-chat.md#version-2-stream-custody) ·
+[Session View](https://github.com/aither64/snajpagent/blob/7c0b40491fc14e6e9f7c7f085e1c04124a5953b9/design/session-view.md) ·
+[Protected History](https://github.com/aither64/snajpagent/blob/7c0b40491fc14e6e9f7c7f085e1c04124a5953b9/design/history-helper.md)
+
+The identical-tree diagnostic passed five native Team cases, both labeled
+contact cases and the focused v2 and legacy C IRC controls. The local
+fixtures covered held startup and withdrawal, protected peer History and
+Resume, role context after tool and compaction retries, room fanout and
+reconnect, and isolated simultaneous contacts. Whitespace, changed-line
+style and the manual render passed on the published head. The diagnostic
+binary carries the earlier version stamp recorded in the source receipt.
+[Focused controls](/tmp/sj-fullteam16-9.md#frozen-native-source-for-final-selection)
+
+The separate disposable package qualified at 16:38:18 UTC with native
+`7c0b4049` and app `6f8fbf3f`. The installed Full Team guest accepted
+the HTTPS New request, returned `paused` and exited at 16:57:08 UTC.
+The gateway recorded zero model responses and zero refusals. The run
+did not establish lead Ready or room release, so the first unproved
+startup step and later Team assertions remain open. The independent
+CLI provider check started at 17:04:54 UTC and has a separate receipt.
+The deployed profile and its recovery paths retain their original
+evidence.
+[Matched installed qualification](/tmp/sj-fullteam16-selection.md#final-reviewed-installed-verification) ·
+[Full startup diagnosis](/tmp/sj-fullteam16-selection.md#full-startup-diagnosis) ·
+[Independent CLI check](/tmp/sj-fullteam16-selection.md#independent-cli-check) ·
+[Rollout record](rollout.md#full-team-candidate-on-december-16)
+
+## Published native Daybreak fallback
+
+On December 16, 2026 at 19:01 UTC, an SSH fast-forward advanced
+`aither64/snajpagent` `refs/heads/2026-12-11-snajpagent-portal-integration-team`
+from `7c0b40491fc14e6e9f7c7f085e1c04124a5953b9` to
+`2b177b849d910b9a2857a747448f402af13d73de`, tree
+`18ab98184e50f8bc41ff37a58724b751f36f1de1`. Remote readback at 19:01:25 UTC
+confirmed the new Team head, fork master
+`1d241d340564b7543c8d352419fc6ac181e4d570`, and the separately retained
+managed branch `a78fe113c5748a2c9d5dceed53fc9709ce0e5bbc`. Independent
+`snajpa/snajpagent` HEAD, master and staging were
+`25f2c7cdcb7654e21c098100f0e3ad1f8be748ac`. The lead explicitly released
+the exact fork feature head over that independent advance. The divergence
+remains relevant to future upstream integration. No default or staged
+branch, tag, or version changed in this publication.
+[Published commit](https://github.com/aither64/snajpagent/commit/2b177b849d910b9a2857a747448f402af13d73de) ·
+[One-commit range](https://github.com/aither64/snajpagent/compare/7c0b40491fc14e6e9f7c7f085e1c04124a5953b9...2b177b849d910b9a2857a747448f402af13d73de)
+
+A supervisor can give each fixed native IRC worker a gateway primary and an
+enrolled Daybreak subscription fallback. The owner makes a single fallback
+decision after an eligible clean gateway failure, preserves the original
+turn and tool results, and starts the next call on the gateway. This keeps
+provider eligibility, credentials, and routing with the native writer.
+Private IRC replies use only the gateway and keep their original sender
+scope. A user cancellation during catalog lookup or a verified catalog
+without the requested program can close the pending attempt with its
+distinct, masked typed receipt before any subscription response. Malformed
+catalog data remains a provider failure and cannot attest that close.
+[Session View design](https://github.com/aither64/snajpagent/blob/2b177b849d910b9a2857a747448f402af13d73de/design/session-view.md)
+
+The original writer keeps the masks used through the cut. A covered seal
+verifies the typed history and recorded chat and preserves participant-only
+query and room readback after Resume. After a same-account login renewal,
+an owner with a fully proved masked prefix can prepare a cold cut and retain
+sealed History. Covered Resume still requires the exact verified login
+revision. The single published commit consolidates the implementation,
+fixture and review corrections. The earlier exact reviewed `f93e8e8c`
+and `b1eb62b6` heads are retained locally. There are no migrations or
+backfills and the journal and control-wire formats are unchanged.
+
+The exact final production source passed the pinned offline build, the
+three affected fixture cases, style and Git whitespace checks. The new
+negative was red on `b1eb62b6`. Earlier typed cancellation, masked
+History, renewal, private routing and key-only controls remain attributed
+to their tested sources. GitHub Actions returned zero runs for the exact
+published SHA. The existing Nix development workflow auto-triggers for
+pushes to master and staging. No workflow was dispatched for this feature
+ref. Paired package qualification and installed verification remain separate.
+[Native check evidence](/tmp/sj-fullteam16-fallback-10.md) ·
+[GitHub Actions](https://github.com/aither64/snajpagent/actions)

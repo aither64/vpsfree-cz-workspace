@@ -1,0 +1,17 @@
+# Architect checkpoint for the prepared workspace restart
+
+Resume reconciliation confirmed delivery of the original report with message ID
+`23448d05-6aa6-4397-b5a8-a257837c3436` and lead turn receipt
+`01a267a9-686e-7880-a998-4feba8fffbb1`. Lead acceptance is a separate decision.
+No further retry is pending. No child was restarted.
+
+The production history protection brief is saved in [design.md](design.md#production-protection-for-public-history-ranges). The document whitespace check passed. The native producer/reader slice awaits lead acceptance and a source window. Implementer1 owns the independent forward-helper checkout. No implementation, credential reads, builds, tests or activation were performed. There are no owned children or running commands to resume.
+
+The pre-restart report was unconfirmed. The successful retry used the exact saved argument below.
+
+```json
+{
+  "message_id": "23448d05-6aa6-4397-b5a8-a257837c3436",
+  "message": "Production history protection brief is ready for acceptance in design.md under “Supervisor and history slices”, line 756. I coordinated with implementer1 and implementer3. Native 9a88bb9b already collects actual request literals, adds the refreshed credential on a pre-body 401 and can return that set to its caller; the ordinary response call discards it. Existing VM source maps and journal watermarks do not attest filtering. The native IRC summary path provides a precedent for filtering a public projection before releasing that set.\n\nFirst independently releasable unit: one newly completed response on a bounded, known native binary source. Filter whole public items with the producing request’s complete applicable set, then emit one optional journal record containing bounded safe previews, row IDs and exact source ranges, bound to the writer, terminal sequence/end/digest and policy. A private native reader checks the exact range and returns only safe rows plus scoped proof. The canonical graph and replay remain intact. The optional record avoids a second store and permanent literal retention. A crash or uncertain write exposes nothing without verified proof; a fresh reader can use a prior valid record after restart or independently proved stop. No credentials or credential-derived digests go to Go.\n\nVerified limits: current/empty credentials cannot certify old bytes, previous context of unknown coverage, or arbitrary model prose. A range crossing an uncertified visible row returns held with zero rows. The design does not silently reduce full history acceptance. Live partials, failed/interrupted terminals and user/steering rows still need their own positive producer coverage. For the portal, f3ea4004’s fixture setup and 0cc4e528’s exact owner observation do not provide the production publication lease. Keep browser delivery gated until scope/revision changes serialize with the HTTP write, including cached replies. If pre-existing history must be shown, a historical source with provable coverage is required; current-source inspection cannot recover it.\n\nFocused regression planned: one synthetic A→B refresh, terminal vs proof bounds, owner loss, literal-free reread, replay compatibility and mixed-range hold. Only design.md was edited; git diff --check passed. No credential reads, product edits, builds, tests, provider calls, publication or activation. No source window assigned. Session: https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-11-snajpagent-portal-integration/"
+}
+```

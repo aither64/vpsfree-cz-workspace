@@ -1,0 +1,5 @@
+# Workspace update checkpoint
+
+The disposable pilot repin and preflight are complete. Portal `d9615ea5f654b0bab94ded233918467489a79c19`, native `283460013203ca4aa71ea4eaa07c40c139332ae3`, seal `cb53f8adec11c0bb957610c23775d8645c2d313e49b1a5b281b178d158741e3a`. The locked graph differs only at the portal node. The exact focused overlay and preflight passed. The cache-aware dry run projected 72 builds and 27 substitutes with the existing 6.18.49 kernel. No build, VM, watcher operation, or reserved future out-link remains active. The native verification watcher completed its one command, session 69893, exit 0. [Pilot README](../README.md) · [Derivations](../preflight-exact-nixalias1/derivations.txt)
+
+Lead owns independent review and any later registered execution. The prepared argv is `bash run.sh run approved-nixalias1` from the pilot directory. Its result directory and all three out-links were absent at preflight. The older attempts, logs and retained diagnostic candidate/Web roots remain in place. The managed Go startup commit `806a9eafef8fbed21834d7613a369e35e612dc19` remains in its independent checkout. The registered branch window has been released.
