@@ -17,7 +17,7 @@ asked to complete the affected update.
 - [x] Check native failure recording and retry decisions.
 - [x] Reproduce pre-stop failure and design a compatible repair.
 - [x] Implement and check the update and chat behavior.
-- [ ] Verify both pins and review complete ranges.
+- [x] Verify both pins and review complete ranges.
 - [ ] Run integration, build, deploy and verify the requested update.
 - [ ] Integrate, release claims and confirm CI.
 
@@ -81,3 +81,25 @@ message width warnings. The native writer and new diagnostics share one
 measured package. No migration or superseded pin. High-risk independent
 review under all four lanes by the standalone review_replay reviewer,
 installed delegated reviewer gpt-6.2-sol xhigh. No session roster.
+
+## Review decisions and deployment boundary
+
+All four lanes completed with no Blocking findings, no obsolete commits,
+duplicate pin updates or migrations. The reviewer checked the complete
+updated configuration head f38cc0a6bd7b360d1931d201a32c05e3f351597c.
+The Important writer compatibility finding is addressed there in the
+Aitherdev operations guide. Only predecessors sharing the primary writer
+can use the append recipe. A future upgrade from the repaired writer
+requires explicit compatibility for its executable and CLI. Keep this
+viewer or a compatible successor after adoption.
+
+Accepted the Important display limitation for this rollout. The affected
+lead chat and publicly projected member chats get the display hint. A
+member read entering the strict reader directly without a selected
+projection or issued request can omit it. Keep the optional hint off
+unselected reads, moving cuts and recovery. The requested lead path does
+not rely on that branch. No retry or delivery decision depends on it.
+The advisory on additional native wire fixtures is covered in part by
+the two read-only real journal checks. The fixed entry and frame limits
+were inspected and synthetic corruption and cut cases pass. A counting
+fixture remains optional. The approval covers the three verified heads.
