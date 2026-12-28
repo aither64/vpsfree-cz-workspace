@@ -148,3 +148,39 @@ db37a80ee workspace: restore Snajpagent rooms across host activation
 vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..05ef163434cc2b3b70806f2492713bd985926773
 05ef1634 inputs: set devWorkspace to 8e74f9a4
 a81ee9e0 aitherdev: allow the repaired Snajpagent room supervisor
+
+## Second independent review and remediation
+
+Same standalone reviewer room_reconnect_review, gpt-6.2-sol xhigh, all
+four lanes for high-risk persistent restart and mixed writers, no roster.
+Reviewed the full 8e74f9a49, db37a80ee and 05ef1634 ranges above. Prior
+blocking finding fixed. No obsolete history or migrations. Pin streams
+consolidated. New blocking issue on detached terminal attachment loss
+with the legacy busy override. Verified /attach and /receive prepare
+media files. Limit the override to legacy failed turns without any
+possible draft media under reservation. Focused refusal and ordinary
+empty checks passed. This narrows the reviewed behavior. No revised
+contract or expanded fallback. The osctl architect has no media. Native
+8ac06ab1 patch and verifier unchanged from review. Important test gap
+on failed peer at actual release. Cover with the real osctl team in
+addition to the synthetic replay checks. Recorded a digest of its
+original journal and the terminal events. Require the exact prefix,
+no later turn, requests or tools at release, all native joins, and
+writable browser history before accepting the result or merging.
+
+Amended the undelivered final implementation and consolidated both
+unapplied downstream pins with exact leases. Checked updated full
+histories, task references and diffs in all three projects. No
+migrations or superseded pins. Both deployment recipes now reproduce
+their exact original paths independently of the initiative worktrees.
+Latest captured ranges follow.
+
+dev-workspace 2a49bbdd0a1b25249f2561d03a02e1ffc0545423..183a435cebbd54bf4cec590fa9824789affc2a08
+183a435ce snajpagent: preserve closed provider failures during room restart
+de3b4294a portal: exclude automatic recovery before a room restart
+8017e357c snajpagent: keep rooms connected across host activation
+workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..4f66e866a9b357f9e59b916015e0acbf593482b9
+4f66e866a workspace: restore Snajpagent rooms across host activation
+vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..a2853b401464daf0746937e083bd426ed06b277d
+a2853b40 inputs: set devWorkspace to 183a435c
+d05f8a58 aitherdev: allow the repaired Snajpagent room supervisor
