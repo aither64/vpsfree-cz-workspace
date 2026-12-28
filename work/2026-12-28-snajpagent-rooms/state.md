@@ -110,3 +110,41 @@ vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..8c9991112cd05
   events. The old writer retains that status until another turn. See
   design for the extension needed to restore this room without new work.
 - [ ] Review, verify second activation and osctl, merge and release.
+
+## Closed provider failure
+
+The read-only native probe rejected the first candidate on the exact
+architect journal. The reverse scan had been ignoring "checkpoint" but
+the native kind is "session_checkpoint". The corrected check skips the
+checkpoint at sequence 1550 and Room bookkeeping after the provider
+failure at sequence 1538. It succeeds on architect0 at 1568, and correctly
+refuses the successful lead at 1844. The architect's written message
+stream matches the lead's received messages. No extra turn needed.
+
+- [x] Simplify the existing native check, update live admission and
+  add coverage for the native error, checkpoint and eligible writer.
+  Quick checks passed in both Go packages, Nix writer and verifier C
+  tests, read-only native evidence, pins, Nix evaluation and diff checks.
+- [x] Capture the three recovered rosters and launches before another
+  host activation for comparison afterward. Codex and worker inventory
+  matched. The first viewer's GitHub run 52377548227 passed.
+- [ ] Independent final review, exact eight-source replay, host build
+  and viewer build, osctl recovery, live verification and integration.
+
+Branches named 2026-12-28-snajpagent-rooms, registered feature paths
+worktrees/2026-12-28-snajpagent-rooms/{dev-workspace,workspace,vpsfree-cz-configuration}.
+Both downstream inputs consolidated. Earlier source 8017e357c is required
+by the three teams running 33jirlak. Keep it as a supported predecessor.
+No migrations. Complete comparisons captured and internal references
+checked manually since check-task-refs is unavailable. Second review packet
+under checks/review. Current exact ranges follow.
+
+dev-workspace 2a49bbdd0a1b25249f2561d03a02e1ffc0545423..8e74f9a49cd7325a6686f37c7afa0df74a2b1c16
+8e74f9a49 snajpagent: preserve closed provider failures during room restart
+de3b4294a portal: exclude automatic recovery before a room restart
+8017e357c snajpagent: keep rooms connected across host activation
+workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..db37a80ee35b016abf2cc45cdee6260d97e9fb68
+db37a80ee workspace: restore Snajpagent rooms across host activation
+vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..05ef163434cc2b3b70806f2492713bd985926773
+05ef1634 inputs: set devWorkspace to 8e74f9a4
+a81ee9e0 aitherdev: allow the repaired Snajpagent room supervisor
