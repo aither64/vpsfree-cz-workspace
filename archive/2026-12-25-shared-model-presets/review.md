@@ -237,3 +237,49 @@ four lanes. No Blocking or Important findings. Both reader hashes
 match and the new reader is limited to this ordinary viewer. No migration
 or obsolete history. Native red and green tests and private passive checks
 passed. Live compacted histories cover compaction beyond the offline test.
+
+## Combined rollout
+
+The independent reviewer checked all four lanes before integration.
+The first review found two Important gaps. The selected CLI checked
+only the original two gateway models. Loading a new supplemental file
+also left no way to match an older supplemental launch. Added the
+shared projection to the CLI, kept earlier model declarations for
+receipts only and tested both choices and two menu revisions. Retained
+workers never consume an unmatched menu. The paired deployment also
+needs the original profile catalog as the source for new role settings.
+
+The new ranges contain one passive reader fix already deployed, Room
+and composer changes, provider choices, paired starting models, the Sol
+default, the host models and one pin per consumer. No migration. Both
+downstream locks match. Awaiting the same reviewer's follow-up.
+- dev-workspace 6b0fda2d29ffbdcd98d1514ca2f7a7741c5477e5 through 76116fe6f762ec2d99dbb11a00e35770a2ad917f
+- workspace ba6c4485e35280313d9911476bb58b5e5e635db5 through 6a1e789db1d198d75d5d61e8ea2f048fd73a86be
+- vpsfree-cz-configuration 6c6bb0b69e684a26f486057fd2e3be0a1deed4d3 through 48712e760d3b5f62dc7d019cbbc6b95b52c1d236
+
+The second review cleared the two previous findings and identified two
+more differences. The original CLI keeps its original Codex team catalog,
+including for the ordinary command copied from New. The active viewer needs
+to own that command, as it does for Daybreak. Also a future file could drop
+Luna from the first entry and prevent the Direct admission check even
+with the earlier list retained. The verified site file includes Luna low
+and both initial choices, so this future removal does not apply to the
+host declaration being installed. Install this additive file first.
+Fix the retained check and the ordinary command before final integration.
+
+## Final admission check
+
+The same reviewer checked all four lanes on 8635e88eb, 364c07d36
+and 512eab06c. The previous findings were resolved. One Important
+finding remained for accepted gateway Full work. Removing the fixed
+subscription fallback from a future first list could interfere with
+retained team actions. The new regression failed as predicted.
+Use the base authority for team route eligibility. checkSelectionMenu
+still validates the current list on fresh starts. The operation retains
+the receipt-specific provider checks. The new test covers both kinds of
+launch and a withdrawn authority. It passed together with the member,
+Full and Revive tests. This direct remediation changes one production
+line and adds the regression to the existing test. No new behavior
+beyond the reviewed correction, no migrations or additional updates.
+The reviewer confirmed the whole histories and the two consolidated
+pins. The lead verifies the final differences and regenerated pins.

@@ -11,9 +11,9 @@ catalog entries are enough. If Pi needs dedicated runtime changes or extended
 investigation, keep its current preset as an explicit override and record
 the gap. Pi must keep working, but upgrading it can wait.
 
-| Role family | Standard, unchanged | Daybreak |
+| Role family | Standard | Daybreak |
 | --- | --- | --- |
-| Sol | `gpt-6.2-sol` | `gpt-6.1-sol` |
+| Sol | `gpt-6.1-sol` | `gpt-6.1-sol` |
 | Astra | `gpt-6.3-astra` | `gpt-6-astra` |
 
 Keep the existing team sizes and efforts. On a Full team the lead uses Sol/high,
@@ -153,3 +153,14 @@ and subscription launches using the listed models for each provider.
 Use gpt-6.1-sol for Standard Sol. Keep existing work running, verify
 deployment on Aitherdev, then integrate the final heads. Test the actual
 provider change paths including restrictions in the installed writer.
+
+## Revised standard and deployment request
+
+The final user instruction replaces Standard Sol 6.2 with Sol 6.1 and
+authorizes deployment and merge of all changes after verification.
+Use the same Standard roles on gateway and subscription. Keep the
+original Daybreak Astra projection. Install the additional provider
+lists, then switch the primary and viewer after rechecking inventory.
+Test changes of provider on an eligible Solo owner. The installed
+Full and fixed Direct owners refuse a different provider. Keep them
+running with their original choices and make that limitation explicit.

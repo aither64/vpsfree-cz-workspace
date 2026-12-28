@@ -1,16 +1,155 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
+## December 26. Deployed and integrated
+
+[Session and repositories](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-25-shared-model-presets/)
+
+- [x] Aitherdev Web reconnect, provider menus and Standard Sol 6.1.
+- [x] Independent whole-series review and focused fixes.
+- [x] Updated both pins, published the final comparisons and checked the deployment contract.
+- [x] Final packaged runtime and Aitherdev live checks.
+- [x] CI 51861460439 attempt 1.
+- [x] Verified and integrated all three master branches. All claims released.
+- [x] Cleaned the detached merge checkouts and disposable builds.
+- [ ] Native fixed-provider sessions cannot change providers in place.
+- [ ] An original plain Send is still waiting for the active turn to end.
+
+The verified rollout is complete. The open items are the fixed writer
+limitation and the future outcome of the queued request. Do not change
+the accepted mode, replay the request or interrupt that worker. A future
+check should first read Activity and delivery status. An in-place native
+provider change needs a different worker contract for live history,
+Room, dispatch and recovery. The installed writer rejects that request.
+The lead has not changed those running contracts.
+
+The user directed “deploy it all and when it is verified, merge all
+changes.” Scope is dev-workspace, workspace and vpsfree-cz-configuration
+master. The lead released claim c74f3e78-4f09-483a-8465-0b0098071d98.
+The shared checkout is still diverged. Used clean detached target checkouts
+at the remote bases with ordinary hooks. Local master stayed intact.
+The review and narrow direct correction are in [review.md](review.md).
+All four high-risk lanes used /root/review, gpt-6.2-sol/xhigh, because
+there is no retained roster. No outstanding review finding.
+The corrected gateway team admission test failed before the one-line fix
+and passed with the member enrollment, team, fixed fallback and Revive
+checks. Retained worker access still requires the original authority.
+The CLI and browser checks at 8635e88eb and the two Ruby checks
+(19 runs, 2038 assertions and 18 runs, 313 assertions) are unaffected by
+this last team-only correction. No new native source or host model edits.
+
+At 23:55 CET on December 25 the primary and viewer from 76116fe6f
+were activated with the matched user profile, native writer 8ac06ab1,
+patched primary viewer ad9f7708, and original predecessors. Rollback
+and interim roots live under the administrative-recovery directory for
+this initiative. The primary is combined and the viewer is combined-1.
+Readiness and MCP reload passed. All 84 workers, 10 supervisors, 448
+creation records, 205 preparations, 372 attempts and 89 intake rows
+were preserved. Three history reads and Room returned 100 rows each.
+Settings passed for all three. New offers include 11 gateway and 9
+subscription models with six efforts on Sol 6.1. The original profiles
+and six previous declarations are unchanged. Only the additional model
+file was installed from the Aitherdev build. The next build must still
+match it. Older sessions keep their own menus and providers.
+
+| Final feature | Exact revision |
+| --- | --- |
+| dev-workspace | bd583a35d3ae64618b39eeeb7e18c08941f87b90 |
+| workspace | c004dc6ad368d50db8590d634abeeba536ec4d27 |
+| vpsfree-cz-configuration | 3b51db5a5a1d51333f28bb0a429e763a46cac360 |
+
+### Final live evidence
+
+At 00:12 CET on December 26 the Aitherdev switch to bd583a35d passed
+under the serving and transition locks. The source inputs are the
+three heads above, the retained execution policy from ba6c4485e and
+the previously verified native writer and reader chain. The normal
+CLI link remains on the original pair. New's command selects the viewer.
+Unchanged machine claim verified against 3b51db5a. The built system
+2026-12-26--00-04-39 at
+`/nix/store/arf95jnsf4nqp0v9k1h3zz247b823mrk-nixos-system-aitherdev-26.11.20261223.a70507a`
+matches all seven installed JSON files. Only the added model declaration
+required a host write. No system or profile activation. No running or
+saved start used the outgoing primary. The three inventories at reconnect
+agreed with the prior Web release. The service owner is 2622470. Tasks
+reload acknowledged, readiness published, browser JS 1759 and CSS 162
+match the sources. The external challenge remains 401. All three live
+transcripts, Room windows and Settings views passed. Each window returned
+100 rows. The cold stepped read still takes several seconds. Room
+preloads while the user is in Messages. Delivery evidence is untouched.
+
+Both Standard and Daybreak team-preset reads passed for delegated and
+lead_reviewed against the actual paired socket. A direct Daybreak probe
+without the normal launcher environment had no registered provider.
+Setting the actual workspace name and state root restored catalog lookup.
+All Sol roles resolved to 6.1 and the Astra roles to 6.3 and 6 respectively.
+New Snajpagent offers have the same counts and efforts as the interim
+release. Native synthetic transport exercised selectable Solo in both
+directions, a subsequent turn and warm and cold history. Fixed sessions
+keep the native provider limit documented above. CI runs 51859602329
+and 51860638410 passed at their respective heads. The site and host have
+no feature push runs. Both local site checks and confctl build passed.
+
+Keep these GC roots on Aitherdev under
+`~/.local/state/dev-workspaces/administrative-recovery/2026-12-25-shared-model-presets/`
+while active, needed by a retained generation or needed for rollback.
+
+| Root | Store path | Role |
+| --- | --- | --- |
+| route | /nix/store/xgghsrfjq43gbzf586icyfg1yf5q6641-dev-workspace-0.2.0 | Active viewer and Tasks |
+| route-1 | /nix/store/lrsi85bfz9ry2669cpfw73l18rz0g73h-dev-workspace-0.2.0 | Primary for managed starts |
+| combined | /nix/store/mzzcvxq1hdd0lq7wcai8cwav01zbf3qy-dev-workspace-0.2.0 | Previous primary |
+| combined-1 | /nix/store/pmybymd19wz9f1wga4a8gmks2hzkvbyf-dev-workspace-0.2.0 | Previous compatible viewer |
+| reader-2 | /nix/store/0h8ssdalifswlvazhrmysqd480w2lx5j-snajpagent-0.99.9-ad9f7708 | Current selection reader |
+| rescue-viewer | /nix/store/pnq31ak4ib69lhp39yx3njw2xvi2wrvl-dev-workspace-0.2.0 | History recovery with own |
+
+Use a fresh inventory and reservation to reconnect the previous pair
+only if no starts rely on the current primary. Otherwise retain all
+roots and recover forward. Preserve the existing readiness and retained
+worker chain, change the Tasks command together with the portal, verify
+its reload, the socket owner and live pages. No archived state, worker,
+user request or native queue may be rewritten for this operation.
+Retain the protected activation snapshots. Removed the unused test roots,
+the unused intermediate build pair and test reader, 84 MiB probe and
+native fixture after checking consumers and mounts. The final paired
+build and all deployment and rollback roots are independent of them.
+
 ## Incident recovery
 
 - [x] Preview deployment verified and merged at 6b0fda2d2, ba6c4485e and 6c6bb0b6.
 - [x] Reproduced the history error with the native display reader.
 - [x] Repair and deploy passive selection handling in the paired viewer.
-- [ ] Finish Room, action selection, provider coverage and the 6.1 Sol default.
-- [ ] Verify and review the combined build, deploy and integrate.
+- [x] Room preload and the Send action race are covered by browser tests.
+- [x] Sol 6.1 replaces Sol 6.2 in Standard. Check CLI and provider menus.
+- [x] Site composition, paired primary, host build and lock agreement.
+- [x] Final review, viewer, live verification and integration of all three.
+- [ ] Check the original queued message after the active turn completes.
 
-Lead continues with administrative recovery under the existing tracking-only identity. No Tasks or bound roster. Keep the current deployment reservation during recovery. See design.md.
+Lead continues under the existing tracking-only administrative recovery.
+No Tasks or bound roster. The user explicitly requested deployment of
+all changes and integration after verification in the latest Sol request.
+The targets remain master in each repository listed in portal.yml.
 
+The site and configuration builds passed, including agent policy and
+provider composition. Aitherdev generation 2026-12-25--23-47-43 has the
+expected file and the six originals are unchanged. The first paired
+package attempted to retain a duplicate native writer. The existing
+primary has no receipts, running owners or reservations. Keep the exact
+native chain and replace the unoccupied primary under locks. The installed
+profile still owns execution policy. The paired package projects starting
+models for new teams. Confirmed Sol 6.1 lead and four Sol members and
+Astra 6.3 architect with the packaged team command. The new lists passed
+actual gateway, subscription and Daybreak CLI preflight and native config
+rendering using both default and explicit Ultra. 11 and 9 models.
+The five focused Go packages, browser tests, 56 creation contracts,
+and 12 site tests with 253 assertions passed. The two initial independent
+review findings have fixes and regression tests in the new ranges.
+CI Check 51859602329 attempt 1 belongs to the interim head 76116fe6f.
+
+The fixed writer refuses cross-provider requests at managed_fixed_primary_pair.
+Its owner contract also excludes selectable profile mode with IRC context.
+Leave these workers intact. The ordinary Solo route supports switching.
+No user prompt was replayed, converted, cancelled or discarded.
 
 # Shared model presets
 
@@ -426,3 +565,51 @@ transcript reads returned 100 rows each and the team room returned
 100 rows. The latest Send awaits the working turn. No resubmission.
 Standard Sol changes to 6.1 by explicit request. The installed writer
 rejects provider changes in Full. Test supported paths independently.
+
+## Interim reconnect
+
+The second independent review cleared the two previous findings. The
+lead accepts two differences for the interim Web reconnect at 76116fe6f,
+before the final fixes. The plain Codex CLI still uses the retained
+profile and the copied command needs viewer selection. Web New and both
+Snajpagent selection routes use the new list and default. A future list
+which removed the default Luna model could block Direct Revive. The exact
+installed file contains Luna low and there is no earlier supplemental
+launch. Do not withdraw any original choice. Both differences have
+corrections in test. Use the reviewed and built Web release now for Room
+and messaging. Recheck all inventory before any subsequent activation.
+The native synthetic subscription control test passed including the
+next turn and warm and cold history reads. The host now has only the
+additional declaration. Verified unchanged names, contents and inodes.
+
+## Pre-merge decision
+
+The final exact heads listed at the top passed fresh SSH comparisons,
+ancestry, manual task-reference scan (older CLI has no check-task-refs),
+diff checks and lock agreement before integration. Six runtime commits,
+two workspace commits and two configuration commits. The one correction
+to team admission and its failing then passing regression are the only
+changes since the final independent review apart from the two regenerated
+pin updates. One runtime pin per consumer and no unrelated lock changes.
+No superseded history or migrations. GitHub Check 51861460439 attempt 1,
+bd583a35d, passed Essential application contracts and Session creation
+smoke. The three dispatch-only jobs were skipped. The lead accepts the
+verified ranges for the user-approved fast-forwards.
+
+## Remote integration
+
+At 00:22 CET the three targets fast-forwarded with hooks enabled. Fresh
+SSH readbacks on master and the retained feature branches match each
+of the three exact final heads at the top. All short repository claims
+released. The live viewer, paired primary, Tasks and host declarations
+are accounted for above. The running service, protected home page,
+assets and menus passed after integration. The deployed changes and
+the native reader fix are all included in the integrated lineage.
+
+At 00:23 CET the reservation was released after the remote proofs.
+Removed the three detached targets and five unused local confctl generations
+after checking the installed system and preserving generation metadata.
+All registered feature checkouts and branches remain. No session stopped
+or archived. To reconstruct the original paired build, use the workspace
+config at ba6c4485e as the source for retained roles and c004dc6ad for
+the target roles. The disposable original target checkout is gone.

@@ -159,3 +159,21 @@ primary retained in the ordinary predecessor chain. Compare all existing
 declarations, then install the additional file. Prove inventory and
 readiness under the serving locks. Restore the prior pair only before
 new work, otherwise retain both sets for forward recovery.
+
+## Paired rollout correction
+
+The installed profile owns the original team catalog and digest. Its
+paired writer must match them. A second entry for an identical native
+writer is invalid. No launches, reservations or processes use the outgoing
+primary. Verify again under locks, keep its rollback root and use its
+predecessor chain unchanged. Compile the paired applications with the
+source catalog and an explicit source to target role mapping generated
+from the two site revisions. Apply the mapping when projecting fresh
+presets. Preserve saved rosters and match both original and projected
+settings on recovery. Regular packages use the updated catalog directly.
+
+Share the model selection logic between Start and Web New. Keep older
+model declarations available as retained lists for accepted receipts
+only. A menu must reproduce the bound worker configuration before use.
+Test the actual site lists with both provider profiles and the paired
+source catalog. Check that CLI defaults and Web New resolve to Sol 6.1.
