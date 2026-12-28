@@ -14,3 +14,12 @@ Use the portal performance guide, focused regression tests, an independent
 review and package checks. Deploy the viewer with its existing primary
 and update packages. Verify real sessions without changing their workers.
 Use the prior viewer for rollback. Integration needs explicit user direction.
+
+## Expanded scope
+
+Improve the model dialog, keep reasoning on compatible models and suppress
+brief Activity gaps. Apply 6.1 Sol with xhigh to the snapshot lead alone.
+The user clarified that a change must work during a Snajpagent turn.
+This requires a native Update package and reader in addition to the viewer.
+See design.md for the revised rollout and rollback constraints. Preserve
+the held provider request and test confirmation on the next tool cycle.
