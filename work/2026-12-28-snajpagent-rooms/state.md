@@ -184,3 +184,18 @@ workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..4f66e866a9b357f9e59b916015e0
 vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..a2853b401464daf0746937e083bd426ed06b277d
 a2853b40 inputs: set devWorkspace to 183a435c
 d05f8a58 aitherdev: allow the repaired Snajpagent room supervisor
+
+## Host deployment and chat follow-up
+
+Both system checks and activation passed on generation 2026-12-28--21-57-24.
+The second portal started on pqz9q32w. Existing 26 pairs on three rooms
+retained their native sessions and joins across both changes. Codex
+0.180.0 stayed running. The osctl update passed the idle checks and
+the portal accepted a single retry. Its previous failed turn stayed
+closed before Stop. Follow through to release and inspect live history.
+
+User reported that two open session tabs fail until reloaded, approved
+verified deployment and the same three master merges for the added
+chat fix in reply to call_cc302d181229493c9fd511d35ea05fdf. The tab
+can destroy its sync on recovery when the landing changes. Check
+the real returns separately from simulated retirement.
