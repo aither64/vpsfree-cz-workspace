@@ -18,7 +18,7 @@ closing since Dec 22. Check each group independently before recovery.
 
 - [x] Confirm incident scope and identify live owners.
 - [x] Determine the exact trigger and recovery contract.
-- [ ] Restore affected rooms and prevent recurrence.
+- [x] Restore affected rooms and prevent recurrence.
 - [ ] Verify native and portal behavior and finish tracking.
 
 User approved master merges for dev-workspace, workspace and
@@ -70,7 +70,7 @@ d657b042 inputs: set devWorkspace to 8017e357
   room recovery for new teams. The revised watch is deployed on the
   detached target. An older primary can still temporarily rejoin during
   activation. Changing the primary would break retained update ancestry.
-- [ ] Verify ordinary Room recovery on snapshot through reservation, Stop,
+- [x] Verify ordinary Room recovery on snapshot through reservation, Stop,
   handoff, joins and authenticated portal reads before the other teams.
 - [ ] Verify remaining current rooms, integrate and release Aitherdev.
 
@@ -104,7 +104,7 @@ vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..8c9991112cd05
   showed 100 rows, connected with sending allowed on all three.
   Unchanged identities, endpoints, settings and other teams verified.
   NFS goal finished naturally. No messages sent.
-- [ ] osctl ended before Stop, original owners and files intact. Native
+- [x] osctl ended before Stop, original owners and files intact. Native
   observation outside drain still busy for architect0. Its journal has
   response_failed and turn_failed with provider class, then only room
   events. The old writer retains that status until another turn. See
@@ -199,3 +199,90 @@ verified deployment and the same three master merges for the added
 chat fix in reply to call_cc302d181229493c9fd511d35ea05fdf. The tab
 can destroy its sync on recovery when the landing changes. Check
 the real returns separately from simulated retirement.
+
+The osctl update completed at 21:11:34 UTC. All four teams have 35
+native agent/operator pairs and 31 ready non-leads. The old architect
+journal prefix matched. No extra response, tool or turn. The first
+three terminal receipts had expired, so the final check compared their
+saved creation and roster records directly and checked the live pairs.
+The first cluster Room check sampled the loading notice alongside the
+100th row. Rechecking after the browser applied the reply passed for
+all four, 100 rows, connected, writable and no warnings. No message sent.
+
+Ordinary warm browser returns took 17.9 seconds on cluster with one 502,
+12.6 on NFS. Both involved two or more HTTP steps. Reproduced the stuck
+tab with simulated old scope and previous landing marker on the live
+pages. Both went from 100 visible messages to zero, no retry.
+
+CI 52383573891 attempt 1 failed only in the first deadline case of
+TestSelectedStopMovesOnlyAfterFreshCompletePause. The pause fixture
+sleeps until exactly the context deadline under synctest. Its wake
+and the cancellation callback race at the same virtual instant. The
+log shows one successful transfer before cancellation ran. Only cold
+evidence changed in this package, outside StartSelected. Synchronize
+with the pending timer before asserting expiry and repeat the test.
+
+## Chat changes in review
+
+100 focused Stop deadline checks passed. Native step tests include nine
+exchanges in one request, a bounded 16, refusal, changed pin and short
+deadline. The original six-second reserve remains. Chromium covered
+same-owner lead and member regrant, an update in another tab, 409 retry,
+draft and changed session. Prior attempts, source ranges and measured
+first and second deployment paths retained. Refreshed final comparisons
+and diff checks passed. Both pin streams consolidated. Viewer evaluation
+keeps the existing native target, helper, verifier, sources and primary.
+A serving viewer change alone is planned. No new worker restarts.
+All four review lanes requested again for the new work.
+
+dev-workspace 2a49bbdd0a1b25249f2561d03a02e1ffc0545423..1672b7eb6f823ae34587652c3e2d015aeb0de07a
+1672b7eb6 portal: reopen chat after a worker update in another tab
+874ef797d history: finish larger live scans in the current request
+ab11c005e stop: wait for cancellation in the first deadline test
+183a435ce snajpagent: preserve closed provider failures during room restart
+de3b4294a portal: exclude automatic recovery before a room restart
+8017e357c snajpagent: keep rooms connected across host activation
+workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..3bc7dfa3e472e2aae872b85b8cae31d51846fa51
+3bc7dfa3e workspace: select room recovery and chat refresh fixes
+vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..8015d4fb5f1731606c2b6a41500d302c7e20514c
+8015d4fb inputs: set devWorkspace to 1672b7eb
+d05f8a58 aitherdev: allow the repaired Snajpagent room supervisor
+
+## Review and corrected draft recovery
+
+- [x] High risk due to active session recovery, history and live updates.
+  Independent standalone gpt-6.2-sol xhigh room_reconnect_review reviewed
+  all four lanes on the full ranges above. Prior Room and native draft
+  findings resolved. No migrations, obsolete revisions or duplicated
+  pin streams. One Blocking finding in the final UI review. A valid
+  20,000-character editor draft may exceed the byte limit for sending.
+  That could prevent all drafts from restoring after automatic navigation.
+  Reuse the delivery draft validator for restoration. Send still checks
+  UTF-8 bytes. Confirmed by range-diff and mounted Chromium with a Czech
+  letter repeated to the editor limit. Lead, member and update passed.
+  Direct requested repair within the same boundary. No lane rerun.
+  Previously open tabs may need one reload to pick up the new script.
+- [ ] Verify the final viewer, authenticated returns and all four rooms,
+  then fast-forward the three approved masters.
+
+Configuration master gained two unrelated commits for backuper2 and
+vpsadminStaging. Rebased the host commit onto a1aef61d, with equal
+patch IDs and range-diff. Generated both pin updates and confirmed
+matching GitHub source identities in both locks. All three final
+comparisons, histories and diff checks passed. The native target,
+primary, helper, verifier and eight sources are unchanged. Serving
+viewer fsslprpa is the sole new package to install if the system output
+is unchanged. Final comparisons follow.
+
+dev-workspace 2a49bbdd0a1b25249f2561d03a02e1ffc0545423..10565e7a3101979f7588fb64108cc0630c8ae996
+10565e7a3 portal: reopen chat after a worker update in another tab
+874ef797d history: finish larger live scans in the current request
+ab11c005e stop: wait for cancellation in the first deadline test
+183a435ce snajpagent: preserve closed provider failures during room restart
+de3b4294a portal: exclude automatic recovery before a room restart
+8017e357c snajpagent: keep rooms connected across host activation
+workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..274e07b75eb90a5b4bf26a17fe2cbd1d60a4a8f6
+274e07b75 workspace: select room recovery and chat refresh fixes
+vpsfree-cz-configuration a1aef61d919943e9fd66acae231e733269bcaa03..f89b14d3dd1c94ba4fb320805ccf4df55e8e69d1
+f89b14d3 inputs: set devWorkspace to 10565e7a
+0ddd3a72 aitherdev: allow the repaired Snajpagent room supervisor

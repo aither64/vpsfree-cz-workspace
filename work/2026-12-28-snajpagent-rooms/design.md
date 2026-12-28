@@ -47,3 +47,22 @@ Use the next detached target with all previous sources. Preserve roots for
 both deployments. Check native positive and negative cases, prior sources
 and actual disconnected team before restart. Verify the three recovered
 teams also survive a second system activation and viewer change.
+
+## Return to an open session
+
+A process change can retire the old conversation grant. Reuse the
+existing in-place grant refresh for an equivalent landing, including
+the renewed Room binding. During an unresolved worker update a scoped
+landing read must retry. If the controls or owner changed, load the
+current document automatically for the same lifecycle target only.
+This authorizes everything from scratch and retains the URL. Keep
+unsent text using the same scoped draft path as Update. Do not copy
+delivery rights or replay a write. Preserve denials and local uploads.
+No extra polling, public routes, storage migration or native change.
+Test ordinary hide and show, a simulated stale tab against live NFS
+and cluster, a restart in flight, drafts and mismatched targets.
+Measure time and number of history steps. Reduce repeated HTTP
+admissions by continuing fast native progress in the existing time
+budget. Keep the existing per-exchange pin and terminal publication
+checks. Retain the current host and worker builds and change the
+serving viewer only. Rollback uses the saved serving links.
