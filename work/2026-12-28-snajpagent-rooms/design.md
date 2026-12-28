@@ -31,3 +31,19 @@ previous roots retained. Restore the reported team first and verify live
 agent and operator joins and portal history before the rest. If a transfer
 stops, reconcile the same receipt. Before Stop, revert by restoring serving
 paths. Do not downgrade any adopted writer.
+
+## Recovery after a failed provider response
+
+The osctl architect's terminal provider failure stays busy even before
+reservation. The same native rule would reject it on replay. A failed
+turn is history. Keep it failed through restart without submitting work.
+Generalize the existing failed compaction check to a closed provider
+failure. Keep the existing rules for active or unresolved work, policy
+stops, private replay, receipts and the live and stopped cuts. Verify an
+older busy peer with the same native eligibility and require its ordinary
+outgoing Room check before Stop. Only the lead can use the separate lead
+check. No changes to disk, public protocols or other backends.
+Use the next detached target with all previous sources. Preserve roots for
+both deployments. Check native positive and negative cases, prior sources
+and actual disconnected team before restart. Verify the three recovered
+teams also survive a second system activation and viewer change.

@@ -91,3 +91,22 @@ workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..2fdd69be93fb3664b578b1f87a39
 vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..8c9991112cd056592a5ede9ff70b1559f47772ad
 8c999111 inputs: set devWorkspace to de3b4294
 894c40ce aitherdev: allow the repaired Snajpagent room supervisor
+
+## First deployment and recovery
+
+- [x] Seven-source native replay and system and viewer builds passed.
+  Activated Aitherdev 2026-12-28--21-19-57 without reboot. Health and
+  helper checks passed. Portal cutover kept Codex 0.180.0 and all 75
+  workers. Receipts and recipes retained under administrative-recovery
+  for this initiative, recovery/serving-1.
+- [x] Snapshot first. Verified 8 native pairs and two authenticated
+  browser reads. Cluster and NFS completed with 9 pairs each. Browser
+  showed 100 rows, connected with sending allowed on all three.
+  Unchanged identities, endpoints, settings and other teams verified.
+  NFS goal finished naturally. No messages sent.
+- [ ] osctl ended before Stop, original owners and files intact. Native
+  observation outside drain still busy for architect0. Its journal has
+  response_failed and turn_failed with provider class, then only room
+  events. The old writer retains that status until another turn. See
+  design for the extension needed to restore this room without new work.
+- [ ] Review, verify second activation and osctl, merge and release.
