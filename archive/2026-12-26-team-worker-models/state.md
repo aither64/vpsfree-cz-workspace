@@ -1,7 +1,21 @@
 ---
-lifecycle: active
+lifecycle: archived
 ---
 # Worker model settings and paging
+
+## Portal and archive recovery on Aitherdev
+
+**Complete on 2026-12-27.** The lead verified the deployed viewer
+and both original archive requests. Tracking is synced locally for
+both. All three remote masters match the registered heads below.
+No outstanding delivery work or reservations. No further kernel worker
+restarts. The Sysinfo team lacks the direct coverage needed for ordinary
+Revive. Preserve the sealed copies and original native application.
+
+See [archive recovery](https://github.com/aither64/dev-workspace/blob/2b4556be3ef8f74683742199c02e6b568cf6367b/docs/session-archive-recovery.md)
+and the deployment and archive evidence below.
+
+[Session](https://vpsfree-cz.workspace.aitherdev.int.vpsfree.cz/2026-12-26-team-worker-models/)
 
 ## Update and restart success banner
 
@@ -14,11 +28,11 @@ Start from the three freshly verified integrated heads below.
 
 - [x] Trace the receipt display on page load.
 - [x] Correct transient read failures and verify protected chat.
-- [ ] Resolve the two failed Archive requests and verify their effects.
+- [x] Resolve the two failed Archive requests and verify their effects.
 - [x] Hide routine success, retain meaningful notices and test.
 - [x] Review the final change and matching consumer pins.
-- [ ] Verify CI, deploy just the viewer and recheck both pages.
-- [ ] Integrate, confirm remote heads and release resources.
+- [x] Verify CI, deploy just the viewer and recheck both pages.
+- [x] Integrate, confirm remote heads and release resources.
 
 The user answered "Merge the verified archive repairs in all three" to
 call_fd5228c62e174128bfad00c951565ef7 on 2026-12-27. Scope is master in
@@ -197,6 +211,58 @@ push or shared rebase. No receipt edits. The installed sync mechanism
 committed ee9248adc and reports synced. No unrelated changes entered
 that commit. The retained journals and original native application remain
 in place. Revive cannot restart this team on its original evidence.
+
+### Merged and verified on 2026-12-27
+
+Final feature CI 52130306904 attempt 1 passed essential application
+contracts and session creation smoke. The optional extended jobs skipped.
+Rechecked the complete 8/1/1 history, final diffs, migration inventory,
+task references, exact captured heads and each target immediately before
+integration. No obsolete stages, repeated pins or migrations. Kept the
+feature branches. Fast-forwarded master in all three via clean detached
+checkouts, one claim at a time. Administrative recovery kept the shared
+checkout on its already divergent local master and preserved other work.
+Remote master and feature refs both matched each full head recorded above.
+Rechecked the serving socket, PID 1215465, generation and readiness.
+Released all repository claims and Aitherdev cf789824-fbc0-4f50-9eb8-7cb65a9a12af.
+Only the three disposable merge checkouts were removed. The existing
+archive is an independent lifecycle process. Evidence is in banner/
+under assess-final.log, ci-final.log, merge.log, remote-proof.log and
+release.log.
+
+### Integration archive
+
+Receipt c3d605f2887e25d17272e0999db8801117bbd7d5eb83888ebee6a0d699908f88
+is on attempt 5 with journal
+0c699f0183d6a49460fa463664bf3983f22d11ce2cf1fc444db7a55f47c6ef2a.
+All 20 team members archived and 354 CI observers detached. Verified
+the 233 managed checkout captures and 419 saved refs in five repositories.
+Kept independent copies of all 236 checkouts including the three standalone
+repositories. Prepared originals, scratch permission inventory, utility
+proofs and recovery roots remain under the local administrative recovery
+directory for this initiative. Kept private fixtures, roots and the nested
+probe out of Git by adding three exact local archive exclusions. Preserved
+the original ignore file there too. The cleanup worker revalidates the
+full inventory before removing each checkout.
+
+The portal confirmed completion at 21:14 CET on the original request.
+All 233 entries and 11 containers were removed. All 419 refs still
+match. The original 236 checkout heads are accounted for. Verified 179
+archived monitor records, including the canceled empty project, and 354
+detached CI observers bound to the exact operation and receipt. No
+remaining journal or active source. After the ordinary sync reported
+the same diverged workspace master, the same scoped recovery committed
+55bd79374 locally. Only the two tracking paths for this archive changed.
+Both tracking states are synced. Verified private directories stayed
+untracked. No outstanding failed archives. The portal drops completed
+receipts after 15 minutes on refresh. The older Sysinfo operation now
+shows idle as expected. Its durable archive and sync records remain.
+The per-checkout inventory audit took about four hours on this exceptional
+inventory. It still runs before each removal.
+
+Post-merge dev-workspace CI 52135295700 attempt 1 also passed both
+required jobs. See banner/ci-master.log. Rechecked the running viewer
+and all three remote heads after completion. No deployment drift.
 
 ## Refresh the model choices on upgrade
 
