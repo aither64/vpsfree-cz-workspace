@@ -17,7 +17,7 @@ during system activation at 19:24:48 CET. Five older room records are
 closing since Dec 22. Check each group independently before recovery.
 
 - [x] Confirm incident scope and identify live owners.
-- [ ] Determine the exact trigger and recovery contract.
+- [x] Determine the exact trigger and recovery contract.
 - [ ] Restore affected rooms and prevent recurrence.
 - [ ] Verify native and portal behavior and finish tracking.
 
@@ -30,3 +30,64 @@ metadata. Four shared-attribute Room fences followed at .240 to .243.
 Activation also replaced snajpagent-new.json. Detached Update deliberately
 runs without automatic Room recovery. The Updater expects a live JOIN at
 entry. See design.md for the recovery and prevention checks.
+
+Private checks/before verified 75 disconnected agent and operator pairs
+on nine active teams using the live native state and recorded owners.
+Only the four recent teams (35 seats) have drain support. NFS has one
+active goal. The five older teams have no drain support.
+The first watch test found that ignoring every directory metadata event
+would lose the existing Team directory protection. Narrowed to higher
+ancestors only. Retained leaf and parent protection, relying on existing
+checks for the New declaration. No duplicate configuration checks added.
+Quick checks passed. All intended changes committed, published and
+captured. Review packet in checks/review and checks/ranges.
+dev-workspace 2a49bbdd0a1b25249f2561d03a02e1ffc0545423..8017e357caec283039d5adc4bc26b7c607fd87fd
+8017e357c snajpagent: keep rooms connected across host activation
+workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..01700c60964bf37c226edd38c1613ad1782f1a21
+01700c609 workspace: retain Snajpagent rooms during host activation
+vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..d657b042f1596a601abd7d0223a85e70b11e2d9b
+d657b042 inputs: set devWorkspace to 8017e357
+894c40ce aitherdev: allow the repaired Snajpagent room supervisor
+
+## Reviewed recovery boundary
+
+- [x] Local fixes and focused tests. Earlier tests established a real
+  metadata change to the containing Team directory must still close
+  the Room. The final watch ignores only higher ancestors.
+- [x] Independent all-lane review by room_reconnect_review, gpt-6.2-sol
+  xhigh, against r1/ranges. No migrations, obsolete pins, or missing
+  reference docs. Blocking finding on offering a closing automatic Room
+  before the preflight refusal. Moved the existing binding check into
+  live admission before offer, drain and interruption. Added checks for
+  closing and revoked automatic grants, joined automatic grants and a
+  closing ordinary successor. Quick tests passed on the final tree.
+  This was the requested scope reduction. No new behavior to re-review.
+- [x] Preserve the five original pre-drain teams. The archived integration
+  rollout of Dec 23 19:24 UTC and its state explicitly preserve these
+  disconnected originals apart from replacement teams. No changes to
+  their owners, histories, assignments or registration. No safe automatic
+  in-place upgrade for their writers. The active primary retains automatic
+  room recovery for new teams. The revised watch is deployed on the
+  detached target. An older primary can still temporarily rejoin during
+  activation. Changing the primary would break retained update ancestry.
+- [ ] Verify ordinary Room recovery on snapshot through reservation, Stop,
+  handoff, joins and authenticated portal reads before the other teams.
+- [ ] Verify remaining current rooms, integrate and release Aitherdev.
+
+Keep the exact supervisor revision 8017e357c. It is the immutable
+consumer of the host policy's target 33jirlak. The second commit only
+narrows portal admission, so the viewer uses de3b4294a with that same
+target. Consolidated unapplied downstream pins with exact branch leases.
+The registration's branch and worktree names match this initiative.
+Use detached clean remote targets for all fast-forwards because the
+shared coordination master diverges. No rebase or change to shared work.
+Updated comparisons and complete commit lists follow.
+
+dev-workspace 2a49bbdd0a1b25249f2561d03a02e1ffc0545423..de3b4294a8e62b326482867f00e4aa93ab625aba
+de3b4294a portal: exclude automatic recovery before a room restart
+8017e357c snajpagent: keep rooms connected across host activation
+workspace 5c7a9e52b6e3c7e23a6f597c5431f322d69a2160..2fdd69be93fb3664b578b1f87a39a0f3d403eca7
+2fdd69be9 workspace: retain Snajpagent rooms during host activation
+vpsfree-cz-configuration 828330217a380d77faed8f97c309eb7956de4cfd..8c9991112cd056592a5ede9ff70b1559f47772ad
+8c999111 inputs: set devWorkspace to de3b4294
+894c40ce aitherdev: allow the repaired Snajpagent room supervisor

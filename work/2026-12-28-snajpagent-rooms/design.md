@@ -9,8 +9,8 @@ launches without the native drain protocol from updated sessions.
 
 The supervisor watches all parents of the team authority files. Activation
 refreshes home directory metadata even with the same owner and mode.
-Distinguish no-op directory metadata from permission or path changes.
-Watch the root-managed regular declaration for replacement with the same
+Ignore metadata on higher ancestors. Keep watching containing directories.
+Use the existing periodic and per-operation check for the declaration’s
 effective content and protection. Keep exact event fences on other leaves,
 moves, loss, overflow and real changes. Retain the periodic admission
 check, bounded event work and synchronous ordering before effects.
