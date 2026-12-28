@@ -1,0 +1,33 @@
+# Recover disconnected Team rooms
+
+Scope the incident by comparing the retained worker launches to authenticated
+native observations for each address. Preserve current owners until the
+usual guarded restart can prove idle state and replay. No user messages,
+goal changes, data edits, manual process termination or room flag repairs.
+Retain existing roots, launch files and journals. Distinguish older
+launches without the native drain protocol from updated sessions.
+
+The supervisor watches all parents of the team authority files. Activation
+refreshes home directory metadata even with the same owner and mode.
+Distinguish no-op directory metadata from permission or path changes.
+Watch the root-managed regular declaration for replacement with the same
+effective content and protection. Keep exact event fences on other leaves,
+moves, loss, overflow and real changes. Retain the periodic admission
+check, bounded event work and synchronous ordering before effects.
+
+For an orphaned ordinary Room reuse Update's owner and enrollment checks,
+reservation, authenticated history, relay proof, stop receipt and join
+barrier. Recognize only the exact closing predecessor with proved native
+disconnection. Reject partial loss, revoked or ambiguous grants. Bind the
+old Room to the restart and retire it using the existing closing handover.
+Require unchanged cuts on disconnected seats. No new UI or protocol. Keep
+the host allowlist, native writer, original package chain and saved selections.
+Preserve existing Cold, Archive and normal joined restarts.
+
+Run focused watch, restart, transfer, compatibility and packaging tests.
+Review the committed diff independently. Check the target against existing
+writers, then deploy the matched viewer, supervisor and update helper with
+previous roots retained. Restore the reported team first and verify live
+agent and operator joins and portal history before the rest. If a transfer
+stops, reconcile the same receipt. Before Stop, revert by restoring serving
+paths. Do not downgrade any adopted writer.

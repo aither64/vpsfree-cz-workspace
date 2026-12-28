@@ -20,3 +20,13 @@ closing since Dec 22. Check each group independently before recovery.
 - [ ] Determine the exact trigger and recovery contract.
 - [ ] Restore affected rooms and prevent recurrence.
 - [ ] Verify native and portal behavior and finish tracking.
+
+User approved master merges for dev-workspace, workspace and
+vpsfree-cz-configuration after verification in reply to call_c95a4925252b477f9b67d75e75363002.
+Aitherdev deployment already authorized. Prior roster and creation files
+retained privately in the initiative administrative-recovery directory.
+Activation ran update-users-groups.pl at 19:24:48 CET, refreshing home
+metadata. Four shared-attribute Room fences followed at .240 to .243.
+Activation also replaced snajpagent-new.json. Detached Update deliberately
+runs without automatic Room recovery. The Updater expects a live JOIN at
+entry. See design.md for the recovery and prevention checks.
