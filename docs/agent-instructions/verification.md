@@ -164,6 +164,13 @@ turn receipt. Do not start another watcher for that observation. Existing native
 operations retain their original owner and recovery contract. An unsupported
 provider refusal does not authorize a different driver or remote mutation.
 
+Managed Snajpagent leads with `host_monitor_operation` use it for authorized
+long tests and builds as well as existing GitHub attempts. Verify the
+operation ID and durable registration. The `runtime-local` owner runs the
+command once in a registered session service. Include the development shell
+in argv. Keep credentials out of arguments. Use the original ID for status
+and cancellation. Neither runtime owner requires a model watcher.
+
 Delegate uncertain-duration native integration tests and builds before launching
 them. Resolve the fresh verification watcher from the installed catalog's separate
 utility policy. It is not a team member

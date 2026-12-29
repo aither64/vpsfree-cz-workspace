@@ -117,6 +117,9 @@ identification still apply.
   to lead work; only mandatory review uses the installed catalog fallback.
   Do not invent a team or role lineup. Use
   `~/.codex/skills/dev-session-monitor/SKILL.md` for long or uncertain verification.
+  Managed Snajpagent leads with `host_monitor_operation` use the registered
+  session service for authorized long builds and tests. Verify the operation
+  ID and `runtime-local` registration without starting a second watcher.
   For an existing CI run, use the runtime observer when the installed monitor tool
   acknowledges `executionOwner: runtime-ci`; verify durable registration without
   starting a second watcher or requiring a native utility receipt. Native-owned
