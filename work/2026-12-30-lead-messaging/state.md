@@ -1,5 +1,5 @@
 ---
-lifecycle: active
+lifecycle: complete
 ---
 # Lead messaging
 
@@ -95,3 +95,6 @@ after verification. Runtime base e988f8488. No retained team.
   Evidence in checks/finalproof.log, cut8.log, events9, team-proof8 and
   codex-proof8. Site recovery references are under the initiative's
   administrative-recovery directory.
+- [x] Post-merge run 52799542117 on 1543d3b96 passed essential contracts
+  and creation smoke. Extended jobs were skipped. Final runtime, archive,
+  revocation and master checks passed. No pending deployment or cleanup.
