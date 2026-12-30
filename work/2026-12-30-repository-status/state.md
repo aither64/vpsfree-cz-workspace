@@ -27,3 +27,15 @@ lifecycle: active
 - [ ] Extend active selection to the selected member and verify both paths.
   Disposable team creation, testing and archival approved in
   call_53059988e6874faaa53320503fd7bff1. No NFS mutations.
+
+- [x] Lead and member changes implemented. Browser testing covered the
+  selected chat seat, Team row, lost reply and effort preservation. All
+  87 provider controller tests and scoped Go tests passed. Initial CI
+  52843292833 failed only on a hardcoded module version. Replaced that
+  assertion with a comparison against the newly versioned preload. The
+  mounted rerun including the asset check passed.
+- [x] Captured and checked all three revisions in browser history. The
+  independent reviewer is checking the revised ranges ending in
+  737e97ca9, 113ba08f8 and 347a7735. CI 52846795696 started. No migrations.
+- [ ] Resolve remaining review findings, verify deployment, test active lead
+  and selected member, archive the fixture, integrate under claims.
