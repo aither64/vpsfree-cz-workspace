@@ -283,3 +283,9 @@ in docs/workspace-portal.md. Existing entry points retained.
   checks/close12.log. Released the Aitherdev claim. Master CI 52782058445.
   A new user send arrived during the idle check, so restart correctly
   returned 409 without accepting another operation. Continue checking.
+
+- [x] Master CI 52782058445 passed. ct-top update 871baa04 paused
+  at supervisor readiness. Retried the same receipt and confirmed complete.
+  Verified all ten native IDs, running binary, room, lead model and chat.
+  Transient 409 and 503 reads observed while busy. Evidence in
+  ../2026-12-30-lead-messaging/checks/ct-live-proof and ctcheck3.

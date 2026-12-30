@@ -25,3 +25,14 @@ after verification. Runtime base e988f8488. No retained team.
   “Create, test both pairs and archive all three”, covers only disposable
   2026-12-30-msg-solo with 2026-12-30-msg-team and 2026-12-30-msg-solo with
   2026-12-30-msg-codex on Aitherdev. No other user sessions or pairs.
+
+- [x] Implementation and quick checks. Review found recipient policy,
+  handoff, withdrawal, envelope size, origin and discovery issues. Revised
+  the transport to use composer checks and keep old envelopes. Settings
+  withdrawal ignores peer availability, transcript polls skip discovery.
+  The paired MCP tool is snajpagent_communication to avoid colliding with
+  the older reporting tool. Tests in checks/test2.log and checks/focused.
+- [ ] Rereview revision 6bff3c5eb with refreshed pins. CI 52787889364.
+  Aitherdev inventory now includes the approved ct-top successor. Verified
+  ten preserved native IDs in checks/ct-live-proof. Use the existing
+  administrative viewer switch while keeping the installed profile.
