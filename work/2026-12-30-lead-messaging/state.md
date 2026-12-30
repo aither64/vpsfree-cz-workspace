@@ -36,3 +36,16 @@ after verification. Runtime base e988f8488. No retained team.
   Aitherdev inventory now includes the approved ct-top successor. Verified
   ten preserved native IDs in checks/ct-live-proof. Use the existing
   administrative viewer switch while keeping the installed profile.
+
+- [x] Review passed all lanes for 7ec154b1. Branch CI 52789555128 and
+  the native compatibility batch passed. Deployed generation 17-17-40
+  with the paired viewer. Verified unchanged identities of 114 workers.
+- [x] Live approval and delivery to msg-team. Found the template slice
+  prevented Settings recognition. Temporary same-slice placement restored
+  discovery. Team context required an IRC contact even for portal replies.
+  Revoked the pair and started archival. Codex initialization selected the
+  old CLI which rejects newer reservations. Retain the failed receipt.
+- [ ] Verify revisions with the standard cgroup layout, viewer creation
+  and revised lead instructions. Approval call_3dab2099a2ef41fb94297f6cf62a110a
+  “Create, test and archive team2” covers 2026-12-30-msg-solo and
+  2026-12-30-msg-team2. Revoke after testing. No user workers to restart.
