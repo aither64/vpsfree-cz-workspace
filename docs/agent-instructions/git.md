@@ -261,6 +261,31 @@ When a repository has no `AGENTS.md`, infer commands and style from its
 existing files, history, and manifests.
 
 
+## Repository review bases
+
+At registration, check which commits belong to the work. For a backport,
+release branch or other start where the default branch would include
+unrelated history, set the review base immediately. Use the full commit ID
+of the verified ancestor just before the changes under review. Use the
+recorded start only if it still describes that range.
+
+```sh
+dev-session worktree review-base <slug> <name> --as-is --base <full-commit>
+dev-session worktree show-comparison <slug> <name> --as-is --json
+```
+
+Check the effective comparison after setting the base, after every rebase
+or replay and before declaring a branch ready. Verify `pair.base` and
+`pair.head` against the intended commits, check `source`, `pair.baseLabel`
+and any `pair.warning`, and inspect the first page of history. An explicit
+base should give `source` equal to `explicit`. Update the setting if the
+work moved to a different base. For ordinary branches, leave automatic
+selection in place when it shows the right range. If the base is uncertain,
+resolve it from the branch history and task records before setting it.
+
+`capture-comparison` saves the final range for later review. It does not
+select the live base or replace this verification.
+
 ## Retained branches with unknown historical bases
 
 An ordinary registration may omit `initial_base_sha` honestly. Re-add its exact
