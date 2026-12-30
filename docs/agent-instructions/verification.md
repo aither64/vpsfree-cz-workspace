@@ -101,20 +101,25 @@ entries and flags are unchanged; investigate raw bytes only when their format
 matters to the correctness question. Continue to protect owned paths, actual
 source/input identity, concurrent edits and uncertain mutations.
 
-After a rebase, the lead may accept successful earlier costly integration tests
-as evidence for the rebased branch when intervening changes do not affect what
-they establish. Assess this case by case: inspect feature-patch equivalence and
-baseline changes, including dependencies, shared code, build/runtime
-configuration, fixtures and test workflows. A clean rebase or disjoint file
-paths alone does not establish that the changes are unrelated.
+Default-branch or integration-target movement does not by itself invalidate
+verification on a fixed candidate or require an early rebase. Apply the
+[target-drift policy](git.md#target-drift-and-rebasing) before continuing
+affected work. The lead may retain successful earlier checks, including costly
+integration tests, for their actual scope when the feature delta and relevant
+inputs they checked are unaffected, whether or not a rebase has occurred. Assess
+this case by case: inspect feature-patch equivalence and intervening baseline
+changes, including dependencies, consumers, shared code, generated inputs and
+pins, build/runtime configuration, fixtures and test workflows. A changed SHA,
+clean rebase or disjoint file paths alone is not an impact assessment.
 
 Run applicable quick checks on the final head and rerun coverage of changed or
 uncertain behavior. Repeat a long suite where needed to resolve that risk or
 satisfy an explicit requirement, rather than solely because the SHA changed.
 Failed, incomplete or missing results cannot count as passing evidence. In the
-existing verification record, briefly identify old/new bases and heads, the
-reused run/attempt or command and result, why it still applies, final-head checks
-and remaining gaps. This assessment needs no separate certificate or approval.
+existing verification record, briefly identify old/new targets, bases and heads,
+the reused run/attempt or command and result, the concrete dependency-impact
+assessment, why the evidence still applies, final-head checks and remaining
+gaps. This assessment needs no separate certificate or approval.
 
 Keep earlier results attributed to their tested SHA; accepting them as evidence
 does not make CI green on the current SHA. Required current-head checks,

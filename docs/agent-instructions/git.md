@@ -45,6 +45,35 @@ If the transfer or verification is blocked, report the exact revision and
 blocker rather than claiming delivery. A local handoff does not require a push,
 CI, or a merge; it does not replace the required pre-merge comparison capture.
 
+## Target drift and rebasing
+
+This policy applies to every default branch and integration target, including
+the shared workspace `master`, not only vpsAdminOS `staging`.
+
+When a target advances, assess the intervening changes against the fixed
+candidate and the work or evidence in question. Inspect dependency and consumer
+effects, shared code, generated inputs and pins, build/runtime configuration,
+fixtures and test workflows. Disjoint paths, a clean replay or a changed SHA
+alone do not establish relevance or irrelevance. Record the old/new target
+revisions, concrete impact and continuation or pause decision in the existing
+session state or verification record.
+
+If the changes are unrelated, continue implementation, checks and review on the
+fixed candidate. Target movement alone does not require a rebase or a
+verification restart. If changes are relevant or their impact is uncertain,
+pause the affected work and evidence claims until that impact is resolved;
+independent work may continue. Rebase when relevant changes need incorporating
+or when necessary for final fast-forward integration onto the current target,
+not merely because the target moved.
+
+Keep upstream-source and downstream-pin correctness checks. Before integration,
+the final feature head must descend from the current target. Drift assessment
+does not replace the current-target comparison, fresh target check, short merge
+claim, hooks, final review or explicit integration approval. Apply the
+[verification evidence policy](verification.md#keep-verification-proportional)
+to retained results and any changed head; preserve their exact attribution and
+run the required final-head checks.
+
 ## Published branches and pull requests
 
 Ordinary workspace projects use published development branches. Do not create or
@@ -126,9 +155,10 @@ The top-level workspace repository has two distinct workflows:
   `worktrees/<slug>/workspace`. Develop and rewrite those commits there before
   integrating them into `master`.
 - Record the workspace feature branch and worktree in the initiative's
-  `state.md`, which remains part of the shared coordination checkout. Fetch and
-  rebase the workspace feature branch onto current `master` before final review.
-- After the workspace feature's final rebase and review, run
+  `state.md`, which remains part of the shared coordination checkout. Assess
+  `master` changes under the [target-drift policy](#target-drift-and-rebasing);
+  unrelated movement does not require a rebase before checks or final review.
+- After the workspace feature's final intended commit and review, run
   `dev-session worktree capture-comparison <slug> workspace --as-is` before
   integration. Repeat the capture after any head change.
 - After feature integration approval, integrate a reviewed workspace feature
@@ -186,16 +216,17 @@ For feature work in the independent project repositories:
 - Keep `repos/<project>.git` as the canonical bare clone for fetching,
   inspecting refs, and creating worktrees.
 - Before pushing or updating downstream configuration pins, fetch upstream
-  and rebase feature branches when appropriate. Several repositories use
-  scheduled GitHub workflows to update dependencies, inputs, or generated
-  metadata, so default branches may advance while feature work is in progress.
+  and check source and pin correctness. Apply the
+  [target-drift policy](#target-drift-and-rebasing) rather than rebasing solely
+  because the default branch advanced. Scheduled GitHub workflows may update
+  dependencies, inputs or generated metadata while feature work is in progress.
 - Create feature branches named `<yyyy>-<mm>-<dd>-<slug>`, for example
   `2026-05-27-api-token-rotation`, unless a repository-local rule requires a
   different name.
 - Create worktrees under `worktrees/<yyyy-mm-dd-slug>/<project>` so all changes
   for one initiative are easy to inspect together.
-- After the final rebase and commit, and before integrating each feature
-  branch, save its comparison with
+- After the final intended commit and any needed rebase, before integrating each
+  feature branch, save its comparison with
   `dev-session worktree capture-comparison <slug> <name> --as-is`. Repeat after
   any head change. This keeps the Repositories tab useful after integration
   even if nobody opened it before merging. For a historical recovery, supply
