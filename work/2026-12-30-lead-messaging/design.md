@@ -18,3 +18,11 @@ revocation, reconcile uncertain receipts without blindly repeating a send.
 Verify permission, both directions, denied or stale callers, retry, reply
 scope, receipt recovery, UI and existing route compatibility in focused
 Go and browser checks, then independent review, CI and Aitherdev rollout.
+
+The installed profile predates typed lead exchanges. Publish the managed
+tool with both launch packages, keep previous detached CLI selections,
+and serve the Codex route from the paired viewer alongside Tasks. Older
+managed processes can invoke the current viewer command from the lead tool.
+Deployment switches the selected viewer and reloads MCP, without restarting
+existing sessions. The existing Communication panel keeps a secondary
+IRC action for managed peers, separate from the durable grant.
