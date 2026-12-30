@@ -39,3 +39,15 @@ lifecycle: active
   737e97ca9, 113ba08f8 and 347a7735. CI 52846795696 started. No migrations.
 - [ ] Resolve remaining review findings, verify deployment, test active lead
   and selected member, archive the fixture, integrate under claims.
+
+- [x] Final runtime 636debc02 cleared independent review across all four
+  lanes. Same-ID receipt lookup precedes original selection comparison.
+  A valid committed retry now finishes even if a later read would fail.
+  UI handles successive journal updates, canceled receipts and a failed
+  follow-up read. Fixed a teardown race by awaiting the returning lead
+  response. Three repetitions and the combined mounted tests passed.
+- [x] Final downstream heads eeb79111f and 3c5d65c6 each select 636debc02
+  once. Deployment contract and authenticated browser comparisons passed.
+  Preserved 13 supervisors and 114 workers in the preflight. No NFS changes.
+- [ ] Viewer and host builds, claim, activation, real browser smoke, CI
+  52848912180, fast-forward integration, release.
