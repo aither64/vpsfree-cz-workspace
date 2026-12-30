@@ -3,6 +3,8 @@
 ## Goal and scope
 
 User approved implementation on 2026-12-30 at 10:40:39Z: "ok, acceptable. proceed with implementation". This authorizes feature implementation, tests, review and feature publication, not default-branch integration or deployment.
+User reinforced continuation on2026-12-30 at20:46:14Z: "continue working, you shouldn't stop until the feature is finished". Continue correction, checks/review and required VM/usability validation through completion within approved scope, not a stop at intermediate diagnosis. This does not authorize default-branch integration/deployment.
+
 Keep ct top usable across osctld restarts: retain known containers, continue safe local monitoring, gently show reconnect/countdown, reconcile after daemon readiness without treating incomplete pool import as authoritative absence. All three node load averages must remain visible and update throughout recovery.
 
 ## Affected repositories
