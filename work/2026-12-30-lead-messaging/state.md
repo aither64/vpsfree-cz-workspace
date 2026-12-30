@@ -49,3 +49,17 @@ after verification. Runtime base e988f8488. No retained team.
   and revised lead instructions. Approval call_3dab2099a2ef41fb94297f6cf62a110a
   “Create, test and archive team2” covers 2026-12-30-msg-solo and
   2026-12-30-msg-team2. Revoke after testing. No user workers to restart.
+
+- [x] Final local checks and independent review. Runtime 1543d3b96,
+  workspace ed8ad0b88, configuration 3983f6b8. All four lanes passed
+  after correcting instructions for retained workers, accounting for the
+  rendered instruction size and verifying both message formats. The
+  generic source check caught the real instance name in a test. Renamed
+  that fixture and checked the exact Nix target. Evidence in checks/test9.log,
+  quick8, generic8.log, prep8.log and prepared-refs8.
+- [x] The first team archive finished on retry with complete receipts.
+  Existing ct-top chat, room, model and reasoning visible in ct-stable-before.
+- [ ] Final package verification and CI 52796223835. Aitherdev generation
+  2026-12-30--17-54-46 passed copy and dry activation. Verify the paired
+  viewer, remove temporary slice alignment and exercise the two test pairs.
+  Revoke and archive before fast-forward and release.
