@@ -16,9 +16,9 @@ Phase: source implementation and .113 feasibility. The live team has an architec
 | Package | Owner | Current status |
 | --- | --- | --- |
 | Technical design and release briefs | architect0 | A–E released; F remains under investigation |
-| .123 stable build 1, exact checker and archive proof | implementer0 | Source edits released; fresh unused-build/rollback evidence required |
+| .123 stable build 1, exact checker and archive proof | implementer0 | Local commit `35d5885d`; 14 tests and staged hooks passed. Archive and unused-build/rollback evidence pending |
 | .120.3 and retained .120 consumers | implementer1 | Source edits released; emitted closure still to prove |
-| .122.2 and emitted module evidence | implementer2 | Source edits released; emitted closure still to prove |
+| .122.2 and emitted module evidence | implementer2 | Guarded local diagnostic registered; emitted closure still to prove |
 | .113 cancellation-first, existing clients and reversal | implementer3 | Feasibility only; no source release or policy switch |
 | NFS outage/integrity and terminal cancellation tests | implementer4 | Source edits released; legacy .113 untouched |
 | Activation/reversal tests and operator/docs | implementer5 | Source edits released, including separately bound target selectors |
@@ -28,3 +28,9 @@ Phase: source implementation and .113 feasibility. The live team has an architec
 Registered against canonical `repos/{linux,vpsadminos}.git`, branch/group `2026-12-30-nfs-hard-mounts-team`. Linux fast-forwarded locally from `22b531a15b21fb6631fecb059e1684163570d626` to the unchanged direct child `9247251ccab9bf29ca3811515c5e2ea2ec2fba2e` (tree `cac98d1f180265031f67606c5df9fec936f71fd5`, only five deletions from `fs/nfs/fs_context.c`); exact comparison captured. The published `vpsadminos-6.12.123` remains at `3a5b415a9f267ea289cb5b208c2f5ffe9f1ec1df`; `-2` was unoccupied on lookup and must be rechecked before publication. OS stays based on requested `cf0d9de03569c7c19d45c17d8ec2f3f64ed02d5d`. Fetched `origin/staging` is one flake-lock update newer at `f5686f310b1f58af0f0ca6e2d9377489cd35fd25`; no retained .123 catalog, recipe, pinned toolchain or ZFS files changed in that diff. Evaluate the final compatibility implications without silently moving the base.
 
 Shared workspace `master` is already diverged and dirty; the initial path-only tracking commit is `0bc13a9a1`. Preserve local and upstream histories, index and unrelated edits. No project push, cache write, deployment, production activation or OS CI. Next: accept owners' source/check reports and serialize the OS index and commit windows. Defer long tests to committed, quick-checked, independently reviewed heads.
+
+## First implementation checks
+
+- Stable build 1: candidate OS commit `35d5885d1c0c48f2b1245afdd8658519ffb03c83` touches only the catalog entry, exact checker exception and checker tests. All 14 quick tests passed, including direction and changed-input negatives. Staged full catalog check and normal Overcommit passed; unrelated unstaged/untracked identities were restored. Fresh running-version observations do not cover boot artifact identity and retained rollback generations. No unused-build release claim.
+- Livepatch development: `nfs_fs_context_validate` is inlined into built-in `nfs_get_tree` on both observed targets; cold text can rejoin the hot body. The emitted module, all actual imports/relocations and those joins must be checked, not assumed from source. First .122 local attempt registered under monitor `cd256acb-d207-424c-b979-f8ceec0e1287` with pinned isolated source, target dependencies and guarded build plan. This development producer is deliberately incomplete and must be rejected by the unchanged inspector; its ELF can inform the final expectations but cannot become an admitted artifact. This is not qualification.
+- .113: design F holds .9 and .10 independently of stable/.120/.122. A first RPC can run before a published server shutdown control exists; a processless held child is outside the task scan and the legacy daemon can make zero writes. Separate .10 reversal also leaves hard clients alive unless .9 disable can be prevented safely. Await detailed implementation-owner feasibility record; forced soft and legacy tests remain unchanged.
