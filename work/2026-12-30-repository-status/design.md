@@ -56,3 +56,16 @@ Resolve review findings by releasing publication locks before remote
 inspection, isolating background admissions from the browser grant pool,
 preserving busy refusals across interruption, observing missing replies,
 and surfacing unresolved receipts without automatic resubmission.
+
+## Live test correction
+
+The installed CheckOperator requires the original Unix connection. Recheck
+it on the original authenticated Save. For a retained change only, use
+current package authority and write policy within the same owner, scope,
+receipt and catalog checks. Never mint transport proof. Test with the real
+transport checker, including no operator for new requests, authority loss
+and restart recovery of both changes already saved in the disposable team.
+
+For kernel comparisons reject over-limit file lists before counting years
+of commits. Use existing history diagnostics for other failures. Retest
+all cards on the unchanged NFS team and both active model changes.

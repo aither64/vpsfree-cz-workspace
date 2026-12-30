@@ -51,3 +51,13 @@ lifecycle: active
   Preserved 13 supervisors and 114 workers in the preflight. No NFS changes.
 - [ ] Viewer and host builds, claim, activation, real browser smoke, CI
   52848912180, fast-forward integration, release.
+
+- [x] CI 52848912180, both builds, activation and initial cutover passed.
+  Preserved 13 supervisors and 114 workers. New smoke receipt lacked its
+  Nix reference. Retained evidence and registered its exact installed
+  package with the same indirect root, then used Retry creation.
+- [ ] Live verification caught a missing transport proof on background
+  work. Both busy saves persisted but did not complete when idle. Hold
+  merges. Check large comparisons before counting commits after recurring
+  timeouts on NFS cards. Review, deploy, verify original pending changes,
+  test both active model switches and archive fixture.
