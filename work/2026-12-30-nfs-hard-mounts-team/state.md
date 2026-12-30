@@ -15,7 +15,7 @@ Phase: source implementation and local checks. The live team has an architect, s
 
 | Package | Owner | Current status |
 | --- | --- | --- |
-| Technical design and release briefs | architect0 | A–E released; F feasibility accepted as HOLD; consolidated B/C alternative-payload decision brief pending |
+| Technical design and release briefs | architect0 | A–E released with B/C superseded by [consolidated HOLD](design.md#b-and-c-decision--hold-both-tips-2026-12-30); F feasibility HOLD. Alternative source-only sibling awaits explicit product scope decision |
 | .123 stable build 1, exact checker and archive proof | implementer0 | Local commit `35d5885d`; 14 tests and hooks passed. [Archive preparation](stable-build-source-proposal.md), [staging-lock proof](stable-build-staging-lock-proof.md); disjoint root attempt03 stopped at missing Git, retained diagnosis pending |
 | .120.3 and retained .120 consumers | implementer1 | [HOLD both modes](livepatch-612120-emitted-analysis.md): emitted analysis accepted; integrated rejection and uncovered reverse PCs confirmed; external mode unproven |
 | .122.2 and emitted module evidence | implementer2 | [HOLD for both modes](design.md#c-decision--6121222-hold-2026-12-30): strict rejection retained; [rollback coverage blocker](livepatch-612122-evidence.md). No downstream payload change authorized |
