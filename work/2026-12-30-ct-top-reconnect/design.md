@@ -2,6 +2,50 @@
 
 **Approved implementation brief (2026-12-30).** Keep the interactive display and local sampling alive independently of a replaceable pair of daemon connections. Retain the last trusted roster. Reconnect automatically, but reconcile removals only after the new daemon has completed startup **and the relevant pool is active**. No new daemon RPC, general-purpose command retries, persisted cache or change to `--json`.
 
+## Single-node demonstration (2026-12-31)
+
+**Settled for lead acceptance.** The new request is for one session-scoped vpsAdminOS VM with ten small running containers. Only the lead submits the build and activates the VM. `implementer0` owns the preparation, source protection, scripts, logs, verification and, after lead release, guest provisioning. No application edits, merge, rebase, staging update, production deployment or host daemon operation. Leave the working demo up for the user. No new product decision is needed if the gates below pass.
+
+### Before activation
+
+- Use the registered `2026-12-30-ct-top-reconnect` session and its `vpsadminos` worktree at **`ee309daa82ec4e3a3a783c562c4ebb1582a0d778`**. Record HEAD, verify tracked contents and modes, inventory untracked **and ignored** material and keep the source fixed through both builds. Installed `vpsadminos/bin/devcluster` uses the worktree as a `path:` input for both config and runner; there is no revision flag. Do not allow the missing-worktree fallback. `shared/runner.nix` puts `libosctl/lib` on `RUBYLIB`; exclude local native objects, gem trees and generated locks. Only the assigned owner may reversibly isolate identified artifacts outside the source, recording restoration; stop for unidentified contents or drift.
+- Require no conflicting retained cluster, runner, peer address or lifecycle operation. Use **`--topology single --network bridge`** per workspace policy, not the helper's local default. Confirm KVM, `br0`, bridge helper and capacity. Workspace `config/vpsadminos-devcluster.json`: `node1` / `dev-os1`, x86_64, 4 vCPU, 8192 MiB RAM, persistent 20G file-backed `tank` (allow additional store/build space), `172.16.106.71/24`, gateway `172.16.106.1`, direct guest SSH. No CT addresses, forwarding, additional machines or new credentials to distribute. Stop on conflict rather than forcing replacement or changing networks.
+
+### Launch and acceptance
+
+Run from the workspace host account with its normal home and host `/tmp` (the agent's private `/tmp` cannot stand in for the provider socket directory). Use the stable installed entry points. The lead supplies a fresh registered service UUID and records it before submission. Command shape, allowing a private logging wrapper around the same provider invocation:
+
+```sh
+W=/home/aither/workspace/ai/vpsfree.cz
+P=/home/aither/.local/state/dev-workspaces/profile/bin
+slug=2026-12-30-ct-top-reconnect
+dc() { "$P/vpsadminos-devcluster" --workspace vpsfree-cz "$@"; }
+"$P/dev-session" --workspace vpsfree-cz service run "$slug" --as-is \
+  --id "$uuid" --name ct-top-demo --cwd "$W" --json -- \
+  "$P/vpsadminos-devcluster" --workspace vpsfree-cz start "$slug" \
+  --topology single --network bridge --timeout 900
+```
+
+1. Use one monitored submission. Record the actual provider result, service/cgroup, build and runner/console logs; stop and escalate unexpected local kernel builds. The timeout covers runner readiness, not the preceding config build. The provider may buffer output and hold its lock. Neither service admission nor `active (exited)` proves success or an empty cgroup: the detached runner can remain there. Do not stop the service under a live VM.
+2. Require `dc status "$slug" --json` and `dc info "$slug"` to show the intended single bridged VM running and ready. Within a bounded SSH retry window, verify `dev-os1`, `/etc/devcluster-vpsadminos-source` (path, not commit proof), `readlink -f /run/current-system` against rooted `result-config`'s `machines.node1.toplevel`, and installed `osctl` TUI source against the accepted revision. Check `osctl ping 10`, healthy `zpool status tank`, active `osctl pool ls -H -o name,state tank` and an initially empty `osctl ct ls -H -o pool,id,state,init_pid`. Boot readiness alone is insufficient.
+3. In `dc ssh "$slug" node1`, query `osctl repository images ls --distribution alpine --arch x86_64 default`. Choose one available supported minimal Alpine release; record and reuse the exact version, vendor and variant. If unavailable, use a comparably small supported image from the same trusted repository, documenting why. Create one canary first, then nine serially (`demo01` through `demo10` or the owner's recorded equivalent). Guest command pattern, with selected image coordinates:
+
+   ```sh
+   osctl ct new --pool tank --repository default --distribution alpine \
+     --arch x86_64 --version "$version" --vendor "$vendor" --variant "$variant" "$id"
+   osctl ct unset start-menu "$id"
+   osctl ct start --wait 120 "$id"
+   osctl ct exec "$id" true
+   ```
+
+4. Require two spaced samples of `osctl ct ls -H -o pool,id,distribution,version,state,init_pid`: exactly the ten intended CTs on `tank`, matching image, all running with distinct live positive init PIDs. Verify a real PTY shows the ten rows, node loads and a clean `q` exit; record identity, time, commands, results, log paths and any gaps, not keys. No unsolicited restart is required to provision the demo.
+
+### User access and recovery
+
+From a workspace host terminal (about 140×30), run `vpsadminos-devcluster --workspace vpsfree-cz ssh 2026-12-30-ct-top-reconnect node1 -t -- osctl ct top`. Quit with `q`. To see recovery voluntarily, enter the same guest without the trailing `-t -- osctl ct top` and run `(sleep 10; sv -w 60 restart osctld >/tmp/ct-top-demo-restart.log 2>&1) & osctl ct top` **inside `dev-os1` only**. This uses one SSH session. Watch the same display retain rows and loads, mark unavailable data and resume live readings after import; check the guest restart log after quitting.
+
+On failure or timeout, preserve evidence and reconcile provider state, runner, sockets, service and CT inventory before any retry. Never recreate an existing ID or erase a partial pool. The lead retains lifecycle ownership and records the retained disk, config root, service and release condition. For an authorized shutdown, close SSH, use `dc stop "$slug"` first, verify the VM/runner stopped and only then retire the registered service by UUID. Stop preserves disk state. For an authorized retained restart, recheck source and resources, use `dc start "$slug" --existing` through the same supervision and start only known stopped CTs. No `--force`, reset, Release, archive, deletion or manual state surgery. Escalate ambiguity or any need for destructive recovery to the lead.
+
 ## Release and ownership
 
 **Settled for implementation by `implementer0` in one coupled `vpsadminos` package.** Start after the lead confirms the initial tracking commit and accepts this boundary, and the owner confirms the freshly fetched default-branch SHA in the dedicated, portal-registered worktree. The revision cited below is the design reference. If the base moved, report the exact SHA and check the affected interfaces against it with `architect0`; hold only work dependent on a changed contract. No unresolved product choice blocks this scope. No merge or deployment authorized.
