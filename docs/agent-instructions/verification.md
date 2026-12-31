@@ -33,6 +33,21 @@ An internal plan or lead-approved design does not expand user authorization.
 Inspect large handwritten growth or new subsystems early; generated output and
 locks need context rather than a universal line-count limit.
 
+When the user supersedes an earlier session restriction, update current
+tracking. Treat the superseded restriction in plans, holds and execution
+packets as historical evidence, not current authority. Keep all other explicit
+operator limits.
+
+Do not ask for approval for each source archive or candidate-cache upload within
+an already authorized task and destination. A corrected or rebuilt archive,
+changed commit or changed hash requires fresh identity checks and applicable
+technical verification, not renewed consent. Follow the owning procedure for
+source publication on canonical origin before upload, ordinary SSH access, GC
+and retention, concurrent-write safety, signed readback, cold substitution and
+uncertain-effect reconciliation. Ask for authorization when the operation
+expands scope, changes destination or needs wider privileges. Merge and
+deployment retain their separate approval gates.
+
 Assess evidence within the current phase. Design progress includes resolved
 constraints, narrowed alternatives with reasons, clarified invariants and
 dependencies, and fewer open decisions. Implementation and verification have
