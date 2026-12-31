@@ -6,6 +6,10 @@ lifecycle: active
 
 ## Current status
 
+Phase: **development-cluster preparation** (user-requested follow-up2026-12-31T13:34Z). User authorized a single-node vpsadminos dev cluster with10 containers, Alpine or similarly small. This is development deployment approval only; no staging merge or production deployment. Accepted feature head remains `ee309daa82ec4e3a3a783c562c4ebb1582a0d778`. Architect0 owns the bounded deployment brief; implementer0 owns read-only preflight then released operations/provision/check/evidence package (DEV-7); lead retains activation/submission/ownership. Fresh roster/session identity verified; both owners accepted. Current prerequisite: supported installed cluster entrypoint/state/resource/source/image preflight and design brief. No new cluster/build/VM/provision mutation launched yet. Lead `dev-session cluster --help` returned unknown command; owner resolves actual installed workflow rather than inventing flags.
+
+### Accepted feature readiness (before added cluster milestone)
+
 Phase: **ready, awaiting merge approval**. Implementation, quick checks, independent final review, real VM/PTY usability and feature publication are accepted. Published clean head `ee309daa82ec4e3a3a783c562c4ebb1582a0d778` on staging base `18f5906b53e9fd0db0b08e2e8daf6140ff592972`; reconnect+fixture commit `1f6b41a6e66dff07a1723ac282d569858aaee6b0`, separate pre-existing footer fix `ee309daa`. Final-head315 specs/0 failures,37-file lint/hooks, independent final four-lane review/history/no-migrations/docs with zero findings, and exact-head installed-client whole `osctld/restart` parent8/8 (571.84s) pass. Hosted exact-head RSpec and RuboCop checks pass. No local required coverage gap. No merge/deploy approval; lifecycle stays active. Full self-hosted CI has also passed on the exact published head; terminal runtime-owned receipt received2026-12-31T00:30:49Z is recorded below. No new tests/retry/cleanup authorized. Earlier failures and pending statements below are historical/superseded unless identified as current.
 
 At2026-12-31T00:30:49Z received runtime-owned terminal CI success: operation `f2f07b65-9f93-4a6a-ba8a-e3e149d60565`, GitHub `vpsfreecz/vpsadminos` workflow `162100852`, run `52851693556`, attempt1, exact commit `ee309daa82ec4e3a3a783c562c4ebb1582a0d778`. Outcome **passed**, conclusion **success**, elapsed7384442ms (2h03m04.442s). [CI attempt evidence](https://github.com/vpsfreecz/vpsadminos/actions/runs/52851693556/attempts/1). This closes the previously outstanding broad CI observation; no new run, retry, cancellation, merge or deployment. Ready status and explicit merge-approval gate remain unchanged. Preserve shared-master divergence under the existing bounded tracking-only recovery departure; no shared-master push/rebase/reset.
@@ -101,7 +105,8 @@ At13:19Z lead accepted sole +3-line fixture packaging successor `82bd8c09361788f
 - [x] Independent final review (affected final four lanes/history/docs21:13Z, zero findings)
 - [x] Whole-parent integration and PTY/JSON usability (8/8); final runtime/retained-artifact acceptance22:16Z
 - [x] Feature publication and exact-head readiness (ee309daa, hosted RSpec/RuboCop success)
-- [ ] Integration/deployment (not authorized)
+- [ ] User-requested development cluster: one node,10 lightweight running CTs and access handoff
+- [ ] Staging integration/production deployment (not authorized)
 
 ## Findings and accepted constraints
 
@@ -135,4 +140,4 @@ Risk high: host monitoring, runtime identity and mixed-daemon readiness. Fresh r
 
 ## Blockers / risks / next
 
-Main feature risks (incomplete imports, event/snapshot races and runtime identity/rate baselines) are covered by accepted quick/review evidence and the successful final parent. Remaining within feature scope: final records/handoff only. User approval is needed before vpsadminos staging integration or any deployment. Full self-hosted CI completed successfully on the exact published head; no CI result remains outstanding. No additional checks without changed inputs, contradiction or required unrun coverage. Opt-in finite namespace-process check remains unrun and is not a blocking required check. Keep prior evidence and states; no retry/cleanup/merge/deployment authorized.
+Main feature risks (incomplete imports, event/snapshot races and runtime identity/rate baselines) are covered by accepted quick/review evidence and the successful final parent. Feature implementation is finished. Added authorized milestone: provision the single-node development cluster with10 lightweight CTs and verify usable user access. User approval is still needed before vpsadminos staging integration or production deployment. Full self-hosted CI completed successfully on the exact published head; no CI result remains outstanding. No additional checks without changed inputs, contradiction or required unrun coverage. Opt-in finite namespace-process check remains unrun and is not a blocking required check. Keep prior evidence and states; no unrelated retry/cleanup/merge/production deployment authorized. Development-cluster operations require accepted brief/preflight and exact owned target.
