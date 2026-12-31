@@ -246,10 +246,23 @@ default. Do not choose `--network local` unless the user explicitly asks for it
 or the bridge network is genuinely unavailable; if local networking is used,
 record the reason in the initiative state.
 
-Use GitHub Actions as a feedback loop after pushing branches. If `gh` is not
-available in the current shell, run it through Nix, for example
-`nix shell nixpkgs#gh -c gh run list ...`. Inspect failed logs, monitor reruns,
-and resolve failures instead of leaving CI for the user to chase.
+Use GitHub Actions as a feedback loop after pushing branches. Use configured
+authenticated `gh` to inspect in-scope runs and download logs and relevant
+artifacts, for example `gh run view` and `gh run download`. Do this autonomously
+rather than asking for routine read permission or user-supplied files. If `gh`
+is unavailable in the current shell, run it through Nix, for example
+`nix shell nixpkgs#gh -c gh run list ...`.
+
+An anonymous HTTP 401/403 does not establish an access blocker. If `gh` cannot
+see the expected login, check whether `HOME`, `XDG_CONFIG_HOME` or
+`GH_CONFIG_DIR` points away from the OS account’s standard `gh` configuration,
+and use that existing configuration. Do not search for credentials, change
+authentication, request wider scopes, or expose tokens or signed URLs. Report a
+verified access gap with the sanitized command, status and missing capability.
+
+Inspect failures, monitor reruns under the existing ownership rules, and resolve
+failures instead of leaving CI for the user to chase.
+
 Successful checks, review, and CI are verification evidence, not permission to
 merge or push feature content to a default branch; follow the Git approval gate.
 Before calling an unmerged feature branch ready, give the independent reviewer
@@ -293,13 +306,14 @@ ref. Do not rely on remembered version numbers; use the newest compatible
 version unless the workflow records a specific reason to pin an older one.
 
 Rerunning a failed GitHub Actions job is not a substitute for investigation.
-Before accepting a rerun as validation, download or open the failed attempt's
-logs and artifacts, identify the root cause as far as the available evidence
-allows, and record the finding in the initiative `state.md`. If the artifacts
-are insufficient, improve the test or runner diagnostics rather than treating a
-green rerun as proof that the failure did not matter. Prefer fixing the
-underlying problem; when the failure is unrelated to the current change, record
-the evidence for that conclusion.
+Before rerunning, inspect the original failed attempt’s log and relevant
+artifact contents. Verify repository, SHA, run, attempt and job/artifact
+provenance; metadata alone is not diagnosis. Identify the root cause as far as
+the evidence allows, and record the cause or remaining uncertainty in the
+initiative `state.md`. If the artifacts are insufficient, improve the test or
+runner diagnostics rather than treating a green rerun as proof that the failure
+did not matter. Prefer fixing the underlying problem; when the failure is
+unrelated to the current change, record the evidence for that conclusion.
 
 When a repository is missing a tool in the ambient shell, enter the repository's
 Nix shell or use an appropriate `nix shell` command. Do not work around missing
