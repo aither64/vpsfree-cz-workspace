@@ -1,10 +1,10 @@
 # CI build prioritization
 
 ## Goal and scope
-Suggest how to restore the vpsAdminOS build → binary-cache upload → integration-test critical path without waiting for auxiliary checks. User initially requested a proposal and approved implementation on 2026-12-31, explicitly requiring that verification not let full CI run long or waste runner capacity. Implement the two-workflow split, publish the feature branch, keep verification bounded and cancel costly session-branch CI promptly. No default-branch integration approval.
+Restore the vpsAdminOS build → binary-cache upload → integration-test critical path without waiting for auxiliary checks. User initially requested a proposal and approved implementation on 2026-12-31, explicitly requiring that verification not let full CI run long or waste runner capacity. Implement the two-workflow split, publish the feature branch, keep verification bounded and cancel costly session-branch CI promptly. No default-branch integration approval.
 
 ## Affected repositories
-Read-only investigation of `vpsfreecz/vpsadminos`, particularly GitHub workflow/build/check scripts and run 53008248989/job 164131279385. No registered application worktree or branch.
+`vpsfreecz/vpsadminos`: `.github/workflows/ci.yml` and new `.github/workflows/nix-checks.yml`. Implementer0 registers branch `2026-12-31-ci-build-prioritization` and its worktree from fresh `staging`. Historical timing baseline is run 53008248989/job 164131279385; it is not implementation verification.
 
 ## Approach
 - Accepted original architect recommendation and implementer0 timing evidence (`design.md`, `run-evidence.md`).
@@ -17,4 +17,4 @@ Read-only investigation of `vpsfreecz/vpsadminos`, particularly GitHub workflow/
 Preserve OS build, cache publication and integration-test coverage; separate auxiliary workflow/job scheduling from actual runner priority. Distinguish observed timings from unknown/running values. Explain relevant dependency, cache, required-status and trust boundaries. No new custom scheduler or broader CI redesign by default.
 
 ## Verification
-Read-only GitHub/source evidence only. No builds/tests or mandatory change review for this investigation/proposal. Implementation and its quick checks/final independent review/CI validation require a subsequent implementation scope.
+Implementer performs hooks, workflow lint and targeted structural equivalence checks without expensive builds. Independent reviewer checks exact committed whole series and final diff, including history/migrations/permissions and publication independence. Lead publishes only reviewed feature branch; promptly cancel costly session-branch CI triggered automatically, do not dispatch or wait for full integration. Treat cancelled/unrun checks as gaps, not passing results. Hosted cold-resource fit, runtime timings, cache substitution and end-to-end behavior remain intentionally unverified.
