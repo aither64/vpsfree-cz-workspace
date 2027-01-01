@@ -10,7 +10,7 @@ or phase changes. Report unreadable guidance and follow the recovery rule.
 | --- | --- |
 | Updating Codex | [Update skill](skills/update-codex/SKILL.md) |
 | NixOS or nixpkgs release upgrades | [Release skill](skills/update-nixos-release/SKILL.md) |
-| Selecting projects/cross-project scope; planning compatibility; designing, implementing or reviewing portal/backend interfaces | [Project map](docs/agent-instructions/projects.md) |
+| Selecting projects/cross-project scope; planning compatibility; designing, implementing or reviewing portal/backend interfaces; planning, implementing, accepting or reviewing existing UI changes | [Project map](docs/agent-instructions/projects.md) |
 | Starting/resuming initiatives; writing plans, state, notes or handoffs | [Session setup and tracking](docs/agent-instructions/sessions.md) |
 | Repository/worktree/branch operations; downstream pins; coordination commits; declaring unmerged branches ready | [Git and worktrees](docs/agent-instructions/git.md) |
 | Session mutations, including archive/delete/revive and auto-archive holds; registered temporary services; development-cluster creation/access/reset; session/cluster/package-transition implementation or review; package switch/rollback; workspace suspension/unregistration; Codex reconciliation | [Lifecycle and package transitions](docs/agent-instructions/lifecycle.md) |
@@ -187,20 +187,8 @@ For machine reservations/release, follow [machine retention](docs/coordination.m
 
 ## Existing UI conventions
 
-When changing an existing UI, inspect comparable forms and actions first. Reuse
-the owning UI’s established components, helpers and conventions for layout,
-defaults, validation, confirmation, submission, in-progress/success/error
-feedback, navigation and return-page content. Use its normal action-feedback
-mechanism, such as the PHP perex; do not add bespoke result pages, status polling,
-task/log screens or interaction patterns when an existing pattern covers the
-requested behavior.
-
-Preserve authorization, data safety and retry safeguards through the UI’s
-established mechanisms. A departure requires an explicit user requirement or a
-concrete limitation established before implementation; record the reason and use
-the smallest compatible extension. Include consistency with neighboring forms
-and actions in implementation acceptance and independent final review. Tests
-that prove a custom flow works do not establish that it fits the UI.
+Before planning, implementing, accepting or reviewing existing UI changes, read
+[existing UI conventions](docs/agent-instructions/projects.md#existing-ui-conventions).
 
 ## Portal backend interfaces
 
