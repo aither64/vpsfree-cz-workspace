@@ -36,7 +36,8 @@ readers, not an inventory of everything implemented, tested or learned near its
 topic. A fact being correct, related to the page, or useful during review does
 not justify adding it there. Before changing product documentation, identify:
 
-- the page's owning subject and intended reader;
+- the page's owning subject, intended reader, task and next decision;
+- the depth that reader needs on this surface;
 - the durable supported behavior, contract or task that would otherwise be
   incomplete or misleading; and
 - why the material belongs to that page rather than to its narrower owner.
@@ -65,6 +66,17 @@ change, proves the review was thorough, or may be interesting to a future
 developer. Documentation completeness does not mean documenting every special
 case in the broadest related document.
 
+Apply the reader test separately to an overview, offline command manual and
+linked reference. Keep an overview focused on purpose, the main workflow and
+where to go next. Keep enough syntax, options, behavior, examples and safety
+constraints in each manual for useful standalone offline use, even when fuller
+reference is linked. Put deeper supported behavior in discoverable, curated
+reference rather than requiring users to read code. Short overlap is useful
+when readers need the same fact on both surfaces; keep it consistent. Moving
+detail must not strip a surface of the guidance its readers still need. Keep
+implementation mechanisms and test rationale with code and tests. This is not a
+page quota or a requirement to migrate every existing documentation directory.
+
 The generic skill owns the [directory and README convention](https://github.com/aither64/dev-workspace/blob/master/skills/dev-session-documentation/SKILL.md#directory-and-readme-convention).
 Use its tree for new material and retain existing subsystem equivalents. The
 README stays an entry point for purpose, basic start and grouped links; keep
@@ -73,7 +85,7 @@ Apply these site mappings without copying the generic contract:
 
 | Material | Local authoritative home |
 | --- | --- |
-| Project behavior, rationale, accepted decisions and product tasks | Owning project docs, understandable without this workspace. vpsAdminOS keeps `docs/os/`, `docs/osctld/`, `docs/user-guide/` and `docs/containers/` as existing reference/how-to homes. Configuration reference may use `configs/<component>/README.md` and linked topic pages. |
+| Project behavior, rationale, accepted decisions and product tasks | Owning project docs, understandable without this workspace. vpsAdminOS keeps `docs/os/`, `docs/osctld/`, `docs/user-guide/` and `docs/containers/` as existing reference/how-to homes. Dedicated user-facing osctl reference belongs in `docs/reference/osctl/`, linked from the relevant overviews and `mkdocs.yml` navigation. Command manuals under `osctl/man/` retain useful standalone offline help; implementation and test details stay with their owning code and tests. Configuration reference may use `configs/<component>/README.md` and linked topic pages. |
 | Repeatable deployment, diagnosis, operations and recovery | Owning project's `docs/operations/<service-or-task>.md` or existing equivalent. Concrete site procedures belong in the configuration repository that owns the deployment; generic runtime and extension docs link to the contract without copying host details. |
 | Supported upgrades | Owning project's `docs/operations/upgrades/<from>-to-<to>.md` or existing equivalent, scoped to actual source/target releases or state boundaries. |
 | Cross-project contracts and workspace designs | One authoritative home in the owning project, linked by consumers; workspace-level designs in this workspace's `docs/`. |
