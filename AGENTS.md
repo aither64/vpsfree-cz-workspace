@@ -15,7 +15,7 @@ or phase changes. Report unreadable guidance and follow the recovery rule.
 | Repository/worktree/branch operations; downstream pins; coordination commits; declaring unmerged branches ready | [Git and worktrees](docs/agent-instructions/git.md) |
 | Session mutations, including archive/delete/revive and auto-archive holds; registered temporary services; development-cluster creation/access/reset; session/cluster/package-transition implementation or review; package switch/rollback; workspace suspension/unregistration; Codex reconciliation | [Lifecycle and package transitions](docs/agent-instructions/lifecycle.md) |
 | Substantive development/investigation/operations planning; documentation; review/handoff preparation | [Development documentation](docs/agent-instructions/documentation.md) |
-| Delivery/scope planning; all branch pushes; build/test/CI selection or execution; test-runner, image-verification or GitHub-workflow changes; failed checks | [Environment and verification](docs/agent-instructions/verification.md) |
+| Delivery/scope planning and dev/test acceptance; all branch pushes; build/test/CI selection or execution; test-runner, image-verification or GitHub-workflow changes; failed checks | [Environment and verification](docs/agent-instructions/verification.md) |
 | Production metrics, Prometheus queries or monitoring access | [Observability](docs/agent-instructions/observability.md) |
 | Configuration inputs/builds/deployment/integration; workspace application deployment | [Deployment](docs/agent-instructions/deployment.md) |
 | User-facing prose, translations, examples, KB/media; visible WebUI changes affecting KB text/screenshots; KB staging/publication | [Knowledge base and writing](docs/agent-instructions/knowledge-base.md) |

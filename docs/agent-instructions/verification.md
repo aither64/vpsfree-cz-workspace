@@ -86,6 +86,25 @@ insufficient. Reassess new evidence under the same unresolved key and name the
 remaining gap before repeating a concern. Missing essential context means the
 assessment is unavailable, not that progress is healthy or stalled.
 
+## Development/test scope and acceptance
+
+Use the user's explicitly non-sensitive dev/test scope for development and
+functional testing unless concrete contrary evidence requires reassessment.
+Arbitrary free text or hypothetical secrets alone do not establish that the data
+is production/customer data or justify demanding production-data secrecy proof.
+
+Preserve the requested behavior. Routine safe internal choices belong to the
+engineering owner; do not turn optional hardening into a new product-approval
+gate. Ask only about genuine scope/product decisions or required approvals.
+Continue to protect actual credentials and secrets and preserve authorization,
+data integrity, destructive-action safeguards, required checks, independent final
+review and integration gates.
+
+Report dev functional acceptance separately from production-data, ingress and
+deployment qualification. Verify the authorized dev/test behavior and state any
+known production limits; do not require unrelated production qualification before
+developing or accepting that behavior within its declared dev/test scope.
+
 ## Keep verification proportional
 
 Plan a related batch around the delivery risk it resolves, its expected duration
